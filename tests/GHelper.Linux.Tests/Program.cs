@@ -45,6 +45,7 @@ public static class Program
             SpeechTests.RunAll();
             LenovoRgbTests.RunAll();
             LenovoKeyTests.RunAll();
+            ModesTests.RunAll();
         }
         finally
         {
