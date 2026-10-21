@@ -85,6 +85,7 @@
     <Compile Include="../../src/Platform/Linux/Asus/AsusAttributes.cs" />
     <Compile Include="../../src/Platform/Linux/Asus/AsusAttributeRange.cs" />
     <Compile Include="../../src/Mode/PowerLimitBounds.cs" />
+    <Compile Include="../../src/Mode/Modes.cs" />
     <Compile Include="../../src/Platform/Linux/SysfsHelper.cs" />
     <!-- PlasmaPanelLayout: KDE panel list parsing and work area maths, no desktop needed. -->
     <Compile Include="../../src/Platform/Linux/PlasmaPanelLayout.cs" />
