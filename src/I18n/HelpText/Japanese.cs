@@ -86,6 +86,7 @@ internal static class Japanese
         ["ExtraWindow.checkUdevPerMachine"] = "オフ: udev ルールファイル全体をインストールします。オン: このメーカーとハードウェアのルールだけを、より厳しいデバイス権限でインストールします。次回のインストール / 修復で適用されます。",
         ["ExtraWindow.comboRenderMode"] = "アプリがウィンドウを描画する方法。Auto は Wayland では EGL、Xorg では GLX を使います。ウィンドウが固まるか正しく表示されない場合だけ変更してください。次回の起動で適用されます。",
         ["ExtraWindow.buttonSystemInfo"] = "システム情報の全体を開きます: モデル、BIOS、カーネル、ドライバー、G-Helper が見つけた機能。",
+        ["ExtraWindow.buttonDocs"] = "G-Helper Linux のドキュメントを Web ブラウザーで開きます。セットアップ、機能、トラブルシューティングを説明しています。",
 
         // Extra window: Power
         ["ExtraWindow.comboProfileSilent"] = "サイレントモードで使うカーネルのプラットフォームプロファイル (例: low-power、quiet)。モードが有効になると /sys/firmware/acpi/platform_profile に書き込まれます。",

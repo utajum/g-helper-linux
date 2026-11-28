@@ -86,6 +86,7 @@ internal static class Serbian
         ["ExtraWindow.checkUdevPerMachine"] = "Искључено: инсталира пуну датотеку udev правила. Укључено: инсталира само правила за овог произвођача и хардвер, са строжим правима уређаја. Важи од следећег Инсталирај / Поправи.",
         ["ExtraWindow.comboRenderMode"] = "Како апликација црта своје прозоре. Ауто користи EGL на Wayland и GLX на Xorg. Мењајте само ако прозори замрзавају или изгледају погрешно. Важи од следећег покретања.",
         ["ExtraWindow.buttonSystemInfo"] = "Отвара пуне податке о систему: модел, BIOS, језгро, драјвере и функције које је G-Helper нашао.",
+        ["ExtraWindow.buttonDocs"] = "Отвара документацију за G-Helper Linux у веб прегледачу: подешавање, функције и решавање проблема.",
 
         // Extra window: Power
         ["ExtraWindow.comboProfileSilent"] = "Профил платформе језгра у режиму Тих, на пример low-power или quiet. Уписује се у /sys/firmware/acpi/platform_profile при укључењу режима.",

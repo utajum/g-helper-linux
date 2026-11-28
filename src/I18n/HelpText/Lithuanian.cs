@@ -86,6 +86,7 @@ internal static class Lithuanian
         ["ExtraWindow.checkUdevPerMachine"] = "Išjungta: įdiegia visą udev taisyklių failą. Įjungta: įdiegia tik šio gamintojo ir aparatinės įrangos taisykles su griežtesnėmis įrenginių teisėmis. Taikoma kito Įdiegti / Taisyti metu.",
         ["ExtraWindow.comboRenderMode"] = "Kaip programa piešia savo langus. Auto naudoja EGL Wayland ir GLX Xorg sistemoje. Keiskite tik jei langai užstringa arba atrodo netinkamai. Taikoma kito paleidimo metu.",
         ["ExtraWindow.buttonSystemInfo"] = "Atidaro visą sistemos informaciją: modelis, BIOS, branduolys, tvarkyklės ir G-Helper rastos funkcijos.",
+        ["ExtraWindow.buttonDocs"] = "Atidaro G-Helper Linux dokumentaciją interneto naršyklėje: sąranka, funkcijos ir trikčių šalinimas.",
 
         // Extra window: Power
         ["ExtraWindow.comboProfileSilent"] = "Branduolio platformos profilis Tyliame režime, pavyzdžiui, low-power arba quiet. Įrašomas į /sys/firmware/acpi/platform_profile, kai režimas įjungiamas.",

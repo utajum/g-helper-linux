@@ -28,6 +28,8 @@ public static class ChineseTraditional
         ["settings"] = "設定",
         ["refresh"] = "重新整理",
         ["details"] = "詳情...",
+        ["documentation"] = "說明文件",
+        ["help"] = "說明",
 
         // PERFORMANCE MODES
         ["mode_silent"] = "靜音",

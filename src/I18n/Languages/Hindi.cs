@@ -28,6 +28,8 @@ public static class Hindi
         ["settings"] = "सेटिंग्स",
         ["refresh"] = "ताज़ा करें",
         ["details"] = "विवरण...",
+        ["documentation"] = "दस्तावेज़",
+        ["help"] = "सहायता",
 
         // PERFORMANCE MODES
         ["mode_silent"] = "साइलेंट",

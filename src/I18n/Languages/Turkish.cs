@@ -25,6 +25,8 @@ public static class Turkish
         ["settings"] = "Ayarlar",
         ["refresh"] = "Yenile",
         ["details"] = "Ayrıntılar...",
+        ["documentation"] = "Belgeler",
+        ["help"] = "Yardım",
 
         // PERFORMANCE MODES
         ["mode_silent"] = "Sessiz",

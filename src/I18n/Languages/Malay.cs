@@ -28,6 +28,8 @@ public static class Malay
         ["settings"] = "Tetapan",
         ["refresh"] = "Segar semula",
         ["details"] = "Butiran...",
+        ["documentation"] = "Dokumentasi",
+        ["help"] = "Bantuan",
 
         // PERFORMANCE MODES
         ["mode_silent"] = "Senyap",

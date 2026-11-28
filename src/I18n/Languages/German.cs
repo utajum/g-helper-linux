@@ -25,6 +25,8 @@ public static class German
         ["settings"] = "Einstellungen",
         ["refresh"] = "Aktualisieren",
         ["details"] = "Details...",
+        ["documentation"] = "Dokumentation",
+        ["help"] = "Hilfe",
 
         // PERFORMANCE MODES
         ["mode_silent"] = "Leise",

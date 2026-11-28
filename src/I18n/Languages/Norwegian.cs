@@ -28,6 +28,8 @@ public static class Norwegian
         ["settings"] = "Innstillinger",
         ["refresh"] = "Oppdater",
         ["details"] = "Detaljer...",
+        ["documentation"] = "Dokumentasjon",
+        ["help"] = "Hjelp",
 
         // PERFORMANCE MODES
         ["mode_silent"] = "Stille",

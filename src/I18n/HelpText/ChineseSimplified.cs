@@ -86,6 +86,7 @@ internal static class ChineseSimplified
         ["ExtraWindow.checkUdevPerMachine"] = "关闭：安装完整的 udev 规则文件。开启：只安装此厂商和硬件的规则，设备权限更严格。在下次安装 / 修复时生效。",
         ["ExtraWindow.comboRenderMode"] = "应用绘制窗口的方式。Auto 在 Wayland 上使用 EGL，在 Xorg 上使用 GLX。仅在窗口卡住或显示异常时更改。下次启动时生效。",
         ["ExtraWindow.buttonSystemInfo"] = "打开完整的系统信息：型号、BIOS、内核、驱动以及 G-Helper 检测到的功能。",
+        ["ExtraWindow.buttonDocs"] = "在网页浏览器中打开 G-Helper Linux 文档，包括设置、功能和故障排除。",
 
         // Extra window: Power
         ["ExtraWindow.comboProfileSilent"] = "静音模式使用的内核平台配置，例如 low-power 或 quiet。激活该模式时写入 /sys/firmware/acpi/platform_profile。",

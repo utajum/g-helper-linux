@@ -28,6 +28,8 @@ public static class Greek
         ["settings"] = "Ρυθμίσεις",
         ["refresh"] = "Ανανέωση",
         ["details"] = "Λεπτομέρειες...",
+        ["documentation"] = "Τεκμηρίωση",
+        ["help"] = "Βοήθεια",
 
         // PERFORMANCE MODES
         ["mode_silent"] = "Αθόρυβο",

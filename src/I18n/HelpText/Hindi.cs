@@ -86,6 +86,7 @@ internal static class Hindi
         ["ExtraWindow.checkUdevPerMachine"] = "बंद: पूरी udev नियम फ़ाइल इंस्टॉल करता है। चालू: केवल इस निर्माता और हार्डवेयर के नियम, सख़्त डिवाइस अनुमतियों के साथ इंस्टॉल करता है। अगली इंस्टॉल / मरम्मत पर लागू होता है।",
         ["ExtraWindow.comboRenderMode"] = "ऐप अपनी विंडो कैसे बनाता है। Auto, Wayland पर EGL और Xorg पर GLX उपयोग करता है। केवल तभी बदलें जब विंडो अटकें या ग़लत दिखें। अगली शुरुआत पर लागू होता है।",
         ["ExtraWindow.buttonSystemInfo"] = "पूरी सिस्टम जानकारी खोलता है: मॉडल, BIOS, कर्नेल, ड्राइवर और G-Helper को मिली सुविधाएं।",
+        ["ExtraWindow.buttonDocs"] = "वेब ब्राउज़र में G-Helper Linux के दस्तावेज़ खोलता है: सेटअप, फ़ीचर और समस्या निवारण।",
 
         // Extra window: Power
         ["ExtraWindow.comboProfileSilent"] = "साइलेंट मोड में उपयोग होने वाली कर्नेल प्लेटफ़ॉर्म प्रोफ़ाइल, जैसे low-power या quiet। मोड सक्रिय होने पर /sys/firmware/acpi/platform_profile में लिखी जाती है।",

@@ -25,6 +25,8 @@ public static class Ukrainian
         ["settings"] = "Налаштування",
         ["refresh"] = "Оновити",
         ["details"] = "Деталі...",
+        ["documentation"] = "Документація",
+        ["help"] = "Допомога",
 
         // PERFORMANCE MODES
         ["mode_silent"] = "Тихий",

@@ -86,6 +86,7 @@ internal static class PortugueseBR
         ["ExtraWindow.checkUdevPerMachine"] = "Desligado: instala o arquivo completo de regras udev. Ligado: instala só as regras para este fabricante e hardware, com permissões de dispositivo mais restritas. Vale no próximo Instalar / Reparar.",
         ["ExtraWindow.comboRenderMode"] = "Como o app desenha suas janelas. Auto usa EGL no Wayland e GLX no Xorg. Mude só se as janelas travarem ou aparecerem erradas. Vale na próxima inicialização.",
         ["ExtraWindow.buttonSystemInfo"] = "Abre as informações completas do sistema: modelo, BIOS, kernel, drivers e as funções que o G-Helper encontrou.",
+        ["ExtraWindow.buttonDocs"] = "Abre a documentação do G-Helper Linux no navegador: configuração, recursos e solução de problemas.",
 
         // Extra window: Power
         ["ExtraWindow.comboProfileSilent"] = "Perfil de plataforma do kernel no modo Silencioso, por exemplo low-power ou quiet. Gravado em /sys/firmware/acpi/platform_profile quando o modo é ativado.",

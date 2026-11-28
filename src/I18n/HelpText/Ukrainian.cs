@@ -86,6 +86,7 @@ internal static class Ukrainian
         ["ExtraWindow.checkUdevPerMachine"] = "Вимкнено: встановлюється повний файл правил udev. Увімкнено: встановлюються лише правила для цього виробника й обладнання, з суворішими правами на пристрої. Діє з наступного Встановити / Відновити.",
         ["ExtraWindow.comboRenderMode"] = "Як програма малює свої вікна. Авто використовує EGL у Wayland і GLX у Xorg. Змінюйте, лише якщо вікна зависають або виглядають неправильно. Діє з наступного запуску.",
         ["ExtraWindow.buttonSystemInfo"] = "Відкриває повні відомості про систему: модель, BIOS, ядро, драйвери та функції, які знайшов G-Helper.",
+        ["ExtraWindow.buttonDocs"] = "Відкриває документацію G-Helper Linux у веб-браузері: налаштування, функції та усунення проблем.",
 
         // Extra window: Power
         ["ExtraWindow.comboProfileSilent"] = "Профіль платформи ядра в режимі Тихий, наприклад low-power або quiet. Записується в /sys/firmware/acpi/platform_profile під час увімкнення режиму.",

@@ -303,6 +303,10 @@ public partial class ExtraWindow : Window
         headerSystemInfo.Text = Labels.Get("system_info_header");
         labelSystemInfoMore.Text = Labels.Get("details");
 
+        // Help
+        headerHelp.Text = Labels.Get("help");
+        labelDocs.Text = Labels.Get("documentation");
+
         // Function Key Remap (Details button under Key Bindings)
         labelFnLockTeaser.Text = Labels.Get("fnlock_header");
         labelFnLockTeaserSub.Text = Labels.Get("fnlock_teaser_sub");
@@ -2447,6 +2451,11 @@ public partial class ExtraWindow : Window
 
     private void ButtonLogitechReceivers_Click(object? sender, RoutedEventArgs e)
         => ReceiverWindow.ShowOrActivate();
+
+    private const string DocsUrl = "https://g-helper-linux.elevatech.xyz/docs/";
+
+    private void ButtonDocs_Click(object? sender, RoutedEventArgs e)
+        => ChangelogRenderer.OpenInBrowser(DocsUrl);
 
     private void ButtonSystemInfo_Click(object? sender, RoutedEventArgs e)
     {

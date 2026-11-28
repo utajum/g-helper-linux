@@ -86,6 +86,7 @@ internal static class Turkish
         ["ExtraWindow.checkUdevPerMachine"] = "Kapalı: tam udev kural dosyasını kurar. Açık: sadece bu üretici ve donanım için kuralları, daha sıkı cihaz izinleriyle kurar. Bir sonraki Yükle / Onar işleminde geçerli olur.",
         ["ExtraWindow.comboRenderMode"] = "Uygulamanın pencerelerini nasıl çizdiği. Otomatik, Wayland'de EGL, Xorg'da GLX kullanır. Sadece pencereler donarsa veya yanlış görünürse değiştir. Bir sonraki başlatmada geçerli olur.",
         ["ExtraWindow.buttonSystemInfo"] = "Tam sistem bilgisini açar: model, BIOS, çekirdek, sürücüler ve G-Helper'ın bulduğu özellikler.",
+        ["ExtraWindow.buttonDocs"] = "G-Helper Linux belgelerini web tarayıcısında açar: kurulum, özellikler ve sorun giderme.",
 
         // Extra window: Power
         ["ExtraWindow.comboProfileSilent"] = "Sessiz modda çekirdek platform profili, örneğin low-power veya quiet. Mod etkinleştiğinde /sys/firmware/acpi/platform_profile dosyasına yazılır.",

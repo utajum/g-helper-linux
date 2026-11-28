@@ -28,6 +28,8 @@ public static class Slovenian
         ["settings"] = "Nastavitve",
         ["refresh"] = "Osveži",
         ["details"] = "Podrobnosti...",
+        ["documentation"] = "Dokumentacija",
+        ["help"] = "Pomoč",
 
         // PERFORMANCE MODES
         ["mode_silent"] = "Tihi",

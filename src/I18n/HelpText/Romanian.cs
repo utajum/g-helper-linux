@@ -86,6 +86,7 @@ internal static class Romanian
         ["ExtraWindow.checkUdevPerMachine"] = "Oprit: instalează fișierul complet de reguli udev. Pornit: instalează doar regulile pentru acest producător și hardware, cu permisiuni mai stricte pentru dispozitive. Se aplică la următorul Instalează / Repară.",
         ["ExtraWindow.comboRenderMode"] = "Cum își desenează aplicația ferestrele. Auto folosește EGL pe Wayland și GLX pe Xorg. Schimbă doar dacă ferestrele îngheață sau arată greșit. Se aplică la următoarea pornire.",
         ["ExtraWindow.buttonSystemInfo"] = "Deschide informațiile complete de sistem: model, BIOS, nucleu, drivere și funcțiile găsite de G-Helper.",
+        ["ExtraWindow.buttonDocs"] = "Deschide documentația G-Helper Linux în browserul web: configurare, funcții și depanare.",
 
         // Extra window: Power
         ["ExtraWindow.comboProfileSilent"] = "Profilul de platformă al nucleului în modul Silențios, de exemplu low-power sau quiet. Se scrie în /sys/firmware/acpi/platform_profile când modul se activează.",

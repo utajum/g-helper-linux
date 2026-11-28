@@ -86,6 +86,7 @@ internal static class Slovenian
         ["ExtraWindow.checkUdevPerMachine"] = "Izklopljeno: namesti celotno datoteko pravil udev. Vklopljeno: namesti samo pravila za tega proizvajalca in strojno opremo, s strožjimi pravicami naprav. Velja ob naslednjem Namesti / Popravi.",
         ["ExtraWindow.comboRenderMode"] = "Kako aplikacija riše svoja okna. Auto uporablja EGL na Waylandu in GLX na Xorgu. Spremenite le, če okna zamrznejo ali so videti napačno. Velja ob naslednjem zagonu.",
         ["ExtraWindow.buttonSystemInfo"] = "Odpre celotne podatke o sistemu: model, BIOS, jedro, gonilnike in funkcije, ki jih je našel G-Helper.",
+        ["ExtraWindow.buttonDocs"] = "Odpre dokumentacijo G-Helper Linux v spletnem brskalniku: namestitev, funkcije in odpravljanje težav.",
 
         // Extra window: Power
         ["ExtraWindow.comboProfileSilent"] = "Profil platforme jedra v načinu Tihi, na primer low-power ali quiet. Zapiše se v /sys/firmware/acpi/platform_profile ob vklopu načina.",

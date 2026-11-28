@@ -25,6 +25,8 @@ public static class French
         ["settings"] = "Paramètres",
         ["refresh"] = "Actualiser",
         ["details"] = "Détails...",
+        ["documentation"] = "Documentation",
+        ["help"] = "Aide",
 
         // PERFORMANCE MODES
         ["mode_silent"] = "Silencieux",

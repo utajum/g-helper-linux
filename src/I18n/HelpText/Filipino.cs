@@ -86,6 +86,7 @@ internal static class Filipino
         ["ExtraWindow.checkUdevPerMachine"] = "Off: ini-install ang buong udev rules file. On: ini-install lang ang mga rule para sa vendor at hardware na ito, na may mas mahigpit na device permission. Nalalapat sa susunod na I-install / Ayusin.",
         ["ExtraWindow.comboRenderMode"] = "Paano iginuguhit ng app ang mga window nito. Gumagamit ang Auto ng EGL sa Wayland at GLX sa Xorg. Palitan lang kung nagfi-freeze o mali ang itsura ng mga window. Nalalapat sa susunod na pagbukas.",
         ["ExtraWindow.buttonSystemInfo"] = "Binubuksan ang buong system information: model, BIOS, kernel, driver at ang mga feature na nakita ng G-Helper.",
+        ["ExtraWindow.buttonDocs"] = "Binubuksan ang dokumentasyon ng G-Helper Linux sa iyong web browser: setup, mga feature at pag-aayos ng problema.",
 
         // Extra window: Power
         ["ExtraWindow.comboProfileSilent"] = "Kernel platform profile na ginagamit sa Tahimik na mode, halimbawa low-power o quiet. Isinusulat sa /sys/firmware/acpi/platform_profile kapag na-activate ang mode.",

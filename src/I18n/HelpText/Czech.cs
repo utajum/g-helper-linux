@@ -86,6 +86,7 @@ internal static class Czech
         ["ExtraWindow.checkUdevPerMachine"] = "Vypnuto: nainstaluje úplný soubor pravidel udev. Zapnuto: nainstaluje jen pravidla pro tohoto výrobce a hardware, s přísnějšími právy zařízení. Platí od dalšího Nainstalovat / Opravit.",
         ["ExtraWindow.comboRenderMode"] = "Jak aplikace kreslí svá okna. Auto používá EGL na Waylandu a GLX na Xorgu. Měňte jen, když okna zamrzají nebo vypadají špatně. Platí od dalšího spuštění.",
         ["ExtraWindow.buttonSystemInfo"] = "Otevře úplné informace o systému: model, BIOS, jádro, ovladače a funkce, které G-Helper našel.",
+        ["ExtraWindow.buttonDocs"] = "Otevře dokumentaci G-Helper Linux ve webovém prohlížeči: nastavení, funkce a řešení problémů.",
 
         // Extra window: Power
         ["ExtraWindow.comboProfileSilent"] = "Profil platformy jádra v režimu Tichý, například low-power nebo quiet. Zapisuje se do /sys/firmware/acpi/platform_profile při zapnutí režimu.",

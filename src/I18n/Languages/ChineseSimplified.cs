@@ -28,6 +28,8 @@ public static class ChineseSimplified
         ["settings"] = "设置",
         ["refresh"] = "刷新",
         ["details"] = "详情...",
+        ["documentation"] = "文档",
+        ["help"] = "帮助",
 
         // PERFORMANCE MODES
         ["mode_silent"] = "静音",

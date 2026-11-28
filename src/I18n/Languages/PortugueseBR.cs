@@ -25,6 +25,8 @@ public static class PortugueseBR
         ["settings"] = "Configurações",
         ["refresh"] = "Atualizar",
         ["details"] = "Detalhes...",
+        ["documentation"] = "Documentação",
+        ["help"] = "Ajuda",
 
         // PERFORMANCE MODES
         ["mode_silent"] = "Silencioso",

@@ -86,6 +86,7 @@ internal static class Hungarian
         ["ExtraWindow.checkUdevPerMachine"] = "Ki: a teljes udev szabályfájlt telepíti. Be: csak az ehhez a gyártóhoz és hardverhez tartozó szabályokat telepíti, szigorúbb eszközjogokkal. A következő Telepítés / Javítás alkalmával érvényes.",
         ["ExtraWindow.comboRenderMode"] = "Hogyan rajzolja az alkalmazás az ablakait. Az Auto EGL-t használ Waylanden és GLX-et Xorgon. Csak akkor módosítsd, ha az ablakok lefagynak vagy rosszul néznek ki. A következő indításkor érvényes.",
         ["ExtraWindow.buttonSystemInfo"] = "Megnyitja a teljes rendszerinformációt: modell, BIOS, kernel, illesztőprogramok és a G-Helper által talált funkciók.",
+        ["ExtraWindow.buttonDocs"] = "Megnyitja a G-Helper Linux dokumentációját a böngészőben: beállítás, funkciók és hibaelhárítás.",
 
         // Extra window: Power
         ["ExtraWindow.comboProfileSilent"] = "A kernel platformprofilja Csendes módban, például low-power vagy quiet. A mód bekapcsolásakor a /sys/firmware/acpi/platform_profile fájlba íródik.",

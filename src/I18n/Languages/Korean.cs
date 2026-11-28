@@ -28,6 +28,8 @@ public static class Korean
         ["settings"] = "설정",
         ["refresh"] = "새로고침",
         ["details"] = "상세...",
+        ["documentation"] = "문서",
+        ["help"] = "도움말",
 
         // PERFORMANCE MODES
         ["mode_silent"] = "저소음",

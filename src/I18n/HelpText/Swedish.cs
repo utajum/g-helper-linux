@@ -86,6 +86,7 @@ internal static class Swedish
         ["ExtraWindow.checkUdevPerMachine"] = "Av: installerar hela udev-regelfilen. På: installerar bara reglerna för denna tillverkare och hårdvara, med striktare enhetsbehörigheter. Gäller vid nästa Installera / Reparera.",
         ["ExtraWindow.comboRenderMode"] = "Hur appen ritar sina fönster. Auto använder EGL på Wayland och GLX på Xorg. Ändra bara om fönster fryser eller ser fel ut. Gäller vid nästa start.",
         ["ExtraWindow.buttonSystemInfo"] = "Öppnar fullständig systeminfo: modell, BIOS, kärna, drivrutiner och funktionerna som G-Helper hittade.",
+        ["ExtraWindow.buttonDocs"] = "Öppnar dokumentationen för G-Helper Linux i webbläsaren: installation, funktioner och felsökning.",
 
         // Extra window: Power
         ["ExtraWindow.comboProfileSilent"] = "Kärnans plattformsprofil i läget Tyst, till exempel low-power eller quiet. Skrivs till /sys/firmware/acpi/platform_profile när läget aktiveras.",

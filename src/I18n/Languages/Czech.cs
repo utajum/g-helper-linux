@@ -25,6 +25,8 @@ public static class Czech
         ["settings"] = "Nastavení",
         ["refresh"] = "Obnovit",
         ["details"] = "Podrobnosti...",
+        ["documentation"] = "Dokumentace",
+        ["help"] = "Nápověda",
 
         // PERFORMANCE MODES
         ["mode_silent"] = "Tichý",

@@ -86,6 +86,7 @@ internal static class Latvian
         ["ExtraWindow.checkUdevPerMachine"] = "Izslēgts: instalē pilno udev noteikumu failu. Ieslēgts: instalē tikai šī ražotāja un aparatūras noteikumus ar stingrākām ierīču atļaujām. Darbojas nākamajā Instalēt / Labot reizē.",
         ["ExtraWindow.comboRenderMode"] = "Kā lietotne zīmē savus logus. Auto izmanto EGL uz Wayland un GLX uz Xorg. Mainiet tikai tad, ja logi sastingst vai izskatās nepareizi. Darbojas nākamajā palaišanā.",
         ["ExtraWindow.buttonSystemInfo"] = "Atver pilnu sistēmas informāciju: modelis, BIOS, kodols, draiveri un G-Helper atrastās funkcijas.",
+        ["ExtraWindow.buttonDocs"] = "Atver G-Helper Linux dokumentāciju tīmekļa pārlūkā: iestatīšana, funkcijas un problēmu novēršana.",
 
         // Extra window: Power
         ["ExtraWindow.comboProfileSilent"] = "Kodola platformas profils Klusajā režīmā, piemēram, low-power vai quiet. Tiek ierakstīts /sys/firmware/acpi/platform_profile, kad režīms tiek aktivizēts.",

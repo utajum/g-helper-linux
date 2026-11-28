@@ -86,6 +86,7 @@ internal static class Dutch
         ["ExtraWindow.checkUdevPerMachine"] = "Uit: het volledige udev-regelbestand installeren. Aan: alleen de regels voor deze fabrikant en hardware installeren, met strengere apparaatrechten. Geldt bij de volgende Installeren / Herstellen.",
         ["ExtraWindow.comboRenderMode"] = "Hoe de app zijn vensters tekent. Auto gebruikt EGL onder Wayland en GLX onder Xorg. Wijzig het alleen als vensters vastlopen of er verkeerd uitzien. Geldt bij de volgende start.",
         ["ExtraWindow.buttonSystemInfo"] = "Opent de volledige systeeminfo: model, BIOS, kernel, stuurprogramma's en de functies die G-Helper vond.",
+        ["ExtraWindow.buttonDocs"] = "Opent de documentatie van G-Helper Linux in je webbrowser: installatie, functies en probleemoplossing.",
 
         // Extra window: Power
         ["ExtraWindow.comboProfileSilent"] = "Platformprofiel van de kernel in modus Stil, bijvoorbeeld low-power of quiet. Wordt naar /sys/firmware/acpi/platform_profile geschreven als de modus wordt geactiveerd.",

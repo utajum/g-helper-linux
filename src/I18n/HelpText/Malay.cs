@@ -86,6 +86,7 @@ internal static class Malay
         ["ExtraWindow.checkUdevPerMachine"] = "Mati: memasang fail peraturan udev penuh. Hidup: memasang peraturan untuk vendor dan perkakasan ini sahaja, dengan kebenaran peranti yang lebih ketat. Berkuat kuasa pada Pasang / Baiki seterusnya.",
         ["ExtraWindow.comboRenderMode"] = "Cara aplikasi melukis tetingkapnya. Auto menggunakan EGL pada Wayland dan GLX pada Xorg. Tukar hanya jika tetingkap beku atau kelihatan salah. Berkuat kuasa pada permulaan seterusnya.",
         ["ExtraWindow.buttonSystemInfo"] = "Membuka maklumat sistem penuh: model, BIOS, kernel, pemacu dan ciri yang ditemui G-Helper.",
+        ["ExtraWindow.buttonDocs"] = "Membuka dokumentasi G-Helper Linux dalam pelayar web: persediaan, ciri dan penyelesaian masalah.",
 
         // Extra window: Power
         ["ExtraWindow.comboProfileSilent"] = "Profil platform kernel yang digunakan dalam mod Senyap, contohnya low-power atau quiet. Ditulis ke /sys/firmware/acpi/platform_profile apabila mod diaktifkan.",

@@ -86,6 +86,7 @@ internal static class Bengali
         ["ExtraWindow.checkUdevPerMachine"] = "বন্ধ: পুরো udev নিয়ম ফাইল ইনস্টল করে। চালু: শুধু এই নির্মাতা ও হার্ডওয়্যারের নিয়ম, কঠোর ডিভাইস অনুমতিসহ ইনস্টল করে। পরের ইনস্টল / মেরামতে প্রযোজ্য।",
         ["ExtraWindow.comboRenderMode"] = "অ্যাপ কীভাবে তার উইন্ডো আঁকে। Auto, Wayland-এ EGL এবং Xorg-এ GLX ব্যবহার করে। উইন্ডো আটকে গেলে বা ভুল দেখালে তবেই বদলান। পরের চালুতে প্রযোজ্য।",
         ["ExtraWindow.buttonSystemInfo"] = "পূর্ণ সিস্টেম তথ্য খোলে: মডেল, BIOS, কার্নেল, ড্রাইভার এবং G-Helper যে ফিচার পেয়েছে।",
+        ["ExtraWindow.buttonDocs"] = "ওয়েব ব্রাউজারে G-Helper Linux ডকুমেন্টেশন খোলে: সেটআপ, ফিচার এবং সমস্যা সমাধান।",
 
         // Extra window: Power
         ["ExtraWindow.comboProfileSilent"] = "নীরব মোডে ব্যবহৃত কার্নেল প্ল্যাটফর্ম প্রোফাইল, যেমন low-power বা quiet। মোড সক্রিয় হলে /sys/firmware/acpi/platform_profile-এ লেখা হয়।",

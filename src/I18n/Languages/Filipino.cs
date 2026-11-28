@@ -28,6 +28,8 @@ public static class Filipino
         ["settings"] = "Mga setting",
         ["refresh"] = "I-refresh",
         ["details"] = "Mga detalye...",
+        ["documentation"] = "Dokumentasyon",
+        ["help"] = "Tulong",
 
         // PERFORMANCE MODES
         ["mode_silent"] = "Tahimik",

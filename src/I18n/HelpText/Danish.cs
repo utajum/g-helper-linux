@@ -86,6 +86,7 @@ internal static class Danish
         ["ExtraWindow.checkUdevPerMachine"] = "Fra: installerer hele udev-regelfilen. Til: installerer kun reglerne for denne producent og hardware, med strammere enhedsrettigheder. Gælder ved næste Installer / Reparer.",
         ["ExtraWindow.comboRenderMode"] = "Hvordan appen tegner sine vinduer. Auto bruger EGL på Wayland og GLX på Xorg. Skift kun, hvis vinduer fryser eller ser forkerte ud. Gælder ved næste start.",
         ["ExtraWindow.buttonSystemInfo"] = "Åbner den fulde systeminfo: model, BIOS, kerne, drivere og de funktioner, G-Helper fandt.",
+        ["ExtraWindow.buttonDocs"] = "Åbner dokumentationen til G-Helper Linux i din webbrowser: opsætning, funktioner og fejlfinding.",
 
         // Extra window: Power
         ["ExtraWindow.comboProfileSilent"] = "Kernens platformsprofil i tilstanden Stille, for eksempel low-power eller quiet. Skrives til /sys/firmware/acpi/platform_profile, når tilstanden aktiveres.",

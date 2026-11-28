@@ -25,6 +25,8 @@ public static class Dutch
         ["settings"] = "Instellingen",
         ["refresh"] = "Vernieuwen",
         ["details"] = "Details...",
+        ["documentation"] = "Documentatie",
+        ["help"] = "Hulp",
 
         // PERFORMANCE MODES
         ["mode_silent"] = "Stil",

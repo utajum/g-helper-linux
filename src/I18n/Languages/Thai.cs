@@ -28,6 +28,8 @@ public static class Thai
         ["settings"] = "ตั้งค่า",
         ["refresh"] = "รีเฟรช",
         ["details"] = "รายละเอียด...",
+        ["documentation"] = "เอกสาร",
+        ["help"] = "ความช่วยเหลือ",
 
         // PERFORMANCE MODES
         ["mode_silent"] = "เงียบ",

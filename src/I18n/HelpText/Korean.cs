@@ -86,6 +86,7 @@ internal static class Korean
         ["ExtraWindow.checkUdevPerMachine"] = "꺼짐: 전체 udev 규칙 파일을 설치합니다. 켜짐: 이 제조사와 하드웨어용 규칙만 더 엄격한 장치 권한으로 설치합니다. 다음 설치 / 복구 때 적용됩니다.",
         ["ExtraWindow.comboRenderMode"] = "앱이 창을 그리는 방식. Auto는 Wayland에서 EGL, Xorg에서 GLX를 사용합니다. 창이 멈추거나 이상하게 보일 때만 변경하세요. 다음 시작 때 적용됩니다.",
         ["ExtraWindow.buttonSystemInfo"] = "전체 시스템 정보를 엽니다: 모델, BIOS, 커널, 드라이버, G-Helper가 찾은 기능.",
+        ["ExtraWindow.buttonDocs"] = "웹 브라우저에서 G-Helper Linux 문서를 엽니다: 설정, 기능, 문제 해결.",
 
         // Extra window: Power
         ["ExtraWindow.comboProfileSilent"] = "저소음 모드에서 쓰는 커널 플랫폼 프로필(예: low-power 또는 quiet). 모드가 활성화되면 /sys/firmware/acpi/platform_profile에 기록됩니다.",

@@ -368,6 +368,20 @@
                             </Grid>
                         </StackPanel>
                     </Border>
+
+                    <Border Classes="panel">
+                        <StackPanel>
+                            <Border Classes="panel-header" Margin="0,0,0,8">
+                                <TextBlock x:Name="headerHelp" Classes="header" Text="Help" />
+                            </Border>
+
+                            <Button x:Name="buttonDocs" Classes="ghelper" Height="28"
+                                    HorizontalAlignment="Left"
+                                    Click="ButtonDocs_Click">
+                                <TextBlock x:Name="labelDocs" Text="Documentation" FontSize="11" />
+                            </Button>
+                        </StackPanel>
+                    </Border>
                 </StackPanel>
 
                 <!-- POWER -->

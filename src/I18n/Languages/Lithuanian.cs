@@ -28,6 +28,8 @@ public static class Lithuanian
         ["settings"] = "Nustatymai",
         ["refresh"] = "Atnaujinti",
         ["details"] = "Išsamiau...",
+        ["documentation"] = "Dokumentacija",
+        ["help"] = "Pagalba",
 
         // PERFORMANCE MODES
         ["mode_silent"] = "Tylus",

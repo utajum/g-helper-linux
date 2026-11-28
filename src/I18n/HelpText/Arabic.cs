@@ -86,6 +86,7 @@ internal static class Arabic
         ["ExtraWindow.checkUdevPerMachine"] = "مطفأ: يثبّت ملف قواعد udev كاملًا. مشغّل: يثبّت قواعد هذه الشركة وهذا العتاد فقط، بأذونات أجهزة أشد. يُطبَّق عند التثبيت / الإصلاح التالي.",
         ["ExtraWindow.comboRenderMode"] = "كيف يرسم التطبيق نوافذه. يستخدم Auto تقنية EGL على Wayland و GLX على Xorg. غيّره فقط إذا تجمدت النوافذ أو ظهرت بشكل خاطئ. يُطبَّق عند التشغيل التالي.",
         ["ExtraWindow.buttonSystemInfo"] = "يفتح معلومات النظام الكاملة: الطراز، و BIOS، والنواة، وبرامج التشغيل، والميزات التي وجدها G-Helper.",
+        ["ExtraWindow.buttonDocs"] = "يفتح توثيق G-Helper Linux في متصفح الويب: الإعداد والميزات وحل المشكلات.",
 
         // Extra window: Power
         ["ExtraWindow.comboProfileSilent"] = "ملف منصة النواة في الوضع الصامت، مثل low-power أو quiet. يُكتب في /sys/firmware/acpi/platform_profile عند تفعيل الوضع.",

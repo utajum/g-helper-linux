@@ -53,6 +53,8 @@
 
 **[g-helper-linux.elevatech.xyz](https://g-helper-linux.elevatech.xyz)**
 
+Documentation: **[g-helper-linux.elevatech.xyz/docs](https://g-helper-linux.elevatech.xyz/docs/)**
+
 ---
 
 ## `░▒▓█ ╔══[ MOTIVATION ]══╗ █▓▒░`
