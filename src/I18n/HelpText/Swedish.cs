@@ -52,7 +52,6 @@ internal static class Swedish
         ["MainWindow.buttonDonate"] = "G-Helper Linux underhålls av en enda utvecklare. Donationer betalar för utvecklingstid och hosting. Varje belopp hjälper.",
         ["MainWindow.borderCoinMute"] = "Slår på eller av myntljudet för knappen Stöd.",
         ["MainWindow.buttonUpdates"] = "Öppnar BIOS- och drivrutinsuppdateringar, G-Helper-uppdateringen, kontrollen av systemfiler, diagnostik och felrapporten.",
-        ["MainWindow.buttonHelp"] = "Öppnar dokumentationen för G-Helper Linux i webbläsaren: installation, funktioner och felsökning.",
         ["MainWindow.buttonQuit"] = "Stänger G-Helper helt, även ikonen i systemfältet. Inställningar som skrivits till firmwaren finns kvar; appfunktioner som automatiska lägen och tangentomkopplingar stoppas.",
 
         // Extra window: General

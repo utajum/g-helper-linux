@@ -28,8 +28,8 @@ public static class Finnish
         ["settings"] = "Asetukset",
         ["refresh"] = "Päivitä",
         ["details"] = "Tiedot...",
-        ["docs_open"] = "Dokumentaatio",
-        ["docs_tip"] = "Avaa dokumentaatio selaimessa",
+        ["documentation"] = "Dokumentaatio",
+        ["help"] = "Ohje",
 
         // PERFORMANCE MODES
         ["mode_silent"] = "Hiljainen",

@@ -52,7 +52,6 @@ internal static class Arabic
         ["MainWindow.buttonDonate"] = "يطوّر G-Helper Linux ويصونه مطوّر واحد. تغطي التبرعات وقت التطوير والاستضافة. أي مبلغ يساعد.",
         ["MainWindow.borderCoinMute"] = "يشغّل أو يطفئ صوت العملات لزر ادعم.",
         ["MainWindow.buttonUpdates"] = "يفتح تحديثات BIOS وبرامج التشغيل، وتحديث G-Helper، وفحص ملفات النظام، والتشخيص، وتقرير الخطأ.",
-        ["MainWindow.buttonHelp"] = "يفتح توثيق G-Helper Linux في متصفح الويب: الإعداد والميزات وحل المشكلات.",
         ["MainWindow.buttonQuit"] = "يغلق G-Helper تمامًا، بما في ذلك أيقونة شريط النظام. الإعدادات المكتوبة في البرنامج الثابت تبقى؛ وتتوقف ميزات التطبيق مثل الأوضاع التلقائية وإعادة تعيين المفاتيح.",
 
         // Extra window: General

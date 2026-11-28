@@ -25,8 +25,8 @@ public static class German
         ["settings"] = "Einstellungen",
         ["refresh"] = "Aktualisieren",
         ["details"] = "Details...",
-        ["docs_open"] = "Dokumentation",
-        ["docs_tip"] = "Dokumentation im Browser öffnen",
+        ["documentation"] = "Dokumentation",
+        ["help"] = "Hilfe",
 
         // PERFORMANCE MODES
         ["mode_silent"] = "Leise",

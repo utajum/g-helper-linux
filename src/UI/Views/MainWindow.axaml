@@ -546,8 +546,8 @@
                                    FontSize="15" FontWeight="SemiBold" />
                     </Button>
 
-                    <!-- Donate + Help + Updates + Quit -->
-                    <Grid ColumnDefinitions="Auto,*,Auto,Auto,Auto">
+                    <!-- Donate + Updates + Quit -->
+                    <Grid ColumnDefinitions="Auto,*,Auto,Auto">
                         <Button Grid.Column="0" x:Name="buttonDonate" Classes="ghelper-coin"
                                 Margin="0,0,6,0" Height="36" MinWidth="140">
                             <Grid>
@@ -585,13 +585,7 @@
                                 </Border>
                             </Grid>
                         </Button>
-                        <Button Grid.Column="2" x:Name="buttonHelp" Classes="ghelper"
-                                Margin="0,0,4,0" Height="32" Width="32" Padding="0"
-                                Click="ButtonHelp_Click">
-                            <TextBlock Text="?" FontSize="15" FontWeight="Bold"
-                                       HorizontalAlignment="Center" VerticalAlignment="Center" />
-                        </Button>
-                        <Button Grid.Column="3" x:Name="buttonUpdates" Classes="ghelper"
+                        <Button Grid.Column="2" x:Name="buttonUpdates" Classes="ghelper"
                                 Margin="0,0,4,0" Height="32"
                                 Click="ButtonUpdates_Click">
                             <StackPanel Orientation="Horizontal" Spacing="4" HorizontalAlignment="Center">
@@ -599,7 +593,7 @@
                                 <TextBlock Text="Updates" FontSize="11" VerticalAlignment="Center" />
                             </StackPanel>
                         </Button>
-                        <Button Grid.Column="4" x:Name="buttonQuit" Classes="ghelper"
+                        <Button Grid.Column="3" x:Name="buttonQuit" Classes="ghelper"
                                 Height="32"
                                 Click="ButtonQuit_Click">
                             <StackPanel Orientation="Horizontal" Spacing="4" HorizontalAlignment="Center">

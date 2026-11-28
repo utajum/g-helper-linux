@@ -28,8 +28,8 @@ public static class Japanese
         ["settings"] = "設定",
         ["refresh"] = "更新",
         ["details"] = "詳細...",
-        ["docs_open"] = "ドキュメント",
-        ["docs_tip"] = "ブラウザーでドキュメントを開く",
+        ["documentation"] = "ドキュメント",
+        ["help"] = "ヘルプ",
 
         // PERFORMANCE MODES
         ["mode_silent"] = "サイレント",

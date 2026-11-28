@@ -52,7 +52,6 @@ internal static class Latvian
         ["MainWindow.buttonDonate"] = "G-Helper Linux uztur viens izstrādātājs. Ziedojumi sedz izstrādes laiku un hostingu. Palīdz jebkura summa.",
         ["MainWindow.borderCoinMute"] = "Ieslēdz vai izslēdz pogas Atbalstīt monētu skaņu.",
         ["MainWindow.buttonUpdates"] = "Atver BIOS un draiveru atjauninājumus, G-Helper atjauninājumu, sistēmas failu pārbaudi, diagnostiku un kļūdas ziņojumu.",
-        ["MainWindow.buttonHelp"] = "Atver G-Helper Linux dokumentāciju tīmekļa pārlūkā: iestatīšana, funkcijas un problēmu novēršana.",
         ["MainWindow.buttonQuit"] = "Pilnībā aizver G-Helper, ieskaitot teknes ikonu. Aparātprogrammatūrā ierakstītie iestatījumi paliek; lietotnes funkcijas, piemēram, automātiskie režīmi un taustiņu pārkartēšana, apstājas.",
 
         // Extra window: General

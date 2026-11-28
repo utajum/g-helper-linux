@@ -52,7 +52,6 @@ internal static class Vietnamese
         ["MainWindow.buttonDonate"] = "G-Helper Linux do một nhà phát triển duy trì. Tiền ủng hộ dùng để trả thời gian phát triển và phí lưu trữ. Số tiền nào cũng giúp ích.",
         ["MainWindow.borderCoinMute"] = "Bật hoặc tắt âm thanh đồng xu của nút Ủng hộ.",
         ["MainWindow.buttonUpdates"] = "Mở cập nhật BIOS và trình điều khiển, cập nhật G-Helper, kiểm tra tệp hệ thống, chẩn đoán và báo lỗi.",
-        ["MainWindow.buttonHelp"] = "Mở tài liệu G-Helper Linux trong trình duyệt web: cài đặt, tính năng và khắc phục sự cố.",
         ["MainWindow.buttonQuit"] = "Đóng hoàn toàn G-Helper, kể cả biểu tượng trên khay hệ thống. Các cài đặt đã ghi vào firmware vẫn giữ; các tính năng của ứng dụng như chế độ tự động và gán lại phím sẽ dừng.",
 
         // Extra window: General

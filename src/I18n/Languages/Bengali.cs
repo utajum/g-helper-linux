@@ -28,8 +28,8 @@ public static class Bengali
         ["settings"] = "সেটিংস",
         ["refresh"] = "রিফ্রেশ",
         ["details"] = "বিস্তারিত...",
-        ["docs_open"] = "ডকুমেন্টেশন",
-        ["docs_tip"] = "ব্রাউজারে ডকুমেন্টেশন খুলুন",
+        ["documentation"] = "ডকুমেন্টেশন",
+        ["help"] = "সাহায্য",
 
         // PERFORMANCE MODES
         ["mode_silent"] = "নীরব",

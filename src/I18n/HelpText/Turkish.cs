@@ -52,7 +52,6 @@ internal static class Turkish
         ["MainWindow.buttonDonate"] = "G-Helper Linux'u tek bir geliştirici sürdürüyor. Bağışlar geliştirme zamanını ve barındırma masraflarını karşılar. Her miktar yardımcı olur.",
         ["MainWindow.borderCoinMute"] = "Destekle düğmesinin jeton sesini açar veya kapatır.",
         ["MainWindow.buttonUpdates"] = "BIOS ve sürücü güncellemelerini, G-Helper güncellemesini, sistem dosyası kontrolünü, tanılamayı ve hata raporunu açar.",
-        ["MainWindow.buttonHelp"] = "G-Helper Linux belgelerini web tarayıcısında açar: kurulum, özellikler ve sorun giderme.",
         ["MainWindow.buttonQuit"] = "G-Helper'ı tepsi simgesiyle birlikte tamamen kapatır. Donanım yazılımına yazılan ayarlar kalır; otomatik modlar ve tuş eşlemeleri gibi uygulama özellikleri durur.",
 
         // Extra window: General

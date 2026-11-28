@@ -28,8 +28,8 @@ public static class Norwegian
         ["settings"] = "Innstillinger",
         ["refresh"] = "Oppdater",
         ["details"] = "Detaljer...",
-        ["docs_open"] = "Dokumentasjon",
-        ["docs_tip"] = "Åpne dokumentasjonen i nettleseren",
+        ["documentation"] = "Dokumentasjon",
+        ["help"] = "Hjelp",
 
         // PERFORMANCE MODES
         ["mode_silent"] = "Stille",

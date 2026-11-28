@@ -25,8 +25,8 @@ public static class Hungarian
         ["settings"] = "Beállítások",
         ["refresh"] = "Frissítés",
         ["details"] = "Részletek...",
-        ["docs_open"] = "Dokumentáció",
-        ["docs_tip"] = "Dokumentáció megnyitása a böngészőben",
+        ["documentation"] = "Dokumentáció",
+        ["help"] = "Súgó",
 
         // PERFORMANCE MODES
         ["mode_silent"] = "Csendes",

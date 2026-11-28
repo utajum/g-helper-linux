@@ -52,7 +52,6 @@ internal static class Malay
         ["MainWindow.buttonDonate"] = "G-Helper Linux diselenggara oleh seorang pembangun. Derma membiayai masa pembangunan dan pengehosan. Sebarang jumlah membantu.",
         ["MainWindow.borderCoinMute"] = "Menghidupkan atau mematikan bunyi syiling pada butang Sokong.",
         ["MainWindow.buttonUpdates"] = "Membuka kemas kini BIOS dan pemacu, kemas kini G-Helper, semakan fail sistem, diagnostik dan laporan pepijat.",
-        ["MainWindow.buttonHelp"] = "Membuka dokumentasi G-Helper Linux dalam pelayar web: persediaan, ciri dan penyelesaian masalah.",
         ["MainWindow.buttonQuit"] = "Menutup G-Helper sepenuhnya, termasuk ikon dulang. Tetapan yang ditulis ke perisian tegar kekal; ciri aplikasi seperti mod automatik dan pemetaan semula kekunci berhenti.",
 
         // Extra window: General

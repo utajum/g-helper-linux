@@ -52,7 +52,6 @@ internal static class Japanese
         ["MainWindow.buttonDonate"] = "G-Helper Linux は 1 人の開発者が保守しています。寄付は開発時間とホスティング費用に使われます。金額はいくらでも助かります。",
         ["MainWindow.borderCoinMute"] = "支援ボタンのコインの音をオンまたはオフにします。",
         ["MainWindow.buttonUpdates"] = "BIOS とドライバーの更新、G-Helper の更新、システムファイルの確認、診断、バグ報告を開きます。",
-        ["MainWindow.buttonHelp"] = "G-Helper Linux のドキュメントを Web ブラウザーで開きます。セットアップ、機能、トラブルシューティングを説明しています。",
         ["MainWindow.buttonQuit"] = "トレイアイコンも含めて G-Helper を完全に終了します。ファームウェアに書き込んだ設定は残ります。自動モードやキーの割り当てなどのアプリ機能は止まります。",
 
         // Extra window: General

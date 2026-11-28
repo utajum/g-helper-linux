@@ -52,7 +52,6 @@ internal static class Dutch
         ["MainWindow.buttonDonate"] = "G-Helper Linux wordt onderhouden door één ontwikkelaar. Donaties betalen ontwikkeltijd en hosting. Elk bedrag helpt.",
         ["MainWindow.borderCoinMute"] = "Zet het muntgeluid van de knop Steunen aan of uit.",
         ["MainWindow.buttonUpdates"] = "Opent BIOS- en stuurprogramma-updates, de G-Helper-update, de controle van systeembestanden, diagnose en het foutrapport.",
-        ["MainWindow.buttonHelp"] = "Opent de documentatie van G-Helper Linux in je webbrowser: installatie, functies en probleemoplossing.",
         ["MainWindow.buttonQuit"] = "Sluit G-Helper helemaal af, ook het systeemvakpictogram. Instellingen die in de firmware zijn geschreven blijven; app-functies zoals automatische modi en toetstoewijzingen stoppen.",
 
         // Extra window: General

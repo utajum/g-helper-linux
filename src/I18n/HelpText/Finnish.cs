@@ -52,7 +52,6 @@ internal static class Finnish
         ["MainWindow.buttonDonate"] = "G-Helper Linux -sovellusta ylläpitää yksi kehittäjä. Lahjoitukset maksavat kehitystyön ja palvelinkulut. Jokainen summa auttaa.",
         ["MainWindow.borderCoinMute"] = "Kytkee Tue-painikkeen kolikkoäänen päälle tai pois.",
         ["MainWindow.buttonUpdates"] = "Avaa BIOS- ja ajuripäivitykset, G-Helperin päivityksen, järjestelmätiedostojen tarkistuksen, diagnostiikan ja virheraportin.",
-        ["MainWindow.buttonHelp"] = "Avaa G-Helper Linuxin dokumentaation selaimessa: käyttöönotto, ominaisuudet ja vianmääritys.",
         ["MainWindow.buttonQuit"] = "Sulkee G-Helperin kokonaan, myös ilmoitusalueen kuvakkeen. Laiteohjelmistoon kirjoitetut asetukset säilyvät; sovelluksen toiminnot, kuten automaattiset tilat ja näppäinten uudelleenmääritykset, pysähtyvät.",
 
         // Extra window: General

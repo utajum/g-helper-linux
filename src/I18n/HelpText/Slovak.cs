@@ -52,7 +52,6 @@ internal static class Slovak
         ["MainWindow.buttonDonate"] = "G-Helper Linux udržiava jeden vývojár. Dary platia čas na vývoj a hosting. Pomôže akákoľvek suma.",
         ["MainWindow.borderCoinMute"] = "Zapne alebo vypne zvuk mincí tlačidla Podporiť.",
         ["MainWindow.buttonUpdates"] = "Otvorí aktualizácie BIOSu a ovládačov, aktualizáciu G-Helper, kontrolu systémových súborov, diagnostiku a hlásenie chyby.",
-        ["MainWindow.buttonHelp"] = "Otvorí dokumentáciu G-Helper Linux vo webovom prehliadači: nastavenie, funkcie a riešenie problémov.",
         ["MainWindow.buttonQuit"] = "Úplne zatvorí G-Helper vrátane ikony v oblasti oznámení. Nastavenia zapísané do firmvéru zostanú; funkcie aplikácie ako automatické režimy a premapovanie klávesov sa zastavia.",
 
         // Extra window: General

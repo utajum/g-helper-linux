@@ -52,7 +52,6 @@ internal static class Bengali
         ["MainWindow.buttonDonate"] = "G-Helper Linux একজন ডেভেলপার রক্ষণাবেক্ষণ করেন। দান উন্নয়নের সময় ও হোস্টিংয়ের খরচ জোগায়। যেকোনো পরিমাণই সাহায্য করে।",
         ["MainWindow.borderCoinMute"] = "সমর্থন করুন বোতামের কয়েনের শব্দ চালু বা বন্ধ করে।",
         ["MainWindow.buttonUpdates"] = "BIOS ও ড্রাইভার আপডেট, G-Helper আপডেট, সিস্টেম ফাইল পরীক্ষা, ডায়াগনস্টিকস এবং বাগ রিপোর্ট খোলে।",
-        ["MainWindow.buttonHelp"] = "ওয়েব ব্রাউজারে G-Helper Linux ডকুমেন্টেশন খোলে: সেটআপ, ফিচার এবং সমস্যা সমাধান।",
         ["MainWindow.buttonQuit"] = "ট্রে আইকনসহ G-Helper পুরোপুরি বন্ধ করে। ফার্মওয়্যারে লেখা সেটিংস থাকে; স্বয়ংক্রিয় মোড ও কী রিম্যাপের মতো অ্যাপ ফিচার থেমে যায়।",
 
         // Extra window: General

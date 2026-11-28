@@ -52,7 +52,6 @@ internal static class Lithuanian
         ["MainWindow.buttonDonate"] = "G-Helper Linux prižiūri vienas kūrėjas. Aukos padengia kūrimo laiką ir prieglobą. Padeda bet kokia suma.",
         ["MainWindow.borderCoinMute"] = "Įjungia arba išjungia mygtuko Paremti monetų garsą.",
         ["MainWindow.buttonUpdates"] = "Atidaro BIOS ir tvarkyklių atnaujinimus, G-Helper atnaujinimą, sistemos failų patikrą, diagnostiką ir klaidos pranešimą.",
-        ["MainWindow.buttonHelp"] = "Atidaro G-Helper Linux dokumentaciją interneto naršyklėje: sąranka, funkcijos ir trikčių šalinimas.",
         ["MainWindow.buttonQuit"] = "Visiškai uždaro G-Helper, įskaitant dėklo piktogramą. Į programinę aparatinę įrangą įrašyti nustatymai lieka; programos funkcijos, pavyzdžiui, automatiniai režimai ir klavišų perskyrimai, sustoja.",
 
         // Extra window: General

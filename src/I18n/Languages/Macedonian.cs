@@ -28,8 +28,8 @@ public static class Macedonian
         ["settings"] = "Поставки",
         ["refresh"] = "Освежи",
         ["details"] = "Детали...",
-        ["docs_open"] = "Документација",
-        ["docs_tip"] = "Отвори ја документацијата во прелистувачот",
+        ["documentation"] = "Документација",
+        ["help"] = "Помош",
 
         // PERFORMANCE MODES
         ["mode_silent"] = "Тивок",

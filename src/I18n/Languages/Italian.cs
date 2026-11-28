@@ -25,8 +25,8 @@ public static class Italian
         ["settings"] = "Impostazioni",
         ["refresh"] = "Aggiorna",
         ["details"] = "Dettagli...",
-        ["docs_open"] = "Documentazione",
-        ["docs_tip"] = "Apri la documentazione nel browser",
+        ["documentation"] = "Documentazione",
+        ["help"] = "Aiuto",
 
         // PERFORMANCE MODES
         ["mode_silent"] = "Silenzioso",

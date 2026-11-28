@@ -52,7 +52,6 @@ internal static class Romanian
         ["MainWindow.buttonDonate"] = "G-Helper Linux este întreținut de un singur dezvoltator. Donațiile plătesc timpul de dezvoltare și găzduirea. Orice sumă ajută.",
         ["MainWindow.borderCoinMute"] = "Pornește sau oprește sunetul de monede al butonului Susține.",
         ["MainWindow.buttonUpdates"] = "Deschide actualizările de BIOS și drivere, actualizarea G-Helper, verificarea fișierelor de sistem, diagnosticarea și raportul de eroare.",
-        ["MainWindow.buttonHelp"] = "Deschide documentația G-Helper Linux în browserul web: configurare, funcții și depanare.",
         ["MainWindow.buttonQuit"] = "Închide complet G-Helper, inclusiv pictograma din zona de notificare. Setările scrise în firmware rămân; funcțiile aplicației, cum ar fi modurile automate și remapările de taste, se opresc.",
 
         // Extra window: General

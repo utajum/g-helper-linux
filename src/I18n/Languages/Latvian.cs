@@ -28,8 +28,8 @@ public static class Latvian
         ["settings"] = "Iestatījumi",
         ["refresh"] = "Atsvaidzināt",
         ["details"] = "Detaļas...",
-        ["docs_open"] = "Dokumentācija",
-        ["docs_tip"] = "Atvērt dokumentāciju pārlūkā",
+        ["documentation"] = "Dokumentācija",
+        ["help"] = "Palīdzība",
 
         // PERFORMANCE MODES
         ["mode_silent"] = "Klusais",

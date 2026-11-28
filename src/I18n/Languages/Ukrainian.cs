@@ -25,8 +25,8 @@ public static class Ukrainian
         ["settings"] = "Налаштування",
         ["refresh"] = "Оновити",
         ["details"] = "Деталі...",
-        ["docs_open"] = "Документація",
-        ["docs_tip"] = "Відкрити документацію в браузері",
+        ["documentation"] = "Документація",
+        ["help"] = "Допомога",
 
         // PERFORMANCE MODES
         ["mode_silent"] = "Тихий",

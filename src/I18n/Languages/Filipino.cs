@@ -28,8 +28,8 @@ public static class Filipino
         ["settings"] = "Mga setting",
         ["refresh"] = "I-refresh",
         ["details"] = "Mga detalye...",
-        ["docs_open"] = "Dokumentasyon",
-        ["docs_tip"] = "Buksan ang dokumentasyon sa iyong browser",
+        ["documentation"] = "Dokumentasyon",
+        ["help"] = "Tulong",
 
         // PERFORMANCE MODES
         ["mode_silent"] = "Tahimik",

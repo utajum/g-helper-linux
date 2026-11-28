@@ -52,7 +52,6 @@ internal static class Nepali
         ["MainWindow.buttonDonate"] = "G-Helper Linux एक जना डेभलपरले मात्र सम्हाल्छन्। दानले विकासको समय र होस्टिङको खर्च तिर्छ। जुनसुकै रकमले पनि मद्दत गर्छ।",
         ["MainWindow.borderCoinMute"] = "सहयोग गर्नुहोस् बटनको सिक्काको आवाज सक्रिय वा बन्द गर्छ।",
         ["MainWindow.buttonUpdates"] = "BIOS र ड्राइभर अपडेट, G-Helper अपडेट, प्रणाली फाइल जाँच, डायग्नोस्टिक्स र बग रिपोर्ट खोल्छ।",
-        ["MainWindow.buttonHelp"] = "वेब ब्राउजरमा G-Helper Linux को कागजात खोल्छ: सेटअप, सुविधाहरू र समस्या समाधान।",
         ["MainWindow.buttonQuit"] = "ट्रे आइकनसहित G-Helper पूरै बन्द गर्छ। फर्मवेयरमा लेखिएका सेटिङहरू रहन्छन्; स्वतः मोड र कुञ्जी रिम्याप जस्ता एप सुविधाहरू रोकिन्छन्।",
 
         // Extra window: General

@@ -52,7 +52,6 @@ internal static class Hungarian
         ["MainWindow.buttonDonate"] = "A G-Helper Linuxot egyetlen fejlesztő tartja karban. Az adományok a fejlesztési időt és a tárhelyet fedezik. Minden összeg segít.",
         ["MainWindow.borderCoinMute"] = "Be- vagy kikapcsolja a Támogatás gomb érmehangját.",
         ["MainWindow.buttonUpdates"] = "Megnyitja a BIOS- és illesztőprogram-frissítéseket, a G-Helper frissítését, a rendszerfájlok ellenőrzését, a diagnosztikát és a hibajelentést.",
-        ["MainWindow.buttonHelp"] = "Megnyitja a G-Helper Linux dokumentációját a böngészőben: beállítás, funkciók és hibaelhárítás.",
         ["MainWindow.buttonQuit"] = "Teljesen bezárja a G-Helpert, a tálcaikonnal együtt. A firmware-be írt beállítások megmaradnak; az alkalmazás funkciói, például az automatikus módok és a billentyű-újrarendelések, leállnak.",
 
         // Extra window: General

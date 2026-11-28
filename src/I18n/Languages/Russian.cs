@@ -25,8 +25,8 @@ public static class Russian
         ["settings"] = "Настройки",
         ["refresh"] = "Обновить",
         ["details"] = "Подробнее...",
-        ["docs_open"] = "Документация",
-        ["docs_tip"] = "Открыть документацию в браузере",
+        ["documentation"] = "Документация",
+        ["help"] = "Помощь",
 
         // PERFORMANCE MODES
         ["mode_silent"] = "Тихий",

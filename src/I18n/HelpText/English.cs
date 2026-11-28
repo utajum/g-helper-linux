@@ -53,7 +53,6 @@ internal static class English
         ["MainWindow.buttonDonate"] = "G-Helper Linux is maintained by one developer. Donations pay for development time and hosting. Any amount helps.",
         ["MainWindow.borderCoinMute"] = "Turns the coin sound of the Support button on or off.",
         ["MainWindow.buttonUpdates"] = "Opens BIOS and driver updates, the G-Helper update, the system files check, diagnostics and the bug report.",
-        ["MainWindow.buttonHelp"] = "Opens the G-Helper Linux documentation in your web browser: setup, features and troubleshooting.",
         ["MainWindow.buttonQuit"] = "Closes G-Helper completely, including the tray icon. Settings written to the firmware stay; app features such as auto modes and key remaps stop.",
 
         // Extra window: General

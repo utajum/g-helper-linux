@@ -52,7 +52,6 @@ internal static class Danish
         ["MainWindow.buttonDonate"] = "G-Helper Linux vedligeholdes af én udvikler. Donationer betaler for udviklingstid og hosting. Ethvert beløb hjælper.",
         ["MainWindow.borderCoinMute"] = "Slår møntlyden på knappen Støt til eller fra.",
         ["MainWindow.buttonUpdates"] = "Åbner BIOS- og driveropdateringer, G-Helper-opdateringen, kontrollen af systemfiler, diagnostik og fejlrapporten.",
-        ["MainWindow.buttonHelp"] = "Åbner dokumentationen til G-Helper Linux i din webbrowser: opsætning, funktioner og fejlfinding.",
         ["MainWindow.buttonQuit"] = "Lukker G-Helper helt, også ikonet i systembakken. Indstillinger skrevet til firmwaren bliver; app-funktioner som automatiske tilstande og tastomdefineringer stopper.",
 
         // Extra window: General

@@ -25,8 +25,8 @@ public static class French
         ["settings"] = "Paramètres",
         ["refresh"] = "Actualiser",
         ["details"] = "Détails...",
-        ["docs_open"] = "Documentation",
-        ["docs_tip"] = "Ouvrir la documentation dans le navigateur",
+        ["documentation"] = "Documentation",
+        ["help"] = "Aide",
 
         // PERFORMANCE MODES
         ["mode_silent"] = "Silencieux",

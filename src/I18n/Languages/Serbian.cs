@@ -28,8 +28,8 @@ public static class Serbian
         ["settings"] = "Подешавања",
         ["refresh"] = "Освежи",
         ["details"] = "Детаљи...",
-        ["docs_open"] = "Документација",
-        ["docs_tip"] = "Отвори документацију у прегледачу",
+        ["documentation"] = "Документација",
+        ["help"] = "Помоћ",
 
         // PERFORMANCE MODES
         ["mode_silent"] = "Тих",

@@ -28,8 +28,8 @@ public static class Arabic
         ["settings"] = "الإعدادات",
         ["refresh"] = "تحديث",
         ["details"] = "التفاصيل...",
-        ["docs_open"] = "التوثيق",
-        ["docs_tip"] = "افتح التوثيق في المتصفح",
+        ["documentation"] = "التوثيق",
+        ["help"] = "المساعدة",
 
         // PERFORMANCE MODES
         ["mode_silent"] = "صامت",

@@ -28,8 +28,8 @@ public static class Indonesian
         ["settings"] = "Pengaturan",
         ["refresh"] = "Segarkan",
         ["details"] = "Detail...",
-        ["docs_open"] = "Dokumentasi",
-        ["docs_tip"] = "Buka dokumentasi di browser",
+        ["documentation"] = "Dokumentasi",
+        ["help"] = "Bantuan",
 
         // PERFORMANCE MODES
         ["mode_silent"] = "Senyap",

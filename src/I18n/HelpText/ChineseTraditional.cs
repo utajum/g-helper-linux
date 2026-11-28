@@ -52,7 +52,6 @@ internal static class ChineseTraditional
         ["MainWindow.buttonDonate"] = "G-Helper Linux 由一名開發者維護。捐款用於支付開發時間與主機費用。任何金額都有幫助。",
         ["MainWindow.borderCoinMute"] = "開啟或關閉支持按鈕的硬幣音效。",
         ["MainWindow.buttonUpdates"] = "開啟 BIOS 和驅動程式更新、G-Helper 更新、系統檔案檢查、診斷和錯誤回報。",
-        ["MainWindow.buttonHelp"] = "在網頁瀏覽器中開啟 G-Helper Linux 說明文件，包括設定、功能與疑難排解。",
         ["MainWindow.buttonQuit"] = "完全關閉 G-Helper，包括系統匣圖示。已寫入韌體的設定會保留；自動模式和按鍵重新對應等應用程式功能會停止。",
 
         // Extra window: General

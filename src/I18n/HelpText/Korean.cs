@@ -52,7 +52,6 @@ internal static class Korean
         ["MainWindow.buttonDonate"] = "G-Helper Linux는 개발자 한 명이 유지 관리합니다. 후원금은 개발 시간과 호스팅 비용에 쓰입니다. 금액에 상관없이 도움이 됩니다.",
         ["MainWindow.borderCoinMute"] = "후원 버튼의 동전 소리를 켜거나 끕니다.",
         ["MainWindow.buttonUpdates"] = "BIOS 및 드라이버 업데이트, G-Helper 업데이트, 시스템 파일 검사, 진단, 버그 보고를 엽니다.",
-        ["MainWindow.buttonHelp"] = "웹 브라우저에서 G-Helper Linux 문서를 엽니다: 설정, 기능, 문제 해결.",
         ["MainWindow.buttonQuit"] = "트레이 아이콘을 포함해 G-Helper를 완전히 종료합니다. 펌웨어에 기록된 설정은 유지되며, 자동 모드와 키 재매핑 같은 앱 기능은 멈춥니다.",
 
         // Extra window: General

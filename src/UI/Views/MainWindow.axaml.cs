@@ -301,7 +301,6 @@ public partial class MainWindow : Window
         SetButtonText(buttonExtra, Labels.Get("extra"));
         SetButtonText(buttonUpdates, Labels.Get("updates"));
         SetButtonText(buttonQuit, Labels.Get("quit"));
-        ToolTip.SetTip(buttonHelp, Labels.Get("docs_tip"));
         labelDonateText.Text = Labels.Get("donate");
 
         buttonColor1.SetValue(Avalonia.Controls.ToolTip.TipProperty, Labels.Get("color_primary"));
@@ -2688,12 +2687,7 @@ public partial class MainWindow : Window
         }
     }
 
-    // Help + Updates + Quit
-
-    internal const string DocsUrl = "https://g-helper-linux.elevatech.xyz/docs/";
-
-    private void ButtonHelp_Click(object? sender, RoutedEventArgs e)
-        => ChangelogRenderer.OpenInBrowser(DocsUrl);
+    // Updates + Quit
 
     private UpdatesWindow? _updatesWindow;
 

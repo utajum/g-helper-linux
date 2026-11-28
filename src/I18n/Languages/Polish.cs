@@ -25,8 +25,8 @@ public static class Polish
         ["settings"] = "Ustawienia",
         ["refresh"] = "Odśwież",
         ["details"] = "Szczegóły...",
-        ["docs_open"] = "Dokumentacja",
-        ["docs_tip"] = "Otwórz dokumentację w przeglądarce",
+        ["documentation"] = "Dokumentacja",
+        ["help"] = "Pomoc",
 
         // PERFORMANCE MODES
         ["mode_silent"] = "Cichy",

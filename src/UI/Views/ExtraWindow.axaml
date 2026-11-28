@@ -357,20 +357,29 @@
                                        Text="Kernel: --" Margin="0,4,0,0" />
                             <TextBlock x:Name="labelAsusWmi" Classes="label-dim"
                                        Text="asus-wmi: --" Margin="0,4,0,0" />
-                            <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="6" Margin="0,4,0,0">
+                            <Grid ColumnDefinitions="*,Auto" Margin="0,4,0,0">
                                 <TextBlock Grid.Column="0" x:Name="labelFeatures" Classes="label-dim"
                                            Text="" TextWrapping="Wrap" VerticalAlignment="Center" />
-                                <Button Grid.Column="1" x:Name="buttonDocs" Classes="ghelper"
-                                        Height="28" VerticalAlignment="Center"
-                                        Click="ButtonDocs_Click">
-                                    <TextBlock x:Name="labelDocs" Text="Documentation" FontSize="11" />
-                                </Button>
-                                <Button Grid.Column="2" x:Name="buttonSystemInfo" Classes="ghelper"
+                                <Button Grid.Column="1" x:Name="buttonSystemInfo" Classes="ghelper"
                                         Height="28" VerticalAlignment="Center"
                                         Click="ButtonSystemInfo_Click">
                                     <TextBlock x:Name="labelSystemInfoMore" Text="More..." FontSize="11" />
                                 </Button>
                             </Grid>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Classes="panel">
+                        <StackPanel>
+                            <Border Classes="panel-header" Margin="0,0,0,8">
+                                <TextBlock x:Name="headerHelp" Classes="header" Text="Help" />
+                            </Border>
+
+                            <Button x:Name="buttonDocs" Classes="ghelper" Height="28"
+                                    HorizontalAlignment="Left"
+                                    Click="ButtonDocs_Click">
+                                <TextBlock x:Name="labelDocs" Text="Documentation" FontSize="11" />
+                            </Button>
                         </StackPanel>
                     </Border>
                 </StackPanel>

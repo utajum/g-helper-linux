@@ -52,7 +52,6 @@ internal static class Filipino
         ["MainWindow.buttonDonate"] = "Iisang developer ang nagme-maintain ng G-Helper Linux. Ang mga donasyon ay pambayad sa oras ng development at hosting. Malaking tulong ang kahit anong halaga.",
         ["MainWindow.borderCoinMute"] = "Ino-on o ino-off ang tunog ng barya ng Suportahan na button.",
         ["MainWindow.buttonUpdates"] = "Binubuksan ang BIOS at driver update, ang G-Helper update, ang system files check, diagnostics at ang bug report.",
-        ["MainWindow.buttonHelp"] = "Binubuksan ang dokumentasyon ng G-Helper Linux sa iyong web browser: setup, mga feature at pag-aayos ng problema.",
         ["MainWindow.buttonQuit"] = "Ganap na isinasara ang G-Helper, kasama ang tray icon. Nananatili ang mga setting na naisulat sa firmware; humihinto ang mga feature ng app tulad ng auto mode at key remap.",
 
         // Extra window: General

@@ -52,7 +52,6 @@ internal static class Indonesian
         ["MainWindow.buttonDonate"] = "G-Helper Linux dikelola oleh satu pengembang. Donasi membiayai waktu pengembangan dan hosting. Berapa pun jumlahnya sangat membantu.",
         ["MainWindow.borderCoinMute"] = "Menyalakan atau mematikan suara koin pada tombol Dukung.",
         ["MainWindow.buttonUpdates"] = "Membuka pembaruan BIOS dan driver, pembaruan G-Helper, pemeriksaan file sistem, diagnostik, dan laporan bug.",
-        ["MainWindow.buttonHelp"] = "Membuka dokumentasi G-Helper Linux di browser web: penyiapan, fitur, dan pemecahan masalah.",
         ["MainWindow.buttonQuit"] = "Menutup G-Helper sepenuhnya, termasuk ikon tray. Pengaturan yang ditulis ke firmware tetap ada; fitur aplikasi seperti mode otomatis dan pemetaan ulang tombol berhenti.",
 
         // Extra window: General

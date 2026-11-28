@@ -52,7 +52,6 @@ internal static class Slovenian
         ["MainWindow.buttonDonate"] = "G-Helper Linux vzdržuje en sam razvijalec. Donacije plačajo čas za razvoj in gostovanje. Pomaga vsak znesek.",
         ["MainWindow.borderCoinMute"] = "Vklopi ali izklopi zvok kovancev gumba Podpri.",
         ["MainWindow.buttonUpdates"] = "Odpre posodobitve BIOS-a in gonilnikov, posodobitev G-Helper, preverjanje sistemskih datotek, diagnostiko in prijavo napake.",
-        ["MainWindow.buttonHelp"] = "Odpre dokumentacijo G-Helper Linux v spletnem brskalniku: namestitev, funkcije in odpravljanje težav.",
         ["MainWindow.buttonQuit"] = "Popolnoma zapre G-Helper, skupaj z ikono v sistemski vrstici. Nastavitve, zapisane v strojno programsko opremo, ostanejo; funkcije aplikacije, kot so samodejni načini in preslikave tipk, se ustavijo.",
 
         // Extra window: General

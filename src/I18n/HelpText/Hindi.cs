@@ -52,7 +52,6 @@ internal static class Hindi
         ["MainWindow.buttonDonate"] = "G-Helper Linux को एक ही डेवलपर बनाए रखता है। दान से डेवलपमेंट का समय और होस्टिंग का खर्च चलता है। कोई भी राशि मदद करती है।",
         ["MainWindow.borderCoinMute"] = "समर्थन करें बटन की सिक्के वाली आवाज़ चालू या बंद करता है।",
         ["MainWindow.buttonUpdates"] = "BIOS और ड्राइवर अपडेट, G-Helper अपडेट, सिस्टम फ़ाइल जांच, डायग्नोस्टिक्स और बग रिपोर्ट खोलता है।",
-        ["MainWindow.buttonHelp"] = "वेब ब्राउज़र में G-Helper Linux के दस्तावेज़ खोलता है: सेटअप, फ़ीचर और समस्या निवारण।",
         ["MainWindow.buttonQuit"] = "ट्रे आइकन सहित G-Helper को पूरी तरह बंद करता है। फ़र्मवेयर में लिखी सेटिंग्स बनी रहती हैं; ऑटो मोड और कुंजी रीमैप जैसी ऐप सुविधाएं रुक जाती हैं।",
 
         // Extra window: General

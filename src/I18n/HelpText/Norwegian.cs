@@ -52,7 +52,6 @@ internal static class Norwegian
         ["MainWindow.buttonDonate"] = "G-Helper Linux vedlikeholdes av én utvikler. Donasjoner betaler for utviklingstid og hosting. Ethvert beløp hjelper.",
         ["MainWindow.borderCoinMute"] = "Slår myntlyden på knappen Støtt på eller av.",
         ["MainWindow.buttonUpdates"] = "Åpner BIOS- og driveroppdateringer, G-Helper-oppdateringen, kontrollen av systemfiler, diagnostikk og feilrapporten.",
-        ["MainWindow.buttonHelp"] = "Åpner dokumentasjonen for G-Helper Linux i nettleseren: oppsett, funksjoner og feilsøking.",
         ["MainWindow.buttonQuit"] = "Lukker G-Helper helt, også ikonet i systemstatusfeltet. Innstillinger skrevet til fastvaren blir værende; appfunksjoner som automatiske moduser og tasteomdefineringer stopper.",
 
         // Extra window: General
