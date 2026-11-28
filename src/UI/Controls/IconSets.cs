@@ -19,7 +19,7 @@ public static class IconSets
     /// <summary>All set slugs, alphabetically sorted, fixed at compile time.</summary>
     public static IReadOnlyList<string> AvailableSlugs => IconSetsGenerated.Slugs;
 
-    /// <summary>Default slug when config is missing or references an unknown set.</summary>
+    /// <summary>Slug when the config has no icon set or an unknown one. New installs save blobmoji.</summary>
     public const string Default = "noto";
 
     /// <summary>True if <paramref name="slug"/> names a bundled set.</summary>

@@ -861,6 +861,9 @@ public static class AppConfig
         _config = new Dictionary<string, JsonElement>();
         // Set default performance mode
         Set("performance_mode", 0);
+        // New installs use Blobmoji icons; existing configs keep their set or the Noto default.
+        if (IsNewInstall)
+            Set("icon_set", "blobmoji");
         // Force immediate write for initial config
         FlushConfig();
     }
