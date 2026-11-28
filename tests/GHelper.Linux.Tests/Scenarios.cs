@@ -261,6 +261,7 @@ public static class Scenarios
         NewInstall_PciEcoLeft_NoBpf_FilesKept();
         NewInstall_UnknownMarker_PicksBpf();
         NewInstall_OnlyBackupLeft_PicksBpf();
+        NewInstall_IconSet_IsBundled();
         AutoDefault_UltimateEcoOptimized_WaitForStandard();
         AutoDefault_AsusOwnMuxMarker_NextStartPicksBpf();
         AutoDefault_DgpuOffBus_Waits();
@@ -2227,6 +2228,16 @@ public static class Scenarios
             Assert(AppConfig.IsNewInstall, "new install");
             ResolveNewInstall(sb);
             AssertBpf(sb);
+        });
+
+    static void NewInstall_IconSet_IsBundled()
+        => Scenario(nameof(NewInstall_IconSet_IsBundled), sb =>
+        {
+            // An unknown slug quietly falls back to noto, so a renamed set folder would go unnoticed.
+            string root = HoverHelpTests.RepoRoot();
+            string slug = System.Text.RegularExpressions.Regex.Match(File.ReadAllText(Path.Combine(root, "src/Helpers/AppConfig.cs")),
+                @"Set\(""icon_set"", ""([^""]+)""\)").Groups[1].Value;
+            Assert(slug.Length > 0 && Directory.Exists(Path.Combine(root, "src/UI/Assets/Icons", slug)), $"icon set '{slug}' is bundled");
         });
 
     static void AutoDefault_UltimateEcoOptimized_WaitForStandard()

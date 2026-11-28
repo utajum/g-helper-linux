@@ -1,7 +1,8 @@
 # Icon sets
 
 G-Helper Linux ships 22 icon sets, switchable at runtime via Extra →
-Appearance → Icon Set. The default is `noto`. Selection changes apply live
+Appearance → Icon Set. New installs use `blobmoji`; a config without an
+icon set uses `noto`. Selection changes apply live
 across every open window; the chosen slug is persisted in
 `~/.config/ghelper/config.json` under the `icon_set` key.
 
