@@ -28,6 +28,8 @@ public static class Slovak
         ["settings"] = "Nastavenia",
         ["refresh"] = "Obnoviť",
         ["details"] = "Podrobnosti...",
+        ["docs_open"] = "Dokumentácia",
+        ["docs_tip"] = "Otvoriť dokumentáciu v prehliadači",
 
         // PERFORMANCE MODES
         ["mode_silent"] = "Tichý",

@@ -302,6 +302,7 @@ public partial class ExtraWindow : Window
         // System Info
         headerSystemInfo.Text = Labels.Get("system_info_header");
         labelSystemInfoMore.Text = Labels.Get("details");
+        labelDocs.Text = Labels.Get("docs_open");
 
         // Function Key Remap (Details button under Key Bindings)
         labelFnLockTeaser.Text = Labels.Get("fnlock_header");
@@ -2447,6 +2448,9 @@ public partial class ExtraWindow : Window
 
     private void ButtonLogitechReceivers_Click(object? sender, RoutedEventArgs e)
         => ReceiverWindow.ShowOrActivate();
+
+    private void ButtonDocs_Click(object? sender, RoutedEventArgs e)
+        => ChangelogRenderer.OpenInBrowser(MainWindow.DocsUrl);
 
     private void ButtonSystemInfo_Click(object? sender, RoutedEventArgs e)
     {

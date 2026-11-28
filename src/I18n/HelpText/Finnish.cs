@@ -52,6 +52,7 @@ internal static class Finnish
         ["MainWindow.buttonDonate"] = "G-Helper Linux -sovellusta ylläpitää yksi kehittäjä. Lahjoitukset maksavat kehitystyön ja palvelinkulut. Jokainen summa auttaa.",
         ["MainWindow.borderCoinMute"] = "Kytkee Tue-painikkeen kolikkoäänen päälle tai pois.",
         ["MainWindow.buttonUpdates"] = "Avaa BIOS- ja ajuripäivitykset, G-Helperin päivityksen, järjestelmätiedostojen tarkistuksen, diagnostiikan ja virheraportin.",
+        ["MainWindow.buttonHelp"] = "Avaa G-Helper Linuxin dokumentaation selaimessa: käyttöönotto, ominaisuudet ja vianmääritys.",
         ["MainWindow.buttonQuit"] = "Sulkee G-Helperin kokonaan, myös ilmoitusalueen kuvakkeen. Laiteohjelmistoon kirjoitetut asetukset säilyvät; sovelluksen toiminnot, kuten automaattiset tilat ja näppäinten uudelleenmääritykset, pysähtyvät.",
 
         // Extra window: General
@@ -86,6 +87,7 @@ internal static class Finnish
         ["ExtraWindow.checkUdevPerMachine"] = "Pois: asentaa koko udev-sääntötiedoston. Päällä: asentaa vain tämän valmistajan ja laitteiston säännöt tiukemmin laiteoikeuksin. Tulee voimaan seuraavassa Asenna / Korjaa -toiminnossa.",
         ["ExtraWindow.comboRenderMode"] = "Miten sovellus piirtää ikkunansa. Auto käyttää EGL:ää Waylandissa ja GLX:ää Xorgissa. Muuta vain, jos ikkunat jäätyvät tai näyttävät väärältä. Tulee voimaan seuraavassa käynnistyksessä.",
         ["ExtraWindow.buttonSystemInfo"] = "Avaa täydet järjestelmätiedot: malli, BIOS, ydin, ajurit ja G-Helperin löytämät toiminnot.",
+        ["ExtraWindow.buttonDocs"] = "Avaa G-Helper Linuxin dokumentaation selaimessa: käyttöönotto, ominaisuudet ja vianmääritys.",
 
         // Extra window: Power
         ["ExtraWindow.comboProfileSilent"] = "Ytimen alustaprofiili Hiljaisessa tilassa, esimerkiksi low-power tai quiet. Kirjoitetaan tiedostoon /sys/firmware/acpi/platform_profile, kun tila otetaan käyttöön.",

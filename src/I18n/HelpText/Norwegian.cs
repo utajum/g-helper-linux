@@ -52,6 +52,7 @@ internal static class Norwegian
         ["MainWindow.buttonDonate"] = "G-Helper Linux vedlikeholdes av én utvikler. Donasjoner betaler for utviklingstid og hosting. Ethvert beløp hjelper.",
         ["MainWindow.borderCoinMute"] = "Slår myntlyden på knappen Støtt på eller av.",
         ["MainWindow.buttonUpdates"] = "Åpner BIOS- og driveroppdateringer, G-Helper-oppdateringen, kontrollen av systemfiler, diagnostikk og feilrapporten.",
+        ["MainWindow.buttonHelp"] = "Åpner dokumentasjonen for G-Helper Linux i nettleseren: oppsett, funksjoner og feilsøking.",
         ["MainWindow.buttonQuit"] = "Lukker G-Helper helt, også ikonet i systemstatusfeltet. Innstillinger skrevet til fastvaren blir værende; appfunksjoner som automatiske moduser og tasteomdefineringer stopper.",
 
         // Extra window: General
@@ -86,6 +87,7 @@ internal static class Norwegian
         ["ExtraWindow.checkUdevPerMachine"] = "Av: installerer hele udev-regelfilen. På: installerer bare reglene for denne produsenten og maskinvaren, med strengere enhetsrettigheter. Gjelder ved neste Installer / Reparer.",
         ["ExtraWindow.comboRenderMode"] = "Hvordan appen tegner vinduene sine. Auto bruker EGL på Wayland og GLX på Xorg. Endre bare hvis vinduer fryser eller ser feil ut. Gjelder ved neste start.",
         ["ExtraWindow.buttonSystemInfo"] = "Åpner full systeminfo: modell, BIOS, kjerne, drivere og funksjonene G-Helper fant.",
+        ["ExtraWindow.buttonDocs"] = "Åpner dokumentasjonen for G-Helper Linux i nettleseren: oppsett, funksjoner og feilsøking.",
 
         // Extra window: Power
         ["ExtraWindow.comboProfileSilent"] = "Kjernens plattformprofil i modusen Stille, for eksempel low-power eller quiet. Skrives til /sys/firmware/acpi/platform_profile når modusen aktiveres.",

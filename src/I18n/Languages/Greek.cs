@@ -28,6 +28,8 @@ public static class Greek
         ["settings"] = "Ρυθμίσεις",
         ["refresh"] = "Ανανέωση",
         ["details"] = "Λεπτομέρειες...",
+        ["docs_open"] = "Τεκμηρίωση",
+        ["docs_tip"] = "Άνοιγμα της τεκμηρίωσης στο πρόγραμμα περιήγησης",
 
         // PERFORMANCE MODES
         ["mode_silent"] = "Αθόρυβο",

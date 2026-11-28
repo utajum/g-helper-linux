@@ -52,6 +52,7 @@ internal static class Romanian
         ["MainWindow.buttonDonate"] = "G-Helper Linux este întreținut de un singur dezvoltator. Donațiile plătesc timpul de dezvoltare și găzduirea. Orice sumă ajută.",
         ["MainWindow.borderCoinMute"] = "Pornește sau oprește sunetul de monede al butonului Susține.",
         ["MainWindow.buttonUpdates"] = "Deschide actualizările de BIOS și drivere, actualizarea G-Helper, verificarea fișierelor de sistem, diagnosticarea și raportul de eroare.",
+        ["MainWindow.buttonHelp"] = "Deschide documentația G-Helper Linux în browserul web: configurare, funcții și depanare.",
         ["MainWindow.buttonQuit"] = "Închide complet G-Helper, inclusiv pictograma din zona de notificare. Setările scrise în firmware rămân; funcțiile aplicației, cum ar fi modurile automate și remapările de taste, se opresc.",
 
         // Extra window: General
@@ -86,6 +87,7 @@ internal static class Romanian
         ["ExtraWindow.checkUdevPerMachine"] = "Oprit: instalează fișierul complet de reguli udev. Pornit: instalează doar regulile pentru acest producător și hardware, cu permisiuni mai stricte pentru dispozitive. Se aplică la următorul Instalează / Repară.",
         ["ExtraWindow.comboRenderMode"] = "Cum își desenează aplicația ferestrele. Auto folosește EGL pe Wayland și GLX pe Xorg. Schimbă doar dacă ferestrele îngheață sau arată greșit. Se aplică la următoarea pornire.",
         ["ExtraWindow.buttonSystemInfo"] = "Deschide informațiile complete de sistem: model, BIOS, nucleu, drivere și funcțiile găsite de G-Helper.",
+        ["ExtraWindow.buttonDocs"] = "Deschide documentația G-Helper Linux în browserul web: configurare, funcții și depanare.",
 
         // Extra window: Power
         ["ExtraWindow.comboProfileSilent"] = "Profilul de platformă al nucleului în modul Silențios, de exemplu low-power sau quiet. Se scrie în /sys/firmware/acpi/platform_profile când modul se activează.",

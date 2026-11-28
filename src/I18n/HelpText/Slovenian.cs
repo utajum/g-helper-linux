@@ -52,6 +52,7 @@ internal static class Slovenian
         ["MainWindow.buttonDonate"] = "G-Helper Linux vzdržuje en sam razvijalec. Donacije plačajo čas za razvoj in gostovanje. Pomaga vsak znesek.",
         ["MainWindow.borderCoinMute"] = "Vklopi ali izklopi zvok kovancev gumba Podpri.",
         ["MainWindow.buttonUpdates"] = "Odpre posodobitve BIOS-a in gonilnikov, posodobitev G-Helper, preverjanje sistemskih datotek, diagnostiko in prijavo napake.",
+        ["MainWindow.buttonHelp"] = "Odpre dokumentacijo G-Helper Linux v spletnem brskalniku: namestitev, funkcije in odpravljanje težav.",
         ["MainWindow.buttonQuit"] = "Popolnoma zapre G-Helper, skupaj z ikono v sistemski vrstici. Nastavitve, zapisane v strojno programsko opremo, ostanejo; funkcije aplikacije, kot so samodejni načini in preslikave tipk, se ustavijo.",
 
         // Extra window: General
@@ -86,6 +87,7 @@ internal static class Slovenian
         ["ExtraWindow.checkUdevPerMachine"] = "Izklopljeno: namesti celotno datoteko pravil udev. Vklopljeno: namesti samo pravila za tega proizvajalca in strojno opremo, s strožjimi pravicami naprav. Velja ob naslednjem Namesti / Popravi.",
         ["ExtraWindow.comboRenderMode"] = "Kako aplikacija riše svoja okna. Auto uporablja EGL na Waylandu in GLX na Xorgu. Spremenite le, če okna zamrznejo ali so videti napačno. Velja ob naslednjem zagonu.",
         ["ExtraWindow.buttonSystemInfo"] = "Odpre celotne podatke o sistemu: model, BIOS, jedro, gonilnike in funkcije, ki jih je našel G-Helper.",
+        ["ExtraWindow.buttonDocs"] = "Odpre dokumentacijo G-Helper Linux v spletnem brskalniku: namestitev, funkcije in odpravljanje težav.",
 
         // Extra window: Power
         ["ExtraWindow.comboProfileSilent"] = "Profil platforme jedra v načinu Tihi, na primer low-power ali quiet. Zapiše se v /sys/firmware/acpi/platform_profile ob vklopu načina.",

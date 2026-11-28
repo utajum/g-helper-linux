@@ -28,6 +28,8 @@ public static class Nepali
         ["settings"] = "सेटिङहरू",
         ["refresh"] = "ताजा पार्नुहोस्",
         ["details"] = "विवरण...",
+        ["docs_open"] = "कागजात",
+        ["docs_tip"] = "ब्राउजरमा कागजात खोल्नुहोस्",
 
         // PERFORMANCE MODES
         ["mode_silent"] = "मौन",

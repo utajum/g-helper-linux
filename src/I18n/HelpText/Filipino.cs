@@ -52,6 +52,7 @@ internal static class Filipino
         ["MainWindow.buttonDonate"] = "Iisang developer ang nagme-maintain ng G-Helper Linux. Ang mga donasyon ay pambayad sa oras ng development at hosting. Malaking tulong ang kahit anong halaga.",
         ["MainWindow.borderCoinMute"] = "Ino-on o ino-off ang tunog ng barya ng Suportahan na button.",
         ["MainWindow.buttonUpdates"] = "Binubuksan ang BIOS at driver update, ang G-Helper update, ang system files check, diagnostics at ang bug report.",
+        ["MainWindow.buttonHelp"] = "Binubuksan ang dokumentasyon ng G-Helper Linux sa iyong web browser: setup, mga feature at pag-aayos ng problema.",
         ["MainWindow.buttonQuit"] = "Ganap na isinasara ang G-Helper, kasama ang tray icon. Nananatili ang mga setting na naisulat sa firmware; humihinto ang mga feature ng app tulad ng auto mode at key remap.",
 
         // Extra window: General
@@ -86,6 +87,7 @@ internal static class Filipino
         ["ExtraWindow.checkUdevPerMachine"] = "Off: ini-install ang buong udev rules file. On: ini-install lang ang mga rule para sa vendor at hardware na ito, na may mas mahigpit na device permission. Nalalapat sa susunod na I-install / Ayusin.",
         ["ExtraWindow.comboRenderMode"] = "Paano iginuguhit ng app ang mga window nito. Gumagamit ang Auto ng EGL sa Wayland at GLX sa Xorg. Palitan lang kung nagfi-freeze o mali ang itsura ng mga window. Nalalapat sa susunod na pagbukas.",
         ["ExtraWindow.buttonSystemInfo"] = "Binubuksan ang buong system information: model, BIOS, kernel, driver at ang mga feature na nakita ng G-Helper.",
+        ["ExtraWindow.buttonDocs"] = "Binubuksan ang dokumentasyon ng G-Helper Linux sa iyong web browser: setup, mga feature at pag-aayos ng problema.",
 
         // Extra window: Power
         ["ExtraWindow.comboProfileSilent"] = "Kernel platform profile na ginagamit sa Tahimik na mode, halimbawa low-power o quiet. Isinusulat sa /sys/firmware/acpi/platform_profile kapag na-activate ang mode.",

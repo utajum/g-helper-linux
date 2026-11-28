@@ -25,6 +25,8 @@ public static class Romanian
         ["settings"] = "Setări",
         ["refresh"] = "Reîmprospătează",
         ["details"] = "Detalii...",
+        ["docs_open"] = "Documentație",
+        ["docs_tip"] = "Deschide documentația în browser",
 
         // PERFORMANCE MODES
         ["mode_silent"] = "Silențios",

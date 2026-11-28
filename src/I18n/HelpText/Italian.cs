@@ -52,6 +52,7 @@ internal static class Italian
         ["MainWindow.buttonDonate"] = "G-Helper Linux è mantenuto da un solo sviluppatore. Le donazioni pagano il tempo di sviluppo e l'hosting. Ogni importo aiuta.",
         ["MainWindow.borderCoinMute"] = "Attiva o disattiva il suono delle monete del pulsante Sostieni.",
         ["MainWindow.buttonUpdates"] = "Apre gli aggiornamenti di BIOS e driver, l'aggiornamento di G-Helper, il controllo dei file di sistema, la diagnostica e la segnalazione di bug.",
+        ["MainWindow.buttonHelp"] = "Apre la documentazione di G-Helper Linux nel browser web: configurazione, funzioni e risoluzione dei problemi.",
         ["MainWindow.buttonQuit"] = "Chiude G-Helper del tutto, inclusa l'icona nell'area di notifica. Le impostazioni scritte nel firmware restano; le funzioni dell'app come le modalità automatiche e le rimappature dei tasti si fermano.",
 
         // Extra window: General
@@ -86,6 +87,7 @@ internal static class Italian
         ["ExtraWindow.checkUdevPerMachine"] = "Disattivo: installa il file completo di regole udev. Attivo: installa solo le regole per questo produttore e hardware, con permessi dei dispositivi più stretti. Vale dal prossimo Installa / Ripara.",
         ["ExtraWindow.comboRenderMode"] = "Come l'app disegna le sue finestre. Auto usa EGL su Wayland e GLX su Xorg. Cambialo solo se le finestre si bloccano o si vedono male. Vale dal prossimo avvio.",
         ["ExtraWindow.buttonSystemInfo"] = "Apre le info di sistema complete: modello, BIOS, kernel, driver e le funzioni trovate da G-Helper.",
+        ["ExtraWindow.buttonDocs"] = "Apre la documentazione di G-Helper Linux nel browser web: configurazione, funzioni e risoluzione dei problemi.",
 
         // Extra window: Power
         ["ExtraWindow.comboProfileSilent"] = "Profilo di piattaforma del kernel nella modalità Silenzioso, per esempio low-power o quiet. Scritto in /sys/firmware/acpi/platform_profile quando la modalità si attiva.",

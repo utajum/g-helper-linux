@@ -52,6 +52,7 @@ internal static class Bengali
         ["MainWindow.buttonDonate"] = "G-Helper Linux একজন ডেভেলপার রক্ষণাবেক্ষণ করেন। দান উন্নয়নের সময় ও হোস্টিংয়ের খরচ জোগায়। যেকোনো পরিমাণই সাহায্য করে।",
         ["MainWindow.borderCoinMute"] = "সমর্থন করুন বোতামের কয়েনের শব্দ চালু বা বন্ধ করে।",
         ["MainWindow.buttonUpdates"] = "BIOS ও ড্রাইভার আপডেট, G-Helper আপডেট, সিস্টেম ফাইল পরীক্ষা, ডায়াগনস্টিকস এবং বাগ রিপোর্ট খোলে।",
+        ["MainWindow.buttonHelp"] = "ওয়েব ব্রাউজারে G-Helper Linux ডকুমেন্টেশন খোলে: সেটআপ, ফিচার এবং সমস্যা সমাধান।",
         ["MainWindow.buttonQuit"] = "ট্রে আইকনসহ G-Helper পুরোপুরি বন্ধ করে। ফার্মওয়্যারে লেখা সেটিংস থাকে; স্বয়ংক্রিয় মোড ও কী রিম্যাপের মতো অ্যাপ ফিচার থেমে যায়।",
 
         // Extra window: General
@@ -86,6 +87,7 @@ internal static class Bengali
         ["ExtraWindow.checkUdevPerMachine"] = "বন্ধ: পুরো udev নিয়ম ফাইল ইনস্টল করে। চালু: শুধু এই নির্মাতা ও হার্ডওয়্যারের নিয়ম, কঠোর ডিভাইস অনুমতিসহ ইনস্টল করে। পরের ইনস্টল / মেরামতে প্রযোজ্য।",
         ["ExtraWindow.comboRenderMode"] = "অ্যাপ কীভাবে তার উইন্ডো আঁকে। Auto, Wayland-এ EGL এবং Xorg-এ GLX ব্যবহার করে। উইন্ডো আটকে গেলে বা ভুল দেখালে তবেই বদলান। পরের চালুতে প্রযোজ্য।",
         ["ExtraWindow.buttonSystemInfo"] = "পূর্ণ সিস্টেম তথ্য খোলে: মডেল, BIOS, কার্নেল, ড্রাইভার এবং G-Helper যে ফিচার পেয়েছে।",
+        ["ExtraWindow.buttonDocs"] = "ওয়েব ব্রাউজারে G-Helper Linux ডকুমেন্টেশন খোলে: সেটআপ, ফিচার এবং সমস্যা সমাধান।",
 
         // Extra window: Power
         ["ExtraWindow.comboProfileSilent"] = "নীরব মোডে ব্যবহৃত কার্নেল প্ল্যাটফর্ম প্রোফাইল, যেমন low-power বা quiet। মোড সক্রিয় হলে /sys/firmware/acpi/platform_profile-এ লেখা হয়।",

@@ -25,6 +25,8 @@ public static class Turkish
         ["settings"] = "Ayarlar",
         ["refresh"] = "Yenile",
         ["details"] = "Ayrıntılar...",
+        ["docs_open"] = "Belgeler",
+        ["docs_tip"] = "Belgeleri tarayıcıda aç",
 
         // PERFORMANCE MODES
         ["mode_silent"] = "Sessiz",

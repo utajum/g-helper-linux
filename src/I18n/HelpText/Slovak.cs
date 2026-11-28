@@ -52,6 +52,7 @@ internal static class Slovak
         ["MainWindow.buttonDonate"] = "G-Helper Linux udržiava jeden vývojár. Dary platia čas na vývoj a hosting. Pomôže akákoľvek suma.",
         ["MainWindow.borderCoinMute"] = "Zapne alebo vypne zvuk mincí tlačidla Podporiť.",
         ["MainWindow.buttonUpdates"] = "Otvorí aktualizácie BIOSu a ovládačov, aktualizáciu G-Helper, kontrolu systémových súborov, diagnostiku a hlásenie chyby.",
+        ["MainWindow.buttonHelp"] = "Otvorí dokumentáciu G-Helper Linux vo webovom prehliadači: nastavenie, funkcie a riešenie problémov.",
         ["MainWindow.buttonQuit"] = "Úplne zatvorí G-Helper vrátane ikony v oblasti oznámení. Nastavenia zapísané do firmvéru zostanú; funkcie aplikácie ako automatické režimy a premapovanie klávesov sa zastavia.",
 
         // Extra window: General
@@ -86,6 +87,7 @@ internal static class Slovak
         ["ExtraWindow.checkUdevPerMachine"] = "Vypnuté: nainštaluje úplný súbor pravidiel udev. Zapnuté: nainštaluje len pravidlá pre tohto výrobcu a hardvér, s prísnejšími právami zariadení. Platí od ďalšieho Nainštalovať / Opraviť.",
         ["ExtraWindow.comboRenderMode"] = "Ako aplikácia kreslí svoje okná. Auto používa EGL na Waylande a GLX na Xorgu. Meňte len, keď okná zamŕzajú alebo vyzerajú zle. Platí od ďalšieho spustenia.",
         ["ExtraWindow.buttonSystemInfo"] = "Otvorí úplné informácie o systéme: model, BIOS, jadro, ovládače a funkcie, ktoré G-Helper našiel.",
+        ["ExtraWindow.buttonDocs"] = "Otvorí dokumentáciu G-Helper Linux vo webovom prehliadači: nastavenie, funkcie a riešenie problémov.",
 
         // Extra window: Power
         ["ExtraWindow.comboProfileSilent"] = "Profil platformy jadra v režime Tichý, napríklad low-power alebo quiet. Zapisuje sa do /sys/firmware/acpi/platform_profile pri zapnutí režimu.",

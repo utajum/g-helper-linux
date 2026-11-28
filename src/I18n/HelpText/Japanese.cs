@@ -52,6 +52,7 @@ internal static class Japanese
         ["MainWindow.buttonDonate"] = "G-Helper Linux は 1 人の開発者が保守しています。寄付は開発時間とホスティング費用に使われます。金額はいくらでも助かります。",
         ["MainWindow.borderCoinMute"] = "支援ボタンのコインの音をオンまたはオフにします。",
         ["MainWindow.buttonUpdates"] = "BIOS とドライバーの更新、G-Helper の更新、システムファイルの確認、診断、バグ報告を開きます。",
+        ["MainWindow.buttonHelp"] = "G-Helper Linux のドキュメントを Web ブラウザーで開きます。セットアップ、機能、トラブルシューティングを説明しています。",
         ["MainWindow.buttonQuit"] = "トレイアイコンも含めて G-Helper を完全に終了します。ファームウェアに書き込んだ設定は残ります。自動モードやキーの割り当てなどのアプリ機能は止まります。",
 
         // Extra window: General
@@ -86,6 +87,7 @@ internal static class Japanese
         ["ExtraWindow.checkUdevPerMachine"] = "オフ: udev ルールファイル全体をインストールします。オン: このメーカーとハードウェアのルールだけを、より厳しいデバイス権限でインストールします。次回のインストール / 修復で適用されます。",
         ["ExtraWindow.comboRenderMode"] = "アプリがウィンドウを描画する方法。Auto は Wayland では EGL、Xorg では GLX を使います。ウィンドウが固まるか正しく表示されない場合だけ変更してください。次回の起動で適用されます。",
         ["ExtraWindow.buttonSystemInfo"] = "システム情報の全体を開きます: モデル、BIOS、カーネル、ドライバー、G-Helper が見つけた機能。",
+        ["ExtraWindow.buttonDocs"] = "G-Helper Linux のドキュメントを Web ブラウザーで開きます。セットアップ、機能、トラブルシューティングを説明しています。",
 
         // Extra window: Power
         ["ExtraWindow.comboProfileSilent"] = "サイレントモードで使うカーネルのプラットフォームプロファイル (例: low-power、quiet)。モードが有効になると /sys/firmware/acpi/platform_profile に書き込まれます。",

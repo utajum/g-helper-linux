@@ -52,6 +52,7 @@ internal static class ChineseTraditional
         ["MainWindow.buttonDonate"] = "G-Helper Linux 由一名開發者維護。捐款用於支付開發時間與主機費用。任何金額都有幫助。",
         ["MainWindow.borderCoinMute"] = "開啟或關閉支持按鈕的硬幣音效。",
         ["MainWindow.buttonUpdates"] = "開啟 BIOS 和驅動程式更新、G-Helper 更新、系統檔案檢查、診斷和錯誤回報。",
+        ["MainWindow.buttonHelp"] = "在網頁瀏覽器中開啟 G-Helper Linux 說明文件，包括設定、功能與疑難排解。",
         ["MainWindow.buttonQuit"] = "完全關閉 G-Helper，包括系統匣圖示。已寫入韌體的設定會保留；自動模式和按鍵重新對應等應用程式功能會停止。",
 
         // Extra window: General
@@ -86,6 +87,7 @@ internal static class ChineseTraditional
         ["ExtraWindow.checkUdevPerMachine"] = "關閉：安裝完整的 udev 規則檔。開啟：只安裝此廠商和硬體的規則，裝置權限更嚴格。在下次安裝 / 修復時生效。",
         ["ExtraWindow.comboRenderMode"] = "應用程式繪製視窗的方式。Auto 在 Wayland 上使用 EGL，在 Xorg 上使用 GLX。僅在視窗卡住或顯示異常時變更。下次啟動時生效。",
         ["ExtraWindow.buttonSystemInfo"] = "開啟完整的系統資訊：型號、BIOS、核心、驅動程式以及 G-Helper 偵測到的功能。",
+        ["ExtraWindow.buttonDocs"] = "在網頁瀏覽器中開啟 G-Helper Linux 說明文件，包括設定、功能與疑難排解。",
 
         // Extra window: Power
         ["ExtraWindow.comboProfileSilent"] = "靜音模式使用的核心平台設定檔，例如 low-power 或 quiet。啟用該模式時寫入 /sys/firmware/acpi/platform_profile。",

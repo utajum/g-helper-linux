@@ -30,6 +30,8 @@ public static class English
         ["settings"] = "Settings",
         ["refresh"] = "Refresh",
         ["details"] = "Details...",
+        ["docs_open"] = "Documentation",
+        ["docs_tip"] = "Open the documentation in your browser",
 
         // PERFORMANCE MODES
         ["mode_silent"] = "Silent",

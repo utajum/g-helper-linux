@@ -52,6 +52,7 @@ internal static class Dutch
         ["MainWindow.buttonDonate"] = "G-Helper Linux wordt onderhouden door één ontwikkelaar. Donaties betalen ontwikkeltijd en hosting. Elk bedrag helpt.",
         ["MainWindow.borderCoinMute"] = "Zet het muntgeluid van de knop Steunen aan of uit.",
         ["MainWindow.buttonUpdates"] = "Opent BIOS- en stuurprogramma-updates, de G-Helper-update, de controle van systeembestanden, diagnose en het foutrapport.",
+        ["MainWindow.buttonHelp"] = "Opent de documentatie van G-Helper Linux in je webbrowser: installatie, functies en probleemoplossing.",
         ["MainWindow.buttonQuit"] = "Sluit G-Helper helemaal af, ook het systeemvakpictogram. Instellingen die in de firmware zijn geschreven blijven; app-functies zoals automatische modi en toetstoewijzingen stoppen.",
 
         // Extra window: General
@@ -86,6 +87,7 @@ internal static class Dutch
         ["ExtraWindow.checkUdevPerMachine"] = "Uit: het volledige udev-regelbestand installeren. Aan: alleen de regels voor deze fabrikant en hardware installeren, met strengere apparaatrechten. Geldt bij de volgende Installeren / Herstellen.",
         ["ExtraWindow.comboRenderMode"] = "Hoe de app zijn vensters tekent. Auto gebruikt EGL onder Wayland en GLX onder Xorg. Wijzig het alleen als vensters vastlopen of er verkeerd uitzien. Geldt bij de volgende start.",
         ["ExtraWindow.buttonSystemInfo"] = "Opent de volledige systeeminfo: model, BIOS, kernel, stuurprogramma's en de functies die G-Helper vond.",
+        ["ExtraWindow.buttonDocs"] = "Opent de documentatie van G-Helper Linux in je webbrowser: installatie, functies en probleemoplossing.",
 
         // Extra window: Power
         ["ExtraWindow.comboProfileSilent"] = "Platformprofiel van de kernel in modus Stil, bijvoorbeeld low-power of quiet. Wordt naar /sys/firmware/acpi/platform_profile geschreven als de modus wordt geactiveerd.",

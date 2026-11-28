@@ -52,6 +52,7 @@ internal static class Swedish
         ["MainWindow.buttonDonate"] = "G-Helper Linux underhålls av en enda utvecklare. Donationer betalar för utvecklingstid och hosting. Varje belopp hjälper.",
         ["MainWindow.borderCoinMute"] = "Slår på eller av myntljudet för knappen Stöd.",
         ["MainWindow.buttonUpdates"] = "Öppnar BIOS- och drivrutinsuppdateringar, G-Helper-uppdateringen, kontrollen av systemfiler, diagnostik och felrapporten.",
+        ["MainWindow.buttonHelp"] = "Öppnar dokumentationen för G-Helper Linux i webbläsaren: installation, funktioner och felsökning.",
         ["MainWindow.buttonQuit"] = "Stänger G-Helper helt, även ikonen i systemfältet. Inställningar som skrivits till firmwaren finns kvar; appfunktioner som automatiska lägen och tangentomkopplingar stoppas.",
 
         // Extra window: General
@@ -86,6 +87,7 @@ internal static class Swedish
         ["ExtraWindow.checkUdevPerMachine"] = "Av: installerar hela udev-regelfilen. På: installerar bara reglerna för denna tillverkare och hårdvara, med striktare enhetsbehörigheter. Gäller vid nästa Installera / Reparera.",
         ["ExtraWindow.comboRenderMode"] = "Hur appen ritar sina fönster. Auto använder EGL på Wayland och GLX på Xorg. Ändra bara om fönster fryser eller ser fel ut. Gäller vid nästa start.",
         ["ExtraWindow.buttonSystemInfo"] = "Öppnar fullständig systeminfo: modell, BIOS, kärna, drivrutiner och funktionerna som G-Helper hittade.",
+        ["ExtraWindow.buttonDocs"] = "Öppnar dokumentationen för G-Helper Linux i webbläsaren: installation, funktioner och felsökning.",
 
         // Extra window: Power
         ["ExtraWindow.comboProfileSilent"] = "Kärnans plattformsprofil i läget Tyst, till exempel low-power eller quiet. Skrivs till /sys/firmware/acpi/platform_profile när läget aktiveras.",

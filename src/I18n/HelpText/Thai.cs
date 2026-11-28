@@ -52,6 +52,7 @@ internal static class Thai
         ["MainWindow.buttonDonate"] = "G-Helper Linux ดูแลโดยนักพัฒนาเพียงคนเดียว เงินบริจาคใช้เป็นค่าเวลาพัฒนาและค่าโฮสติ้ง ทุกจำนวนช่วยได้",
         ["MainWindow.borderCoinMute"] = "เปิดหรือปิดเสียงเหรียญของปุ่มสนับสนุน",
         ["MainWindow.buttonUpdates"] = "เปิดการอัปเดต BIOS และไดรเวอร์ การอัปเดต G-Helper การตรวจไฟล์ระบบ การวินิจฉัย และการรายงานข้อผิดพลาด",
+        ["MainWindow.buttonHelp"] = "เปิดเอกสารของ G-Helper Linux ในเว็บเบราว์เซอร์ ได้แก่ การตั้งค่า ฟีเจอร์ และการแก้ไขปัญหา",
         ["MainWindow.buttonQuit"] = "ปิด G-Helper ทั้งหมด รวมถึงไอคอนในถาดระบบ การตั้งค่าที่เขียนลงเฟิร์มแวร์จะยังอยู่ ฟีเจอร์ของแอป เช่น โหมดอัตโนมัติและการแมปปุ่ม จะหยุดทำงาน",
 
         // Extra window: General
@@ -86,6 +87,7 @@ internal static class Thai
         ["ExtraWindow.checkUdevPerMachine"] = "ปิด: ติดตั้งไฟล์กฎ udev ทั้งหมด เปิด: ติดตั้งเฉพาะกฎของผู้ผลิตและฮาร์ดแวร์นี้ พร้อมสิทธิ์อุปกรณ์ที่เข้มงวดกว่า มีผลในการ ติดตั้ง / ซ่อมแซม ครั้งถัดไป",
         ["ExtraWindow.comboRenderMode"] = "วิธีที่แอปวาดหน้าต่าง Auto ใช้ EGL บน Wayland และ GLX บน Xorg เปลี่ยนเฉพาะเมื่อหน้าต่างค้างหรือแสดงผลผิด มีผลเมื่อเริ่มครั้งถัดไป",
         ["ExtraWindow.buttonSystemInfo"] = "เปิดข้อมูลระบบทั้งหมด: รุ่น BIOS เคอร์เนล ไดรเวอร์ และฟีเจอร์ที่ G-Helper พบ",
+        ["ExtraWindow.buttonDocs"] = "เปิดเอกสารของ G-Helper Linux ในเว็บเบราว์เซอร์ ได้แก่ การตั้งค่า ฟีเจอร์ และการแก้ไขปัญหา",
 
         // Extra window: Power
         ["ExtraWindow.comboProfileSilent"] = "โปรไฟล์แพลตฟอร์มของเคอร์เนลที่ใช้ในโหมดเงียบ เช่น low-power หรือ quiet เขียนลง /sys/firmware/acpi/platform_profile เมื่อเปิดใช้โหมด",

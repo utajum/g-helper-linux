@@ -52,6 +52,7 @@ internal static class Nepali
         ["MainWindow.buttonDonate"] = "G-Helper Linux एक जना डेभलपरले मात्र सम्हाल्छन्। दानले विकासको समय र होस्टिङको खर्च तिर्छ। जुनसुकै रकमले पनि मद्दत गर्छ।",
         ["MainWindow.borderCoinMute"] = "सहयोग गर्नुहोस् बटनको सिक्काको आवाज सक्रिय वा बन्द गर्छ।",
         ["MainWindow.buttonUpdates"] = "BIOS र ड्राइभर अपडेट, G-Helper अपडेट, प्रणाली फाइल जाँच, डायग्नोस्टिक्स र बग रिपोर्ट खोल्छ।",
+        ["MainWindow.buttonHelp"] = "वेब ब्राउजरमा G-Helper Linux को कागजात खोल्छ: सेटअप, सुविधाहरू र समस्या समाधान।",
         ["MainWindow.buttonQuit"] = "ट्रे आइकनसहित G-Helper पूरै बन्द गर्छ। फर्मवेयरमा लेखिएका सेटिङहरू रहन्छन्; स्वतः मोड र कुञ्जी रिम्याप जस्ता एप सुविधाहरू रोकिन्छन्।",
 
         // Extra window: General
@@ -86,6 +87,7 @@ internal static class Nepali
         ["ExtraWindow.checkUdevPerMachine"] = "बन्द: पूरा udev नियम फाइल स्थापना गर्छ। सक्रिय: यो निर्माता र हार्डवेयरका नियम मात्र, कडा उपकरण अनुमतिसहित स्थापना गर्छ। अर्को स्थापना / मर्मतमा लागू हुन्छ।",
         ["ExtraWindow.comboRenderMode"] = "एपले आफ्ना विन्डो कसरी कोर्छ। Auto ले Wayland मा EGL र Xorg मा GLX प्रयोग गर्छ। विन्डो अड्किए वा गलत देखिए मात्र बदल्नुहोस्। अर्को सुरुवातमा लागू हुन्छ।",
         ["ExtraWindow.buttonSystemInfo"] = "पूरा प्रणाली जानकारी खोल्छ: मोडेल, BIOS, कर्नेल, ड्राइभर र G-Helper ले भेटेका सुविधाहरू।",
+        ["ExtraWindow.buttonDocs"] = "वेब ब्राउजरमा G-Helper Linux को कागजात खोल्छ: सेटअप, सुविधाहरू र समस्या समाधान।",
 
         // Extra window: Power
         ["ExtraWindow.comboProfileSilent"] = "मौन मोडमा प्रयोग हुने कर्नेल प्लेटफर्म प्रोफाइल, जस्तै low-power वा quiet। मोड सक्रिय हुँदा /sys/firmware/acpi/platform_profile मा लेखिन्छ।",

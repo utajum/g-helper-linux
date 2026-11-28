@@ -25,6 +25,8 @@ public static class Vietnamese
         ["settings"] = "Cài đặt",
         ["refresh"] = "Làm mới",
         ["details"] = "Chi tiết...",
+        ["docs_open"] = "Tài liệu",
+        ["docs_tip"] = "Mở tài liệu trong trình duyệt",
 
         // PERFORMANCE MODES
         ["mode_silent"] = "Yên lặng",

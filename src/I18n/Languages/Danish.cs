@@ -28,6 +28,8 @@ public static class Danish
         ["settings"] = "Indstillinger",
         ["refresh"] = "Opdater",
         ["details"] = "Detaljer...",
+        ["docs_open"] = "Dokumentation",
+        ["docs_tip"] = "Åbn dokumentationen i din browser",
 
         // PERFORMANCE MODES
         ["mode_silent"] = "Stille",

@@ -52,6 +52,7 @@ internal static class Vietnamese
         ["MainWindow.buttonDonate"] = "G-Helper Linux do một nhà phát triển duy trì. Tiền ủng hộ dùng để trả thời gian phát triển và phí lưu trữ. Số tiền nào cũng giúp ích.",
         ["MainWindow.borderCoinMute"] = "Bật hoặc tắt âm thanh đồng xu của nút Ủng hộ.",
         ["MainWindow.buttonUpdates"] = "Mở cập nhật BIOS và trình điều khiển, cập nhật G-Helper, kiểm tra tệp hệ thống, chẩn đoán và báo lỗi.",
+        ["MainWindow.buttonHelp"] = "Mở tài liệu G-Helper Linux trong trình duyệt web: cài đặt, tính năng và khắc phục sự cố.",
         ["MainWindow.buttonQuit"] = "Đóng hoàn toàn G-Helper, kể cả biểu tượng trên khay hệ thống. Các cài đặt đã ghi vào firmware vẫn giữ; các tính năng của ứng dụng như chế độ tự động và gán lại phím sẽ dừng.",
 
         // Extra window: General
@@ -86,6 +87,7 @@ internal static class Vietnamese
         ["ExtraWindow.checkUdevPerMachine"] = "Tắt: cài toàn bộ tệp quy tắc udev. Bật: chỉ cài quy tắc cho hãng và phần cứng này, với quyền thiết bị chặt hơn. Có hiệu lực ở lần Cài đặt / Sửa chữa tiếp theo.",
         ["ExtraWindow.comboRenderMode"] = "Cách ứng dụng vẽ cửa sổ. Auto dùng EGL trên Wayland và GLX trên Xorg. Chỉ đổi nếu cửa sổ bị treo hoặc hiển thị sai. Có hiệu lực ở lần khởi động tiếp theo.",
         ["ExtraWindow.buttonSystemInfo"] = "Mở toàn bộ thông tin hệ thống: mẫu máy, BIOS, kernel, trình điều khiển và các tính năng G-Helper tìm thấy.",
+        ["ExtraWindow.buttonDocs"] = "Mở tài liệu G-Helper Linux trong trình duyệt web: cài đặt, tính năng và khắc phục sự cố.",
 
         // Extra window: Power
         ["ExtraWindow.comboProfileSilent"] = "Hồ sơ nền tảng kernel dùng trong chế độ Yên lặng, ví dụ low-power hoặc quiet. Ghi vào /sys/firmware/acpi/platform_profile khi kích hoạt chế độ.",

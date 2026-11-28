@@ -52,6 +52,7 @@ internal static class Indonesian
         ["MainWindow.buttonDonate"] = "G-Helper Linux dikelola oleh satu pengembang. Donasi membiayai waktu pengembangan dan hosting. Berapa pun jumlahnya sangat membantu.",
         ["MainWindow.borderCoinMute"] = "Menyalakan atau mematikan suara koin pada tombol Dukung.",
         ["MainWindow.buttonUpdates"] = "Membuka pembaruan BIOS dan driver, pembaruan G-Helper, pemeriksaan file sistem, diagnostik, dan laporan bug.",
+        ["MainWindow.buttonHelp"] = "Membuka dokumentasi G-Helper Linux di browser web: penyiapan, fitur, dan pemecahan masalah.",
         ["MainWindow.buttonQuit"] = "Menutup G-Helper sepenuhnya, termasuk ikon tray. Pengaturan yang ditulis ke firmware tetap ada; fitur aplikasi seperti mode otomatis dan pemetaan ulang tombol berhenti.",
 
         // Extra window: General
@@ -86,6 +87,7 @@ internal static class Indonesian
         ["ExtraWindow.checkUdevPerMachine"] = "Mati: memasang seluruh file aturan udev. Nyala: hanya memasang aturan untuk vendor dan perangkat keras ini, dengan izin perangkat yang lebih ketat. Berlaku pada Pasang / Perbaiki berikutnya.",
         ["ExtraWindow.comboRenderMode"] = "Cara aplikasi menggambar jendelanya. Auto memakai EGL di Wayland dan GLX di Xorg. Ubah hanya jika jendela macet atau tampil salah. Berlaku pada startup berikutnya.",
         ["ExtraWindow.buttonSystemInfo"] = "Membuka info sistem lengkap: model, BIOS, kernel, driver, dan fitur yang ditemukan G-Helper.",
+        ["ExtraWindow.buttonDocs"] = "Membuka dokumentasi G-Helper Linux di browser web: penyiapan, fitur, dan pemecahan masalah.",
 
         // Extra window: Power
         ["ExtraWindow.comboProfileSilent"] = "Profil platform kernel yang dipakai di mode Senyap, misalnya low-power atau quiet. Ditulis ke /sys/firmware/acpi/platform_profile saat mode diaktifkan.",

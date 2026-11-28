@@ -28,6 +28,8 @@ public static class Swedish
         ["settings"] = "Inställningar",
         ["refresh"] = "Uppdatera",
         ["details"] = "Detaljer...",
+        ["docs_open"] = "Dokumentation",
+        ["docs_tip"] = "Öppna dokumentationen i webbläsaren",
 
         // PERFORMANCE MODES
         ["mode_silent"] = "Tyst",

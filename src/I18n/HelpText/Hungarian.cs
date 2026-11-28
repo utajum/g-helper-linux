@@ -52,6 +52,7 @@ internal static class Hungarian
         ["MainWindow.buttonDonate"] = "A G-Helper Linuxot egyetlen fejlesztő tartja karban. Az adományok a fejlesztési időt és a tárhelyet fedezik. Minden összeg segít.",
         ["MainWindow.borderCoinMute"] = "Be- vagy kikapcsolja a Támogatás gomb érmehangját.",
         ["MainWindow.buttonUpdates"] = "Megnyitja a BIOS- és illesztőprogram-frissítéseket, a G-Helper frissítését, a rendszerfájlok ellenőrzését, a diagnosztikát és a hibajelentést.",
+        ["MainWindow.buttonHelp"] = "Megnyitja a G-Helper Linux dokumentációját a böngészőben: beállítás, funkciók és hibaelhárítás.",
         ["MainWindow.buttonQuit"] = "Teljesen bezárja a G-Helpert, a tálcaikonnal együtt. A firmware-be írt beállítások megmaradnak; az alkalmazás funkciói, például az automatikus módok és a billentyű-újrarendelések, leállnak.",
 
         // Extra window: General
@@ -86,6 +87,7 @@ internal static class Hungarian
         ["ExtraWindow.checkUdevPerMachine"] = "Ki: a teljes udev szabályfájlt telepíti. Be: csak az ehhez a gyártóhoz és hardverhez tartozó szabályokat telepíti, szigorúbb eszközjogokkal. A következő Telepítés / Javítás alkalmával érvényes.",
         ["ExtraWindow.comboRenderMode"] = "Hogyan rajzolja az alkalmazás az ablakait. Az Auto EGL-t használ Waylanden és GLX-et Xorgon. Csak akkor módosítsd, ha az ablakok lefagynak vagy rosszul néznek ki. A következő indításkor érvényes.",
         ["ExtraWindow.buttonSystemInfo"] = "Megnyitja a teljes rendszerinformációt: modell, BIOS, kernel, illesztőprogramok és a G-Helper által talált funkciók.",
+        ["ExtraWindow.buttonDocs"] = "Megnyitja a G-Helper Linux dokumentációját a böngészőben: beállítás, funkciók és hibaelhárítás.",
 
         // Extra window: Power
         ["ExtraWindow.comboProfileSilent"] = "A kernel platformprofilja Csendes módban, például low-power vagy quiet. A mód bekapcsolásakor a /sys/firmware/acpi/platform_profile fájlba íródik.",
