@@ -340,6 +340,10 @@ public class App : Application
                 Power.MonitorWoke += OnMonitorWoke;
             }
 
+            // Started on battery: stop nvidia-powerd now, not at the next unplug.
+            if (AppConfig.Is("nvidia_powerd_battery") && !(Power?.IsOnAcPower() ?? true))
+                Task.Run(() => Gpu.DgpuDriver.ApplyNvidiaPowerdPolicy(false));
+
             // Apply pending GPU mode from config (e.g., Eco scheduled for reboot)
             // Then apply auto GPU mode if Optimized is enabled
             // Run on background thread - SetGpuEco can block for 30-60 seconds
