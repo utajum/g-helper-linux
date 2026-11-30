@@ -58,15 +58,8 @@ public static class BatteryControl
     // The one-time charge ends when the battery is full or the charger is unplugged.
     private static void CheckFull()
     {
-        if (!ChargeFull)
-        {
-            _fullWatch?.Dispose();
-            _fullWatch = null;
-            return;
-        }
-
         var power = App.Power;
-        if (power == null || (power.IsOnAcPower() && power.GetBatteryPercentage() < 100))
+        if (!ChargeFull || power == null || (power.IsOnAcPower() && power.GetBatteryPercentage() < 100))
             return;
 
         UnSetBatteryLimitFull();
