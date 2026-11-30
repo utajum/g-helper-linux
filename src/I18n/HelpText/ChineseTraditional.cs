@@ -570,7 +570,6 @@ internal static class ChineseTraditional
         ["buttonUpdateLater"] = "關閉此提示。下次啟動時會再次顯示。",
         ["buttonUpdateChangelog"] = "顯示新版本的新內容。",
         ["buttonUpdateSupport"] = "在瀏覽器中開啟捐款頁面。",
-        ["borderCoinMute"] = "開啟或關閉支持按鈕的硬幣音效。",
         ["buttonChangelogLink"] = "在瀏覽器中開啟此連結。",
         ["imageChangelog"] = "點擊在瀏覽器中開啟圖片。",
 

@@ -570,7 +570,6 @@ internal static class Bengali
         ["buttonUpdateLater"] = "এই প্রশ্ন বন্ধ করে। পরের চালুতে আবার দেখবেন।",
         ["buttonUpdateChangelog"] = "নতুন সংস্করণে নতুন কী আছে দেখায়।",
         ["buttonUpdateSupport"] = "আপনার ব্রাউজারে দানের পাতা খোলে।",
-        ["borderCoinMute"] = "সমর্থন করুন বোতামের কয়েনের শব্দ চালু বা বন্ধ করে।",
         ["buttonChangelogLink"] = "এই লিংক আপনার ব্রাউজারে খোলে।",
         ["imageChangelog"] = "ছবিটি ব্রাউজারে খুলতে ক্লিক করুন।",
 

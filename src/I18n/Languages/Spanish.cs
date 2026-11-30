@@ -19,7 +19,7 @@ public static class Spanish
         ["failed"] = "Error",
         ["n_a"] = "N/D",
         ["donate"] = "Apoyar",
-        ["donate_message"] = "G-Helper Linux lo mantiene un solo desarrollador. Las donaciones pagan el tiempo de desarrollo y el alojamiento. Cualquier cantidad ayuda.",
+        ["donate_message"] = "G-Helper Linux lo mantiene un solo desarrollador. Cualquier cantidad ayuda.",
         ["updates"] = "Actualizaciones",
         ["quit"] = "Salir",
         ["settings"] = "Ajustes",

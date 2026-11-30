@@ -570,7 +570,6 @@ internal static class Latvian
         ["buttonUpdateLater"] = "Aizver šo jautājumu. Nākamajā palaišanā to redzēsiet atkal.",
         ["buttonUpdateChangelog"] = "Rāda, kas jauns jaunajā versijā.",
         ["buttonUpdateSupport"] = "Atver ziedojumu lapu pārlūkā.",
-        ["borderCoinMute"] = "Ieslēdz vai izslēdz pogas Atbalstīt monētu skaņu.",
         ["buttonChangelogLink"] = "Atver šo saiti pārlūkā.",
         ["imageChangelog"] = "Noklikšķiniet, lai atvērtu attēlu pārlūkā.",
 

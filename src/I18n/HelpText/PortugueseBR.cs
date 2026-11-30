@@ -570,7 +570,6 @@ internal static class PortugueseBR
         ["buttonUpdateLater"] = "Fecha este aviso. Ele volta na próxima inicialização.",
         ["buttonUpdateChangelog"] = "Mostra o que há de novo na nova versão.",
         ["buttonUpdateSupport"] = "Abre a página de doação no navegador.",
-        ["borderCoinMute"] = "Liga ou desliga o som de moedas do botão Apoiar.",
         ["buttonChangelogLink"] = "Abre este link no navegador.",
         ["imageChangelog"] = "Clique para abrir a imagem no navegador.",
 

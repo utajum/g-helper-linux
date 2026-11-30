@@ -570,7 +570,6 @@ internal static class Hindi
         ["buttonUpdateLater"] = "यह सवाल बंद करता है। अगली शुरुआत पर यह फिर दिखेगा।",
         ["buttonUpdateChangelog"] = "नए संस्करण में क्या नया है दिखाता है।",
         ["buttonUpdateSupport"] = "दान पेज आपके ब्राउज़र में खोलता है।",
-        ["borderCoinMute"] = "समर्थन करें बटन की सिक्के वाली आवाज़ चालू या बंद करता है।",
         ["buttonChangelogLink"] = "यह लिंक आपके ब्राउज़र में खोलता है।",
         ["imageChangelog"] = "इमेज को ब्राउज़र में खोलने के लिए क्लिक करें।",
 

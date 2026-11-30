@@ -22,7 +22,7 @@ public static class Filipino
         ["failed"] = "Nabigo",
         ["n_a"] = "N/A",
         ["donate"] = "Suportahan",
-        ["donate_message"] = "Iisang developer ang nagme-maintain ng G-Helper Linux. Ang mga donasyon ay pambayad sa oras ng development at hosting. Malaking tulong ang kahit anong halaga.",
+        ["donate_message"] = "Iisang developer ang nagme-maintain ng G-Helper Linux. Malaking tulong ang kahit anong halaga.",
         ["updates"] = "Mga update",
         ["quit"] = "Lumabas",
         ["settings"] = "Mga setting",

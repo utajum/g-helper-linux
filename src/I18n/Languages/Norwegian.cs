@@ -22,7 +22,7 @@ public static class Norwegian
         ["failed"] = "Mislyktes",
         ["n_a"] = "Ikke tilgjengelig",
         ["donate"] = "Støtt",
-        ["donate_message"] = "G-Helper Linux vedlikeholdes av én utvikler. Donasjoner betaler for utviklingstid og hosting. Ethvert beløp hjelper.",
+        ["donate_message"] = "G-Helper Linux vedlikeholdes av én utvikler. Ethvert beløp hjelper.",
         ["updates"] = "Oppdateringer",
         ["quit"] = "Avslutt",
         ["settings"] = "Innstillinger",

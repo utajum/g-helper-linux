@@ -22,7 +22,7 @@ public static class Malay
         ["failed"] = "Gagal",
         ["n_a"] = "T/A",
         ["donate"] = "Sokong",
-        ["donate_message"] = "G-Helper Linux diselenggara oleh seorang pembangun. Derma membiayai masa pembangunan dan pengehosan. Sebarang jumlah membantu.",
+        ["donate_message"] = "G-Helper Linux diselenggara oleh seorang pembangun. Sebarang jumlah membantu.",
         ["updates"] = "Kemas kini",
         ["quit"] = "Keluar",
         ["settings"] = "Tetapan",

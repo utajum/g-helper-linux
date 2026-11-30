@@ -570,7 +570,6 @@ internal static class German
         ["buttonUpdateLater"] = "Schließt diese Abfrage. Du bekommst sie beim nächsten Start wieder.",
         ["buttonUpdateChangelog"] = "Zeigt, was in der neuen Version neu ist.",
         ["buttonUpdateSupport"] = "Öffnet die Spendenseite im Browser.",
-        ["borderCoinMute"] = "Schaltet den Münzton der Unterstützen-Taste ein oder aus.",
         ["buttonChangelogLink"] = "Öffnet diesen Link im Browser.",
         ["imageChangelog"] = "Klicke, um das Bild im Browser zu öffnen.",
 

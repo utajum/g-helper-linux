@@ -570,7 +570,6 @@ internal static class Hungarian
         ["buttonUpdateLater"] = "Bezárja ezt a kérdést. A következő indításkor újra megkapod.",
         ["buttonUpdateChangelog"] = "Megmutatja, mi új az új verzióban.",
         ["buttonUpdateSupport"] = "Megnyitja az adományoldalt a böngészőben.",
-        ["borderCoinMute"] = "Be- vagy kikapcsolja a Támogatás gomb érmehangját.",
         ["buttonChangelogLink"] = "Megnyitja ezt a hivatkozást a böngészőben.",
         ["imageChangelog"] = "Kattints a kép megnyitásához a böngészőben.",
 

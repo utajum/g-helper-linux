@@ -22,7 +22,7 @@ public static class Slovenian
         ["failed"] = "Spodletelo",
         ["n_a"] = "Ni na voljo",
         ["donate"] = "Podpri",
-        ["donate_message"] = "G-Helper Linux vzdržuje en sam razvijalec. Donacije plačajo čas za razvoj in gostovanje. Pomaga vsak znesek.",
+        ["donate_message"] = "G-Helper Linux vzdržuje en sam razvijalec. Pomaga vsak znesek.",
         ["updates"] = "Posodobitve",
         ["quit"] = "Izhod",
         ["settings"] = "Nastavitve",

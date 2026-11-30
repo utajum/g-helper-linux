@@ -570,7 +570,6 @@ internal static class Polish
         ["buttonUpdateLater"] = "Zamyka to pytanie. Wróci przy następnym starcie.",
         ["buttonUpdateChangelog"] = "Pokazuje nowości w nowej wersji.",
         ["buttonUpdateSupport"] = "Otwiera stronę darowizn w przeglądarce.",
-        ["borderCoinMute"] = "Włącza lub wyłącza dźwięk monet przycisku Wesprzyj.",
         ["buttonChangelogLink"] = "Otwiera ten link w przeglądarce.",
         ["imageChangelog"] = "Kliknij, aby otworzyć obraz w przeglądarce.",
 

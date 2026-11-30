@@ -1,19 +1,15 @@
 using System.Diagnostics;
-using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Input;
-using Avalonia.Layout;
 using Avalonia.Media;
 using Avalonia.Threading;
 using GHelper.Linux.Helpers;
-using GHelper.Linux.I18n;
 
 namespace GHelper.Linux.UI;
 
 /// <summary>
 /// Gold coin donate button: coin sound, shake, click count and a mute badge.
 /// Each click adds a coin; two seconds after the last click the donation page opens.
-/// The main window builds the look in XAML, the update prompt builds it with Create.
 /// </summary>
 internal sealed class CoinButton
 {
@@ -65,91 +61,6 @@ internal sealed class CoinButton
     }
 
     private static bool Muted => AppConfig.Get("donate_muted", 1) == 1;
-
-    /// <summary>Builds the same coin button the main window has and wires it.</summary>
-    internal static Button Create(string name)
-    {
-        var count = new TextBlock
-        {
-            FontSize = 12,
-            FontWeight = FontWeight.Bold,
-            Foreground = DarkBrush,
-            VerticalAlignment = VerticalAlignment.Center,
-        };
-        var mute = new TextBlock
-        {
-            FontSize = 12,
-            FontWeight = FontWeight.Bold,
-            HorizontalAlignment = HorizontalAlignment.Center,
-            VerticalAlignment = VerticalAlignment.Center,
-        };
-        var muteBorder = new Border
-        {
-            Name = "borderCoinMute",
-            CornerRadius = new CornerRadius(3),
-            Background = new SolidColorBrush(Color.Parse("#B8860B")),
-            Padding = new Thickness(4, 1),
-            HorizontalAlignment = HorizontalAlignment.Right,
-            VerticalAlignment = VerticalAlignment.Center,
-            Margin = new Thickness(0, 0, 3, 0),
-            Cursor = new Cursor(StandardCursorType.Hand),
-            Child = mute,
-        };
-        var coin = new Border
-        {
-            CornerRadius = new CornerRadius(12),
-            Width = 24,
-            Height = 24,
-            Background = new SolidColorBrush(Color.Parse("#B8860B")),
-            BorderBrush = DarkBrush,
-            BorderThickness = new Thickness(2),
-            VerticalAlignment = VerticalAlignment.Center,
-            Child = new TextBlock
-            {
-                Text = "$",
-                FontSize = 15,
-                FontWeight = FontWeight.Bold,
-                Foreground = GoldBrush,
-                HorizontalAlignment = HorizontalAlignment.Center,
-                VerticalAlignment = VerticalAlignment.Center,
-                Margin = new Thickness(1, 0, 0, 2),
-            },
-        };
-        var label = new TextBlock
-        {
-            Text = Labels.Get("donate"),
-            FontSize = 12,
-            FontWeight = FontWeight.Bold,
-            Foreground = new SolidColorBrush(Color.Parse("#4A3800")),
-            VerticalAlignment = VerticalAlignment.Center,
-        };
-        var row = new StackPanel
-        {
-            Orientation = Orientation.Horizontal,
-            Spacing = 6,
-            HorizontalAlignment = HorizontalAlignment.Center,
-            VerticalAlignment = VerticalAlignment.Center,
-            Margin = new Thickness(0, 0, 24, 0),
-        };
-        row.Children.Add(coin);
-        row.Children.Add(label);
-        row.Children.Add(count);
-
-        var content = new Grid();
-        content.Children.Add(row);
-        content.Children.Add(muteBorder);
-
-        var button = new Button
-        {
-            Name = name,
-            Classes = { "ghelper-coin" },
-            Height = 36,
-            MinWidth = 140,
-            Content = content,
-        };
-        _ = new CoinButton(button, count, muteBorder, mute);
-        return button;
-    }
 
     private void OnClick()
     {

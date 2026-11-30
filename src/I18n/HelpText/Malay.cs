@@ -570,7 +570,6 @@ internal static class Malay
         ["buttonUpdateLater"] = "Menutup gesaan ini. Anda akan melihatnya semula pada permulaan seterusnya.",
         ["buttonUpdateChangelog"] = "Menunjukkan apa yang baharu dalam versi baharu.",
         ["buttonUpdateSupport"] = "Membuka halaman derma dalam pelayar anda.",
-        ["borderCoinMute"] = "Menghidupkan atau mematikan bunyi syiling pada butang Sokong.",
         ["buttonChangelogLink"] = "Membuka pautan ini dalam pelayar anda.",
         ["imageChangelog"] = "Klik untuk membuka imej dalam pelayar anda.",
 

@@ -22,7 +22,7 @@ public static class Japanese
         ["failed"] = "失敗",
         ["n_a"] = "N/A",
         ["donate"] = "支援",
-        ["donate_message"] = "G-Helper Linux は 1 人の開発者が保守しています。寄付は開発時間とホスティング費用に使われます。金額はいくらでも助かります。",
+        ["donate_message"] = "G-Helper Linux は 1 人の開発者が保守しています。金額はいくらでも助かります。",
         ["updates"] = "更新",
         ["quit"] = "終了",
         ["settings"] = "設定",

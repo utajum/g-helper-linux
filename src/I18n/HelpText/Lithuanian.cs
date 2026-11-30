@@ -570,7 +570,6 @@ internal static class Lithuanian
         ["buttonUpdateLater"] = "Uždaro šį klausimą. Kito paleidimo metu jį pamatysite vėl.",
         ["buttonUpdateChangelog"] = "Rodo, kas naujo naujoje versijoje.",
         ["buttonUpdateSupport"] = "Atidaro aukojimo puslapį naršyklėje.",
-        ["borderCoinMute"] = "Įjungia arba išjungia mygtuko Paremti monetų garsą.",
         ["buttonChangelogLink"] = "Atidaro šią nuorodą naršyklėje.",
         ["imageChangelog"] = "Spustelėkite, kad atidarytumėte vaizdą naršyklėje.",
 

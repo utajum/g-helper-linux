@@ -570,7 +570,6 @@ internal static class Czech
         ["buttonUpdateLater"] = "Zavře tento dotaz. Při dalším spuštění se objeví znovu.",
         ["buttonUpdateChangelog"] = "Ukáže, co je nového v nové verzi.",
         ["buttonUpdateSupport"] = "Otevře v prohlížeči stránku s darem.",
-        ["borderCoinMute"] = "Zapne nebo vypne zvuk mincí tlačítka Podpořit.",
         ["buttonChangelogLink"] = "Otevře tento odkaz v prohlížeči.",
         ["imageChangelog"] = "Kliknutím otevřete obrázek v prohlížeči.",
 

@@ -570,7 +570,6 @@ internal static class Vietnamese
         ["buttonUpdateLater"] = "Đóng lời nhắc này. Bạn sẽ thấy lại ở lần khởi động tiếp theo.",
         ["buttonUpdateChangelog"] = "Hiện những điểm mới trong phiên bản mới.",
         ["buttonUpdateSupport"] = "Mở trang ủng hộ trong trình duyệt.",
-        ["borderCoinMute"] = "Bật hoặc tắt âm thanh đồng xu của nút Ủng hộ.",
         ["buttonChangelogLink"] = "Mở liên kết này trong trình duyệt.",
         ["imageChangelog"] = "Nhấp để mở ảnh trong trình duyệt.",
 

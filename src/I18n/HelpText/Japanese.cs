@@ -570,7 +570,6 @@ internal static class Japanese
         ["buttonUpdateLater"] = "この確認を閉じます。次回の起動時に再び表示されます。",
         ["buttonUpdateChangelog"] = "新しいバージョンの新機能を表示します。",
         ["buttonUpdateSupport"] = "ブラウザーで寄付ページを開きます。",
-        ["borderCoinMute"] = "支援ボタンのコインの音をオンまたはオフにします。",
         ["buttonChangelogLink"] = "このリンクをブラウザーで開きます。",
         ["imageChangelog"] = "クリックすると画像をブラウザーで開きます。",
 

@@ -22,7 +22,7 @@ public static class Swedish
         ["failed"] = "Misslyckades",
         ["n_a"] = "Ej tillgängligt",
         ["donate"] = "Stöd",
-        ["donate_message"] = "G-Helper Linux underhålls av en enda utvecklare. Donationer betalar för utvecklingstid och hosting. Varje belopp hjälper.",
+        ["donate_message"] = "G-Helper Linux underhålls av en enda utvecklare. Varje belopp hjälper.",
         ["updates"] = "Uppdateringar",
         ["quit"] = "Avsluta",
         ["settings"] = "Inställningar",

@@ -22,7 +22,7 @@ public static class Lithuanian
         ["failed"] = "Nepavyko",
         ["n_a"] = "Nėra",
         ["donate"] = "Paremti",
-        ["donate_message"] = "G-Helper Linux prižiūri vienas kūrėjas. Aukos padengia kūrimo laiką ir prieglobą. Padeda bet kokia suma.",
+        ["donate_message"] = "G-Helper Linux prižiūri vienas kūrėjas. Padeda bet kokia suma.",
         ["updates"] = "Atnaujinimai",
         ["quit"] = "Išeiti",
         ["settings"] = "Nustatymai",

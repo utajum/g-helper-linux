@@ -22,7 +22,7 @@ public static class Serbian
         ["failed"] = "Неуспешно",
         ["n_a"] = "Н/Д",
         ["donate"] = "Подржи",
-        ["donate_message"] = "G-Helper Linux одржава један програмер. Донације плаћају време развоја и хостинг. Сваки износ помаже.",
+        ["donate_message"] = "G-Helper Linux одржава један програмер. Сваки износ помаже.",
         ["updates"] = "Ажурирања",
         ["quit"] = "Изађи",
         ["settings"] = "Подешавања",

@@ -19,7 +19,7 @@ public static class Turkish
         ["failed"] = "Başarısız",
         ["n_a"] = "Yok",
         ["donate"] = "Destekle",
-        ["donate_message"] = "G-Helper Linux'u tek bir geliştirici sürdürüyor. Bağışlar geliştirme zamanını ve barındırma masraflarını karşılar. Her miktar yardımcı olur.",
+        ["donate_message"] = "G-Helper Linux'u tek bir geliştirici sürdürüyor. Her miktar yardımcı olur.",
         ["updates"] = "Güncellemeler",
         ["quit"] = "Çıkış",
         ["settings"] = "Ayarlar",

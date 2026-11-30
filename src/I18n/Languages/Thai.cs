@@ -22,7 +22,7 @@ public static class Thai
         ["failed"] = "ล้มเหลว",
         ["n_a"] = "N/A",
         ["donate"] = "สนับสนุน",
-        ["donate_message"] = "G-Helper Linux ดูแลโดยนักพัฒนาเพียงคนเดียว เงินบริจาคใช้เป็นค่าเวลาพัฒนาและค่าโฮสติ้ง ทุกจำนวนช่วยได้",
+        ["donate_message"] = "G-Helper Linux ดูแลโดยนักพัฒนาเพียงคนเดียว ทุกจำนวนช่วยได้",
         ["updates"] = "อัปเดต",
         ["quit"] = "ออก",
         ["settings"] = "ตั้งค่า",

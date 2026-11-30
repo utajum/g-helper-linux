@@ -570,7 +570,6 @@ internal static class Dutch
         ["buttonUpdateLater"] = "Sluit deze vraag. Je krijgt hem bij de volgende start weer.",
         ["buttonUpdateChangelog"] = "Toont wat er nieuw is in de nieuwe versie.",
         ["buttonUpdateSupport"] = "Opent de donatiepagina in je browser.",
-        ["borderCoinMute"] = "Zet het muntgeluid van de knop Steunen aan of uit.",
         ["buttonChangelogLink"] = "Opent deze link in je browser.",
         ["imageChangelog"] = "Klik om de afbeelding in je browser te openen.",
 

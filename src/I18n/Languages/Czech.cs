@@ -19,7 +19,7 @@ public static class Czech
         ["failed"] = "Selhalo",
         ["n_a"] = "N/A",
         ["donate"] = "Podpořit",
-        ["donate_message"] = "G-Helper Linux udržuje jeden vývojář. Dary platí čas na vývoj a hosting. Pomůže jakákoli částka.",
+        ["donate_message"] = "G-Helper Linux udržuje jeden vývojář. Pomůže jakákoli částka.",
         ["updates"] = "Aktualizace",
         ["quit"] = "Ukončit",
         ["settings"] = "Nastavení",

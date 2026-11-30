@@ -570,7 +570,6 @@ internal static class Arabic
         ["buttonUpdateLater"] = "يغلق هذا السؤال. ستراه مجددًا عند التشغيل التالي.",
         ["buttonUpdateChangelog"] = "يعرض الجديد في الإصدار الجديد.",
         ["buttonUpdateSupport"] = "يفتح صفحة التبرع في المتصفح.",
-        ["borderCoinMute"] = "يشغّل أو يطفئ صوت العملات لزر ادعم.",
         ["buttonChangelogLink"] = "يفتح هذا الرابط في المتصفح.",
         ["imageChangelog"] = "انقر لفتح الصورة في المتصفح.",
 

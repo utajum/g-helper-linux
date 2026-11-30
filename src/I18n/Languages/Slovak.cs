@@ -22,7 +22,7 @@ public static class Slovak
         ["failed"] = "Zlyhalo",
         ["n_a"] = "Nedostupné",
         ["donate"] = "Podporiť",
-        ["donate_message"] = "G-Helper Linux udržiava jeden vývojár. Dary platia čas na vývoj a hosting. Pomôže akákoľvek suma.",
+        ["donate_message"] = "G-Helper Linux udržiava jeden vývojár. Pomôže akákoľvek suma.",
         ["updates"] = "Aktualizácie",
         ["quit"] = "Ukončiť",
         ["settings"] = "Nastavenia",

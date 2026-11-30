@@ -570,7 +570,6 @@ internal static class Danish
         ["buttonUpdateLater"] = "Lukker dette spørgsmål. Du får det igen ved næste start.",
         ["buttonUpdateChangelog"] = "Viser, hvad der er nyt i den nye version.",
         ["buttonUpdateSupport"] = "Åbner donationssiden i din browser.",
-        ["borderCoinMute"] = "Slår møntlyden på knappen Støt til eller fra.",
         ["buttonChangelogLink"] = "Åbner dette link i din browser.",
         ["imageChangelog"] = "Klik for at åbne billedet i din browser.",
 

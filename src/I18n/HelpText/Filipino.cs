@@ -570,7 +570,6 @@ internal static class Filipino
         ["buttonUpdateLater"] = "Isinasara ang tanong na ito. Makikita mo ulit ito sa susunod na pagbukas.",
         ["buttonUpdateChangelog"] = "Ipinapakita kung ano ang bago sa bagong bersyon.",
         ["buttonUpdateSupport"] = "Binubuksan ang donation page sa browser mo.",
-        ["borderCoinMute"] = "Ino-on o ino-off ang tunog ng barya ng Suportahan na button.",
         ["buttonChangelogLink"] = "Binubuksan ang link na ito sa browser mo.",
         ["imageChangelog"] = "I-click para buksan ang larawan sa browser mo.",
 

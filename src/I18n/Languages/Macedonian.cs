@@ -22,7 +22,7 @@ public static class Macedonian
         ["failed"] = "Неуспешно",
         ["n_a"] = "Н/Д",
         ["donate"] = "Поддржи",
-        ["donate_message"] = "G-Helper Linux го одржува еден програмер. Донациите плаќаат време за развој и хостинг. Секој износ помага.",
+        ["donate_message"] = "G-Helper Linux го одржува еден програмер. Секој износ помага.",
         ["updates"] = "Ажурирања",
         ["quit"] = "Излези",
         ["settings"] = "Поставки",

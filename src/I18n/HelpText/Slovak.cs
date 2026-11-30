@@ -570,7 +570,6 @@ internal static class Slovak
         ["buttonUpdateLater"] = "Zatvorí túto otázku. Pri ďalšom spustení sa objaví znova.",
         ["buttonUpdateChangelog"] = "Ukáže, čo je nové v novej verzii.",
         ["buttonUpdateSupport"] = "Otvorí v prehliadači stránku s darom.",
-        ["borderCoinMute"] = "Zapne alebo vypne zvuk mincí tlačidla Podporiť.",
         ["buttonChangelogLink"] = "Otvorí tento odkaz v prehliadači.",
         ["imageChangelog"] = "Kliknutím otvoríte obrázok v prehliadači.",
 
