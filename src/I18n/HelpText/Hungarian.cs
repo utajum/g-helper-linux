@@ -137,7 +137,7 @@ internal static class Hungarian
         ["ExtraWindow.comboOptimalBrightness"] = "Tartalomfüggő tompítás a firmware-ben, amely sötét tartalomnál csökkenti a háttérvilágítást. Ki, mindig be vagy csak akkuról.",
         ["ExtraWindow.sliderGamma"] = "A képernyő gammája, szoftveresen. A nagyobb világosabbá teszi a sötét részeket. Az 1.00 a normál.",
         ["ExtraWindow.checkScreenpad"] = "Be- vagy kikapcsolja a ScreenPadet, a billentyűzet feletti második kijelzőt.",
-        ["ExtraWindow.sliderScreenpad"] = "ScreenPad fényerő. Billentyűműveletek is módosíthatják: ScreenPad fényerő növelése és csökkentése.",
+        ["ExtraWindow.sliderScreenpad"] = "A ScreenPad fényereje. A szint megmarad, ha ki- és újra bekapcsolod a ScreenPadet.",
         ["ExtraWindow.checkScreenpadSync"] = "A ScreenPad fényereje a fő kijelzőt követi, a fényerőgombok használatakor is.",
 
         // Extra window: Lighting

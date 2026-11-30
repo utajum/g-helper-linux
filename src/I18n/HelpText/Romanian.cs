@@ -137,7 +137,7 @@ internal static class Romanian
         ["ExtraWindow.comboOptimalBrightness"] = "Estompare adaptivă din firmware care scade iluminarea la conținut întunecat. Oprită, mereu pornită sau doar pe baterie.",
         ["ExtraWindow.sliderGamma"] = "Gamma ecranului, din software. Mai mare face zonele întunecate mai luminoase. 1.00 e normal.",
         ["ExtraWindow.checkScreenpad"] = "Pornește sau oprește ScreenPad, al doilea ecran de deasupra tastaturii.",
-        ["ExtraWindow.sliderScreenpad"] = "Luminozitatea ScreenPad. O pot schimba și acțiunile tastelor: luminozitate ScreenPad sus și jos.",
+        ["ExtraWindow.sliderScreenpad"] = "Luminozitatea ScreenPad. Nivelul rămâne când oprești și pornești din nou ScreenPad.",
         ["ExtraWindow.checkScreenpadSync"] = "Luminozitatea ScreenPad urmează ecranul principal, și când folosești tastele de luminozitate.",
 
         // Extra window: Lighting

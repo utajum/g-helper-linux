@@ -137,7 +137,7 @@ internal static class Polish
         ["ExtraWindow.comboOptimalBrightness"] = "Adaptacyjne przyciemnianie w firmware, które obniża podświetlenie przy ciemnej treści. Wyłączone, zawsze włączone lub tylko na baterii.",
         ["ExtraWindow.sliderGamma"] = "Gamma ekranu, programowo. Wyższa rozjaśnia ciemne obszary. 1.00 to normalna wartość.",
         ["ExtraWindow.checkScreenpad"] = "Włącza lub wyłącza ScreenPad, drugi ekran nad klawiaturą.",
-        ["ExtraWindow.sliderScreenpad"] = "Jasność ScreenPad. Mogą ją też zmieniać akcje klawiszy: jasność ScreenPad w górę i w dół.",
+        ["ExtraWindow.sliderScreenpad"] = "Jasność ScreenPad. Poziom zostaje, gdy wyłączysz i znowu włączysz ScreenPad.",
         ["ExtraWindow.checkScreenpadSync"] = "Jasność ScreenPad podąża za głównym ekranem, także przy klawiszach jasności.",
 
         // Extra window: Lighting

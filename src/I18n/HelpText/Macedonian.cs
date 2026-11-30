@@ -137,7 +137,7 @@ internal static class Macedonian
         ["ExtraWindow.comboOptimalBrightness"] = "Прилагодливо затемнување во фирмверот што го намалува позадинското светло при темна содржина. Исклучено, секогаш вклучено или само на батерија.",
         ["ExtraWindow.sliderGamma"] = "Гама на екранот, софтверски. Повисока ги посветлува темните делови. 1.00 е нормално.",
         ["ExtraWindow.checkScreenpad"] = "Го вклучува или исклучува ScreenPad, вториот екран над тастатурата.",
-        ["ExtraWindow.sliderScreenpad"] = "Осветленост на ScreenPad. Може да се менува и со дејства на копчиња: зголеми и намали осветленост на ScreenPad.",
+        ["ExtraWindow.sliderScreenpad"] = "Осветленост на ScreenPad. Нивото останува кога ќе го исклучите и вклучите ScreenPad.",
         ["ExtraWindow.checkScreenpadSync"] = "Осветленоста на ScreenPad го следи главниот екран, и кога ги користите копчињата за осветленост.",
 
         // Extra window: Lighting

@@ -301,7 +301,7 @@ public static class InputDispatcher
             case "screenpad_down":
                 if (Display.Screenpad.IsAvailable())
                 {
-                    int percent = Display.Screenpad.Step(action == "screenpad_up" ? 10 : -10);
+                    int percent = Display.Screenpad.ChangeBrightness(action == "screenpad_up" ? 10 : -10);
                     App.System?.ShowNotification(Labels.Get("screenpad"), $"{percent}%",
                         "preferences-desktop-display");
                 }

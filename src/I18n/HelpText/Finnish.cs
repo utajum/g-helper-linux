@@ -137,7 +137,7 @@ internal static class Finnish
         ["ExtraWindow.comboOptimalBrightness"] = "Laiteohjelmiston sisältöön mukautuva himmennys, joka laskee taustavaloa tummalla sisällöllä. Pois, aina päällä tai vain akulla.",
         ["ExtraWindow.sliderGamma"] = "Näytön gamma ohjelmallisesti. Suurempi kirkastaa tummia alueita. 1.00 on normaali.",
         ["ExtraWindow.checkScreenpad"] = "Kytkee ScreenPadin, näppäimistön yläpuolella olevan toisen näytön, päälle tai pois.",
-        ["ExtraWindow.sliderScreenpad"] = "ScreenPadin kirkkaus. Myös näppäintoiminnot voivat muuttaa sitä: ScreenPadin kirkkaus ylös ja alas.",
+        ["ExtraWindow.sliderScreenpad"] = "ScreenPadin kirkkaus. Taso säilyy, kun kytket ScreenPadin pois ja takaisin päälle.",
         ["ExtraWindow.checkScreenpadSync"] = "ScreenPadin kirkkaus seuraa päänäyttöä, myös kun käytät kirkkausnäppäimiä.",
 
         // Extra window: Lighting

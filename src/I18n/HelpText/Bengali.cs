@@ -137,7 +137,7 @@ internal static class Bengali
         ["ExtraWindow.comboOptimalBrightness"] = "ফার্মওয়্যারের কনটেন্ট-অভিযোজিত ডিমিং যা অন্ধকার কনটেন্টে ব্যাকলাইট কমায়। বন্ধ, সবসময় চালু, বা শুধু ব্যাটারিতে।",
         ["ExtraWindow.sliderGamma"] = "স্ক্রিন গামা, সফটওয়্যারে। বেশি মান অন্ধকার অংশ উজ্জ্বল করে। 1.00 স্বাভাবিক।",
         ["ExtraWindow.checkScreenpad"] = "ScreenPad, কীবোর্ডের উপরের দ্বিতীয় স্ক্রিন, চালু বা বন্ধ করে।",
-        ["ExtraWindow.sliderScreenpad"] = "ScreenPad উজ্জ্বলতা। কী অ্যাকশন দিয়েও বদলানো যায়: ScreenPad উজ্জ্বলতা বাড়ান ও কমান।",
+        ["ExtraWindow.sliderScreenpad"] = "ScreenPad এর উজ্জ্বলতা। ScreenPad বন্ধ করে আবার চালু করলেও মাত্রা একই থাকে।",
         ["ExtraWindow.checkScreenpadSync"] = "ScreenPad এর উজ্জ্বলতা মূল স্ক্রিন অনুসরণ করে, উজ্জ্বলতা কী ব্যবহার করলেও।",
 
         // Extra window: Lighting

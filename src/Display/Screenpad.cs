@@ -46,7 +46,7 @@ public static class Screenpad
     }
 
     /// <summary>Key action: turn the ScreenPad on and change its brightness. Returns the new percent.</summary>
-    public static int Step(int delta)
+    public static int ChangeBrightness(int delta)
     {
         if (!IsOn())
             SetOn(true);

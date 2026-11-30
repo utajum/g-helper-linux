@@ -137,7 +137,7 @@ internal static class Turkish
         ["ExtraWindow.comboOptimalBrightness"] = "Koyu içerikte arka ışığı düşüren, donanım yazılımındaki içeriğe uyarlanan karartma. Kapalı, her zaman açık veya sadece pilde.",
         ["ExtraWindow.sliderGamma"] = "Ekran gaması, yazılımla. Daha yüksek değer koyu alanları aydınlatır. 1.00 normaldir.",
         ["ExtraWindow.checkScreenpad"] = "Klavyenin üstündeki ikinci ekran olan ScreenPad'i açar veya kapatır.",
-        ["ExtraWindow.sliderScreenpad"] = "ScreenPad parlaklığı. Tuş eylemleri de değiştirebilir: ScreenPad Parlaklığını Artır ve Azalt.",
+        ["ExtraWindow.sliderScreenpad"] = "ScreenPad parlaklığı. ScreenPad'i kapatıp açtığında seviye aynı kalır.",
         ["ExtraWindow.checkScreenpadSync"] = "ScreenPad parlaklığı ana ekranı izler, parlaklık tuşlarını kullandığında da.",
 
         // Extra window: Lighting

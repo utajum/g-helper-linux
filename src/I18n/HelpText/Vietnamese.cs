@@ -137,7 +137,7 @@ internal static class Vietnamese
         ["ExtraWindow.comboOptimalBrightness"] = "Làm mờ thích ứng nội dung của firmware, giảm đèn nền với nội dung tối. Tắt, luôn bật, hoặc chỉ khi dùng pin.",
         ["ExtraWindow.sliderGamma"] = "Gamma màn hình, bằng phần mềm. Cao hơn làm vùng tối sáng hơn. 1.00 là bình thường.",
         ["ExtraWindow.checkScreenpad"] = "Bật hoặc tắt ScreenPad, màn hình thứ hai phía trên bàn phím.",
-        ["ExtraWindow.sliderScreenpad"] = "Độ sáng ScreenPad. Thao tác phím cũng có thể thay đổi: tăng và giảm độ sáng ScreenPad.",
+        ["ExtraWindow.sliderScreenpad"] = "Độ sáng ScreenPad. Mức sáng được giữ khi bạn tắt rồi bật lại ScreenPad.",
         ["ExtraWindow.checkScreenpadSync"] = "Độ sáng ScreenPad theo màn hình chính, cả khi bạn dùng phím độ sáng.",
 
         // Extra window: Lighting

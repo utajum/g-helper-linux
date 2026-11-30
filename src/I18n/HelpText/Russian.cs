@@ -137,7 +137,7 @@ internal static class Russian
         ["ExtraWindow.comboOptimalBrightness"] = "Адаптивное затемнение в прошивке, которое снижает подсветку на тёмном содержимом. Выключено, всегда включено или только от батареи.",
         ["ExtraWindow.sliderGamma"] = "Гамма экрана, программно. Выше делает тёмные участки светлее. Норма: 1.00.",
         ["ExtraWindow.checkScreenpad"] = "Включает или выключает ScreenPad, второй экран над клавиатурой.",
-        ["ExtraWindow.sliderScreenpad"] = "Яркость ScreenPad. Ее также меняют действия клавиш: увеличить и уменьшить яркость ScreenPad.",
+        ["ExtraWindow.sliderScreenpad"] = "Яркость ScreenPad. Уровень сохраняется, когда вы выключаете и снова включаете ScreenPad.",
         ["ExtraWindow.checkScreenpadSync"] = "Яркость ScreenPad следует за основным экраном, в том числе при нажатии клавиш яркости.",
 
         // Extra window: Lighting

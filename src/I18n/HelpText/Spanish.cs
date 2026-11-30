@@ -137,7 +137,7 @@ internal static class Spanish
         ["ExtraWindow.comboOptimalBrightness"] = "Atenuación adaptativa del firmware que baja la retroiluminación con contenido oscuro. Apagada, siempre activa o solo con batería.",
         ["ExtraWindow.sliderGamma"] = "Gamma de la pantalla, por software. Más alto aclara las zonas oscuras. 1.00 es normal.",
         ["ExtraWindow.checkScreenpad"] = "Enciende o apaga el ScreenPad, la segunda pantalla sobre el teclado.",
-        ["ExtraWindow.sliderScreenpad"] = "Brillo del ScreenPad. Las acciones de tecla también pueden cambiarlo: aumentar y reducir brillo del ScreenPad.",
+        ["ExtraWindow.sliderScreenpad"] = "Brillo del ScreenPad. El nivel se mantiene cuando apagas y vuelves a encender el ScreenPad.",
         ["ExtraWindow.checkScreenpadSync"] = "El brillo del ScreenPad sigue a la pantalla principal, también con las teclas de brillo.",
 
         // Extra window: Lighting

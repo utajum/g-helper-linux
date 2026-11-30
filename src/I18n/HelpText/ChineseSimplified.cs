@@ -137,7 +137,7 @@ internal static class ChineseSimplified
         ["ExtraWindow.comboOptimalBrightness"] = "固件的内容自适应调光，在暗色内容上降低背光。关闭、始终开启或仅电池供电时开启。",
         ["ExtraWindow.sliderGamma"] = "屏幕伽马，由软件调整。值越高，暗部越亮。1.00 为正常。",
         ["ExtraWindow.checkScreenpad"] = "开启或关闭 ScreenPad，即键盘上方的第二块屏幕。",
-        ["ExtraWindow.sliderScreenpad"] = "ScreenPad 亮度。也可以用按键动作调整：ScreenPad 亮度增加和降低。",
+        ["ExtraWindow.sliderScreenpad"] = "ScreenPad 的亮度。关闭再开启 ScreenPad 后，亮度保持不变。",
         ["ExtraWindow.checkScreenpadSync"] = "ScreenPad 亮度跟随主屏幕，使用亮度键时也一样。",
 
         // Extra window: Lighting

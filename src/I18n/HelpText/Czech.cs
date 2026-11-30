@@ -137,7 +137,7 @@ internal static class Czech
         ["ExtraWindow.comboOptimalBrightness"] = "Adaptivní stmívání ve firmwaru, které snižuje podsvícení u tmavého obsahu. Vypnuto, vždy zapnuto, nebo jen na baterii.",
         ["ExtraWindow.sliderGamma"] = "Gama obrazovky, softwarově. Vyšší zesvětlí tmavé oblasti. 1.00 je normální.",
         ["ExtraWindow.checkScreenpad"] = "Zapne nebo vypne ScreenPad, druhou obrazovku nad klávesnicí.",
-        ["ExtraWindow.sliderScreenpad"] = "Jas ScreenPad. Měnit ho mohou i akce kláves: Jas ScreenPad nahoru a dolů.",
+        ["ExtraWindow.sliderScreenpad"] = "Jas ScreenPad. Úroveň zůstane, když ScreenPad vypnete a zase zapnete.",
         ["ExtraWindow.checkScreenpadSync"] = "Jas ScreenPad se řídí hlavní obrazovkou, i když použijete klávesy jasu.",
 
         // Extra window: Lighting

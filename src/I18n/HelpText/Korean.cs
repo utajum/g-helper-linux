@@ -137,7 +137,7 @@ internal static class Korean
         ["ExtraWindow.comboOptimalBrightness"] = "어두운 콘텐츠에서 백라이트를 낮추는 펌웨어의 콘텐츠 적응형 디밍. 꺼짐, 항상 켜짐, 또는 배터리에서만.",
         ["ExtraWindow.sliderGamma"] = "화면 감마(소프트웨어 처리). 높을수록 어두운 부분이 밝아집니다. 1.00이 기본입니다.",
         ["ExtraWindow.checkScreenpad"] = "키보드 위의 두 번째 화면인 ScreenPad를 켜거나 끕니다.",
-        ["ExtraWindow.sliderScreenpad"] = "ScreenPad 밝기. 키 동작으로도 바꿀 수 있습니다: ScreenPad 밝기 높이기와 낮추기.",
+        ["ExtraWindow.sliderScreenpad"] = "ScreenPad 밝기입니다. ScreenPad를 껐다가 다시 켜도 밝기가 유지됩니다.",
         ["ExtraWindow.checkScreenpadSync"] = "ScreenPad 밝기가 기본 화면을 따라갑니다. 밝기 키를 사용할 때도 마찬가지입니다.",
 
         // Extra window: Lighting

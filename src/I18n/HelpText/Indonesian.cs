@@ -137,7 +137,7 @@ internal static class Indonesian
         ["ExtraWindow.comboOptimalBrightness"] = "Peredupan adaptif konten di firmware yang menurunkan lampu latar pada konten gelap. Mati, selalu nyala, atau hanya saat baterai.",
         ["ExtraWindow.sliderGamma"] = "Gamma layar, lewat perangkat lunak. Lebih tinggi membuat area gelap lebih terang. 1.00 adalah normal.",
         ["ExtraWindow.checkScreenpad"] = "Menyalakan atau mematikan ScreenPad, layar kedua di atas keyboard.",
-        ["ExtraWindow.sliderScreenpad"] = "Kecerahan ScreenPad. Aksi tombol juga bisa mengubahnya: Tambah dan Kurangi Kecerahan ScreenPad.",
+        ["ExtraWindow.sliderScreenpad"] = "Kecerahan ScreenPad. Levelnya tetap saat Anda mematikan dan menyalakan ScreenPad.",
         ["ExtraWindow.checkScreenpadSync"] = "Kecerahan ScreenPad mengikuti layar utama, juga saat Anda memakai tombol kecerahan.",
 
         // Extra window: Lighting

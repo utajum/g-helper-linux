@@ -137,7 +137,7 @@ internal static class Italian
         ["ExtraWindow.comboOptimalBrightness"] = "Dimming adattivo del firmware che abbassa la retroilluminazione con contenuti scuri. Spento, sempre attivo o solo a batteria.",
         ["ExtraWindow.sliderGamma"] = "Gamma dello schermo, via software. Più alto schiarisce le zone scure. 1.00 è normale.",
         ["ExtraWindow.checkScreenpad"] = "Accende o spegne lo ScreenPad, il secondo schermo sopra la tastiera.",
-        ["ExtraWindow.sliderScreenpad"] = "Luminosità dello ScreenPad. Anche le azioni dei tasti possono cambiarla: aumenta e diminuisci luminosità ScreenPad.",
+        ["ExtraWindow.sliderScreenpad"] = "Luminosità dello ScreenPad. Il livello resta quando spegni e riaccendi lo ScreenPad.",
         ["ExtraWindow.checkScreenpadSync"] = "La luminosità dello ScreenPad segue lo schermo principale, anche con i tasti della luminosità.",
 
         // Extra window: Lighting

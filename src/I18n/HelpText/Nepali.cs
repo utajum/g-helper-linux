@@ -137,7 +137,7 @@ internal static class Nepali
         ["ExtraWindow.comboOptimalBrightness"] = "अँध्यारो सामग्रीमा ब्याकलाइट घटाउने फर्मवेयरको सामग्री-अनुकूल डिमिङ। बन्द, सधैं सक्रिय, वा ब्याट्रीमा मात्र।",
         ["ExtraWindow.sliderGamma"] = "स्क्रिन गामा, सफ्टवेयरमा। उच्च मानले अँध्यारो भाग उज्यालो बनाउँछ। 1.00 सामान्य हो।",
         ["ExtraWindow.checkScreenpad"] = "ScreenPad, किबोर्डमाथिको दोस्रो स्क्रिन, सक्रिय वा निष्क्रिय गर्छ।",
-        ["ExtraWindow.sliderScreenpad"] = "ScreenPad चमक। की कार्यबाट पनि बदल्न सकिन्छ: ScreenPad चमक बढाउनुहोस् र घटाउनुहोस्।",
+        ["ExtraWindow.sliderScreenpad"] = "ScreenPad को चमक। ScreenPad बन्द गरेर फेरि सक्रिय गर्दा पनि स्तर उस्तै रहन्छ।",
         ["ExtraWindow.checkScreenpadSync"] = "ScreenPad को चमक मुख्य स्क्रिनलाई पछ्याउँछ, चमक कुञ्जी प्रयोग गर्दा पनि।",
 
         // Extra window: Lighting

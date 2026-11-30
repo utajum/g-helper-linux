@@ -137,7 +137,7 @@ internal static class Greek
         ["ExtraWindow.comboOptimalBrightness"] = "Προσαρμοστικό χαμήλωμα στο υλικολογισμικό που μειώνει τον οπίσθιο φωτισμό σε σκοτεινό περιεχόμενο. Ανενεργό, πάντα ενεργό ή μόνο στη μπαταρία.",
         ["ExtraWindow.sliderGamma"] = "Γάμμα οθόνης, μέσω λογισμικού. Υψηλότερο κάνει τις σκοτεινές περιοχές φωτεινότερες. Το 1.00 είναι το κανονικό.",
         ["ExtraWindow.checkScreenpad"] = "Ενεργοποιεί ή απενεργοποιεί το ScreenPad, τη δεύτερη οθόνη πάνω από το πληκτρολόγιο.",
-        ["ExtraWindow.sliderScreenpad"] = "Φωτεινότητα ScreenPad. Αλλάζει και με ενέργειες πλήκτρων: αύξηση και μείωση φωτεινότητας ScreenPad.",
+        ["ExtraWindow.sliderScreenpad"] = "Φωτεινότητα του ScreenPad. Το επίπεδο μένει όταν απενεργοποιείτε και ενεργοποιείτε ξανά το ScreenPad.",
         ["ExtraWindow.checkScreenpadSync"] = "Η φωτεινότητα του ScreenPad ακολουθεί την κύρια οθόνη, και με τα πλήκτρα φωτεινότητας.",
 
         // Extra window: Lighting

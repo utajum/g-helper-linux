@@ -137,7 +137,7 @@ internal static class Filipino
         ["ExtraWindow.comboOptimalBrightness"] = "Content-adaptive dimming ng firmware na nagpapababa ng backlight sa madilim na content. Off, laging on, o sa baterya lang.",
         ["ExtraWindow.sliderGamma"] = "Gamma ng screen, sa software. Mas mataas ay nagpapaliwanag sa madidilim na bahagi. Normal ang 1.00.",
         ["ExtraWindow.checkScreenpad"] = "Ino-on o ino-off ang ScreenPad, ang pangalawang screen sa itaas ng keyboard.",
-        ["ExtraWindow.sliderScreenpad"] = "Brightness ng ScreenPad. Mababago rin ito ng mga key action: Taasan at Babaan ang Brightness ng ScreenPad.",
+        ["ExtraWindow.sliderScreenpad"] = "Brightness ng ScreenPad. Nananatili ang level kapag in-off at in-on mo ang ScreenPad.",
         ["ExtraWindow.checkScreenpadSync"] = "Sinusundan ng brightness ng ScreenPad ang pangunahing screen, pati kapag ginamit mo ang brightness keys.",
 
         // Extra window: Lighting

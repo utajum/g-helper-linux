@@ -137,7 +137,7 @@ internal static class PortugueseBR
         ["ExtraWindow.comboOptimalBrightness"] = "Escurecimento adaptativo do firmware que baixa a luz de fundo em conteúdo escuro. Desligado, sempre ligado ou só na bateria.",
         ["ExtraWindow.sliderGamma"] = "Gama da tela, por software. Mais alto clareia as áreas escuras. 1.00 é o normal.",
         ["ExtraWindow.checkScreenpad"] = "Liga ou desliga o ScreenPad, a segunda tela acima do teclado.",
-        ["ExtraWindow.sliderScreenpad"] = "Brilho do ScreenPad. As ações de tecla também podem mudá-lo: aumentar e diminuir brilho do ScreenPad.",
+        ["ExtraWindow.sliderScreenpad"] = "Brilho do ScreenPad. O nível continua o mesmo quando você desliga e liga o ScreenPad.",
         ["ExtraWindow.checkScreenpadSync"] = "O brilho do ScreenPad segue a tela principal, também quando você usa as teclas de brilho.",
 
         // Extra window: Lighting

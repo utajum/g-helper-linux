@@ -137,7 +137,7 @@ internal static class Serbian
         ["ExtraWindow.comboOptimalBrightness"] = "Прилагодљиво затамњење у фирмверу које смањује позадинско светло при тамном садржају. Искључено, увек укључено или само на батерији.",
         ["ExtraWindow.sliderGamma"] = "Гама екрана, софтверски. Виша посветљује тамне делове. 1.00 је нормално.",
         ["ExtraWindow.checkScreenpad"] = "Укључује или искључује ScreenPad, други екран изнад тастатуре.",
-        ["ExtraWindow.sliderScreenpad"] = "Осветљеност за ScreenPad. Мењају је и радње тастера: повећај и смањи осветљеност за ScreenPad.",
+        ["ExtraWindow.sliderScreenpad"] = "Осветљеност за ScreenPad. Ниво остаје када искључите и поново укључите ScreenPad.",
         ["ExtraWindow.checkScreenpadSync"] = "Осветљеност за ScreenPad прати главни екран, и када користите тастере за осветљеност.",
 
         // Extra window: Lighting
