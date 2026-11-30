@@ -18,21 +18,16 @@ public static class BatteryControl
     public static bool ChargeFull
     {
         get => AppConfig.Is(KeyChargeFull);
-        set => AppConfig.Set(KeyChargeFull, value ? 1 : 0);
+        private set => AppConfig.Set(KeyChargeFull, value ? 1 : 0);
     }
 
     /// <summary>Toggle between "charge to saved limit" and "charge to 100%".</summary>
     public static void ToggleBatteryLimitFull()
     {
         if (ChargeFull)
-        {
-            ChargeFull = false;
-            AutoBattery();
-        }
+            UnSetBatteryLimitFull();
         else
-        {
             SetBatteryLimitFull();
-        }
     }
 
     /// <summary>Temporarily override charge limit to 100%.</summary>
