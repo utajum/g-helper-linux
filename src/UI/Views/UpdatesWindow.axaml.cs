@@ -1624,20 +1624,71 @@ public partial class UpdatesWindow : Window
         dialog.Show();
     }
 
-    // Donation ask under the update message, with the main window coin button.
+    // Quiet donation ask under the update message.
     private static Border BuildSupportCard()
     {
-        var btnSupport = CoinButton.Create(name: "buttonUpdateSupport");
-        btnSupport.HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Right;
-        btnSupport.VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center;
-        btnSupport.Margin = new Avalonia.Thickness(12, 0, 0, 0);
+        var coin = new Border
+        {
+            Width = 16,
+            Height = 16,
+            CornerRadius = new Avalonia.CornerRadius(8),
+            Background = new SolidColorBrush(Color.Parse("#B8860B")),
+            BorderBrush = new SolidColorBrush(Color.Parse("#8B6914")),
+            BorderThickness = new Avalonia.Thickness(1.5),
+            VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center,
+            Child = new TextBlock
+            {
+                Text = "$",
+                FontSize = 10,
+                FontWeight = FontWeight.Bold,
+                Foreground = new SolidColorBrush(Color.Parse("#FFD700")),
+                HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Center,
+                VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center,
+                Margin = new Avalonia.Thickness(1, 0, 0, 1),
+            },
+        };
+        var label = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 6 };
+        label.Children.Add(coin);
+        label.Children.Add(new TextBlock
+        {
+            Text = Labels.Get("donate"),
+            FontSize = 12,
+            Foreground = new SolidColorBrush(Color.Parse("#D9B44A")),
+            VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center,
+        });
+
+        var btnSupport = new Button
+        {
+            Name = "buttonUpdateSupport",
+            Content = label,
+            Height = 28,
+            Padding = new Avalonia.Thickness(8, 3),
+            Background = Brushes.Transparent,
+            BorderBrush = new SolidColorBrush(Color.Parse("#6B5410")),
+            BorderThickness = new Avalonia.Thickness(1),
+            CornerRadius = new Avalonia.CornerRadius(5),
+            VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center,
+            Margin = new Avalonia.Thickness(12, 0, 0, 0),
+            Cursor = new Avalonia.Input.Cursor(Avalonia.Input.StandardCursorType.Hand),
+        };
+        btnSupport.Click += (_, _) =>
+        {
+            try
+            {
+                Process.Start(new ProcessStartInfo(CoinButton.DonateUrl) { UseShellExecute = true });
+            }
+            catch (Exception ex)
+            {
+                Helpers.Logger.WriteLine($"Failed to open URL: {ex.Message}");
+            }
+        };
 
         var text = new TextBlock
         {
             Text = Labels.Get("donate_message"),
             TextWrapping = TextWrapping.Wrap,
             FontSize = 12,
-            Foreground = new SolidColorBrush(Color.Parse("#E6DCB8")),
+            Foreground = new SolidColorBrush(Color.Parse("#8C8C8C")),
             VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center,
         };
 
@@ -1648,8 +1699,8 @@ public partial class UpdatesWindow : Window
 
         return new Border
         {
-            Background = new SolidColorBrush(Color.Parse("#2A2414")),
-            BorderBrush = new SolidColorBrush(Color.Parse("#6B5410")),
+            Background = new SolidColorBrush(Color.Parse("#232323")),
+            BorderBrush = new SolidColorBrush(Color.Parse("#2F2F2F")),
             BorderThickness = new Avalonia.Thickness(1),
             CornerRadius = new Avalonia.CornerRadius(6),
             Padding = new Avalonia.Thickness(12, 10),

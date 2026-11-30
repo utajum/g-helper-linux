@@ -22,7 +22,7 @@ public static class Latvian
         ["failed"] = "Neizdevās",
         ["n_a"] = "Nav pieejams",
         ["donate"] = "Atbalstīt",
-        ["donate_message"] = "G-Helper Linux uztur viens izstrādātājs. Ziedojumi sedz izstrādes laiku un hostingu. Palīdz jebkura summa.",
+        ["donate_message"] = "G-Helper Linux uztur viens izstrādātājs. Palīdz jebkura summa.",
         ["updates"] = "Atjauninājumi",
         ["quit"] = "Iziet",
         ["settings"] = "Iestatījumi",

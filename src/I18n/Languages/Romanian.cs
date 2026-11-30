@@ -19,7 +19,7 @@ public static class Romanian
         ["failed"] = "Eșuat",
         ["n_a"] = "N/A",
         ["donate"] = "Susține",
-        ["donate_message"] = "G-Helper Linux este întreținut de un singur dezvoltator. Donațiile plătesc timpul de dezvoltare și găzduirea. Orice sumă ajută.",
+        ["donate_message"] = "G-Helper Linux este întreținut de un singur dezvoltator. Orice sumă ajută.",
         ["updates"] = "Actualizări",
         ["quit"] = "Ieșire",
         ["settings"] = "Setări",

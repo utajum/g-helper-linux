@@ -571,7 +571,6 @@ internal static class English
         ["buttonUpdateLater"] = "Closes this prompt. You get it again at the next start.",
         ["buttonUpdateChangelog"] = "Shows what is new in the new version.",
         ["buttonUpdateSupport"] = "Opens the donation page in your browser.",
-        ["borderCoinMute"] = "Turns the coin sound of the Support button on or off.",
         ["buttonChangelogLink"] = "Opens this link in your browser.",
         ["imageChangelog"] = "Click to open the image in your browser.",
 

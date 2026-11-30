@@ -570,7 +570,6 @@ internal static class Thai
         ["buttonUpdateLater"] = "ปิดคำถามนี้ คุณจะเห็นอีกครั้งเมื่อเริ่มครั้งถัดไป",
         ["buttonUpdateChangelog"] = "แสดงสิ่งใหม่ในเวอร์ชันใหม่",
         ["buttonUpdateSupport"] = "เปิดหน้าบริจาคในเบราว์เซอร์",
-        ["borderCoinMute"] = "เปิดหรือปิดเสียงเหรียญของปุ่มสนับสนุน",
         ["buttonChangelogLink"] = "เปิดลิงก์นี้ในเบราว์เซอร์",
         ["imageChangelog"] = "คลิกเพื่อเปิดรูปในเบราว์เซอร์",
 

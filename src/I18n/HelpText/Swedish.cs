@@ -570,7 +570,6 @@ internal static class Swedish
         ["buttonUpdateLater"] = "Stänger frågan. Du får den igen vid nästa start.",
         ["buttonUpdateChangelog"] = "Visar vad som är nytt i den nya versionen.",
         ["buttonUpdateSupport"] = "Öppnar donationssidan i webbläsaren.",
-        ["borderCoinMute"] = "Slår på eller av myntljudet för knappen Stöd.",
         ["buttonChangelogLink"] = "Öppnar denna länk i webbläsaren.",
         ["imageChangelog"] = "Klicka för att öppna bilden i webbläsaren.",
 

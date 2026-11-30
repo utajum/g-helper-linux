@@ -570,7 +570,6 @@ internal static class Finnish
         ["buttonUpdateLater"] = "Sulkee tämän kyselyn. Saat sen uudelleen seuraavassa käynnistyksessä.",
         ["buttonUpdateChangelog"] = "Näyttää, mitä uutta uudessa versiossa on.",
         ["buttonUpdateSupport"] = "Avaa lahjoitussivun selaimessa.",
-        ["borderCoinMute"] = "Kytkee Tue-painikkeen kolikkoäänen päälle tai pois.",
         ["buttonChangelogLink"] = "Avaa tämän linkin selaimessa.",
         ["imageChangelog"] = "Napsauta avataksesi kuvan selaimessa.",
 

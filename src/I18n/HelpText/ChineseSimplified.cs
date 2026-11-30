@@ -570,7 +570,6 @@ internal static class ChineseSimplified
         ["buttonUpdateLater"] = "关闭此提示。下次启动时会再次显示。",
         ["buttonUpdateChangelog"] = "显示新版本的新内容。",
         ["buttonUpdateSupport"] = "在浏览器中打开捐赠页面。",
-        ["borderCoinMute"] = "打开或关闭支持按钮的硬币音效。",
         ["buttonChangelogLink"] = "在浏览器中打开此链接。",
         ["imageChangelog"] = "点击在浏览器中打开图片。",
 

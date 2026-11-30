@@ -570,7 +570,6 @@ internal static class Serbian
         ["buttonUpdateLater"] = "Затвара ово питање. Појавиће се поново при следећем покретању.",
         ["buttonUpdateChangelog"] = "Приказује шта је ново у новој верзији.",
         ["buttonUpdateSupport"] = "Отвара страницу за донације у прегледачу.",
-        ["borderCoinMute"] = "Укључује или искључује звук новчића тастера Подржи.",
         ["buttonChangelogLink"] = "Отвара ову везу у прегледачу.",
         ["imageChangelog"] = "Кликните да отворите слику у прегледачу.",
 

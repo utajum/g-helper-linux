@@ -22,7 +22,7 @@ public static class Finnish
         ["failed"] = "Epäonnistui",
         ["n_a"] = "Ei saatavilla",
         ["donate"] = "Tue",
-        ["donate_message"] = "G-Helper Linux -sovellusta ylläpitää yksi kehittäjä. Lahjoitukset maksavat kehitystyön ja palvelinkulut. Jokainen summa auttaa.",
+        ["donate_message"] = "G-Helper Linux -sovellusta ylläpitää yksi kehittäjä. Jokainen summa auttaa.",
         ["updates"] = "Päivitykset",
         ["quit"] = "Lopeta",
         ["settings"] = "Asetukset",

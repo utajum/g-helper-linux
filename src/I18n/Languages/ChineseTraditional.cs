@@ -22,7 +22,7 @@ public static class ChineseTraditional
         ["failed"] = "失敗",
         ["n_a"] = "N/A",
         ["donate"] = "支持",
-        ["donate_message"] = "G-Helper Linux 由一名開發者維護。捐款用於支付開發時間與主機費用。任何金額都有幫助。",
+        ["donate_message"] = "G-Helper Linux 由一名開發者維護。任何金額都有幫助。",
         ["updates"] = "更新",
         ["quit"] = "結束",
         ["settings"] = "設定",

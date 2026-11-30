@@ -570,7 +570,6 @@ internal static class Slovenian
         ["buttonUpdateLater"] = "Zapre to vprašanje. Ob naslednjem zagonu se pojavi znova.",
         ["buttonUpdateChangelog"] = "Pokaže, kaj je novega v novi različici.",
         ["buttonUpdateSupport"] = "V brskalniku odpre stran za donacije.",
-        ["borderCoinMute"] = "Vklopi ali izklopi zvok kovancev gumba Podpri.",
         ["buttonChangelogLink"] = "Odpre to povezavo v brskalniku.",
         ["imageChangelog"] = "Kliknite, da odprete sliko v brskalniku.",
 

@@ -570,7 +570,6 @@ internal static class Nepali
         ["buttonUpdateLater"] = "यो प्रश्न बन्द गर्छ। अर्को सुरुवातमा यो फेरि देखिन्छ।",
         ["buttonUpdateChangelog"] = "नयाँ संस्करणमा के नयाँ छ देखाउँछ।",
         ["buttonUpdateSupport"] = "दान पृष्ठ तपाईंको ब्राउजरमा खोल्छ।",
-        ["borderCoinMute"] = "सहयोग गर्नुहोस् बटनको सिक्काको आवाज सक्रिय वा बन्द गर्छ।",
         ["buttonChangelogLink"] = "यो लिङ्क तपाईंको ब्राउजरमा खोल्छ।",
         ["imageChangelog"] = "तस्बिर ब्राउजरमा खोल्न क्लिक गर्नुहोस्।",
 

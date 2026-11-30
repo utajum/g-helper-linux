@@ -570,7 +570,6 @@ internal static class Norwegian
         ["buttonUpdateLater"] = "Lukker dette spørsmålet. Du får det igjen ved neste start.",
         ["buttonUpdateChangelog"] = "Viser hva som er nytt i den nye versjonen.",
         ["buttonUpdateSupport"] = "Åpner donasjonssiden i nettleseren.",
-        ["borderCoinMute"] = "Slår myntlyden på knappen Støtt på eller av.",
         ["buttonChangelogLink"] = "Åpner denne lenken i nettleseren.",
         ["imageChangelog"] = "Klikk for å åpne bildet i nettleseren.",
 

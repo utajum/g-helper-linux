@@ -570,7 +570,6 @@ internal static class Italian
         ["buttonUpdateLater"] = "Chiude questo avviso. Lo rivedrai al prossimo avvio.",
         ["buttonUpdateChangelog"] = "Mostra le novità della nuova versione.",
         ["buttonUpdateSupport"] = "Apre la pagina delle donazioni nel browser.",
-        ["borderCoinMute"] = "Attiva o disattiva il suono delle monete del pulsante Sostieni.",
         ["buttonChangelogLink"] = "Apre questo link nel browser.",
         ["imageChangelog"] = "Fai clic per aprire l'immagine nel browser.",
 

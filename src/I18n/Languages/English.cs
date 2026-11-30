@@ -24,7 +24,7 @@ public static class English
         ["failed"] = "Failed",
         ["n_a"] = "N/A",
         ["donate"] = "Support",
-        ["donate_message"] = "G-Helper Linux is maintained by one developer. Donations pay for development time and hosting. Any amount helps.",
+        ["donate_message"] = "G-Helper Linux is maintained by one developer. Any amount helps.",
         ["updates"] = "Updates",
         ["quit"] = "Quit",
         ["settings"] = "Settings",

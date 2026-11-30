@@ -19,7 +19,7 @@ public static class Dutch
         ["failed"] = "Mislukt",
         ["n_a"] = "N.v.t.",
         ["donate"] = "Steunen",
-        ["donate_message"] = "G-Helper Linux wordt onderhouden door één ontwikkelaar. Donaties betalen ontwikkeltijd en hosting. Elk bedrag helpt.",
+        ["donate_message"] = "G-Helper Linux wordt onderhouden door één ontwikkelaar. Elk bedrag helpt.",
         ["updates"] = "Updates",
         ["quit"] = "Afsluiten",
         ["settings"] = "Instellingen",

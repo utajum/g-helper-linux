@@ -570,7 +570,6 @@ internal static class Korean
         ["buttonUpdateLater"] = "이 확인 창을 닫습니다. 다음 시작 때 다시 표시됩니다.",
         ["buttonUpdateChangelog"] = "새 버전의 새로운 내용을 표시합니다.",
         ["buttonUpdateSupport"] = "브라우저에서 기부 페이지를 엽니다.",
-        ["borderCoinMute"] = "후원 버튼의 동전 소리를 켜거나 끕니다.",
         ["buttonChangelogLink"] = "이 링크를 브라우저에서 엽니다.",
         ["imageChangelog"] = "클릭하면 이미지를 브라우저에서 엽니다.",
 

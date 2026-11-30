@@ -22,7 +22,7 @@ public static class Arabic
         ["failed"] = "فشل",
         ["n_a"] = "N/A",
         ["donate"] = "ادعم",
-        ["donate_message"] = "يطوّر G-Helper Linux ويصونه مطوّر واحد. تغطي التبرعات وقت التطوير والاستضافة. أي مبلغ يساعد.",
+        ["donate_message"] = "يطوّر G-Helper Linux ويصونه مطوّر واحد. أي مبلغ يساعد.",
         ["updates"] = "تحديثات",
         ["quit"] = "خروج",
         ["settings"] = "الإعدادات",

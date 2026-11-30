@@ -22,7 +22,7 @@ public static class Indonesian
         ["failed"] = "Gagal",
         ["n_a"] = "N/A",
         ["donate"] = "Dukung",
-        ["donate_message"] = "G-Helper Linux dikelola oleh satu pengembang. Donasi membiayai waktu pengembangan dan hosting. Berapa pun jumlahnya sangat membantu.",
+        ["donate_message"] = "G-Helper Linux dikelola oleh satu pengembang. Berapa pun jumlahnya sangat membantu.",
         ["updates"] = "Pembaruan",
         ["quit"] = "Keluar",
         ["settings"] = "Pengaturan",

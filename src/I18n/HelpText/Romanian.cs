@@ -570,7 +570,6 @@ internal static class Romanian
         ["buttonUpdateLater"] = "Închide această întrebare. O primești din nou la următoarea pornire.",
         ["buttonUpdateChangelog"] = "Arată ce e nou în noua versiune.",
         ["buttonUpdateSupport"] = "Deschide pagina de donații în browser.",
-        ["borderCoinMute"] = "Pornește sau oprește sunetul de monede al butonului Susține.",
         ["buttonChangelogLink"] = "Deschide acest link în browser.",
         ["imageChangelog"] = "Fă clic pentru a deschide imaginea în browser.",
 

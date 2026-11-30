@@ -22,7 +22,7 @@ public static class Danish
         ["failed"] = "Mislykkedes",
         ["n_a"] = "Ikke tilgængelig",
         ["donate"] = "Støt",
-        ["donate_message"] = "G-Helper Linux vedligeholdes af én udvikler. Donationer betaler for udviklingstid og hosting. Ethvert beløb hjælper.",
+        ["donate_message"] = "G-Helper Linux vedligeholdes af én udvikler. Ethvert beløb hjælper.",
         ["updates"] = "Opdateringer",
         ["quit"] = "Afslut",
         ["settings"] = "Indstillinger",

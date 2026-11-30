@@ -19,7 +19,7 @@ public static class French
         ["failed"] = "Échec",
         ["n_a"] = "N/D",
         ["donate"] = "Soutenir",
-        ["donate_message"] = "G-Helper Linux est maintenu par un seul développeur. Les dons paient le temps de développement et l'hébergement. Tout montant est le bienvenu.",
+        ["donate_message"] = "G-Helper Linux est maintenu par un seul développeur. Tout montant est le bienvenu.",
         ["updates"] = "Mises à jour",
         ["quit"] = "Quitter",
         ["settings"] = "Paramètres",

@@ -570,7 +570,6 @@ internal static class Ukrainian
         ["buttonUpdateLater"] = "Закриває цей запит. Він з'явиться знову під час наступного запуску.",
         ["buttonUpdateChangelog"] = "Показує, що нового в новій версії.",
         ["buttonUpdateSupport"] = "Відкриває сторінку пожертв у браузері.",
-        ["borderCoinMute"] = "Вмикає або вимикає звук монет кнопки Підтримати.",
         ["buttonChangelogLink"] = "Відкриває це посилання в браузері.",
         ["imageChangelog"] = "Клацніть, щоб відкрити зображення в браузері.",
 

@@ -570,7 +570,6 @@ internal static class Indonesian
         ["buttonUpdateLater"] = "Menutup pertanyaan ini. Anda akan melihatnya lagi pada startup berikutnya.",
         ["buttonUpdateChangelog"] = "Menampilkan hal baru di versi baru.",
         ["buttonUpdateSupport"] = "Membuka halaman donasi di browser Anda.",
-        ["borderCoinMute"] = "Menyalakan atau mematikan suara koin pada tombol Dukung.",
         ["buttonChangelogLink"] = "Membuka tautan ini di browser Anda.",
         ["imageChangelog"] = "Klik untuk membuka gambar di browser Anda.",
 

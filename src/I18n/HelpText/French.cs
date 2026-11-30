@@ -570,7 +570,6 @@ internal static class French
         ["buttonUpdateLater"] = "Ferme cette demande. Elle reviendra au prochain démarrage.",
         ["buttonUpdateChangelog"] = "Affiche les nouveautés de la nouvelle version.",
         ["buttonUpdateSupport"] = "Ouvre la page de dons dans votre navigateur.",
-        ["borderCoinMute"] = "Active ou désactive le son des pièces du bouton Soutenir.",
         ["buttonChangelogLink"] = "Ouvre ce lien dans votre navigateur.",
         ["imageChangelog"] = "Cliquez pour ouvrir l'image dans votre navigateur.",
 

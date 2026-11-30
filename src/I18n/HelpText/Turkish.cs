@@ -570,7 +570,6 @@ internal static class Turkish
         ["buttonUpdateLater"] = "Bu soruyu kapatır. Bir sonraki başlangıçta yine görürsün.",
         ["buttonUpdateChangelog"] = "Yeni sürümdeki yenilikleri gösterir.",
         ["buttonUpdateSupport"] = "Bağış sayfasını tarayıcıda açar.",
-        ["borderCoinMute"] = "Destekle düğmesinin jeton sesini açar veya kapatır.",
         ["buttonChangelogLink"] = "Bu bağlantıyı tarayıcında açar.",
         ["imageChangelog"] = "Resmi tarayıcında açmak için tıkla.",
 
