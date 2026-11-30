@@ -2028,7 +2028,6 @@ public partial class MainWindow : Window
         if (_updatingBatteryFull)
             return;
 
-        _batteryDebounce?.Stop();
         Battery.BatteryControl.ToggleBatteryLimitFull();
         RefreshBattery();
     }
