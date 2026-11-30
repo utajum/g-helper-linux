@@ -77,6 +77,8 @@ public static class Latvian
 
         // BATTERY
         ["battery_limit_prefix"] = "Akumulatora uzlādes ierobežojums: {0} %",
+        ["battery_full_once"] = "Vienreiz uzlādēt līdz 100%",
+        ["battery_full_once_hint"] = "Vienreizēja uzlāde līdz 100%. {0} % ierobežojums atgriežas pie 100% vai kad atvienojat lādētāju.",
         ["discharging_watts"] = "Izlāde: {0} W",
         ["charging_watts"] = "Uzlāde: {0} W",
         ["plugged_in"] = "Pieslēgts tīklam",

@@ -41,6 +41,7 @@ internal static class Malay
         ["MainWindow.buttonBattery60"] = "Cas hingga 60% sahaja. Terbaik untuk hayat bateri jika komputer riba hampir selalu disambung ke kuasa.",
         ["MainWindow.buttonBattery80"] = "Cas hingga 80%. Keseimbangan yang baik antara hayat bateri dan masa penggunaan.",
         ["MainWindow.buttonBattery100"] = "Cas hingga 100%. Gunakan sebelum perjalanan apabila anda perlukan masa penggunaan penuh.",
+        ["MainWindow.checkBatteryFull"] = "Mengecas bateri hingga 100% sekali, contohnya sebelum perjalanan. Had cas anda kembali apabila bateri penuh atau apabila anda mencabut pengecas.",
         ["MainWindow.buttonPeripheral1"] = "Membuka tetapan tetikus atau papan kekunci yang disambung ini: DPI, kadar tinjauan, lampu, butang dan lain-lain.",
         ["MainWindow.buttonPeripheral2"] = "Membuka tetapan tetikus atau papan kekunci yang disambung ini: DPI, kadar tinjauan, lampu, butang dan lain-lain.",
         ["MainWindow.buttonPeripheral3"] = "Membuka tetapan tetikus atau papan kekunci yang disambung ini: DPI, kadar tinjauan, lampu, butang dan lain-lain.",

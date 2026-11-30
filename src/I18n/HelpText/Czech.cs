@@ -41,6 +41,7 @@ internal static class Czech
         ["MainWindow.buttonBattery60"] = "Nabíjet jen do 60%. Nejlepší pro životnost baterie, když je notebook skoro pořád v síti.",
         ["MainWindow.buttonBattery80"] = "Nabíjet do 80%. Dobrý kompromis mezi životností baterie a výdrží.",
         ["MainWindow.buttonBattery100"] = "Nabíjet do 100%. Použijte před cestou, když potřebujete plnou výdrž.",
+        ["MainWindow.checkBatteryFull"] = "Jednou nabije baterii na 100%, například před cestou. Limit nabíjení se vrátí, když je baterie plná nebo když odpojíte nabíječku.",
         ["MainWindow.buttonPeripheral1"] = "Otevře nastavení této připojené myši nebo klávesnice: DPI, frekvence dotazování, osvětlení, tlačítka a další.",
         ["MainWindow.buttonPeripheral2"] = "Otevře nastavení této připojené myši nebo klávesnice: DPI, frekvence dotazování, osvětlení, tlačítka a další.",
         ["MainWindow.buttonPeripheral3"] = "Otevře nastavení této připojené myši nebo klávesnice: DPI, frekvence dotazování, osvětlení, tlačítka a další.",

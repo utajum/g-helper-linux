@@ -41,6 +41,7 @@ internal static class ChineseTraditional
         ["MainWindow.buttonBattery60"] = "僅充電到 60%。如果筆電大部分時間都接上電源，這對電池壽命最好。",
         ["MainWindow.buttonBattery80"] = "充電到 80%。在電池壽命和續航力之間取得良好平衡。",
         ["MainWindow.buttonBattery100"] = "充電到 100%。出門前需要完整續航力時使用。",
+        ["MainWindow.checkBatteryFull"] = "將電池一次性充電到 100%，例如出門前。電池充滿或拔除充電器後，充電限制會恢復。",
         ["MainWindow.buttonPeripheral1"] = "開啟此已連接滑鼠或鍵盤的設定：DPI、回報率、燈光、按鍵等。",
         ["MainWindow.buttonPeripheral2"] = "開啟此已連接滑鼠或鍵盤的設定：DPI、回報率、燈光、按鍵等。",
         ["MainWindow.buttonPeripheral3"] = "開啟此已連接滑鼠或鍵盤的設定：DPI、回報率、燈光、按鍵等。",

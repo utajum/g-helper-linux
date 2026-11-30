@@ -77,6 +77,8 @@ public static class Finnish
 
         // BATTERY
         ["battery_limit_prefix"] = "Akun latausraja: {0}%",
+        ["battery_full_once"] = "Lataa kerran 100 %:iin",
+        ["battery_full_once_hint"] = "Ladataan kerran 100 %:iin. {0} %:n raja palaa 100 %:ssa tai kun irrotat laturin.",
         ["discharging_watts"] = "Purkaa: {0}W",
         ["charging_watts"] = "Lataa: {0}W",
         ["plugged_in"] = "Verkkovirta",

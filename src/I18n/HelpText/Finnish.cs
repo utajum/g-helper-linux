@@ -41,6 +41,7 @@ internal static class Finnish
         ["MainWindow.buttonBattery60"] = "Lataa vain 60 %:iin. Paras akun käyttöiälle, kun kannettava on lähes aina kytkettynä.",
         ["MainWindow.buttonBattery80"] = "Lataa 80 %:iin. Hyvä tasapaino akun käyttöiän ja käyttöajan välillä.",
         ["MainWindow.buttonBattery100"] = "Lataa 100 %:iin. Käytä ennen matkaa, kun tarvitset täyden käyttöajan.",
+        ["MainWindow.checkBatteryFull"] = "Lataa akun kerran 100 %:iin, esimerkiksi ennen matkaa. Latausraja palaa, kun akku on täynnä tai kun irrotat laturin.",
         ["MainWindow.buttonPeripheral1"] = "Avaa tämän liitetyn hiiren tai näppäimistön asetukset: DPI, kyselytaajuus, valaistus, painikkeet ja muuta.",
         ["MainWindow.buttonPeripheral2"] = "Avaa tämän liitetyn hiiren tai näppäimistön asetukset: DPI, kyselytaajuus, valaistus, painikkeet ja muuta.",
         ["MainWindow.buttonPeripheral3"] = "Avaa tämän liitetyn hiiren tai näppäimistön asetukset: DPI, kyselytaajuus, valaistus, painikkeet ja muuta.",

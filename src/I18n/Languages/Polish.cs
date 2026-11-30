@@ -74,6 +74,8 @@ public static class Polish
 
         // BATTERY
         ["battery_limit_prefix"] = "Limit ładowania baterii: {0}%",
+        ["battery_full_once"] = "Naładuj do 100% jeden raz",
+        ["battery_full_once_hint"] = "Jednorazowe ładowanie do 100%. Limit {0}% wraca przy 100% lub po odłączeniu ładowarki.",
         ["discharging_watts"] = "Rozładowywanie: {0}W",
         ["charging_watts"] = "Ładowanie: {0}W",
         ["plugged_in"] = "Podłączony do zasilania",

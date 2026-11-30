@@ -41,6 +41,7 @@ internal static class Italian
         ["MainWindow.buttonBattery60"] = "Carica solo fino al 60%. Il meglio per la vita della batteria se il portatile è quasi sempre collegato.",
         ["MainWindow.buttonBattery80"] = "Carica fino all'80%. Un buon compromesso tra vita della batteria e autonomia.",
         ["MainWindow.buttonBattery100"] = "Carica fino al 100%. Usalo prima di un viaggio quando ti serve tutta l'autonomia.",
+        ["MainWindow.checkBatteryFull"] = "Carica la batteria al 100% una sola volta, per esempio prima di un viaggio. Il limite di carica torna quando la batteria è piena o quando scolleghi il caricatore.",
         ["MainWindow.buttonPeripheral1"] = "Apre le impostazioni di questo mouse o tastiera collegato: DPI, frequenza di polling, illuminazione, tasti e altro.",
         ["MainWindow.buttonPeripheral2"] = "Apre le impostazioni di questo mouse o tastiera collegato: DPI, frequenza di polling, illuminazione, tasti e altro.",
         ["MainWindow.buttonPeripheral3"] = "Apre le impostazioni di questo mouse o tastiera collegato: DPI, frequenza di polling, illuminazione, tasti e altro.",

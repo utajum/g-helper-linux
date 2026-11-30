@@ -79,6 +79,8 @@ public static class English
 
         // BATTERY
         ["battery_limit_prefix"] = "Battery Charge Limit: {0}%",
+        ["battery_full_once"] = "Charge to 100% once",
+        ["battery_full_once_hint"] = "Charging to 100% once. The {0}% limit comes back at 100% or when you unplug.",
         ["discharging_watts"] = "Discharging: {0}W",
         ["charging_watts"] = "Charging: {0}W",
         ["plugged_in"] = "Plugged in",

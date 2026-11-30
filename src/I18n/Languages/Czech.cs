@@ -74,6 +74,8 @@ public static class Czech
 
         // BATTERY
         ["battery_limit_prefix"] = "Limit nabíjení baterie: {0}%",
+        ["battery_full_once"] = "Jednou nabít na 100%",
+        ["battery_full_once_hint"] = "Jednorázové nabíjení na 100%. Limit {0}% se vrátí při 100% nebo po odpojení nabíječky.",
         ["discharging_watts"] = "Vybíjení: {0}W",
         ["charging_watts"] = "Nabíjení: {0}W",
         ["plugged_in"] = "Připojeno k napájení",

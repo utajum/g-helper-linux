@@ -42,6 +42,7 @@ internal static class English
         ["MainWindow.buttonBattery60"] = "Charge to 60% only. Best for battery life when the laptop is plugged in most of the time.",
         ["MainWindow.buttonBattery80"] = "Charge to 80%. A good balance between battery life and run time.",
         ["MainWindow.buttonBattery100"] = "Charge to 100%. Use it before a trip when you need the full run time.",
+        ["MainWindow.checkBatteryFull"] = "Charges the battery to 100% one time, for example before a trip. Your charge limit comes back when the battery is full or when you unplug the charger.",
         ["MainWindow.buttonPeripheral1"] = "Opens the settings for this connected mouse or keyboard: DPI, polling rate, lighting, buttons and more.",
         ["MainWindow.buttonPeripheral2"] = "Opens the settings for this connected mouse or keyboard: DPI, polling rate, lighting, buttons and more.",
         ["MainWindow.buttonPeripheral3"] = "Opens the settings for this connected mouse or keyboard: DPI, polling rate, lighting, buttons and more.",

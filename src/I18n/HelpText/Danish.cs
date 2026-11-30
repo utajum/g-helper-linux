@@ -41,6 +41,7 @@ internal static class Danish
         ["MainWindow.buttonBattery60"] = "Oplad kun til 60%. Bedst for batteriets levetid, når den bærbare næsten altid er tilsluttet.",
         ["MainWindow.buttonBattery80"] = "Oplad til 80%. En god balance mellem batteriets levetid og driftstid.",
         ["MainWindow.buttonBattery100"] = "Oplad til 100%. Brug det før en rejse, når du har brug for fuld driftstid.",
+        ["MainWindow.checkBatteryFull"] = "Oplader batteriet til 100% én gang, for eksempel før en rejse. Din opladningsgrænse kommer tilbage, når batteriet er fuldt, eller når du tager opladeren ud.",
         ["MainWindow.buttonPeripheral1"] = "Åbner indstillingerne for denne tilsluttede mus eller dette tastatur: DPI, polling-hastighed, belysning, knapper og mere.",
         ["MainWindow.buttonPeripheral2"] = "Åbner indstillingerne for denne tilsluttede mus eller dette tastatur: DPI, polling-hastighed, belysning, knapper og mere.",
         ["MainWindow.buttonPeripheral3"] = "Åbner indstillingerne for denne tilsluttede mus eller dette tastatur: DPI, polling-hastighed, belysning, knapper og mere.",

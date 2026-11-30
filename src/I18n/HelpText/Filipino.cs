@@ -41,6 +41,7 @@ internal static class Filipino
         ["MainWindow.buttonBattery60"] = "Mag-charge hanggang 60% lang. Pinakamainam para sa buhay ng baterya kapag halos laging naka-saksak ang laptop.",
         ["MainWindow.buttonBattery80"] = "Mag-charge hanggang 80%. Magandang balanse sa pagitan ng buhay ng baterya at oras ng paggamit.",
         ["MainWindow.buttonBattery100"] = "Mag-charge hanggang 100%. Gamitin bago bumiyahe kapag kailangan mo ang buong oras ng paggamit.",
+        ["MainWindow.checkBatteryFull"] = "Chine-charge ang baterya hanggang 100% nang isang beses, halimbawa bago bumiyahe. Babalik ang iyong limitasyon ng charge kapag puno na ang baterya o kapag tinanggal mo ang charger.",
         ["MainWindow.buttonPeripheral1"] = "Binubuksan ang mga setting para sa nakakonektang mouse o keyboard na ito: DPI, polling rate, ilaw, button at iba pa.",
         ["MainWindow.buttonPeripheral2"] = "Binubuksan ang mga setting para sa nakakonektang mouse o keyboard na ito: DPI, polling rate, ilaw, button at iba pa.",
         ["MainWindow.buttonPeripheral3"] = "Binubuksan ang mga setting para sa nakakonektang mouse o keyboard na ito: DPI, polling rate, ilaw, button at iba pa.",

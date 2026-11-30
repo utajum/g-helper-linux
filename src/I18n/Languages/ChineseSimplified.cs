@@ -77,6 +77,8 @@ public static class ChineseSimplified
 
         // BATTERY
         ["battery_limit_prefix"] = "电池充电限制：{0}%",
+        ["battery_full_once"] = "一次性充电到 100%",
+        ["battery_full_once_hint"] = "正在一次性充电到 100%。充满或拔下充电器后，{0}% 的限制会恢复。",
         ["discharging_watts"] = "放电中：{0}W",
         ["charging_watts"] = "充电中：{0}W",
         ["plugged_in"] = "已连接电源",

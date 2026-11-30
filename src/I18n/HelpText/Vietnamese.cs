@@ -41,6 +41,7 @@ internal static class Vietnamese
         ["MainWindow.buttonBattery60"] = "Chỉ sạc đến 60%. Tốt nhất cho tuổi thọ pin khi laptop cắm điện gần như mọi lúc.",
         ["MainWindow.buttonBattery80"] = "Sạc đến 80%. Cân bằng tốt giữa tuổi thọ pin và thời gian dùng.",
         ["MainWindow.buttonBattery100"] = "Sạc đến 100%. Dùng trước chuyến đi khi bạn cần toàn bộ thời gian dùng.",
+        ["MainWindow.checkBatteryFull"] = "Sạc pin đến 100% một lần, ví dụ trước chuyến đi. Giới hạn sạc sẽ trở lại khi pin đầy hoặc khi bạn rút bộ sạc.",
         ["MainWindow.buttonPeripheral1"] = "Mở cài đặt của chuột hoặc bàn phím đang kết nối này: DPI, tần số phản hồi, đèn, nút và nhiều hơn.",
         ["MainWindow.buttonPeripheral2"] = "Mở cài đặt của chuột hoặc bàn phím đang kết nối này: DPI, tần số phản hồi, đèn, nút và nhiều hơn.",
         ["MainWindow.buttonPeripheral3"] = "Mở cài đặt của chuột hoặc bàn phím đang kết nối này: DPI, tần số phản hồi, đèn, nút và nhiều hơn.",

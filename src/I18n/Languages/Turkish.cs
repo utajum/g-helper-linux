@@ -74,6 +74,8 @@ public static class Turkish
 
         // BATTERY
         ["battery_limit_prefix"] = "Batarya Şarj Limiti: {0}%",
+        ["battery_full_once"] = "Bir kez %100'e şarj et",
+        ["battery_full_once_hint"] = "Bir kez %100'e şarj ediliyor. %{0} limiti %100'de veya şarj cihazını çıkardığında geri gelir.",
         ["discharging_watts"] = "Deşarj: {0}W",
         ["charging_watts"] = "Şarj: {0}W",
         ["plugged_in"] = "Prize takılı",

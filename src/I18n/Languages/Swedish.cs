@@ -77,6 +77,8 @@ public static class Swedish
 
         // BATTERY
         ["battery_limit_prefix"] = "Laddningsgräns: {0}%",
+        ["battery_full_once"] = "Ladda till 100% en gång",
+        ["battery_full_once_hint"] = "Laddar till 100% en gång. Gränsen på {0}% kommer tillbaka vid 100% eller när du kopplar ur laddaren.",
         ["discharging_watts"] = "Urladdning: {0}W",
         ["charging_watts"] = "Laddning: {0}W",
         ["plugged_in"] = "Inkopplad",

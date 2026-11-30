@@ -41,6 +41,7 @@ internal static class Slovenian
         ["MainWindow.buttonBattery60"] = "Polni samo do 60%. Najboljše za življenjsko dobo baterije, ko je prenosnik skoraj vedno priklopljen.",
         ["MainWindow.buttonBattery80"] = "Polni do 80%. Dober kompromis med življenjsko dobo baterije in časom delovanja.",
         ["MainWindow.buttonBattery100"] = "Polni do 100%. Uporabite pred potovanjem, ko potrebujete poln čas delovanja.",
+        ["MainWindow.checkBatteryFull"] = "Enkrat napolni baterijo do 100%, na primer pred potovanjem. Omejitev polnjenja se vrne, ko je baterija polna ali ko izklopite polnilnik.",
         ["MainWindow.buttonPeripheral1"] = "Odpre nastavitve te povezane miške ali tipkovnice: DPI, frekvenca poizvedovanja, osvetlitev, gumbi in drugo.",
         ["MainWindow.buttonPeripheral2"] = "Odpre nastavitve te povezane miške ali tipkovnice: DPI, frekvenca poizvedovanja, osvetlitev, gumbi in drugo.",
         ["MainWindow.buttonPeripheral3"] = "Odpre nastavitve te povezane miške ali tipkovnice: DPI, frekvenca poizvedovanja, osvetlitev, gumbi in drugo.",

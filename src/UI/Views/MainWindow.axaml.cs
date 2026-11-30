@@ -306,6 +306,7 @@ public partial class MainWindow : Window
         buttonColor1.SetValue(Avalonia.Controls.ToolTip.TipProperty, Labels.Get("color_primary"));
         buttonColor2.SetValue(Avalonia.Controls.ToolTip.TipProperty, Labels.Get("color_secondary"));
 
+        checkBatteryFull.Content = Labels.Get("battery_full_once");
         labelKeyboard.Text = Labels.Get("keyboard_header");
         labelPeripherals.Text = Labels.Get("peripherals_header");
         labelReceivers.Text = Labels.Get("receivers_open");
@@ -1900,7 +1901,9 @@ public partial class MainWindow : Window
             sliderBattery.IsSnapToTickEnabled = true;
         }
 
-        int limit = wmi.GetBatteryChargeLimit();
+        // During a one-time full charge the firmware limit is 100%: show the saved one.
+        bool full = Battery.BatteryControl.ChargeFull;
+        int limit = full ? Battery.BatteryControl.GetSavedChargeLimit() : wmi.GetBatteryChargeLimit();
         if (limit > 0)
         {
             _updatingBatterySlider = true;
@@ -1910,6 +1913,12 @@ public partial class MainWindow : Window
             // Combined header: "Battery Charge Limit: 80%".
             labelBattery.Text = Labels.Format("battery_limit_prefix", limit);
         }
+
+        _updatingBatteryFull = true;
+        checkBatteryFull.IsChecked = full;
+        _updatingBatteryFull = false;
+        labelBatteryFullHint.IsVisible = full;
+        labelBatteryFullHint.Text = Labels.Format("battery_full_once_hint", limit);
 
         // Show discharge/charge rate in battery section header (right side)
         // and charge percentage in footer ("Charge: 71.5%").
@@ -1983,6 +1992,7 @@ public partial class MainWindow : Window
                 sliderBattery.Value = actual;
                 _updatingBatterySlider = false;
             }
+            RefreshBattery();
         });
     }
 
@@ -2009,6 +2019,18 @@ public partial class MainWindow : Window
     private void ButtonBattery100_Click(object? sender, RoutedEventArgs e)
     {
         SetBatteryLimit(100);
+    }
+
+    private bool _updatingBatteryFull;
+
+    private void CheckBatteryFull_Changed(object? sender, RoutedEventArgs e)
+    {
+        if (_updatingBatteryFull)
+            return;
+
+        _batteryDebounce?.Stop();
+        Battery.BatteryControl.ToggleBatteryLimitFull();
+        RefreshBattery();
     }
 
     // Footer

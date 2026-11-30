@@ -41,6 +41,7 @@ internal static class PortugueseBR
         ["MainWindow.buttonBattery60"] = "Carregar só até 60%. Melhor para a vida da bateria se o notebook fica quase sempre na tomada.",
         ["MainWindow.buttonBattery80"] = "Carregar até 80%. Um bom equilíbrio entre vida da bateria e autonomia.",
         ["MainWindow.buttonBattery100"] = "Carregar até 100%. Use antes de uma viagem quando precisar de toda a autonomia.",
+        ["MainWindow.checkBatteryFull"] = "Carrega a bateria até 100% uma vez, por exemplo antes de uma viagem. Seu limite de carga volta quando a bateria estiver cheia ou quando você desconectar o carregador.",
         ["MainWindow.buttonPeripheral1"] = "Abre as configurações deste mouse ou teclado conectado: DPI, taxa de sondagem, iluminação, botões e mais.",
         ["MainWindow.buttonPeripheral2"] = "Abre as configurações deste mouse ou teclado conectado: DPI, taxa de sondagem, iluminação, botões e mais.",
         ["MainWindow.buttonPeripheral3"] = "Abre as configurações deste mouse ou teclado conectado: DPI, taxa de sondagem, iluminação, botões e mais.",

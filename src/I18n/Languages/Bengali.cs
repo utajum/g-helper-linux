@@ -77,6 +77,8 @@ public static class Bengali
 
         // BATTERY
         ["battery_limit_prefix"] = "ব্যাটারি চার্জ সীমা: {0} %",
+        ["battery_full_once"] = "একবার 100% পর্যন্ত চার্জ করুন",
+        ["battery_full_once_hint"] = "একবার 100% পর্যন্ত চার্জ হচ্ছে। 100% হলে বা চার্জার খুললে {0}% সীমা ফিরে আসবে।",
         ["discharging_watts"] = "ডিসচার্জ হচ্ছে: {0} W",
         ["charging_watts"] = "চার্জ হচ্ছে: {0} W",
         ["plugged_in"] = "প্লাগ ইন করা",

@@ -77,6 +77,8 @@ public static class Filipino
 
         // BATTERY
         ["battery_limit_prefix"] = "Limitasyon ng charge ng baterya: {0} %",
+        ["battery_full_once"] = "Mag-charge hanggang 100% nang isang beses",
+        ["battery_full_once_hint"] = "Nagcha-charge hanggang 100% nang isang beses. Babalik ang {0}% na limitasyon sa 100% o kapag tinanggal mo ang charger.",
         ["discharging_watts"] = "Nagdi-discharge: {0} W",
         ["charging_watts"] = "Nagcha-charge: {0} W",
         ["plugged_in"] = "Nakasaksak",

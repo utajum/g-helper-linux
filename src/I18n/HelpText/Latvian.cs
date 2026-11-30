@@ -41,6 +41,7 @@ internal static class Latvian
         ["MainWindow.buttonBattery60"] = "Uzlādēt tikai līdz 60%. Labākais akumulatora mūžam, ja klēpjdators lielāko daļu laika ir pieslēgts tīklam.",
         ["MainWindow.buttonBattery80"] = "Uzlādēt līdz 80%. Labs līdzsvars starp akumulatora mūžu un darbības laiku.",
         ["MainWindow.buttonBattery100"] = "Uzlādēt līdz 100%. Izmantojiet pirms ceļojuma, kad vajag pilnu darbības laiku.",
+        ["MainWindow.checkBatteryFull"] = "Vienreiz uzlādē akumulatoru līdz 100%, piemēram, pirms ceļojuma. Uzlādes ierobežojums atgriežas, kad akumulators ir pilns vai kad atvienojat lādētāju.",
         ["MainWindow.buttonPeripheral1"] = "Atver šīs pievienotās peles vai tastatūras iestatījumus: DPI, aptaujas frekvence, apgaismojums, pogas un cits.",
         ["MainWindow.buttonPeripheral2"] = "Atver šīs pievienotās peles vai tastatūras iestatījumus: DPI, aptaujas frekvence, apgaismojums, pogas un cits.",
         ["MainWindow.buttonPeripheral3"] = "Atver šīs pievienotās peles vai tastatūras iestatījumus: DPI, aptaujas frekvence, apgaismojums, pogas un cits.",

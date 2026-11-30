@@ -77,6 +77,8 @@ public static class Greek
 
         // BATTERY
         ["battery_limit_prefix"] = "Όριο φόρτισης μπαταρίας: {0}%",
+        ["battery_full_once"] = "Φόρτιση έως 100% μία φορά",
+        ["battery_full_once_hint"] = "Φόρτιση έως 100% μία φορά. Το όριο {0}% επανέρχεται στο 100% ή όταν αποσυνδέσετε τον φορτιστή.",
         ["discharging_watts"] = "Εκφόρτιση: {0}W",
         ["charging_watts"] = "Φόρτιση: {0}W",
         ["plugged_in"] = "Συνδεδεμένο στο ρεύμα",

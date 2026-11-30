@@ -77,6 +77,8 @@ public static class Lithuanian
 
         // BATTERY
         ["battery_limit_prefix"] = "Baterijos įkrovimo riba: {0} %",
+        ["battery_full_once"] = "Vieną kartą įkrauti iki 100%",
+        ["battery_full_once_hint"] = "Vienkartinis įkrovimas iki 100%. {0} % riba grįžta pasiekus 100% arba atjungus įkroviklį.",
         ["discharging_watts"] = "Iškrovimas: {0} W",
         ["charging_watts"] = "Įkrovimas: {0} W",
         ["plugged_in"] = "Prijungta prie tinklo",

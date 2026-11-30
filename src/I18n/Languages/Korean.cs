@@ -77,6 +77,8 @@ public static class Korean
 
         // BATTERY
         ["battery_limit_prefix"] = "배터리 충전 제한: {0}%",
+        ["battery_full_once"] = "한 번만 100%까지 충전",
+        ["battery_full_once_hint"] = "한 번만 100%까지 충전 중입니다. 100%가 되거나 충전기를 분리하면 {0}% 제한으로 돌아갑니다.",
         ["discharging_watts"] = "방전 중: {0}W",
         ["charging_watts"] = "충전 중: {0}W",
         ["plugged_in"] = "전원 연결됨",

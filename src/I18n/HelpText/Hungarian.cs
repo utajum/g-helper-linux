@@ -41,6 +41,7 @@ internal static class Hungarian
         ["MainWindow.buttonBattery60"] = "Töltés csak 60%-ig. Az akku élettartamának legjobb, ha a laptop szinte mindig hálózaton van.",
         ["MainWindow.buttonBattery80"] = "Töltés 80%-ig. Jó egyensúly az akku élettartama és az üzemidő között.",
         ["MainWindow.buttonBattery100"] = "Töltés 100%-ig. Utazás előtt használd, ha a teljes üzemidőre szükséged van.",
+        ["MainWindow.checkBatteryFull"] = "Egyszer 100%-ra tölti az akkumulátort, például utazás előtt. A töltési korlát visszaáll, amikor az akkumulátor megtelt, vagy amikor kihúzod a töltőt.",
         ["MainWindow.buttonPeripheral1"] = "Megnyitja ennek a csatlakoztatott egérnek vagy billentyűzetnek a beállításait: DPI, lekérdezési gyakoriság, világítás, gombok és egyebek.",
         ["MainWindow.buttonPeripheral2"] = "Megnyitja ennek a csatlakoztatott egérnek vagy billentyűzetnek a beállításait: DPI, lekérdezési gyakoriság, világítás, gombok és egyebek.",
         ["MainWindow.buttonPeripheral3"] = "Megnyitja ennek a csatlakoztatott egérnek vagy billentyűzetnek a beállításait: DPI, lekérdezési gyakoriság, világítás, gombok és egyebek.",

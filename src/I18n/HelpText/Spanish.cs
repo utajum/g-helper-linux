@@ -41,6 +41,7 @@ internal static class Spanish
         ["MainWindow.buttonBattery60"] = "Cargar solo hasta el 60%. Lo mejor para la vida de la batería si el portátil está casi siempre enchufado.",
         ["MainWindow.buttonBattery80"] = "Cargar hasta el 80%. Un buen equilibrio entre vida de la batería y autonomía.",
         ["MainWindow.buttonBattery100"] = "Cargar hasta el 100%. Úsalo antes de un viaje cuando necesites toda la autonomía.",
+        ["MainWindow.checkBatteryFull"] = "Carga la batería al 100% una sola vez, por ejemplo antes de un viaje. Tu límite de carga vuelve cuando la batería está llena o cuando desconectas el cargador.",
         ["MainWindow.buttonPeripheral1"] = "Abre los ajustes de este ratón o teclado conectado: DPI, tasa de sondeo, iluminación, botones y más.",
         ["MainWindow.buttonPeripheral2"] = "Abre los ajustes de este ratón o teclado conectado: DPI, tasa de sondeo, iluminación, botones y más.",
         ["MainWindow.buttonPeripheral3"] = "Abre los ajustes de este ratón o teclado conectado: DPI, tasa de sondeo, iluminación, botones y más.",

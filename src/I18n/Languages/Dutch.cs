@@ -74,6 +74,8 @@ public static class Dutch
 
         // BATTERY
         ["battery_limit_prefix"] = "Acculaadlimiet: {0}%",
+        ["battery_full_once"] = "Eenmalig laden tot 100%",
+        ["battery_full_once_hint"] = "Eenmalig laden tot 100%. De limiet van {0}% komt terug bij 100% of als je de lader loskoppelt.",
         ["discharging_watts"] = "Ontladen: {0}W",
         ["charging_watts"] = "Opladen: {0}W",
         ["plugged_in"] = "Aangesloten",

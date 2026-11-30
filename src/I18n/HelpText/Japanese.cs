@@ -41,6 +41,7 @@ internal static class Japanese
         ["MainWindow.buttonBattery60"] = "60% までだけ充電します。ノート PC をほとんど電源につないで使う場合、バッテリー寿命に最適です。",
         ["MainWindow.buttonBattery80"] = "80% まで充電します。バッテリー寿命と駆動時間のバランスが良い設定です。",
         ["MainWindow.buttonBattery100"] = "100% まで充電します。旅行前など、最大の駆動時間が必要なときに使います。",
+        ["MainWindow.checkBatteryFull"] = "旅行前など、バッテリーを一度だけ 100% まで充電します。満充電になるか充電器を外すと、充電制限に戻ります。",
         ["MainWindow.buttonPeripheral1"] = "接続されたこのマウスまたはキーボードの設定を開きます: DPI、ポーリングレート、ライティング、ボタンなど。",
         ["MainWindow.buttonPeripheral2"] = "接続されたこのマウスまたはキーボードの設定を開きます: DPI、ポーリングレート、ライティング、ボタンなど。",
         ["MainWindow.buttonPeripheral3"] = "接続されたこのマウスまたはキーボードの設定を開きます: DPI、ポーリングレート、ライティング、ボタンなど。",
