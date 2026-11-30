@@ -228,6 +228,8 @@ public static class Vietnamese
         ["action_miniled"] = "Bật/tắt MiniLED",
         ["action_camera"] = "Bật/tắt Camera",
         ["action_touchpad"] = "Bật/tắt Bàn cảm ứng",
+        ["action_screenpad_up"] = "Tăng độ sáng ScreenPad",
+        ["action_screenpad_down"] = "Giảm độ sáng ScreenPad",
         ["mkey_bindings_header"] = "M-Key Bindings",
         ["mkey_default"] = "Default",
         ["mkey_volume_up"] = "Volume Up",
@@ -280,6 +282,9 @@ public static class Vietnamese
         ["load_module"] = "Tải {0}",
         ["panel_overdrive_check"] = "Panel Overdrive",
         ["gamma"] = "Gamma",
+        ["screenpad"] = "ScreenPad",
+        ["screenpad_on"] = "Bật ScreenPad",
+        ["screenpad_sync"] = "Theo độ sáng màn hình",
         ["backlight_failed"] = "Không thể bật đèn nền. Module đã tải nhưng thiết bị không xuất hiện.",
 
         // Backlight hints

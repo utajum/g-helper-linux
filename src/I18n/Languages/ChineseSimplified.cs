@@ -231,6 +231,8 @@ public static class ChineseSimplified
         ["action_miniled"] = "MiniLED 切换",
         ["action_camera"] = "摄像头切换",
         ["action_touchpad"] = "触控板切换",
+        ["action_screenpad_up"] = "ScreenPad 亮度增加",
+        ["action_screenpad_down"] = "ScreenPad 亮度降低",
         ["mkey_bindings_header"] = "M 键",
         ["mkey_default"] = "默认",
         ["mkey_volume_up"] = "Volume Up",
@@ -283,6 +285,9 @@ public static class ChineseSimplified
         ["load_module"] = "加载 {0}",
         ["panel_overdrive_check"] = "面板超频",
         ["gamma"] = "伽马",
+        ["screenpad"] = "ScreenPad",
+        ["screenpad_on"] = "开启 ScreenPad",
+        ["screenpad_sync"] = "跟随屏幕亮度",
         ["backlight_failed"] = "启用背光失败。模块已加载但未检测到设备。",
 
         // Backlight hints

@@ -136,6 +136,9 @@ internal static class Filipino
         ["ExtraWindow.checkScreenAuto"] = "Pinapalitan ang refresh rate ayon sa pinagmumulan ng kuryente: pinakamataas kapag naka-saksak, 60 Hz kapag naka-baterya.",
         ["ExtraWindow.comboOptimalBrightness"] = "Content-adaptive dimming ng firmware na nagpapababa ng backlight sa madilim na content. Off, laging on, o sa baterya lang.",
         ["ExtraWindow.sliderGamma"] = "Gamma ng screen, sa software. Mas mataas ay nagpapaliwanag sa madidilim na bahagi. Normal ang 1.00.",
+        ["ExtraWindow.checkScreenpad"] = "Ino-on o ino-off ang ScreenPad, ang pangalawang screen sa itaas ng keyboard.",
+        ["ExtraWindow.sliderScreenpad"] = "Brightness ng ScreenPad. Mababago rin ito ng mga key action: Taasan at Babaan ang Brightness ng ScreenPad.",
+        ["ExtraWindow.checkScreenpadSync"] = "Sinusundan ng brightness ng ScreenPad ang pangunahing screen, pati kapag ginamit mo ang brightness keys.",
 
         // Extra window: Lighting
         ["ExtraWindow.sliderKbdBrightness"] = "Liwanag ng keyboard backlight.",

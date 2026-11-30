@@ -231,6 +231,8 @@ public static class Indonesian
         ["action_miniled"] = "Alihkan MiniLED",
         ["action_camera"] = "Alihkan Kamera",
         ["action_touchpad"] = "Alihkan Touchpad",
+        ["action_screenpad_up"] = "Tambah Kecerahan ScreenPad",
+        ["action_screenpad_down"] = "Kurangi Kecerahan ScreenPad",
         ["mkey_bindings_header"] = "M-Key Bindings",
         ["mkey_default"] = "Default",
         ["mkey_volume_up"] = "Volume Up",
@@ -283,6 +285,9 @@ public static class Indonesian
         ["load_module"] = "Muat {0}",
         ["panel_overdrive_check"] = "Panel Overdrive",
         ["gamma"] = "Gamma",
+        ["screenpad"] = "ScreenPad",
+        ["screenpad_on"] = "ScreenPad menyala",
+        ["screenpad_sync"] = "Ikuti kecerahan layar",
         ["backlight_failed"] = "Gagal mengaktifkan lampu latar. Modul termuat tetapi perangkat tidak ditemukan.",
 
         // Backlight hints

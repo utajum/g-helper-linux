@@ -231,6 +231,8 @@ public static class Arabic
         ["action_miniled"] = "تبديل MiniLED",
         ["action_camera"] = "تبديل الكاميرا",
         ["action_touchpad"] = "تبديل لوحة اللمس",
+        ["action_screenpad_up"] = "زيادة سطوع ScreenPad",
+        ["action_screenpad_down"] = "تقليل سطوع ScreenPad",
         ["mkey_bindings_header"] = "M-Key Bindings",
         ["mkey_default"] = "Default",
         ["mkey_volume_up"] = "Volume Up",
@@ -283,6 +285,9 @@ public static class Arabic
         ["load_module"] = "تحميل {0}",
         ["panel_overdrive_check"] = "تسريع اللوحة",
         ["gamma"] = "جاما",
+        ["screenpad"] = "ScreenPad",
+        ["screenpad_on"] = "تشغيل ScreenPad",
+        ["screenpad_sync"] = "مطابقة سطوع الشاشة",
         ["backlight_failed"] = "فشل تفعيل الإضاءة الخلفية. تم تحميل الوحدة لكن لم يظهر أي جهاز.",
 
         // Backlight hints

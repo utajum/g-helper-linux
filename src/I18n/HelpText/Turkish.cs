@@ -136,6 +136,9 @@ internal static class Turkish
         ["ExtraWindow.checkScreenAuto"] = "Yenileme hızını güç kaynağına göre değiştirir: prizde en yüksek, pilde 60 Hz.",
         ["ExtraWindow.comboOptimalBrightness"] = "Koyu içerikte arka ışığı düşüren, donanım yazılımındaki içeriğe uyarlanan karartma. Kapalı, her zaman açık veya sadece pilde.",
         ["ExtraWindow.sliderGamma"] = "Ekran gaması, yazılımla. Daha yüksek değer koyu alanları aydınlatır. 1.00 normaldir.",
+        ["ExtraWindow.checkScreenpad"] = "Klavyenin üstündeki ikinci ekran olan ScreenPad'i açar veya kapatır.",
+        ["ExtraWindow.sliderScreenpad"] = "ScreenPad parlaklığı. Tuş eylemleri de değiştirebilir: ScreenPad Parlaklığını Artır ve Azalt.",
+        ["ExtraWindow.checkScreenpadSync"] = "ScreenPad parlaklığı ana ekranı izler, parlaklık tuşlarını kullandığında da.",
 
         // Extra window: Lighting
         ["ExtraWindow.sliderKbdBrightness"] = "Klavye arka ışığı parlaklığı.",

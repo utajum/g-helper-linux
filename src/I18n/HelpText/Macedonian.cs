@@ -136,6 +136,9 @@ internal static class Macedonian
         ["ExtraWindow.checkScreenAuto"] = "Ја менува фреквенцијата на освежување според изворот на напојување: најголема на мрежа, 60 Hz на батерија.",
         ["ExtraWindow.comboOptimalBrightness"] = "Прилагодливо затемнување во фирмверот што го намалува позадинското светло при темна содржина. Исклучено, секогаш вклучено или само на батерија.",
         ["ExtraWindow.sliderGamma"] = "Гама на екранот, софтверски. Повисока ги посветлува темните делови. 1.00 е нормално.",
+        ["ExtraWindow.checkScreenpad"] = "Го вклучува или исклучува ScreenPad, вториот екран над тастатурата.",
+        ["ExtraWindow.sliderScreenpad"] = "Осветленост на ScreenPad. Може да се менува и со дејства на копчиња: зголеми и намали осветленост на ScreenPad.",
+        ["ExtraWindow.checkScreenpadSync"] = "Осветленоста на ScreenPad го следи главниот екран, и кога ги користите копчињата за осветленост.",
 
         // Extra window: Lighting
         ["ExtraWindow.sliderKbdBrightness"] = "Осветленост на позадинското светло на тастатурата.",

@@ -231,6 +231,8 @@ public static class Greek
         ["action_miniled"] = "Εναλλαγή MiniLED",
         ["action_camera"] = "Εναλλαγή κάμερας",
         ["action_touchpad"] = "Εναλλαγή επιφάνειας αφής",
+        ["action_screenpad_up"] = "Αύξηση φωτεινότητας ScreenPad",
+        ["action_screenpad_down"] = "Μείωση φωτεινότητας ScreenPad",
         ["mkey_bindings_header"] = "M-Key Bindings",
         ["mkey_default"] = "Default",
         ["mkey_volume_up"] = "Volume Up",
@@ -283,6 +285,9 @@ public static class Greek
         ["load_module"] = "Φόρτωση {0}",
         ["panel_overdrive_check"] = "Panel Overdrive",
         ["gamma"] = "Gamma",
+        ["screenpad"] = "ScreenPad",
+        ["screenpad_on"] = "ScreenPad ενεργό",
+        ["screenpad_sync"] = "Ακολουθεί τη φωτεινότητα της οθόνης",
         ["backlight_failed"] = "Αποτυχία ενεργοποίησης οπίσθιου φωτισμού. Η μονάδα φορτώθηκε αλλά δεν εμφανίστηκε συσκευή.",
 
         // Backlight hints

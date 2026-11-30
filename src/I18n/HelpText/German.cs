@@ -136,6 +136,9 @@ internal static class German
         ["ExtraWindow.checkScreenAuto"] = "Wechselt die Bildwiederholrate nach Stromquelle: Maximum am Netzteil, 60 Hz im Akkubetrieb.",
         ["ExtraWindow.comboOptimalBrightness"] = "Inhaltsabhängige Dimmung der Firmware, die die Hintergrundbeleuchtung bei dunklen Inhalten senkt. Aus, immer an oder nur im Akkubetrieb.",
         ["ExtraWindow.sliderGamma"] = "Bildschirm-Gamma, in Software. Höher macht dunkle Bereiche heller. 1.00 ist normal.",
+        ["ExtraWindow.checkScreenpad"] = "Schaltet das ScreenPad, den zweiten Bildschirm über der Tastatur, ein oder aus.",
+        ["ExtraWindow.sliderScreenpad"] = "ScreenPad-Helligkeit. Tastenaktionen können sie auch ändern: ScreenPad-Helligkeit erhöhen und verringern.",
+        ["ExtraWindow.checkScreenpadSync"] = "Die ScreenPad-Helligkeit folgt dem Hauptbildschirm, auch mit den Helligkeitstasten.",
 
         // Extra window: Lighting
         ["ExtraWindow.sliderKbdBrightness"] = "Helligkeit der Tastaturbeleuchtung.",

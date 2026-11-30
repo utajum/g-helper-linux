@@ -136,6 +136,9 @@ internal static class Norwegian
         ["ExtraWindow.checkScreenAuto"] = "Bytter oppdateringsfrekvens etter strømkilde: maksimum på strømnettet, 60 Hz på batteri.",
         ["ExtraWindow.comboOptimalBrightness"] = "Innholdsstyrt demping i fastvaren som senker bakgrunnslyset ved mørkt innhold. Av, alltid på eller bare på batteri.",
         ["ExtraWindow.sliderGamma"] = "Skjermens gamma, i programvare. Høyere gjør mørke områder lysere. 1.00 er normalt.",
+        ["ExtraWindow.checkScreenpad"] = "Slår ScreenPad, den andre skjermen over tastaturet, på eller av.",
+        ["ExtraWindow.sliderScreenpad"] = "ScreenPad-lysstyrke. Tastehandlinger kan også endre den: ScreenPad-lysstyrke opp og ned.",
+        ["ExtraWindow.checkScreenpadSync"] = "ScreenPad-lysstyrken følger hovedskjermen, også når du bruker lysstyrketastene.",
 
         // Extra window: Lighting
         ["ExtraWindow.sliderKbdBrightness"] = "Lysstyrke for tastaturets bakgrunnslys.",

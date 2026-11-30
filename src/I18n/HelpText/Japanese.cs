@@ -136,6 +136,9 @@ internal static class Japanese
         ["ExtraWindow.checkScreenAuto"] = "電源に応じてリフレッシュレートを切り替えます: AC 電源では最大、バッテリーでは 60 Hz。",
         ["ExtraWindow.comboOptimalBrightness"] = "暗いコンテンツでバックライトを下げる、ファームウェアのコンテンツ適応減光。オフ、常にオン、またはバッテリー時のみ。",
         ["ExtraWindow.sliderGamma"] = "画面のガンマ (ソフトウェア処理)。高いほど暗い部分が明るくなります。1.00 が標準です。",
+        ["ExtraWindow.checkScreenpad"] = "キーボード上の 2 つ目の画面、ScreenPad をオンまたはオフにします。",
+        ["ExtraWindow.sliderScreenpad"] = "ScreenPad の輝度。キー操作でも変更できます: ScreenPad 輝度アップとダウン。",
+        ["ExtraWindow.checkScreenpadSync"] = "ScreenPad の輝度をメイン画面に合わせます。輝度キーを使ったときも同じです。",
 
         // Extra window: Lighting
         ["ExtraWindow.sliderKbdBrightness"] = "キーボードバックライトの明るさ。",

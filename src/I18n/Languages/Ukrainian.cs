@@ -228,6 +228,8 @@ public static class Ukrainian
         ["action_miniled"] = "Перемкнути MiniLED",
         ["action_camera"] = "Перемкнути камеру",
         ["action_touchpad"] = "Перемкнути тачпад",
+        ["action_screenpad_up"] = "Збільшити яскравість ScreenPad",
+        ["action_screenpad_down"] = "Зменшити яскравість ScreenPad",
         ["mkey_bindings_header"] = "Клавіші M",
         ["mkey_default"] = "За замовчуванням",
         ["mkey_volume_up"] = "Volume Up",
@@ -280,6 +282,9 @@ public static class Ukrainian
         ["load_module"] = "Завантажити {0}",
         ["panel_overdrive_check"] = "Panel Overdrive",
         ["gamma"] = "Гамма",
+        ["screenpad"] = "ScreenPad",
+        ["screenpad_on"] = "ScreenPad увімкнено",
+        ["screenpad_sync"] = "Стежити за яскравістю екрана",
         ["backlight_failed"] = "Не вдалося увімкнути підсвічування. Модуль завантажено, але пристрій не з'явився.",
 
         // Backlight hints

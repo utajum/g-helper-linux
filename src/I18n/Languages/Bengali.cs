@@ -231,6 +231,8 @@ public static class Bengali
         ["action_miniled"] = "MiniLED টগল করুন",
         ["action_camera"] = "ক্যামেরা টগল করুন",
         ["action_touchpad"] = "টাচপ্যাড টগল করুন",
+        ["action_screenpad_up"] = "ScreenPad উজ্জ্বলতা বাড়ান",
+        ["action_screenpad_down"] = "ScreenPad উজ্জ্বলতা কমান",
         ["mkey_bindings_header"] = "M-Key Bindings",
         ["mkey_default"] = "Default",
         ["mkey_volume_up"] = "Volume Up",
@@ -379,6 +381,9 @@ public static class Bengali
         ["load_module"] = "{0} লোড করুন",
         ["panel_overdrive_check"] = "Panel Overdrive",
         ["gamma"] = "গামা",
+        ["screenpad"] = "ScreenPad",
+        ["screenpad_on"] = "ScreenPad চালু",
+        ["screenpad_sync"] = "স্ক্রিনের উজ্জ্বলতা অনুসরণ করুন",
         ["backlight_failed"] = "ব্যাকলাইট সক্রিয় করতে ব্যর্থ। মডিউল লোড হয়েছে কিন্তু কোনো ডিভাইস দেখা যায়নি।",
 
         // Backlight hints

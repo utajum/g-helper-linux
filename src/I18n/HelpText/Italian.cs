@@ -136,6 +136,9 @@ internal static class Italian
         ["ExtraWindow.checkScreenAuto"] = "Cambia la frequenza in base alla fonte di alimentazione: massima con l'alimentatore, 60 Hz a batteria.",
         ["ExtraWindow.comboOptimalBrightness"] = "Dimming adattivo del firmware che abbassa la retroilluminazione con contenuti scuri. Spento, sempre attivo o solo a batteria.",
         ["ExtraWindow.sliderGamma"] = "Gamma dello schermo, via software. Più alto schiarisce le zone scure. 1.00 è normale.",
+        ["ExtraWindow.checkScreenpad"] = "Accende o spegne lo ScreenPad, il secondo schermo sopra la tastiera.",
+        ["ExtraWindow.sliderScreenpad"] = "Luminosità dello ScreenPad. Anche le azioni dei tasti possono cambiarla: aumenta e diminuisci luminosità ScreenPad.",
+        ["ExtraWindow.checkScreenpadSync"] = "La luminosità dello ScreenPad segue lo schermo principale, anche con i tasti della luminosità.",
 
         // Extra window: Lighting
         ["ExtraWindow.sliderKbdBrightness"] = "Luminosità della retroilluminazione della tastiera.",

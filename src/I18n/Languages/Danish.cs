@@ -231,6 +231,8 @@ public static class Danish
         ["action_miniled"] = "Skift MiniLED",
         ["action_camera"] = "Skift kamera",
         ["action_touchpad"] = "Skift pegefelt",
+        ["action_screenpad_up"] = "ScreenPad-lysstyrke op",
+        ["action_screenpad_down"] = "ScreenPad-lysstyrke ned",
         ["mkey_bindings_header"] = "M-Key Bindings",
         ["mkey_default"] = "Default",
         ["mkey_volume_up"] = "Volume Up",
@@ -283,6 +285,9 @@ public static class Danish
         ["load_module"] = "Indlæs {0}",
         ["panel_overdrive_check"] = "Panel Overdrive",
         ["gamma"] = "Gamma",
+        ["screenpad"] = "ScreenPad",
+        ["screenpad_on"] = "ScreenPad til",
+        ["screenpad_sync"] = "Følg skærmens lysstyrke",
         ["backlight_failed"] = "Kunne ikke aktivere baggrundsbelysning. Modul indlæst, men ingen enhed dukkede op.",
 
         // Backlight hints

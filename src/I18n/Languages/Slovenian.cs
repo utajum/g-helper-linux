@@ -231,6 +231,8 @@ public static class Slovenian
         ["action_miniled"] = "Preklopi MiniLED",
         ["action_camera"] = "Preklopi kamero",
         ["action_touchpad"] = "Preklopi sledilno ploščico",
+        ["action_screenpad_up"] = "Povečaj svetlost ScreenPad",
+        ["action_screenpad_down"] = "Zmanjšaj svetlost ScreenPad",
         ["mkey_bindings_header"] = "M-Key Bindings",
         ["mkey_default"] = "Default",
         ["mkey_volume_up"] = "Volume Up",
@@ -379,6 +381,9 @@ public static class Slovenian
         ["load_module"] = "Naloži {0}",
         ["panel_overdrive_check"] = "Panel Overdrive",
         ["gamma"] = "Gama",
+        ["screenpad"] = "ScreenPad",
+        ["screenpad_on"] = "ScreenPad vklopljen",
+        ["screenpad_sync"] = "Sledi svetlosti zaslona",
         ["backlight_failed"] = "Osvetlitve ni bilo mogoče omogočiti. Modul je naložen, vendar se ni pojavila nobena naprava.",
 
         // Backlight hints

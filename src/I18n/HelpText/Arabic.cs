@@ -136,6 +136,9 @@ internal static class Arabic
         ["ExtraWindow.checkScreenAuto"] = "يبدّل معدل التحديث حسب مصدر الطاقة: الأقصى عند التوصيل بالكهرباء، و 60 Hz على البطارية.",
         ["ExtraWindow.comboOptimalBrightness"] = "تعتيم متكيّف مع المحتوى في البرنامج الثابت يخفض الإضاءة الخلفية في المحتوى الداكن. مطفأ، أو مشغّل دائمًا، أو على البطارية فقط.",
         ["ExtraWindow.sliderGamma"] = "غاما الشاشة، برمجيًا. القيمة الأعلى تجعل المناطق الداكنة أفتح. القيمة 1.00 هي العادية.",
+        ["ExtraWindow.checkScreenpad"] = "يشغّل أو يطفئ ScreenPad، الشاشة الثانية فوق لوحة المفاتيح.",
+        ["ExtraWindow.sliderScreenpad"] = "سطوع ScreenPad. يمكن تغييره أيضًا بإجراءات المفاتيح: زيادة وتقليل سطوع ScreenPad.",
+        ["ExtraWindow.checkScreenpadSync"] = "يتبع سطوع ScreenPad سطوع الشاشة الرئيسية، حتى عند استخدام مفاتيح السطوع.",
 
         // Extra window: Lighting
         ["ExtraWindow.sliderKbdBrightness"] = "سطوع الإضاءة الخلفية للوحة المفاتيح.",

@@ -136,6 +136,9 @@ internal static class Latvian
         ["ExtraWindow.checkScreenAuto"] = "Pārslēdz atsvaidzes intensitāti pēc barošanas avota: maksimālā no tīkla, 60 Hz no akumulatora.",
         ["ExtraWindow.comboOptimalBrightness"] = "Aparātprogrammatūras saturam pielāgota aptumšošana, kas samazina fona apgaismojumu tumšam saturam. Izslēgta, vienmēr ieslēgta vai tikai no akumulatora.",
         ["ExtraWindow.sliderGamma"] = "Ekrāna gamma, programmatūrā. Lielāka padara tumšās vietas gaišākas. 1.00 ir normāla.",
+        ["ExtraWindow.checkScreenpad"] = "Ieslēdz vai izslēdz ScreenPad, otro ekrānu virs tastatūras.",
+        ["ExtraWindow.sliderScreenpad"] = "ScreenPad spilgtums. To var mainīt arī ar taustiņu darbībām: palielināt un samazināt ScreenPad spilgtumu.",
+        ["ExtraWindow.checkScreenpadSync"] = "ScreenPad spilgtums seko galvenajam ekrānam, arī lietojot spilgtuma taustiņus.",
 
         // Extra window: Lighting
         ["ExtraWindow.sliderKbdBrightness"] = "Tastatūras fona apgaismojuma spilgtums.",

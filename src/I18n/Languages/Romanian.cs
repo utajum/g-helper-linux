@@ -228,6 +228,8 @@ public static class Romanian
         ["action_miniled"] = "Comută MiniLED",
         ["action_camera"] = "Comută camera",
         ["action_touchpad"] = "Comută touchpad",
+        ["action_screenpad_up"] = "Luminozitate ScreenPad sus",
+        ["action_screenpad_down"] = "Luminozitate ScreenPad jos",
         ["mkey_bindings_header"] = "M-Key Bindings",
         ["mkey_default"] = "Default",
         ["mkey_volume_up"] = "Volume Up",
@@ -280,6 +282,9 @@ public static class Romanian
         ["load_module"] = "Încarcă {0}",
         ["panel_overdrive_check"] = "Panel Overdrive",
         ["gamma"] = "Gamma",
+        ["screenpad"] = "ScreenPad",
+        ["screenpad_on"] = "ScreenPad pornit",
+        ["screenpad_sync"] = "Urmează luminozitatea ecranului",
         ["backlight_failed"] = "Nu s-a putut activa iluminarea. Modulul încărcat dar dispozitivul nu a apărut.",
 
         // Backlight hints

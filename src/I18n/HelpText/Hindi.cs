@@ -136,6 +136,9 @@ internal static class Hindi
         ["ExtraWindow.checkScreenAuto"] = "पावर स्रोत के अनुसार रिफ़्रेश रेट बदलता है: AC पावर पर अधिकतम, बैटरी पर 60 Hz।",
         ["ExtraWindow.comboOptimalBrightness"] = "फ़र्मवेयर की कंटेंट-अनुकूल डिमिंग जो गहरे कंटेंट पर बैकलाइट घटाती है। बंद, हमेशा चालू, या केवल बैटरी पर।",
         ["ExtraWindow.sliderGamma"] = "स्क्रीन गामा, सॉफ़्टवेयर में। ज़्यादा मान गहरे हिस्सों को उजला करता है। 1.00 सामान्य है।",
+        ["ExtraWindow.checkScreenpad"] = "ScreenPad, कीबोर्ड के ऊपर की दूसरी स्क्रीन, को चालू या बंद करता है।",
+        ["ExtraWindow.sliderScreenpad"] = "ScreenPad चमक। की एक्शन से भी बदल सकते हैं: ScreenPad चमक बढ़ाएँ और घटाएँ।",
+        ["ExtraWindow.checkScreenpadSync"] = "ScreenPad की चमक मुख्य स्क्रीन के अनुसार बदलती है, चमक कुंजियों से भी।",
 
         // Extra window: Lighting
         ["ExtraWindow.sliderKbdBrightness"] = "कीबोर्ड बैकलाइट की चमक।",

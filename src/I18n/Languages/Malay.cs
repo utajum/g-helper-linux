@@ -231,6 +231,8 @@ public static class Malay
         ["action_miniled"] = "Togol MiniLED",
         ["action_camera"] = "Togol kamera",
         ["action_touchpad"] = "Togol pad sentuh",
+        ["action_screenpad_up"] = "Naikkan kecerahan ScreenPad",
+        ["action_screenpad_down"] = "Turunkan kecerahan ScreenPad",
         ["mkey_bindings_header"] = "M-Key Bindings",
         ["mkey_default"] = "Default",
         ["mkey_volume_up"] = "Volume Up",
@@ -379,6 +381,9 @@ public static class Malay
         ["load_module"] = "Muatkan {0}",
         ["panel_overdrive_check"] = "Panel Overdrive",
         ["gamma"] = "Gama",
+        ["screenpad"] = "ScreenPad",
+        ["screenpad_on"] = "ScreenPad hidup",
+        ["screenpad_sync"] = "Ikut kecerahan skrin",
         ["backlight_failed"] = "Gagal mendayakan lampu latar. Modul dimuatkan tetapi tiada peranti muncul.",
 
         // Backlight hints

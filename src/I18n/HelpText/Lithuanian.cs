@@ -136,6 +136,9 @@ internal static class Lithuanian
         ["ExtraWindow.checkScreenAuto"] = "Perjungia atnaujinimo dažnį pagal maitinimo šaltinį: didžiausias su tinklo maitinimu, 60 Hz su baterija.",
         ["ExtraWindow.comboOptimalBrightness"] = "Programinės aparatinės įrangos turiniui pritaikytas pritemdymas, kuris sumažina foninį apšvietimą tamsiam turiniui. Išjungta, visada įjungta arba tik su baterija.",
         ["ExtraWindow.sliderGamma"] = "Ekrano gama, programiškai. Didesnė pašviesina tamsias sritis. 1.00 yra įprasta.",
+        ["ExtraWindow.checkScreenpad"] = "Įjungia arba išjungia ScreenPad, antrąjį ekraną virš klaviatūros.",
+        ["ExtraWindow.sliderScreenpad"] = "ScreenPad ryškumas. Jį gali keisti ir klavišų veiksmai: padidinti ir sumažinti ScreenPad ryškumą.",
+        ["ExtraWindow.checkScreenpadSync"] = "ScreenPad ryškumas seka pagrindinį ekraną, ir naudojant ryškumo klavišus.",
 
         // Extra window: Lighting
         ["ExtraWindow.sliderKbdBrightness"] = "Klaviatūros foninio apšvietimo ryškumas.",

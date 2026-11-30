@@ -136,6 +136,9 @@ internal static class Danish
         ["ExtraWindow.checkScreenAuto"] = "Skifter opdateringshastighed efter strømkilde: maksimum på netstrøm, 60 Hz på batteri.",
         ["ExtraWindow.comboOptimalBrightness"] = "Indholdsafhængig dæmpning i firmwaren, der sænker baggrundslyset ved mørkt indhold. Fra, altid til eller kun på batteri.",
         ["ExtraWindow.sliderGamma"] = "Skærmens gamma, i software. Højere gør mørke områder lysere. 1.00 er normal.",
+        ["ExtraWindow.checkScreenpad"] = "Tænder eller slukker ScreenPad, den anden skærm over tastaturet.",
+        ["ExtraWindow.sliderScreenpad"] = "ScreenPad-lysstyrke. Tastehandlinger kan også ændre den: ScreenPad-lysstyrke op og ned.",
+        ["ExtraWindow.checkScreenpadSync"] = "ScreenPad-lysstyrken følger hovedskærmen, også når du bruger lysstyrketasterne.",
 
         // Extra window: Lighting
         ["ExtraWindow.sliderKbdBrightness"] = "Lysstyrke for tastaturets baggrundslys.",

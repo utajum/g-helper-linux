@@ -233,6 +233,8 @@ public static class English
         ["action_miniled"] = "Toggle MiniLED",
         ["action_camera"] = "Toggle Camera",
         ["action_touchpad"] = "Toggle Touchpad",
+        ["action_screenpad_up"] = "ScreenPad Brightness Up",
+        ["action_screenpad_down"] = "ScreenPad Brightness Down",
         ["mkey_bindings_header"] = "M-Key Bindings",
         ["mkey_default"] = "Default",
         ["mkey_volume_up"] = "Volume Up",
@@ -382,6 +384,9 @@ public static class English
         ["load_module"] = "Load {0}",
         ["panel_overdrive_check"] = "Panel Overdrive",
         ["gamma"] = "Gamma",
+        ["screenpad"] = "ScreenPad",
+        ["screenpad_on"] = "ScreenPad on",
+        ["screenpad_sync"] = "Follow screen brightness",
         ["backlight_failed"] = "Failed to enable backlight. Module loaded but no device appeared.",
 
         // Backlight hints
