@@ -16,32 +16,34 @@ public static class Screenpad
     private static Timer? _sync;
     private static int _lastMain = -1;
 
+    private static string Attr(string name) => Path.Combine(Dir, name);
+
     public static bool IsAvailable() => Directory.Exists(Dir);
 
-    public static bool IsOn() => SysfsHelper.ReadInt(Path.Combine(Dir, "bl_power"), PowerOn) == PowerOn;
+    public static bool IsOn() => SysfsHelper.ReadInt(Attr("bl_power"), PowerOn) == PowerOn;
 
     public static void SetOn(bool on)
     {
-        SysfsHelper.WriteInt(Path.Combine(Dir, "bl_power"), on ? PowerOn : PowerOff);
+        SysfsHelper.WriteInt(Attr("bl_power"), on ? PowerOn : PowerOff);
         AppConfig.Set("screenpad_off", on ? 0 : 1);
     }
 
     /// <summary>Brightness in percent, or -1 when it cannot be read.</summary>
     public static int GetBrightness()
     {
-        int max = SysfsHelper.ReadInt(Path.Combine(Dir, "max_brightness"));
-        int cur = SysfsHelper.ReadInt(Path.Combine(Dir, "brightness"));
+        int max = SysfsHelper.ReadInt(Attr("max_brightness"));
+        int cur = SysfsHelper.ReadInt(Attr("brightness"));
         return max > 0 && cur >= 0 ? (int)Math.Round(cur * 100.0 / max) : -1;
     }
 
     public static void SetBrightness(int percent)
     {
-        int max = SysfsHelper.ReadInt(Path.Combine(Dir, "max_brightness"));
+        int max = SysfsHelper.ReadInt(Attr("max_brightness"));
         if (max <= 0)
             return;
 
         percent = Math.Clamp(percent, 0, 100);
-        SysfsHelper.WriteInt(Path.Combine(Dir, "brightness"), (int)Math.Round(percent * max / 100.0));
+        SysfsHelper.WriteInt(Attr("brightness"), (int)Math.Round(percent * max / 100.0));
         AppConfig.Set("screenpad", percent);
     }
 
@@ -56,12 +58,14 @@ public static class Screenpad
     }
 
     /// <summary>The ScreenPad brightness follows the main screen.</summary>
-    public static bool Sync => AppConfig.Is("screenpad_sync");
-
-    public static void SetSync(bool on)
+    public static bool Sync
     {
-        AppConfig.Set("screenpad_sync", on ? 1 : 0);
-        UpdateSync();
+        get => AppConfig.Is("screenpad_sync");
+        set
+        {
+            AppConfig.Set("screenpad_sync", value ? 1 : 0);
+            UpdateSync();
+        }
     }
 
     /// <summary>Startup: restore the saved state, then follow the main screen when set.</summary>

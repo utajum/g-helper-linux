@@ -1117,7 +1117,7 @@ public partial class ExtraWindow : Window
     {
         if (_suppressEvents)
             return;
-        Screenpad.SetSync(checkScreenpadSync.IsChecked == true);
+        Screenpad.Sync = checkScreenpadSync.IsChecked == true;
     }
 
     private void RefreshOptimalBrightness()
