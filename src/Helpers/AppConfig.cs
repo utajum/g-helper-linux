@@ -623,7 +623,7 @@ public static class AppConfig
     public static bool IsReapplyRyzen() => ContainsModel("G614F") || ContainsModel("G814F") || ContainsModel("G733P") ||
         ContainsModel("FA607PI") || ContainsModel("FA607PV") || ContainsModel("FA608PM") || ContainsModel("FA608PP") ||
         ContainsModel("FA808P") || ContainsModel("G614P") || ContainsModel("G713PI") || ContainsModel("G713PU") ||
-        ContainsModel("G713PV7") || ContainsModel("G814P") || ContainsModel("GX650PI") || ContainsModel("GX650PV") ||
+        ContainsModel("G713PV") || ContainsModel("G814P") || ContainsModel("GX650PI") || ContainsModel("GX650PV") ||
         ContainsModel("GX650PY") || ContainsModel("GX650PZ") || ContainsModel("GR70");
 
     // FX506HC / FA808U: if dgpu_disable=1 is the live state at shutdown,
