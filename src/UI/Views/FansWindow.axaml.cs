@@ -1797,7 +1797,7 @@ public partial class FansWindow : Window
     private void LoadUV()
     {
         bool amd = App.Smu?.IsAvailable == true;
-        bool intel = App.IntelUv?.IsAvailable == true;
+        bool intel = App.IntelUv?.IsAvailable == true && !App.IntelUv.IsLocked;
         if (!amd && !intel)
         {
             panelUV.IsVisible = false;

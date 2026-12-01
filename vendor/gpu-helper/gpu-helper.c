@@ -146,6 +146,11 @@
  *       cache=<mv>") so the caller can verify the offset took effect (a
  *       firmware-locked mailbox reads back 0). Non-persistent; resets on reboot.
  *
+ *   msr-uv lock
+ *       Print "oc_lock=<0|1> uvp=<0|1>": Overclocking Lock (MSR 0x194 bit 20) and
+ *       Undervolt Protection (MSR 0x195 bit 1). Either one makes the firmware
+ *       refuse an undervolt. Read-only; a bit that cannot be read prints 0.
+ *
  *
  * Sudoers (installed by install.sh, bare path = any subcommand/args):
  *   (root) NOPASSWD: /usr/local/lib/ghelper/gpu-helper
