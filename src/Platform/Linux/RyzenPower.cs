@@ -30,11 +30,6 @@ public static class RyzenPower
     /// <summary>CPU family reported by ryzenadj (e.g. "Hawk Point").</summary>
     public static string? Family { get; private set; }
 
-    /// <summary>True when a temp limit is saved on a CPU family whose firmware
-    /// resets it under load (upstream g-helper IsReapplyTempRequired).</summary>
-    public static bool IsTempReapplyRequired => SavedValue("tctl-temp") != null
-        && Family is "Renoir" or "Lucienne" or "Cezanne" or "Vangogh" or "Rembrandt" or "Phoenix Point" or "Hawk Point";
-
     /// <summary>Params settable but absent from the -i table, so they cannot
     /// be probed by reading. ryzenadj reports per-arg errors on apply.</summary>
     private static readonly string[] UnprobeableParams = ["min-gfxclk", "max-gfxclk"];
@@ -110,6 +105,38 @@ public static class RyzenPower
                 else if (amd && line.StartsWith("model name", StringComparison.Ordinal))
                     return line.Contains("Ryzen", StringComparison.OrdinalIgnoreCase)
                         || line.Contains("Custom APU", StringComparison.OrdinalIgnoreCase);
+            }
+        }
+        catch { }
+        return false;
+    }
+
+    /// <summary>True when a temp limit is saved on a CPU family whose firmware
+    /// resets it under load (upstream g-helper IsReapplyTempRequired).</summary>
+    public static bool IsTempReapplyRequired => IsTempResetFamily && SavedValue("tctl-temp") != null;
+
+    // Renoir, Lucienne, Van Gogh, Mendocino, Cezanne, Rembrandt, Phoenix, Hawk Point (CPUID as in RyzenAdj lib/cpuid.c).
+    private static bool IsTempResetFamily { get; } = DetectTempResetFamily();
+
+    private static bool DetectTempResetFamily()
+    {
+        try
+        {
+            int family = 0;
+            foreach (var line in File.ReadLines("/proc/cpuinfo"))
+            {
+                var kv = line.Split(':', 2, StringSplitOptions.TrimEntries);
+                if (kv.Length < 2)
+                    continue;
+                if (kv[0] == "cpu family")
+                    family = int.Parse(kv[1]);
+                else if (kv[0] == "model")
+                {
+                    int model = int.Parse(kv[1]);
+                    return family == 0x17
+                        ? model is 96 or 104 or 144 or 145 or 160
+                        : family == 0x19 && model is 80 or 64 or 68 or 116 or 120 or 117;
+                }
             }
         }
         catch { }
