@@ -57,11 +57,6 @@ if [[ "$SOURCE" == "local" ]]; then
     DIST_DIR="$PROJECT_DIR/dist"
 fi
 
-_install_desktop() {
-    local src="$1" dest="$2"
-    sed "s|^Exec=.*|Exec=$INSTALL_DIR/ghelper|" "$src" > "$dest"
-}
-
 # ── Counters ───────────────────────────────────────────────────────────────────
 INJECTED=0
 SKIPPED=0
@@ -163,7 +158,7 @@ _user_file() {
     local src="$1" dest="$2" label="$3"
     su -c "mkdir -p '$(dirname "$dest")'" "$REAL_USER"
     if [[ "$dest" == *.desktop ]]; then
-        _install_desktop "$src" "$dest"
+        sed "s|^Exec=.*|Exec=$INSTALL_DIR/ghelper|" "$src" > "$dest"
     else
         cp "$src" "$dest"
     fi
