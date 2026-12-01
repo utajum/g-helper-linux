@@ -530,7 +530,7 @@ public static class AppConfig
     /// <summary>Any supported gaming handheld (ROG Ally or Legion Go).</summary>
     public static bool IsHandheldDevice() => IsAlly() || IsLegionGo();
     public static bool IsASUS() => ContainsModel("ROG") || ContainsModel("TUF") || ContainsModel("Vivobook") || ContainsModel("Zenbook");
-    public static bool IsVivoZenPro() => ContainsModel("Vivobook") || ContainsModel("Zenbook") || ContainsModel("ProArt") || ContainsModel("EXPERTBOOK") || ContainsModel(" V16") || ContainsModel("ASUSLaptop");
+    public static bool IsVivoZenPro() => ContainsModel("Vivobook") || ContainsModel("Zenbook") || ContainsModel("ProArt") || ContainsModel("EXPERTBOOK") || ContainsModel(" V16") || ContainsModel("ASUSLaptop") || ContainsModel("Adolbook");
 
     // Specific model variants
     public static bool IsARCNM() => ContainsModel("GZ301VIC");
