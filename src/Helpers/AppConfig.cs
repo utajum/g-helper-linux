@@ -577,7 +577,7 @@ public static class AppConfig
     public static bool IsShutdownReset() => Is("shutdown_reset") || ContainsModel("FX507Z");
     // NOT WIRED ON LINUX (upstream parity stub).
     public static bool IsStopAC() => IsAlly() || Is("stop_ac");
-    public static bool IsChargeLimit6080() => ContainsModel("GU405") || ContainsModel("GU606") || ContainsModel("H760") || ContainsModel("GA403") || ContainsModel("GU605") || ContainsModel("GA605") || ContainsModel("GA503R") || (IsTUF() && !(ContainsModel("FX507Z") || ContainsModel("FA617") || ContainsModel("FA607") || ContainsModel("FX607")));
+    public static bool IsChargeLimit6080() => ContainsModel("GU405") || ContainsModel("GU606") || ContainsModel("H760") || ContainsModel("GA403") || ContainsModel("GU605") || ContainsModel("GA605") || ContainsModel("GA503R") || (IsTUF() && !(ContainsModel("FX507Z") || ContainsModel("FA617") || (ContainsModel("FA607") && !ContainsModel("FA607N")) || ContainsModel("FX607")));
 
     // Dynamic boost
     public static bool DynamicBoost5() => ContainsModel("GZ301ZE") ||
