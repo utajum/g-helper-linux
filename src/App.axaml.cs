@@ -495,7 +495,13 @@ public class App : Application
         // Re-apply saved ryzenadj values (SMU resets on reboot). Off the UI
         // thread; non-interactive inside, so no auth prompt can appear.
         if (Platform.Linux.RyzenPower.IsRyzenCpu)
-            Task.Run(Platform.Linux.RyzenPower.ApplySavedOnStart);
+            Task.Run(() =>
+            {
+                Platform.Linux.RyzenPower.ApplySavedOnStart();
+                // The probe above reports the CPU family that the reapply default needs.
+                if (Platform.Linux.RyzenPower.IsTempReapplyRequired)
+                    Avalonia.Threading.Dispatcher.UIThread.Post(() => Mode?.RefreshReapplyTimer());
+            });
 
         IntelUv = new IntelUndervolt();
         if (IntelUv.IsAvailable)

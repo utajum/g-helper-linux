@@ -617,7 +617,7 @@ public static class AppConfig
         ContainsModel("FA707XI") || ContainsModel("FA707XU") || ContainsModel("FA707XV");
     public static bool IsPowerRequired() => ContainsModel("GU605M") || ContainsModel("FX507") || ContainsModel("FX517") || ContainsModel("FX707");
 
-    public static bool IsReapplyTempRequired() => ContainsModel("GA402") || ContainsModel("GV601");
+    public static bool IsReapplyTempRequired() => ContainsModel("GA402") || ContainsModel("GV601") || Platform.Linux.RyzenPower.IsTempReapplyRequired;
 
     /// <summary>Reapply timer seconds, 0 = off. Default 30 on models whose EC resets the temp limit under load.</summary>
     public static int GetReapplyTime() => Get("reapply_time", IsReapplyTempRequired() ? 30 : 0);

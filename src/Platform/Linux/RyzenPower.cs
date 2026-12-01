@@ -30,6 +30,11 @@ public static class RyzenPower
     /// <summary>CPU family reported by ryzenadj (e.g. "Hawk Point").</summary>
     public static string? Family { get; private set; }
 
+    /// <summary>True when a temp limit is saved on a CPU family whose firmware
+    /// resets it under load (upstream g-helper IsReapplyTempRequired).</summary>
+    public static bool IsTempReapplyRequired => SavedValue("tctl-temp") != null
+        && Family is "Renoir" or "Lucienne" or "Cezanne" or "Vangogh" or "Rembrandt" or "Phoenix Point" or "Hawk Point";
+
     /// <summary>Params settable but absent from the -i table, so they cannot
     /// be probed by reading. ryzenadj reports per-arg errors on apply.</summary>
     private static readonly string[] UnprobeableParams = ["min-gfxclk", "max-gfxclk"];
@@ -257,13 +262,13 @@ public static class RyzenPower
     /// are retried (Ryzen Controller behavior). Returns true when every
     /// remaining arg was accepted.
     /// </summary>
-    public static bool Apply(IReadOnlyCollection<(string Param, int Raw)> settings, bool interactive = true)
+    public static bool Apply(IReadOnlyCollection<(string Param, int Raw)> settings, bool interactive = true, bool quiet = false)
     {
         lock (_sync)
-            return ApplyLocked(settings, interactive);
+            return ApplyLocked(settings, interactive, quiet);
     }
 
-    private static bool ApplyLocked(IReadOnlyCollection<(string Param, int Raw)> settings, bool interactive)
+    private static bool ApplyLocked(IReadOnlyCollection<(string Param, int Raw)> settings, bool interactive, bool quiet)
     {
         var pending = settings
             .Where(s => !_confirmedUnsupported.Contains(s.Param))
@@ -280,7 +285,8 @@ public static class RyzenPower
 
             if (exitCode == 0)
             {
-                Log($"applied {string.Join(" ", args)}");
+                if (!quiet)
+                    Log($"applied {string.Join(" ", args)}");
                 return true;
             }
 
@@ -389,6 +395,15 @@ public static class RyzenPower
             return;
         Log($"re-applying {batch.Count} saved value(s) at start");
         Apply(batch, interactive: false);
+    }
+
+    /// <summary>Re-apply the saved temp limit on a reapply timer tick.
+    /// Non-interactive, and no log line on success.</summary>
+    public static void ReapplyTempLimit()
+    {
+        int? saved = SavedValue("tctl-temp");
+        if (saved != null && Available)
+            Apply([("tctl-temp", (int)Clamp("tctl-temp", saved.Value))], interactive: false, quiet: true);
     }
 
     /// <summary>
