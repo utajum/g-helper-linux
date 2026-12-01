@@ -163,7 +163,7 @@ _user_file() {
         cp "$src" "$dest"
     fi
     chmod 644 "$dest"
-    chown "$REAL_USER:$REAL_USER" "$dest"
+    chown "$REAL_USER:" "$dest"
     _inject "$label → $dest"
 }
 
@@ -553,8 +553,8 @@ if [[ "$MODE" == "install" ]]; then
 
     # Fix ownership so the real user can run ghelper without root
     if [[ -n "$REAL_USER" ]]; then
-        chown -R "$REAL_USER:$REAL_USER" "$INSTALL_DIR"
-        _info "ownership → ${BOLD}$REAL_USER:$REAL_USER${RESET} on $INSTALL_DIR/"
+        chown -R "$REAL_USER:" "$INSTALL_DIR"
+        _info "ownership → ${BOLD}$REAL_USER${RESET} on $INSTALL_DIR/"
     fi
 else
     _info "${DIM}AppImage mode — skipping binary installation${RESET}"
