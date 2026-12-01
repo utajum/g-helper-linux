@@ -542,7 +542,7 @@ public static class Malay
         ["mode_command_hint"] = "Berjalan melalui /bin/sh -c selepas setiap penukaran mod (manual + auto AC/DC). Bagi setiap mod; tukar mod untuk menyunting setiap satu.",
         ["reapply_power_label"] = "Guna semula kuasa:",
         ["reapply_power_unit"] = "saat (0 = mati)",
-        ["reapply_power_hint"] = "Tulis semula lengkung kipas, had kuasa CPU dan had suhu Ryzen yang disimpan pada selang ini. Berguna apabila BIOS menimpa PPT.",
+        ["reapply_power_hint"] = "Tulis semula lengkung kipas, had kuasa CPU dan had suhu Ryzen (Tctl) yang disimpan pada selang ini. Berguna apabila BIOS menimpa PPT.",
         ["auto_apply_power"] = "Auto guna had kuasa semasa perubahan mod",
         ["raw_wmi_mode"] = "Mod WMI mentah (eksperimen - GPU Eco melalui ACPI debugfs)",
         ["raw_wmi_hint"] = "Berkomunikasi dengan kaedah GPUEco perisian tegar ASUS terus melalui /sys/kernel/debug/asus-nb-wmi, memintas semakan kehadiran sysfs kernel. Gunakan ini hanya pada perisian tegar Vivobook / Zenbook lama yang tiada dgpu_disable tetapi kaedah ACPI masih berfungsi. Setiap panggilan memerlukan gesaan pkexec dan ghelper dimulakan semula apabila pilihan ditogol. Diabaikan sepenuhnya apabila mod PCI di atas didayakan.",

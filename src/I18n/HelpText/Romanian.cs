@@ -251,7 +251,7 @@ internal static class Romanian
         ["FansWindow.buttonGpuApply"] = "Scrie setările GPU acum.",
         ["FansWindow.buttonGpuReset"] = "Readuce setările GPU la valorile implicite și le scrie.",
         ["FansWindow.textModeCommand"] = "Comandă shell care rulează după fiecare trecere la acest mod (manuală sau automată). Rulează cu /bin/sh -c. Fiecare mod are comanda lui.",
-        ["FansWindow.numReapplyTime"] = "Rescrie curbele ventilatoarelor, limitele de putere CPU și limita de temperatură Ryzen salvată la fiecare N secunde. Ajută când BIOS-ul le resetează. 0 oprește.",
+        ["FansWindow.numReapplyTime"] = "Rescrie curbele ventilatoarelor, limitele de putere CPU și limita de temperatură Ryzen (Tctl) salvată la fiecare N secunde. Ajută când BIOS-ul le resetează. 0 oprește.",
         ["FansWindow.comboMode"] = "Modul pe care îl editezi. Alegerea unui mod trece și laptopul în acel mod.",
         ["FansWindow.buttonMonitor"] = "Deschide grafice live cu temperaturi, viteze ale ventilatoarelor și putere.",
         ["FansWindow.buttonApplyFans"] = "Scrie acum curbele ventilatoarelor în firmware și le salvează pentru acest mod.",

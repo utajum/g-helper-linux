@@ -397,7 +397,7 @@ public static class Dutch
         ["mode_command_hint"] = "Wordt uitgevoerd via /bin/sh -c na elke moduswissel (handmatig + auto AC/DC). Per modus; wissel van modus om elk te bewerken.",
         ["reapply_power_label"] = "Vermogen opnieuw toepassen:",
         ["reapply_power_unit"] = "seconden (0 = uit)",
-        ["reapply_power_hint"] = "Schrijf ventilatorcurves, CPU-vermogenslimieten en de opgeslagen Ryzen-temperatuurlimiet opnieuw in dit interval. Handig als BIOS de PPT overschrijft.",
+        ["reapply_power_hint"] = "Schrijf ventilatorcurves, CPU-vermogenslimieten en de opgeslagen Ryzen-temperatuurlimiet (Tctl) opnieuw in dit interval. Handig als BIOS de PPT overschrijft.",
         ["auto_apply_power"] = "Vermogenslimieten automatisch toepassen bij moduswissel",
         ["raw_wmi_mode"] = "Raw WMI-modus (experimenteel - GPU Eco via ACPI debugfs)",
         ["raw_wmi_hint"] = "Praat rechtstreeks met de ASUS firmware GPUEco-methode via /sys/kernel/debug/asus-nb-wmi, omzeilt de sysfs aanwezigheidscontrole van de kernel. Gebruik dit alleen op oudere Vivobook / Zenbook firmware waar dgpu_disable ontbreekt maar de ACPI-methode nog werkt. Elke aanroep vereist een pkexec prompt en ghelper herstart wanneer de optie wordt geschakeld. Volledig genegeerd wanneer PCI-modus hierboven is ingeschakeld.",

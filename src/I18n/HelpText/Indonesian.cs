@@ -251,7 +251,7 @@ internal static class Indonesian
         ["FansWindow.buttonGpuApply"] = "Menulis pengaturan GPU sekarang.",
         ["FansWindow.buttonGpuReset"] = "Mengembalikan pengaturan GPU ke bawaan dan menulisnya.",
         ["FansWindow.textModeCommand"] = "Perintah shell yang berjalan setelah setiap peralihan ke mode ini (manual atau otomatis). Berjalan dengan /bin/sh -c. Setiap mode punya perintahnya sendiri.",
-        ["FansWindow.numReapplyTime"] = "Menulis ulang kurva kipas, batas daya CPU, dan batas suhu Ryzen yang tersimpan setiap N detik. Membantu saat BIOS meresetnya. 0 mematikannya.",
+        ["FansWindow.numReapplyTime"] = "Menulis ulang kurva kipas, batas daya CPU, dan batas suhu Ryzen (Tctl) yang tersimpan setiap N detik. Membantu saat BIOS meresetnya. 0 mematikannya.",
         ["FansWindow.comboMode"] = "Mode yang Anda edit. Memilih mode juga mengalihkan laptop ke mode itu.",
         ["FansWindow.buttonMonitor"] = "Membuka grafik langsung suhu, kecepatan kipas, dan daya.",
         ["FansWindow.buttonApplyFans"] = "Menulis kurva kipas ke firmware sekarang dan menyimpannya untuk mode ini.",

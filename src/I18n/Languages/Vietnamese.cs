@@ -397,7 +397,7 @@ public static class Vietnamese
         ["mode_command_hint"] = "Chạy qua /bin/sh -c sau mỗi lần chuyển chế độ (thủ công + tự động AC/DC). Theo từng chế độ; chuyển chế độ để chỉnh sửa từng cái.",
         ["reapply_power_label"] = "Áp dụng lại công suất:",
         ["reapply_power_unit"] = "giây (0 = tắt)",
-        ["reapply_power_hint"] = "Ghi lại đường cong quạt, giới hạn công suất CPU và giới hạn nhiệt độ Ryzen đã lưu theo khoảng thời gian này. Hữu ích khi BIOS ghi đè PPT.",
+        ["reapply_power_hint"] = "Ghi lại đường cong quạt, giới hạn công suất CPU và giới hạn nhiệt độ Ryzen (Tctl) đã lưu theo khoảng thời gian này. Hữu ích khi BIOS ghi đè PPT.",
         ["auto_apply_power"] = "Tự động áp dụng giới hạn công suất khi đổi chế độ",
         ["raw_wmi_mode"] = "Chế độ WMI thô (thử nghiệm - GPU Eco qua ACPI debugfs)",
         ["raw_wmi_hint"] = "Nói chuyện trực tiếp với phương thức GPUEco của firmware ASUS qua /sys/kernel/debug/asus-nb-wmi, bỏ qua kiểm tra hiện diện sysfs của kernel. Chỉ sử dụng cái này trên firmware Vivobook / Zenbook cũ hơn nơi dgpu_disable bị thiếu nhưng phương thức ACPI vẫn hoạt động. Mỗi lần gọi cần một dấu nhắc pkexec và ghelper khởi động lại khi tùy chọn được chuyển. Bị bỏ qua hoàn toàn khi chế độ PCI ở trên được bật.",

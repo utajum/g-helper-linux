@@ -251,7 +251,7 @@ internal static class Filipino
         ["FansWindow.buttonGpuApply"] = "Isinusulat ngayon ang mga GPU setting.",
         ["FansWindow.buttonGpuReset"] = "Ibinabalik sa default ang mga GPU setting at isinusulat ang mga ito.",
         ["FansWindow.textModeCommand"] = "Shell command na tumatakbo pagkatapos ng bawat paglipat sa mode na ito (mano-mano o awtomatiko). Tumatakbo gamit ang /bin/sh -c. May sariling command ang bawat mode.",
-        ["FansWindow.numReapplyTime"] = "Isinusulat ulit ang mga fan curve, CPU power limit at naka-save na Ryzen temperature limit bawat N segundo. Nakakatulong kapag nire-reset ito ng BIOS. Pinapatay ito ng 0.",
+        ["FansWindow.numReapplyTime"] = "Isinusulat ulit ang mga fan curve, CPU power limit at naka-save na Ryzen temperature limit (Tctl) bawat N segundo. Nakakatulong kapag nire-reset ito ng BIOS. Pinapatay ito ng 0.",
         ["FansWindow.comboMode"] = "Mode na ine-edit mo. Ang pagpili ng mode ay naglilipat din sa laptop sa mode na iyon.",
         ["FansWindow.buttonMonitor"] = "Binubuksan ang live na chart ng temperatura, bilis ng fan at power.",
         ["FansWindow.buttonApplyFans"] = "Isinusulat ngayon ang mga fan curve sa firmware at sine-save ang mga ito para sa mode na ito.",

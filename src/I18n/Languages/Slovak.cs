@@ -542,7 +542,7 @@ public static class Slovak
         ["mode_command_hint"] = "Spustí sa cez /bin/sh -c po každom prepnutí režimu (manuálne + auto AC/DC). Pre každý režim zvlášť; prepnite režim na úpravu každého.",
         ["reapply_power_label"] = "Znova použiť napájanie:",
         ["reapply_power_unit"] = "sekúnd (0 = vyp.)",
-        ["reapply_power_hint"] = "Znova zapíše krivky ventilátorov, limity napájania CPU a uložený teplotný limit Ryzen v tomto intervale. Užitočné, keď BIOS prepíše PPT.",
+        ["reapply_power_hint"] = "Znova zapíše krivky ventilátorov, limity napájania CPU a uložený teplotný limit Ryzen (Tctl) v tomto intervale. Užitočné, keď BIOS prepíše PPT.",
         ["auto_apply_power"] = "Automaticky použiť limity napájania pri zmene režimu",
         ["raw_wmi_mode"] = "Surový režim WMI (experimentálne - GPU Eco cez ACPI debugfs)",
         ["raw_wmi_hint"] = "Komunikuje s metódou GPUEco firmvéru ASUS priamo cez /sys/kernel/debug/asus-nb-wmi a obchádza kontrolu prítomnosti v sysfs jadra. Použite len na staršom firmvéri Vivobook / Zenbook, kde dgpu_disable chýba, no metóda ACPI stále funguje. Každé volanie vyžaduje výzvu pkexec a ghelper sa pri prepnutí voľby reštartuje. Úplne sa ignoruje, keď je vyššie zapnutý režim PCI.",

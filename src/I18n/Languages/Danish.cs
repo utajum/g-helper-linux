@@ -400,7 +400,7 @@ public static class Danish
         ["mode_command_hint"] = "Køres via /bin/sh -c efter hvert tilstandsskift (manuelt + auto AC/DC). Per tilstand; skift tilstand for at redigere hver enkelt.",
         ["reapply_power_label"] = "Genanvend effekt:",
         ["reapply_power_unit"] = "sekunder (0 = fra)",
-        ["reapply_power_hint"] = "Genskriv blæserkurver, CPU-effektgrænser og den gemte Ryzen-temperaturgrænse med dette interval. Nyttigt når BIOS overskriver PPT.",
+        ["reapply_power_hint"] = "Genskriv blæserkurver, CPU-effektgrænser og den gemte Ryzen-temperaturgrænse (Tctl) med dette interval. Nyttigt når BIOS overskriver PPT.",
         ["auto_apply_power"] = "Auto-anvend effektgrænser ved tilstandsskift",
         ["raw_wmi_mode"] = "Rå WMI-tilstand (eksperimentel - GPU Eco via ACPI debugfs)",
         ["raw_wmi_hint"] = "Taler direkte med ASUS firmware GPUEco-metoden gennem /sys/kernel/debug/asus-nb-wmi, omgår kernens sysfs tilstedeværelseskontrol. Brug kun dette på ældre Vivobook / Zenbook firmware hvor dgpu_disable mangler men ACPI-metoden stadig virker. Hvert kald kræver en pkexec prompt og ghelper genstarter når indstillingen ændres. Ignoreres helt når PCI-tilstand ovenfor er aktiveret.",

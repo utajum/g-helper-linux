@@ -251,7 +251,7 @@ internal static class Vietnamese
         ["FansWindow.buttonGpuApply"] = "Ghi ngay các cài đặt GPU.",
         ["FansWindow.buttonGpuReset"] = "Đưa cài đặt GPU về mặc định và ghi chúng.",
         ["FansWindow.textModeCommand"] = "Lệnh shell chạy sau mỗi lần chuyển sang chế độ này (thủ công hoặc tự động). Chạy bằng /bin/sh -c. Mỗi chế độ có lệnh riêng.",
-        ["FansWindow.numReapplyTime"] = "Ghi lại đường cong quạt, giới hạn công suất CPU và giới hạn nhiệt độ Ryzen đã lưu mỗi N giây. Hữu ích khi BIOS đặt lại chúng. 0 là tắt.",
+        ["FansWindow.numReapplyTime"] = "Ghi lại đường cong quạt, giới hạn công suất CPU và giới hạn nhiệt độ Ryzen (Tctl) đã lưu mỗi N giây. Hữu ích khi BIOS đặt lại chúng. 0 là tắt.",
         ["FansWindow.comboMode"] = "Chế độ bạn đang sửa. Chọn một chế độ cũng chuyển laptop sang chế độ đó.",
         ["FansWindow.buttonMonitor"] = "Mở biểu đồ trực tiếp về nhiệt độ, tốc độ quạt và công suất.",
         ["FansWindow.buttonApplyFans"] = "Ghi ngay đường cong quạt vào firmware và lưu cho chế độ này.",

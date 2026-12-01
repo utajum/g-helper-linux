@@ -251,7 +251,7 @@ internal static class Finnish
         ["FansWindow.buttonGpuApply"] = "Kirjoittaa GPU-asetukset nyt.",
         ["FansWindow.buttonGpuReset"] = "Palauttaa GPU-asetukset oletuksiin ja kirjoittaa ne.",
         ["FansWindow.textModeCommand"] = "Komentotulkin komento, joka ajetaan jokaisen tähän tilaan vaihdon jälkeen (käsin tai automaattisesti). Ajetaan komennolla /bin/sh -c. Jokaisella tilalla on oma komentonsa.",
-        ["FansWindow.numReapplyTime"] = "Kirjoittaa tuuletinkäyrät, CPU:n tehorajat ja tallennetun Ryzen-lämpötilarajan uudelleen N sekunnin välein. Auttaa, kun BIOS nollaa ne. 0 poistaa käytöstä.",
+        ["FansWindow.numReapplyTime"] = "Kirjoittaa tuuletinkäyrät, CPU:n tehorajat ja tallennetun Ryzen-lämpötilarajan (Tctl) uudelleen N sekunnin välein. Auttaa, kun BIOS nollaa ne. 0 poistaa käytöstä.",
         ["FansWindow.comboMode"] = "Tila, jota muokkaat. Tilan valinta vaihtaa myös kannettavan siihen.",
         ["FansWindow.buttonMonitor"] = "Avaa reaaliaikaiset kaaviot lämpötiloista, tuulettimien nopeuksista ja tehosta.",
         ["FansWindow.buttonApplyFans"] = "Kirjoittaa tuuletinkäyrät laiteohjelmistoon nyt ja tallentaa ne tälle tilalle.",

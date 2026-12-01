@@ -251,7 +251,7 @@ internal static class French
         ["FansWindow.buttonGpuApply"] = "Écrit les réglages GPU maintenant.",
         ["FansWindow.buttonGpuReset"] = "Remet les réglages GPU par défaut et les écrit.",
         ["FansWindow.textModeCommand"] = "Commande shell lancée après chaque passage dans ce mode (manuel ou automatique). Lancée avec /bin/sh -c. Chaque mode a sa propre commande.",
-        ["FansWindow.numReapplyTime"] = "Réécrit les courbes des ventilateurs, les limites de puissance du CPU et la limite de température Ryzen enregistrée toutes les N secondes. Utile quand le BIOS les remet à zéro. 0 le désactive.",
+        ["FansWindow.numReapplyTime"] = "Réécrit les courbes des ventilateurs, les limites de puissance du CPU et la limite de température Ryzen (Tctl) enregistrée toutes les N secondes. Utile quand le BIOS les remet à zéro. 0 le désactive.",
         ["FansWindow.comboMode"] = "Mode que vous modifiez. Choisir un mode passe aussi le portable dans ce mode.",
         ["FansWindow.buttonMonitor"] = "Ouvre des graphiques en direct des températures, vitesses des ventilateurs et puissance.",
         ["FansWindow.buttonApplyFans"] = "Écrit maintenant les courbes des ventilateurs dans le firmware et les enregistre pour ce mode.",

@@ -542,7 +542,7 @@ public static class Slovenian
         ["mode_command_hint"] = "Zažene se prek /bin/sh -c po vsakem preklopu načina (ročno + samodejno AC/DC). Za vsak način posebej; preklopite načine za urejanje vsakega.",
         ["reapply_power_label"] = "Znova uporabi napajanje:",
         ["reapply_power_unit"] = "sekund (0 = izklop)",
-        ["reapply_power_hint"] = "Znova zapiše krivulje ventilatorjev, omejitve napajanja CPU in shranjeno temperaturno omejitev Ryzen v tem intervalu. Uporabno, ko BIOS prepiše PPT.",
+        ["reapply_power_hint"] = "Znova zapiše krivulje ventilatorjev, omejitve napajanja CPU in shranjeno temperaturno omejitev Ryzen (Tctl) v tem intervalu. Uporabno, ko BIOS prepiše PPT.",
         ["auto_apply_power"] = "Samodejno uporabi omejitve napajanja ob spremembi načina",
         ["raw_wmi_mode"] = "Surovi način WMI (eksperimentalno - GPU Eco prek ACPI debugfs)",
         ["raw_wmi_hint"] = "Komunicira z metodo GPUEco vdelane programske opreme ASUS neposredno prek /sys/kernel/debug/asus-nb-wmi in obide preverjanje prisotnosti v sysfs jedra. Uporabite samo na starejši vdelani programski opremi Vivobook / Zenbook, kjer dgpu_disable manjka, metoda ACPI pa še deluje. Vsak klic zahteva poziv pkexec in ghelper se ob preklopu možnosti znova zažene. Popolnoma se prezre, ko je zgoraj omogočen način PCI.",

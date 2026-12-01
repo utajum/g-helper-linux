@@ -400,7 +400,7 @@ public static class Finnish
         ["mode_command_hint"] = "Suoritetaan /bin/sh -c -komennolla jokaisen tilan vaihdon jälkeen (manuaalinen + auto AC/DC). Tilakohtainen; vaihda tilaa muokataksesi kutakin.",
         ["reapply_power_label"] = "Aseta teho uudelleen:",
         ["reapply_power_unit"] = "sekuntia (0 = pois)",
-        ["reapply_power_hint"] = "Kirjoita tuuletinkäyrät, CPU-tehorajat ja tallennettu Ryzen-lämpötilaraja uudelleen tällä välillä. Hyödyllinen, kun BIOS ylikirjoittaa PPT:n.",
+        ["reapply_power_hint"] = "Kirjoita tuuletinkäyrät, CPU-tehorajat ja tallennettu Ryzen-lämpötilaraja (Tctl) uudelleen tällä välillä. Hyödyllinen, kun BIOS ylikirjoittaa PPT:n.",
         ["auto_apply_power"] = "Ota tehorajat automaattisesti käyttöön tilan vaihtuessa",
         ["raw_wmi_mode"] = "Raaka WMI-tila (kokeellinen - GPU Eco ACPI debugfs:n kautta)",
         ["raw_wmi_hint"] = "Keskustelee suoraan ASUS-laiteohjelmiston GPUEco-menetelmän kanssa /sys/kernel/debug/asus-nb-wmi:n kautta, ohittaen ytimen sysfs-läsnäolotarkistuksen. Käytä tätä vain vanhemmassa Vivobook / Zenbook -laiteohjelmistossa, jossa dgpu_disable puuttuu mutta ACPI-menetelmä toimii edelleen. Jokainen kutsu vaatii pkexec-kehotuksen ja ghelper käynnistyy uudelleen valintaa vaihdettaessa. Ohitetaan kokonaan kun yllä oleva PCI-tila on käytössä.",

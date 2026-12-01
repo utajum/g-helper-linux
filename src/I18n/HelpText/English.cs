@@ -252,7 +252,7 @@ internal static class English
         ["FansWindow.buttonGpuApply"] = "Writes the GPU settings now.",
         ["FansWindow.buttonGpuReset"] = "Sets the GPU settings back to the defaults and writes them.",
         ["FansWindow.textModeCommand"] = "Shell command that runs after every switch to this mode (by hand or automatic). Runs with /bin/sh -c. Each mode has its own command.",
-        ["FansWindow.numReapplyTime"] = "Writes the fan curves, the CPU power limits and the saved Ryzen temperature limit again every N seconds. Helps when the BIOS resets them. 0 turns it off.",
+        ["FansWindow.numReapplyTime"] = "Writes the fan curves, the CPU power limits and the saved Ryzen temperature limit (Tctl) again every N seconds. Helps when the BIOS resets them. 0 turns it off.",
         ["FansWindow.comboMode"] = "Mode you edit. Picking a mode also switches the laptop to it.",
         ["FansWindow.buttonMonitor"] = "Opens live charts of temperatures, fan speeds and power.",
         ["FansWindow.buttonApplyFans"] = "Writes the fan curves to the firmware now and saves them for this mode.",

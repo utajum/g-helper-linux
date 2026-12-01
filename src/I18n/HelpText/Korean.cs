@@ -251,7 +251,7 @@ internal static class Korean
         ["FansWindow.buttonGpuApply"] = "GPU 설정을 지금 기록합니다.",
         ["FansWindow.buttonGpuReset"] = "GPU 설정을 기본값으로 되돌리고 기록합니다.",
         ["FansWindow.textModeCommand"] = "이 모드로 전환할 때마다(수동 또는 자동) 실행되는 셸 명령. /bin/sh -c로 실행됩니다. 모드마다 각자의 명령이 있습니다.",
-        ["FansWindow.numReapplyTime"] = "N초마다 팬 곡선, CPU 전력 제한, 저장된 Ryzen 온도 제한을 다시 기록합니다. BIOS가 제한을 초기화할 때 도움이 됩니다. 0이면 꺼집니다.",
+        ["FansWindow.numReapplyTime"] = "N초마다 팬 곡선, CPU 전력 제한, 저장된 Ryzen 온도 제한(Tctl)을 다시 기록합니다. BIOS가 제한을 초기화할 때 도움이 됩니다. 0이면 꺼집니다.",
         ["FansWindow.comboMode"] = "편집할 모드. 모드를 고르면 노트북도 그 모드로 전환됩니다.",
         ["FansWindow.buttonMonitor"] = "온도, 팬 속도, 전력의 실시간 그래프를 엽니다.",
         ["FansWindow.buttonApplyFans"] = "팬 곡선을 지금 펌웨어에 기록하고 이 모드용으로 저장합니다.",

@@ -400,7 +400,7 @@ public static class Norwegian
         ["mode_command_hint"] = "Kjøres via /bin/sh -c etter hvert modusbytte (manuelt + auto AC/DC). Per modus; bytt modus for å redigere hver enkelt.",
         ["reapply_power_label"] = "Bruk effekt på nytt:",
         ["reapply_power_unit"] = "sekunder (0 = av)",
-        ["reapply_power_hint"] = "Skriv viftekurver, CPU-effektgrenser og den lagrede Ryzen-temperaturgrensen på nytt med dette intervallet. Nyttig når BIOS overskriver PPT.",
+        ["reapply_power_hint"] = "Skriv viftekurver, CPU-effektgrenser og den lagrede Ryzen-temperaturgrensen (Tctl) på nytt med dette intervallet. Nyttig når BIOS overskriver PPT.",
         ["auto_apply_power"] = "Automatisk bruk av effektgrenser ved modusbytte",
         ["raw_wmi_mode"] = "Rå WMI-modus (eksperimentell - GPU Eco via ACPI debugfs)",
         ["raw_wmi_hint"] = "Snakker direkte med ASUS-fastvarens GPUEco-metode gjennom /sys/kernel/debug/asus-nb-wmi, omgår kjernens sysfs-tilstedeværelseskontroll. Bruk dette bare på eldre Vivobook / Zenbook-fastvare hvor dgpu_disable mangler men ACPI-metoden fortsatt fungerer. Hvert anrop trenger en pkexec-forespørsel og ghelper starter på nytt når alternativet veksles. Ignoreres fullstendig når PCI-modus over er aktivert.",

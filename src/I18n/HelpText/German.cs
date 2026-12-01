@@ -251,7 +251,7 @@ internal static class German
         ["FansWindow.buttonGpuApply"] = "Schreibt die GPU-Einstellungen jetzt.",
         ["FansWindow.buttonGpuReset"] = "Setzt die GPU-Einstellungen auf die Standards zurück und schreibt sie.",
         ["FansWindow.textModeCommand"] = "Shell-Befehl, der nach jedem Wechsel in diesen Modus läuft (von Hand oder automatisch). Läuft mit /bin/sh -c. Jeder Modus hat seinen eigenen Befehl.",
-        ["FansWindow.numReapplyTime"] = "Schreibt die Lüfterkurven, die CPU-Leistungsgrenzen und die gespeicherte Ryzen-Temperaturgrenze alle N Sekunden neu. Hilft, wenn das BIOS sie zurücksetzt. 0 schaltet es aus.",
+        ["FansWindow.numReapplyTime"] = "Schreibt die Lüfterkurven, die CPU-Leistungsgrenzen und die gespeicherte Ryzen-Temperaturgrenze (Tctl) alle N Sekunden neu. Hilft, wenn das BIOS sie zurücksetzt. 0 schaltet es aus.",
         ["FansWindow.comboMode"] = "Modus, den du bearbeitest. Die Wahl eines Modus schaltet den Laptop auch in ihn.",
         ["FansWindow.buttonMonitor"] = "Öffnet Live-Diagramme für Temperaturen, Lüfterdrehzahlen und Leistung.",
         ["FansWindow.buttonApplyFans"] = "Schreibt die Lüfterkurven jetzt in die Firmware und speichert sie für diesen Modus.",

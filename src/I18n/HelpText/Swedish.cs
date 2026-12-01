@@ -251,7 +251,7 @@ internal static class Swedish
         ["FansWindow.buttonGpuApply"] = "Skriver GPU-inställningarna nu.",
         ["FansWindow.buttonGpuReset"] = "Återställer GPU-inställningarna till standard och skriver dem.",
         ["FansWindow.textModeCommand"] = "Skalkommando som körs efter varje byte till detta läge (manuellt eller automatiskt). Körs med /bin/sh -c. Varje läge har sitt eget kommando.",
-        ["FansWindow.numReapplyTime"] = "Skriver fläktkurvorna, CPU-effektgränserna och den sparade Ryzen-temperaturgränsen igen var N:e sekund. Hjälper när BIOS återställer dem. 0 stänger av det.",
+        ["FansWindow.numReapplyTime"] = "Skriver fläktkurvorna, CPU-effektgränserna och den sparade Ryzen-temperaturgränsen (Tctl) igen var N:e sekund. Hjälper när BIOS återställer dem. 0 stänger av det.",
         ["FansWindow.comboMode"] = "Läge som du redigerar. Att välja ett läge byter också den bärbara till det.",
         ["FansWindow.buttonMonitor"] = "Öppnar live-diagram över temperaturer, fläkthastigheter och effekt.",
         ["FansWindow.buttonApplyFans"] = "Skriver fläktkurvorna till firmwaren nu och sparar dem för detta läge.",
