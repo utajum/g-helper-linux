@@ -251,7 +251,7 @@ internal static class Lithuanian
         ["FansWindow.buttonGpuApply"] = "Dabar įrašo GPU nustatymus.",
         ["FansWindow.buttonGpuReset"] = "Grąžina GPU nustatymus į numatytuosius ir juos įrašo.",
         ["FansWindow.textModeCommand"] = "Apvalkalo komanda, kuri vykdoma po kiekvieno perjungimo į šį režimą (rankiniu ar automatiniu). Vykdoma su /bin/sh -c. Kiekvienas režimas turi savo komandą.",
-        ["FansWindow.numReapplyTime"] = "Vėl įrašo CPU ir GPU galios ribas kas N sekundžių. Padeda, kai BIOS jas atstato. 0 tai išjungia.",
+        ["FansWindow.numReapplyTime"] = "Vėl įrašo ventiliatorių kreives, CPU galios ribas ir išsaugotą Ryzen temperatūros ribą kas N sekundžių. Padeda, kai BIOS jas atstato. 0 tai išjungia.",
         ["FansWindow.comboMode"] = "Režimas, kurį redaguojate. Pasirinkus režimą, nešiojamasis kompiuteris taip pat perjungiamas į jį.",
         ["FansWindow.buttonMonitor"] = "Atidaro temperatūrų, ventiliatorių greičių ir galios grafikus realiuoju laiku.",
         ["FansWindow.buttonApplyFans"] = "Dabar įrašo ventiliatorių kreives į programinę aparatinę įrangą ir išsaugo jas šiam režimui.",

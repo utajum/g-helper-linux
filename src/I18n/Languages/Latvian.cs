@@ -542,7 +542,7 @@ public static class Latvian
         ["mode_command_hint"] = "Tiek palaists caur /bin/sh -c pēc katras režīma pārslēgšanas (manuāli + automātiski AC/DC). Katram režīmam atsevišķi; pārslēdziet režīmus, lai rediģētu katru.",
         ["reapply_power_label"] = "Atkārtoti lietot jaudu:",
         ["reapply_power_unit"] = "sekundes (0 = izsl.)",
-        ["reapply_power_hint"] = "Atkārtoti ieraksta CPU/GPU jaudas ierobežojumus šajā intervālā. Noderīgi, kad BIOS pārraksta PPT.",
+        ["reapply_power_hint"] = "Atkārtoti ieraksta ventilatoru līknes, CPU jaudas ierobežojumus un saglabāto Ryzen temperatūras ierobežojumu šajā intervālā. Noderīgi, kad BIOS pārraksta PPT.",
         ["auto_apply_power"] = "Automātiski lietot jaudas ierobežojumus pēc režīma maiņas",
         ["raw_wmi_mode"] = "Neapstrādāts WMI režīms (eksperimentāls - GPU Eco caur ACPI debugfs)",
         ["raw_wmi_hint"] = "Komunicē ar ASUS aparātprogrammatūras GPUEco metodi tieši caur /sys/kernel/debug/asus-nb-wmi, apejot kodola sysfs klātbūtnes pārbaudi. Izmantojiet tikai vecākā Vivobook / Zenbook aparātprogrammatūrā, kur trūkst dgpu_disable, taču ACPI metode vēl darbojas. Katrs izsaukums prasa pkexec uzvedni, un ghelper tiek restartēts, pārslēdzot opciju. Pilnībā tiek ignorēts, kad augstāk ir iespējots PCI režīms.",

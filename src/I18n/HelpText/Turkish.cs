@@ -251,7 +251,7 @@ internal static class Turkish
         ["FansWindow.buttonGpuApply"] = "GPU ayarlarını şimdi yazar.",
         ["FansWindow.buttonGpuReset"] = "GPU ayarlarını varsayılana döndürür ve yazar.",
         ["FansWindow.textModeCommand"] = "Bu moda her geçişten sonra (elle veya otomatik) çalışan kabuk komutu. /bin/sh -c ile çalışır. Her modun kendi komutu vardır.",
-        ["FansWindow.numReapplyTime"] = "CPU ve GPU güç sınırlarını her N saniyede bir yeniden yazar. BIOS onları sıfırladığında işe yarar. 0 kapatır.",
+        ["FansWindow.numReapplyTime"] = "Fan eğrilerini, CPU güç sınırlarını ve kayıtlı Ryzen sıcaklık sınırını her N saniyede bir yeniden yazar. BIOS onları sıfırladığında işe yarar. 0 kapatır.",
         ["FansWindow.comboMode"] = "Düzenlediğin mod. Bir mod seçmek dizüstünü de o moda geçirir.",
         ["FansWindow.buttonMonitor"] = "Sıcaklıklar, fan hızları ve güç için canlı grafikleri açar.",
         ["FansWindow.buttonApplyFans"] = "Fan eğrilerini şimdi donanım yazılımına yazar ve bu mod için kaydeder.",

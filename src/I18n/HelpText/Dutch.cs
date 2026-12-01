@@ -251,7 +251,7 @@ internal static class Dutch
         ["FansWindow.buttonGpuApply"] = "Schrijft de GPU-instellingen nu.",
         ["FansWindow.buttonGpuReset"] = "Zet de GPU-instellingen terug op de standaard en schrijft ze.",
         ["FansWindow.textModeCommand"] = "Shell-opdracht die na elke wissel naar deze modus draait (met de hand of automatisch). Draait met /bin/sh -c. Elke modus heeft zijn eigen opdracht.",
-        ["FansWindow.numReapplyTime"] = "Schrijft de vermogenslimieten van CPU en GPU elke N seconden opnieuw. Helpt als de BIOS ze terugzet. 0 zet het uit.",
+        ["FansWindow.numReapplyTime"] = "Schrijft de ventilatorcurves, de vermogenslimieten van de CPU en de opgeslagen Ryzen-temperatuurlimiet elke N seconden opnieuw. Helpt als de BIOS ze terugzet. 0 zet het uit.",
         ["FansWindow.comboMode"] = "Modus die je bewerkt. Een modus kiezen zet de laptop ook in die modus.",
         ["FansWindow.buttonMonitor"] = "Opent live grafieken van temperaturen, ventilatorsnelheden en vermogen.",
         ["FansWindow.buttonApplyFans"] = "Schrijft de ventilatorcurves nu naar de firmware en slaat ze op voor deze modus.",

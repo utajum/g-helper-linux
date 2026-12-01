@@ -251,7 +251,7 @@ internal static class PortugueseBR
         ["FansWindow.buttonGpuApply"] = "Grava as configurações da GPU agora.",
         ["FansWindow.buttonGpuReset"] = "Volta as configurações da GPU aos padrões e as grava.",
         ["FansWindow.textModeCommand"] = "Comando de shell que roda depois de cada troca para este modo (manual ou automática). Roda com /bin/sh -c. Cada modo tem seu próprio comando.",
-        ["FansWindow.numReapplyTime"] = "Grava de novo os limites de potência de CPU e GPU a cada N segundos. Ajuda quando a BIOS os redefine. 0 desliga.",
+        ["FansWindow.numReapplyTime"] = "Grava de novo as curvas das ventoinhas, os limites de potência da CPU e o limite de temperatura Ryzen salvo a cada N segundos. Ajuda quando a BIOS os redefine. 0 desliga.",
         ["FansWindow.comboMode"] = "Modo que você edita. Escolher um modo também troca o notebook para ele.",
         ["FansWindow.buttonMonitor"] = "Abre gráficos ao vivo de temperaturas, velocidade das ventoinhas e potência.",
         ["FansWindow.buttonApplyFans"] = "Grava agora as curvas das ventoinhas no firmware e as salva para este modo.",

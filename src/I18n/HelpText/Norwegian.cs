@@ -251,7 +251,7 @@ internal static class Norwegian
         ["FansWindow.buttonGpuApply"] = "Skriver GPU-innstillingene nå.",
         ["FansWindow.buttonGpuReset"] = "Setter GPU-innstillingene tilbake til standard og skriver dem.",
         ["FansWindow.textModeCommand"] = "Skallkommando som kjører etter hvert bytte til denne modusen (manuelt eller automatisk). Kjører med /bin/sh -c. Hver modus har sin egen kommando.",
-        ["FansWindow.numReapplyTime"] = "Skriver CPU- og GPU-effektgrensene på nytt hvert N. sekund. Hjelper når BIOS tilbakestiller dem. 0 slår det av.",
+        ["FansWindow.numReapplyTime"] = "Skriver viftekurvene, CPU-effektgrensene og den lagrede Ryzen-temperaturgrensen på nytt hvert N. sekund. Hjelper når BIOS tilbakestiller dem. 0 slår det av.",
         ["FansWindow.comboMode"] = "Modus du redigerer. Å velge en modus bytter også den bærbare til den.",
         ["FansWindow.buttonMonitor"] = "Åpner direkte grafer over temperaturer, viftehastigheter og effekt.",
         ["FansWindow.buttonApplyFans"] = "Skriver viftekurvene til fastvaren nå og lagrer dem for denne modusen.",

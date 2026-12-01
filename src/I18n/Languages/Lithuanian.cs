@@ -542,7 +542,7 @@ public static class Lithuanian
         ["mode_command_hint"] = "Vykdoma per /bin/sh -c po kiekvieno režimo perjungimo (rankinis + automatinis AC/DC). Atskirai kiekvienam režimui; perjunkite režimus, kad redaguotumėte kiekvieną.",
         ["reapply_power_label"] = "Pakartotinai taikyti maitinimą:",
         ["reapply_power_unit"] = "sekundės (0 = išj.)",
-        ["reapply_power_hint"] = "Pakartotinai įrašo CPU/GPU maitinimo ribas šiuo intervalu. Naudinga, kai BIOS perrašo PPT.",
+        ["reapply_power_hint"] = "Pakartotinai įrašo ventiliatorių kreives, CPU maitinimo ribas ir išsaugotą Ryzen temperatūros ribą šiuo intervalu. Naudinga, kai BIOS perrašo PPT.",
         ["auto_apply_power"] = "Automatiškai taikyti maitinimo ribas pakeitus režimą",
         ["raw_wmi_mode"] = "Neapdorotas WMI režimas (eksperimentinis - GPU Eco per ACPI debugfs)",
         ["raw_wmi_hint"] = "Komunikuoja su ASUS programinės aparatinės įrangos GPUEco metodu tiesiogiai per /sys/kernel/debug/asus-nb-wmi, apeidamas branduolio sysfs buvimo patikrą. Naudokite tik senesnėje Vivobook / Zenbook programinėje aparatinėje įrangoje, kur trūksta dgpu_disable, bet ACPI metodas vis dar veikia. Kiekvienas iškvietimas reikalauja pkexec užklausos ir ghelper paleidžiamas iš naujo perjungus parinktį. Visiškai ignoruojama, kai aukščiau įjungtas PCI režimas.",

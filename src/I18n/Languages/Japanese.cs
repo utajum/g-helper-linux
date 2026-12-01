@@ -400,7 +400,7 @@ public static class Japanese
         ["mode_command_hint"] = "モード切替（手動 + 自動 AC/DC）のたびに /bin/sh -c 経由で実行されます。モードごと；モードを切り替えて個別に編集してください。",
         ["reapply_power_label"] = "電力の再適用：",
         ["reapply_power_unit"] = "秒（0 = オフ）",
-        ["reapply_power_hint"] = "この間隔で CPU/GPU の電力制限を再書き込みします。BIOS が PPT を上書きする場合に有用です。",
+        ["reapply_power_hint"] = "この間隔でファンカーブ、CPU の電力制限、保存済みの Ryzen 温度制限を再書き込みします。BIOS が PPT を上書きする場合に有用です。",
         ["auto_apply_power"] = "モード変更時に電力制限を自動適用",
         ["raw_wmi_mode"] = "Raw WMI モード（実験的 - ACPI debugfs 経由の GPU Eco）",
         ["raw_wmi_hint"] = "/sys/kernel/debug/asus-nb-wmi 経由で ASUS ファームウェアの GPUEco メソッドと直接通信し、カーネルの sysfs 存在チェックをバイパスします。これは dgpu_disable がないが ACPI メソッドがまだ動作する古い Vivobook / Zenbook ファームウェアでのみ使用してください。各呼び出しには pkexec プロンプトが必要で、オプションを切り替えると ghelper が再起動します。上記の PCI モードが有効な場合は完全に無視されます。",

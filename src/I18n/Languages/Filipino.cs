@@ -542,7 +542,7 @@ public static class Filipino
         ["mode_command_hint"] = "Tumatakbo sa pamamagitan ng /bin/sh -c pagkatapos ng bawat paglipat ng mode (manual + auto AC/DC). Kada-mode; lumipat ng mode para i-edit ang bawat isa.",
         ["reapply_power_label"] = "I-reapply ang power:",
         ["reapply_power_unit"] = "segundo (0 = off)",
-        ["reapply_power_hint"] = "Muling isulat ang CPU/GPU power limits sa interval na ito. Kapaki-pakinabang kapag pinapatungan ng BIOS ang PPT.",
+        ["reapply_power_hint"] = "Muling isulat ang mga fan curve, CPU power limits at naka-save na Ryzen temperature limit sa interval na ito. Kapaki-pakinabang kapag pinapatungan ng BIOS ang PPT.",
         ["auto_apply_power"] = "Auto-apply ang power limits sa pagbabago ng mode",
         ["raw_wmi_mode"] = "Raw WMI mode (experimental - GPU Eco sa pamamagitan ng ACPI debugfs)",
         ["raw_wmi_hint"] = "Nakikipag-usap sa GPUEco method ng ASUS firmware nang direkta sa pamamagitan ng /sys/kernel/debug/asus-nb-wmi, nilalaktawan ang sysfs presence check ng kernel. Gamitin ito lamang sa mas lumang Vivobook / Zenbook firmware kung saan nawawala ang dgpu_disable ngunit gumagana pa ang ACPI method. Bawat tawag ay nangangailangan ng pkexec prompt at nagre-restart ang ghelper kapag tina-toggle ang opsyon. Ganap na binabalewala kapag naka-enable ang PCI mode sa itaas.",
