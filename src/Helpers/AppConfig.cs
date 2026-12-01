@@ -578,6 +578,7 @@ public static class AppConfig
     // NOT WIRED ON LINUX (upstream parity stub).
     public static bool IsStopAC() => IsAlly() || Is("stop_ac");
     public static bool IsChargeLimit6080() => ContainsModel("GU405") || ContainsModel("GU606") || ContainsModel("H760") || ContainsModel("GA403") || ContainsModel("GU605") || ContainsModel("GA605") || ContainsModel("GA503R") ||
+        // Leading space: "M5606WA" is also inside the Zenbook name "UM5606WA"
         ContainsModel(" M5406KA") || ContainsModel(" M5406NA") || ContainsModel(" M5406UA") || ContainsModel(" M5406WA") ||
         ContainsModel(" M5506NA") || ContainsModel(" M5506UA") || ContainsModel(" M5506WA") ||
         ContainsModel(" M5606KA") || ContainsModel(" M5606NA") || ContainsModel(" M5606UA") || ContainsModel(" M5606WA") ||
