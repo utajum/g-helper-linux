@@ -18,9 +18,9 @@ namespace GHelper.Linux.Install;
 #pragma warning disable CA1416
 
 /// <summary>
-/// Self-contained system provisioning. Everything install-local.sh copies onto
-/// the machine is embedded in this binary (see GHelper.Linux.csproj) and can be
-/// installed / repaired from the running app, without the shell installer.
+/// Self-contained system provisioning. Every system file is embedded in this
+/// binary (see GHelper.Linux.csproj). install.sh writes them through
+/// --apply-system-files, and the running app installs / repairs them.
 ///
 /// Three entry points:
 ///   - <see cref="CheckAndPromptAtStartup"/>: runs every launch; if any managed
@@ -324,7 +324,7 @@ public static partial class Installer
     }
 
     /// <summary>Kernel modules this machine actually needs. Off-mode
-    /// (default) matches install-local.sh: uinput + i2c-dev + Lenovo
+    /// (default): uinput + i2c-dev + Lenovo
     /// modules on Lenovo. Opt-in mode drops i2c-dev on hardware that
     /// cannot use it (non-ASUS or ASUS without NumberPad).</summary>
     private static List<string> ModulesForThisMachine()
@@ -372,9 +372,8 @@ public static partial class Installer
 
     /// <summary>Opt-in per-machine tailoring: filter udev rules by hardware
     /// and vendor, load only the kernel modules this machine can use, and
-    /// tighten uinput/i2c to uaccess + input-group 0660. Default off keeps
-    /// byte-identical output to install-local.sh so the app and the shell
-    /// installer converge.</summary>
+    /// tighten uinput/i2c to uaccess + input-group 0660. Default off writes
+    /// the full template, which install.sh also uses.</summary>
     private static bool UdevPerMachineMode =>
         _udevPerMachineOverride || Helpers.AppConfig.Is("udev_per_machine");
 
@@ -438,8 +437,7 @@ public static partial class Installer
     private static bool RyzenApplies() => Platform.Linux.RyzenPower.IsRyzenCpu;
 
     /// <summary>
-    /// sudoers rule matching install-local.sh's (echo adds the trailing
-    /// newline). References the root-owned helpers that are also managed
+    /// sudoers rule. References the root-owned helpers that are also managed
     /// here. The gpu-block-helper line is only emitted where the GPU boot
     /// integration applies (dual-GPU machines): whitelisting a path that is
     /// NotApplicable on this hardware would be inconsistent with the

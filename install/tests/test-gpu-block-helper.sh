@@ -569,8 +569,6 @@ test_contract_app_finds_installed_helper() {
     local first
     first=$(grep -A3 'HelperSearchPaths = new' "$GPU_MODE_CS" | grep -m1 -oE '"/[^"]+"' | tr -d '"')
     [[ "$first" == /usr/local/lib/ghelper/gpu-block-helper.sh ]] || { fail "app looks first at $first"; return 1; }
-    grep -q "HELPER_DIR=\"/usr/local/lib/ghelper\"" "$INSTALL_DIR/install.sh" || { fail "install.sh HELPER_DIR moved"; return 1; }
-    grep -q 'HELPER_DEST="$HELPER_DIR/gpu-block-helper.sh"' "$INSTALL_DIR/install.sh" || { fail "install.sh helper dest moved"; return 1; }
     grep -q 'Dest = "/usr/local/lib/ghelper/gpu-block-helper.sh"' "$REPO_DIR/src/Install/Installer.cs" || fail "Repair installs the helper elsewhere"
 }
 
@@ -580,12 +578,11 @@ test_contract_gpu_helper_path() {
     [[ "$boot" == /usr/local/lib/ghelper/gpu-helper ]] || { fail "boot script gpu-helper=$boot"; return 1; }
     app=$(grep -m1 -oE 'foreach \(var p in new\[\] \{ "[^"]+"' "$REPO_DIR/src/Platform/Linux/SysfsHelper.cs" | grep -oE '"[^"]+"$' | tr -d '"')
     [[ "$app" == "$boot" ]] || { fail "app looks first at $app, boot script uses $boot"; return 1; }
-    grep -q 'GPU_HELPER_DEST="$HELPER_DIR/gpu-helper"' "$INSTALL_DIR/install.sh" || fail "install.sh installs gpu-helper elsewhere"
+    grep -q ': "/usr/local/lib/ghelper/gpu-helper";' "$REPO_DIR/src/Platform/Linux/SysfsHelper.cs" || fail "Repair installs gpu-helper elsewhere"
 }
 
 test_contract_boot_service_execstart() {
     grep -qx 'ExecStart=/usr/local/lib/ghelper/ghelper-gpu-boot.sh' "$INSTALL_DIR/ghelper-gpu-boot.service" || { fail "service ExecStart moved"; return 1; }
-    grep -q '"$HELPER_DIR/ghelper-gpu-boot.sh"' "$INSTALL_DIR/install.sh" || { fail "install.sh boot script dest moved"; return 1; }
     grep -q 'Dest = "/usr/local/lib/ghelper/ghelper-gpu-boot.sh"' "$REPO_DIR/src/Install/Installer.cs" || fail "Repair installs the boot script elsewhere"
 }
 
@@ -599,21 +596,16 @@ test_contract_boot_service_can_write_artifacts() {
 }
 
 test_contract_sudoers_grant_both_helpers() {
-    local f
-    for f in "$INSTALL_DIR/install.sh" "$INSTALL_DIR/install-local.sh"; do
-        grep -q 'NOPASSWD: $HELPER_DEST' "$f" || { fail "$(basename "$f"): no sudoers line for the block helper"; return 1; }
-        grep -q 'NOPASSWD: $HELPER_DIR/gpu-helper' "$f" || { fail "$(basename "$f"): no sudoers line for gpu-helper"; return 1; }
-    done
+    grep -q 'IDS+=",udev_rules,kernel_modules,desktop,icon,sudoers"' "$INSTALL_DIR/install.sh" || { fail "install.sh does not apply the sudoers rule"; return 1; }
+    grep -q 'NOPASSWD: {GpuHelperDest}' "$REPO_DIR/src/Install/Installer.cs" || { fail "Repair sudoers has no gpu-helper line"; return 1; }
     grep -q 'NOPASSWD: /usr/local/lib/ghelper/gpu-block-helper.sh' "$REPO_DIR/src/Install/Installer.cs" || fail "Repair sudoers has no block helper line"
 }
 
 test_contract_uninstall_reverts_ebpf() {
-    local f nix
-    for f in "$INSTALL_DIR/install.sh" "$INSTALL_DIR/install-local.sh"; do
-        nix=$(sed -n '/NixOS DETECTED/,/exit 0/p' "$f")
-        grep -q 'gpu-helper bpf-block uninstall' <<<"$nix" || { fail "$(basename "$f"): NixOS uninstall keeps the eBPF filter"; return 1; }
-        [[ $(grep -c 'gpu-helper bpf-block uninstall' "$f") -ge 2 ]] || { fail "$(basename "$f"): uninstall keeps the eBPF filter"; return 1; }
-    done
+    local f="$INSTALL_DIR/install.sh" nix
+    nix=$(sed -n '/NixOS DETECTED/,/exit 0/p' "$f")
+    grep -q 'gpu-helper bpf-block uninstall' <<<"$nix" || { fail "install.sh: NixOS uninstall keeps the eBPF filter"; return 1; }
+    [[ $(grep -c 'gpu-helper bpf-block uninstall' "$f") -ge 2 ]] || fail "install.sh: uninstall keeps the eBPF filter"
 }
 
 test_contract_helper_syntax() {

@@ -2,29 +2,34 @@
 set -euo pipefail
 
 # ╔══════════════════════════════════════════════════════════════════════════════╗
-# ║  G-HELPER LINUX — REMOTE DEPLOYMENT SEQUENCE                               ║
-# ║  Downloads latest release + installs system-wide                            ║
+# ║  G-HELPER LINUX — DEPLOYMENT SEQUENCE                                       ║
+# ║  Installs the latest release (or the local build in dist/) system-wide      ║
 # ║  100% idempotent — safe to re-run infinitely                                ║
 # ║                                                                              ║
 # ║  Install:    curl -sL https://raw.githubusercontent.com/utajum/g-helper-linux/master/install/install.sh | sudo bash
 # ║  AppImage:   curl -sL ... | sudo bash -s -- --appimage                       ║
 # ║  Uninstall:  curl -sL ... | sudo bash -s -- --uninstall                      ║
+# ║  Local:      ./build.sh && sudo ./install/install-local.sh [same options]    ║
 # ╚══════════════════════════════════════════════════════════════════════════════╝
 
 # ── Mode selection ─────────────────────────────────────────────────────────────
 MODE="install"
-case "${1:-}" in
-    --uninstall) MODE="uninstall" ;;
-    --appimage)  MODE="appimage" ;;
-    --help|-h)
-        echo "Usage: $0 [--appimage|--uninstall|--help]"
-        echo ""
-        echo "  (default)     Full install: download binary + udev + permissions + desktop"
-        echo "  --appimage    AppImage support: udev rules + sysfs permissions only (no binary)"
-        echo "  --uninstall   Remove all installed files"
-        exit 0
-        ;;
-esac
+SOURCE="remote"
+for arg in "$@"; do
+    case "$arg" in
+        --local)     SOURCE="local" ;;
+        --uninstall) MODE="uninstall" ;;
+        --appimage)  MODE="appimage" ;;
+        --help|-h)
+            echo "Usage: $0 [--appimage|--uninstall|--help]"
+            echo ""
+            echo "  (default)     Full install: binary + system files + permissions + desktop"
+            echo "  --appimage    AppImage support: udev rules + sysfs permissions only (no binary)"
+            echo "  --uninstall   Remove all installed files"
+            exit 0
+            ;;
+    esac
+done
 
 # ── ANSI color matrix ──────────────────────────────────────────────────────────
 if [[ -t 1 ]] || [[ "${FORCE_COLOR:-}" == "1" ]]; then
@@ -46,25 +51,15 @@ REPO="utajum/g-helper-linux"
 INSTALL_DIR="/opt/ghelper"
 UDEV_DEST="/etc/udev/rules.d/90-ghelper.rules"
 DESKTOP_DEST="/usr/share/applications/ghelper.desktop"
-
-if [[ -w "/usr/share/applications" ]] 2>/dev/null; then
-    DESKTOP_DEST="/usr/share/applications/ghelper.desktop"
-else
-    DESKTOP_DEST="$HOME/.local/share/applications/ghelper.desktop"
-    mkdir -p "$HOME/.local/share/applications" 2>/dev/null || true
+if [[ "$SOURCE" == "local" ]]; then
+    SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+    PROJECT_DIR="$(dirname "$SCRIPT_DIR")"
+    DIST_DIR="$PROJECT_DIR/dist"
 fi
 
 _install_desktop() {
-    local src="$1" dest="$2" exec_val
-    if [[ -n "${APPIMAGE:-}" && -f "${APPIMAGE:-}" ]]; then
-        exec_val="$APPIMAGE"
-    else
-        exec_val="$INSTALL_DIR/ghelper"
-    fi
-    if [[ "$exec_val" == *" "* ]]; then
-        exec_val="\"$exec_val\""
-    fi
-    sed "s|^Exec=.*|Exec=$exec_val|" "$src" > "$dest"
+    local src="$1" dest="$2"
+    sed "s|^Exec=.*|Exec=$INSTALL_DIR/ghelper|" "$src" > "$dest"
 }
 
 # ── Counters ───────────────────────────────────────────────────────────────────
@@ -163,6 +158,20 @@ _safe_remove() {
     fi
 }
 
+# ── File in the real user's home, owned by that user ───────────────────────────
+_user_file() {
+    local src="$1" dest="$2" label="$3"
+    su -c "mkdir -p '$(dirname "$dest")'" "$REAL_USER"
+    if [[ "$dest" == *.desktop ]]; then
+        _install_desktop "$src" "$dest"
+    else
+        cp "$src" "$dest"
+    fi
+    chmod 644 "$dest"
+    chown "$REAL_USER:$REAL_USER" "$dest"
+    _inject "$label → $dest"
+}
+
 # ══════════════════════════════════════════════════════════════════════════════
 #  BANNER
 # ══════════════════════════════════════════════════════════════════════════════
@@ -170,11 +179,7 @@ _safe_remove() {
 clear 2>/dev/null || true
 echo ""
 
-if [[ "$MODE" == "uninstall" ]]; then
-    echo "${RED}${BOLD}"
-else
-    echo "${RED}${BOLD}"
-fi
+echo "${RED}${BOLD}"
 cat << 'BANNER'
      ██████╗       ██╗  ██╗███████╗██╗     ██████╗ ███████╗██████╗
     ██╔════╝       ██║  ██║██╔════╝██║     ██╔══██╗██╔════╝██╔══██╗
@@ -201,8 +206,13 @@ if [[ "$MODE" == "uninstall" ]]; then
 elif [[ "$MODE" == "appimage" ]]; then
     echo "${YELLOW}${BOLD}    ╔══════════════════════════════════════════════════════╗${RESET}"
     echo "${YELLOW}${BOLD}    ║${RESET}  ${BOLD}APPIMAGE SUPPORT MODE${RESET}                 ${DIM}rev 1.0${RESET}       ${YELLOW}${BOLD}║${RESET}"
-    echo "${YELLOW}${BOLD}    ║${RESET}  ${DIM}PROTOCOL: DOWNLOAD RULES → INJECT → ARM${RESET}             ${YELLOW}${BOLD}║${RESET}"
+    echo "${YELLOW}${BOLD}    ║${RESET}  ${DIM}PROTOCOL: INJECT RULES → ARM PERMISSIONS${RESET}            ${YELLOW}${BOLD}║${RESET}"
     echo "${YELLOW}${BOLD}    ╚══════════════════════════════════════════════════════╝${RESET}"
+elif [[ "$SOURCE" == "local" ]]; then
+    echo "${MAGENTA}${BOLD}    ╔══════════════════════════════════════════════════════╗${RESET}"
+    echo "${MAGENTA}${BOLD}    ║${RESET}  ${BOLD}LOCAL DEPLOYMENT SEQUENCE${RESET}              ${DIM}rev 1.0${RESET}       ${MAGENTA}${BOLD}║${RESET}"
+    echo "${MAGENTA}${BOLD}    ║${RESET}  ${DIM}PROTOCOL: VERIFY → INJECT → ARM → ACTIVATE${RESET}          ${MAGENTA}${BOLD}║${RESET}"
+    echo "${MAGENTA}${BOLD}    ╚══════════════════════════════════════════════════════╝${RESET}"
 else
     echo "${CYAN}${BOLD}    ╔══════════════════════════════════════════════════════╗${RESET}"
     echo "${CYAN}${BOLD}    ║${RESET}  ${BOLD}REMOTE DEPLOYMENT SEQUENCE${RESET}            ${DIM}rev 1.0${RESET}       ${CYAN}${BOLD}║${RESET}"
@@ -226,7 +236,7 @@ fi
 REAL_USER=$(logname 2>/dev/null || echo "${SUDO_USER:-}")
 
 # ══════════════════════════════════════════════════════════════════════════════
-#  NixOS BRANCH (declarative: fetch source, edit configuration.nix,
+#  NixOS BRANCH (declarative: fetch or stage source, edit configuration.nix,
 #  nixos-rebuild). NixOS /etc is read-only store symlinks, so the imperative
 #  flow below cannot run here.
 # ══════════════════════════════════════════════════════════════════════════════
@@ -235,6 +245,8 @@ GH_NIX_ROOT="/etc/nixos/ghelper"
 GH_NIX_WRAPPER="/etc/nixos/ghelper.nix"
 GH_NIX_CONF="/etc/nixos/configuration.nix"
 
+# Inject `[ /etc/nixos/ghelper.nix ] ++ ` after the first `imports =` in
+# configuration.nix. Returns 0 if injected/already present, 1 if no imports list.
 _gh_nix_inject() {
     if grep -q '/etc/nixos/ghelper.nix' "$GH_NIX_CONF"; then
         return 0
@@ -243,6 +255,7 @@ _gh_nix_inject() {
     sed -i '0,/imports[[:space:]]*=/s|imports[[:space:]]*=|imports =\n    [ /etc/nixos/ghelper.nix ] ++|' "$GH_NIX_CONF"
 }
 
+# Print the manual snippet when auto-edit is not possible.
 _gh_nix_guidance() {
     echo ""
     _warn "Could not auto-edit $GH_NIX_CONF (no recognizable 'imports = [ ... ]')."
@@ -251,6 +264,7 @@ _gh_nix_guidance() {
     echo "  ${DIM}(${GH_NIX_WRAPPER} and ${GH_NIX_ROOT}/ were staged for you.)${RESET}"
 }
 
+# Write the owned wrapper module that imports our module + enables the service.
 _gh_nix_write_wrapper() {
     cat > "$GH_NIX_WRAPPER" <<EOF
 # Managed by g-helper install script. Safe to delete (also remove the
@@ -269,6 +283,7 @@ _gh_nix_fetch() {
 }
 
 _gh_nixos_rebuild() {
+    # Eval-gate first so a bad edit never reaches activation.
     _info "Validating configuration (nixos-rebuild dry-build)..."
     if ! nixos-rebuild dry-build 2>&1 | tail -3; then
         return 1
@@ -303,15 +318,21 @@ if [[ -f /etc/NIXOS ]]; then
         exit 0
     fi
 
-    _info "Fetching source into ${GH_NIX_ROOT}/"
     rm -rf "$GH_NIX_ROOT"
     mkdir -p "$GH_NIX_ROOT"
 
-    # package.nix builds from source, so stage the whole tree of the latest release.
-    GH_NIX_TAG=$(curl -fsSLI -o /dev/null -w '%{url_effective}' "https://github.com/$REPO/releases/latest") || exit 1
-    _gh_nix_fetch "https://github.com/$REPO/archive/refs/tags/${GH_NIX_TAG##*/}.tar.gz" "$GH_NIX_ROOT/src.tar.gz" || exit 1
-    tar -xzf "$GH_NIX_ROOT/src.tar.gz" -C "$GH_NIX_ROOT" --strip-components=1
-    rm -f "$GH_NIX_ROOT/src.tar.gz"
+    # package.nix builds from source, so stage the whole tree.
+    if [[ "$SOURCE" == "local" ]]; then
+        _info "Staging source under ${GH_NIX_ROOT}/"
+        tar -C "$PROJECT_DIR" --exclude-vcs --exclude=./dist --exclude=./build --exclude=bin --exclude=obj \
+            --exclude='*.AppImage' -cf - . | tar -C "$GH_NIX_ROOT" -xf -
+    else
+        _info "Fetching source into ${GH_NIX_ROOT}/"
+        GH_NIX_TAG=$(curl -fsSLI -o /dev/null -w '%{url_effective}' "https://github.com/$REPO/releases/latest") || exit 1
+        _gh_nix_fetch "https://github.com/$REPO/archive/refs/tags/${GH_NIX_TAG##*/}.tar.gz" "$GH_NIX_ROOT/src.tar.gz" || exit 1
+        tar -xzf "$GH_NIX_ROOT/src.tar.gz" -C "$GH_NIX_ROOT" --strip-components=1
+        rm -f "$GH_NIX_ROOT/src.tar.gz"
+    fi
 
     _gh_nix_write_wrapper
     _inject "wrapper → $GH_NIX_WRAPPER"
@@ -333,6 +354,7 @@ if [[ -f /etc/NIXOS ]]; then
         _info "${GREEN}G-Helper deployed on NixOS.${RESET} Launch with: ${BOLD}ghelper${RESET}"
         exit 0
     else
+        # Roll back the edit; staged files are harmless to leave.
         nix_bak=$(ls -t "${GH_NIX_CONF}".bak-ghelper-* 2>/dev/null | head -1)
         [[ -n "$nix_bak" ]] && cp "$nix_bak" "$GH_NIX_CONF"
         _fail "nixos-rebuild failed - configuration.nix restored from backup"
@@ -378,6 +400,7 @@ if [[ "$MODE" == "uninstall" ]]; then
     _step 2 "PURGING INSTALLED FILES"
 
     # Disable systemd boot service BEFORE removing its unit file
+    # (systemctl disable fails if unit file is already gone — orphaned symlink)
     if systemctl is-enabled ghelper-gpu-boot.service 2>/dev/null; then
         systemctl disable ghelper-gpu-boot.service 2>/dev/null
         _info "ghelper-gpu-boot.service disabled"
@@ -460,60 +483,63 @@ echo "${GREEN}  ▸ USER${RESET} ${DIM}..............................${RESET} ${
 if [[ "$MODE" == "install" ]]; then
     echo "${GREEN}  ▸ TARGET${RESET} ${DIM}............................${RESET} ${CYAN}$INSTALL_DIR/${RESET}"
 fi
-echo "${GREEN}  ▸ SOURCE${RESET} ${DIM}............................${RESET} ${CYAN}github.com/$REPO${RESET}"
 
 # ── Temp workspace ─────────────────────────────────────────────────────────────
 WORK_DIR=$(mktemp -d)
 trap 'rm -rf "$WORK_DIR"' EXIT
 
 # ══════════════════════════════════════════════════════════════════════════════
-#  [0x01] DOWNLOAD PAYLOADS
+#  [0x01] PAYLOADS: the binary and the few files the app does not install
 # ══════════════════════════════════════════════════════════════════════════════
 
-_step 1 "DOWNLOADING PAYLOADS FROM REMOTE"
-
 if [[ "$MODE" == "install" ]]; then
-    BINARIES=(ghelper)
+    PAYLOADS=(ghelper ghelper.desktop ghelper.png)
 else
-    BINARIES=()
-fi
-ASSETS=(90-ghelper.rules gpu-block-helper.sh ghelper-gpu-boot.sh ghelper-gpu-boot.service)
-if [[ "$MODE" == "install" ]]; then
-    ASSETS+=(ghelper.desktop ghelper.png)
+    PAYLOADS=(90-ghelper.rules)
 fi
 
-dl_count=0
-dl_total=$(( ${#BINARIES[@]} + ${#ASSETS[@]} ))
-
-for file in "${BINARIES[@]}"; do
-    ((dl_count++)) || true
-    _progress_bar "$dl_count" "$dl_total" "Fetching $file..."
-    if ! curl -fsSL "https://github.com/$REPO/releases/latest/download/$file" -o "$WORK_DIR/$file" 2>/dev/null; then
-        echo ""
-        _fail "Download failed: $file"
-        _fail "Check connection → https://github.com/$REPO/releases"
-        exit 1
-    fi
-done
-
-for file in "${ASSETS[@]}"; do
-    ((dl_count++)) || true
-    _progress_bar "$dl_count" "$dl_total" "Fetching $file..."
-    if ! curl -fsSL "https://raw.githubusercontent.com/$REPO/master/install/$file" -o "$WORK_DIR/$file" 2>/dev/null; then
-        echo ""
-        _fail "Download failed: $file"
-        exit 1
-    fi
-done
-
-echo ""
-if [[ "$MODE" == "install" ]]; then
-    chmod +x "$WORK_DIR/ghelper"
+if [[ "$SOURCE" == "local" ]]; then
+    echo "${GREEN}  ▸ SOURCE${RESET} ${DIM}............................${RESET} ${CYAN}$DIST_DIR/${RESET}"
+    _step 1 "SCANNING LOCAL BUILD ARTIFACTS"
+    for file in "${PAYLOADS[@]}"; do
+        if [[ "$file" == "ghelper" ]]; then src="$DIST_DIR/ghelper"; else src="$SCRIPT_DIR/$file"; fi
+        if [[ ! -f "$src" ]]; then
+            echo ""
+            echo "${RED}${BOLD}  ╔══[ BUILD NOT FOUND ]═════════════════════════════════╗${RESET}"
+            echo "${RED}${BOLD}  ║${RESET}  ${RED}Missing artifact:${RESET} $src"
+            echo "${RED}${BOLD}  ║${RESET}  ${YELLOW}Run ./build.sh first${RESET}"
+            echo "${RED}${BOLD}  ║${RESET}  ${DIM}...or use install.sh to download latest release${RESET}"
+            echo "${RED}${BOLD}  ╚═════════════════════════════════════════════════════╝${RESET}"
+            exit 1
+        fi
+        cp "$src" "$WORK_DIR/$file"
+    done
+    _info "Artifacts found: ${GREEN}${#PAYLOADS[@]} files${RESET}"
+else
+    echo "${GREEN}  ▸ SOURCE${RESET} ${DIM}............................${RESET} ${CYAN}github.com/$REPO${RESET}"
+    _step 1 "DOWNLOADING PAYLOADS FROM REMOTE"
+    dl_count=0
+    for file in "${PAYLOADS[@]}"; do
+        ((dl_count++)) || true
+        _progress_bar "$dl_count" "${#PAYLOADS[@]}" "Fetching $file..."
+        if [[ "$file" == "ghelper" ]]; then
+            url="https://github.com/$REPO/releases/latest/download/$file"
+        else
+            url="https://raw.githubusercontent.com/$REPO/master/install/$file"
+        fi
+        if ! curl -fsSL "$url" -o "$WORK_DIR/$file" 2>/dev/null; then
+            echo ""
+            _fail "Download failed: $file"
+            _fail "Check connection → https://github.com/$REPO/releases"
+            exit 1
+        fi
+    done
+    echo ""
+    _info "All payloads acquired ${GREEN}(${#PAYLOADS[@]} files)${RESET}"
 fi
-_info "All payloads acquired ${GREEN}(${dl_total} files)${RESET}"
 
 # ══════════════════════════════════════════════════════════════════════════════
-#  [0x02] INJECT BINARIES (install mode only)
+#  [0x02] INJECT BINARY (install mode only)
 # ══════════════════════════════════════════════════════════════════════════════
 
 if [[ "$MODE" == "install" ]]; then
@@ -541,41 +567,11 @@ else
 fi
 
 # ══════════════════════════════════════════════════════════════════════════════
-#  [0x03] DEPLOY UDEV RULESET
+#  [0x03] SYSTEM FILES
+#  Install mode: the app writes its own embedded copies (helpers, sudoers,
+#  udev rules, kernel modules, GPU boot service, menu entry, icon), the same
+#  files its startup check and Updates window repair.
 # ══════════════════════════════════════════════════════════════════════════════
-
-_step 3 "DEPLOYING UDEV RULESET"
-
-# Always write + reload + trigger udev rules unconditionally.
-# The rules list may grow between releases, and the daemon may not have
-# loaded them even if the file on disk looks the same.
-install -m 644 "$WORK_DIR/90-ghelper.rules" "$UDEV_DEST"
-_inject "udev rules → $UDEV_DEST"
-
-udevadm control --reload-rules
-_info "udev daemon reloaded"
-
-if modprobe uinput 2>/dev/null; then
-    _info "kernel module loaded → uinput"
-else
-    _warn "could not load kernel module → uinput (NumberPad virtual keyboard may be unavailable)"
-fi
-
-if modprobe i2c-dev 2>/dev/null; then
-    _info "kernel module loaded → i2c-dev"
-else
-    _warn "could not load kernel module → i2c-dev (NumberPad LED control may be unavailable)"
-fi
-
-udevadm trigger
-_info "udev trigger fired — re-applying all RUN commands"
-
-# Keyboard remapper needs the input group to grab the integrated keyboard.
-if [[ -n "${SUDO_USER:-}" ]] && ! id -nG "$SUDO_USER" | tr ' ' '\n' | grep -qx input; then
-    usermod -aG input "$SUDO_USER" \
-        && _inject "added $SUDO_USER to 'input' group (keyboard remapper)" \
-        || _warn "could not add $SUDO_USER to input group"
-fi
 
 # ── Discrete-GPU detection (vendor-neutral, not ASUS-specific) ──
 # Scan PCI for a discrete VGA/3D function: NVIDIA (0x10de), or AMD (0x1002) that
@@ -597,246 +593,122 @@ has_discrete_gpu() {
     return 1
 }
 
-# ══════════════════════════════════════════════════════════════════════════════
-#  [0x03b] GPU BLOCK HELPER + BOOT SERVICE + SUDOERS RULE
-# ══════════════════════════════════════════════════════════════════════════════
-
 if [[ "$MODE" == "install" ]]; then
-    _step 3 "GPU BLOCK HELPER + BOOT SERVICE + SUDOERS RULE"
+    _step 3 "DEPLOYING SYSTEM FILES"
 
-    HELPER_DIR="/usr/local/lib/ghelper"
-    HELPER_DEST="$HELPER_DIR/gpu-block-helper.sh"
-    mkdir -p "$HELPER_DIR"
-
-    _install_file "$WORK_DIR/gpu-block-helper.sh" "$HELPER_DEST" 755 "GPU block helper" || true
-
-    # GPU boot service: only relevant on machines with a discrete GPU. On
-    # iGPU/APU-only hardware it is a pure no-op, so don't install or enable it.
-    if has_discrete_gpu; then
-        GPU_BOOT_APPLIES=1
-        _install_file "$WORK_DIR/ghelper-gpu-boot.sh" "$HELPER_DIR/ghelper-gpu-boot.sh" 755 "GPU boot script" || true
-        _install_file "$WORK_DIR/ghelper-gpu-boot.service" "/etc/systemd/system/ghelper-gpu-boot.service" 644 "GPU boot systemd unit" || true
-    else
-        GPU_BOOT_APPLIES=0
-        _skip "GPU boot service → no discrete GPU detected, skipping"
-    fi
-
-    # GPU-mode state dir — created for everyone so the boot service's
-    # ReadWritePaths=/etc/ghelper can never fail on a missing dir.
-    mkdir -p /etc/ghelper && chmod 0755 /etc/ghelper
-
-    GPU_HELPER_DEST="$HELPER_DIR/gpu-helper"
-    if "$INSTALL_DIR/ghelper" --extract-helper gpu-helper "$GPU_HELPER_DEST" >/dev/null 2>&1; then
-        chown root:root "$GPU_HELPER_DEST"
-        chmod 755 "$GPU_HELPER_DEST"
-        _inject "GPU privileged helper → $GPU_HELPER_DEST"
-    else
-        _warn "GPU helper extraction failed (GPU switching / holder detection unavailable)"
-    fi
-
-    # ryzenadj (upstream RyzenAdj CLI, embedded in ghelper): SMU power/temp
-    # tuning. Only useful on AMD Ryzen APUs - skipped elsewhere.
+    IDS="gpu_helper"
+    # ryzenadj (AMD SMU tuning) is only useful on AMD Ryzen APUs.
     if grep -q "AuthenticAMD" /proc/cpuinfo && grep -qiE "Ryzen|Custom APU" /proc/cpuinfo; then
-        RYZENADJ_DEST="$HELPER_DIR/ryzenadj"
-        if "$INSTALL_DIR/ghelper" --extract-helper ryzenadj "$RYZENADJ_DEST" >/dev/null 2>&1; then
-            chown root:root "$RYZENADJ_DEST"
-            chmod 755 "$RYZENADJ_DEST"
-            _inject "ryzenadj (AMD SMU tuning) → $RYZENADJ_DEST"
-        else
-            _warn "ryzenadj extraction failed (AMD power tuning unavailable)"
-        fi
+        IDS+=",ryzenadj"
     else
         _skip "ryzenadj → no AMD Ryzen CPU detected, skipping"
     fi
-
-    # TODO needs to be removed at some point. Legacy helpers in the user-owned $INSTALL_DIR (NOPASSWD root escalation).
-    rm -f "$INSTALL_DIR/gpu-helper" "$INSTALL_DIR/ryzenadj"
-
-    # ryzenadj sudoers line applies when the CPU matches AND the binary
-    # is present.
-    RYZENADJ_APPLIES=0
-    if grep -q "AuthenticAMD" /proc/cpuinfo && grep -qiE "Ryzen|Custom APU" /proc/cpuinfo \
-       && [[ -x "$HELPER_DIR/ryzenadj" ]]; then
-        RYZENADJ_APPLIES=1
-    fi
-
-    # Sudoers rule — every privileged GPU operation now goes through the
-    # root-owned helper binaries (gpu-helper validates each subcommand against
-    # an internal whitelist, so this is no broader than per-command rules).
-    SUDOERS_DEST="/etc/sudoers.d/zz-ghelper-gpu"
-    SUDOERS_LEGACY="/etc/sudoers.d/ghelper-gpu"
-    SUDOERS_CONTENT="# G-Helper: passwordless access to the root-owned helper binaries
-ALL ALL=(root) NOPASSWD: $HELPER_DEST
-ALL ALL=(root) NOPASSWD: $HELPER_DIR/gpu-helper"
-    if [[ "$RYZENADJ_APPLIES" == "1" ]]; then
-        SUDOERS_CONTENT="$SUDOERS_CONTENT
-ALL ALL=(root) NOPASSWD: $HELPER_DIR/ryzenadj"
-    fi
-
-    if [[ -f "$SUDOERS_DEST" ]] && echo "$SUDOERS_CONTENT" | cmp -s - "$SUDOERS_DEST"; then
-        _skip "sudoers rule → already deployed at $SUDOERS_DEST"
-        rm -f "$SUDOERS_LEGACY"
+    if has_discrete_gpu; then
+        IDS+=",gpu_block_helper,gpu_boot_script,gpu_boot_service"
     else
-        echo "$SUDOERS_CONTENT" > "$SUDOERS_DEST"
-        chmod 0440 "$SUDOERS_DEST"
-        if visudo -c -f "$SUDOERS_DEST" &>/dev/null; then
-            _inject "sudoers rule → $SUDOERS_DEST"
-            rm -f "$SUDOERS_LEGACY"
-        else
-            rm -f "$SUDOERS_DEST"
-            _fail "sudoers rule — syntax error, removed (GPU block will use pkexec fallback)"
-        fi
+        _skip "GPU boot service → no discrete GPU detected, skipping"
+    fi
+    # sudoers last: it names the helpers above.
+    IDS+=",udev_rules,kernel_modules,desktop,icon,sudoers"
+
+    # HOME is the temp dir, so this root run never writes the user's config.
+    apply_rc=0
+    HOME="$WORK_DIR" "$INSTALL_DIR/ghelper" --apply-system-files "$IDS" --desktop-exec "$INSTALL_DIR/ghelper" \
+        > "$WORK_DIR/apply.out" 2> "$WORK_DIR/apply.err" || apply_rc=$?
+    while read -r line; do _inject "$line"; done < "$WORK_DIR/apply.out"
+    if [[ $apply_rc -ne 0 ]]; then
+        # stderr lines that start with "[" are the app log, not errors.
+        while read -r line; do [[ "$line" == \[* ]] || _warn "$line"; done < "$WORK_DIR/apply.err"
+        _warn "some system files failed (exit $apply_rc); G-Helper offers to fix them at startup"
+    fi
+else
+    _step 3 "DEPLOYING UDEV RULESET"
+
+    # Always write + reload + trigger udev rules unconditionally.
+    # The rules list may grow between releases, and the daemon may not have
+    # loaded them even if the file on disk looks the same.
+    install -m 644 "$WORK_DIR/90-ghelper.rules" "$UDEV_DEST"
+    _inject "udev rules → $UDEV_DEST"
+
+    udevadm control --reload-rules
+    _info "udev daemon reloaded"
+
+    if modprobe uinput 2>/dev/null; then
+        _info "kernel module loaded → uinput"
+    else
+        _warn "could not load kernel module → uinput (NumberPad virtual keyboard may be unavailable)"
     fi
 
-    # Reload systemd and enable boot service
-    systemctl daemon-reload 2>/dev/null || true
-    _info "systemd daemon-reload"
+    if modprobe i2c-dev 2>/dev/null; then
+        _info "kernel module loaded → i2c-dev"
+    else
+        _warn "could not load kernel module → i2c-dev (NumberPad LED control may be unavailable)"
+    fi
 
-    if [[ "${GPU_BOOT_APPLIES:-0}" == "1" ]]; then
-        if systemctl enable ghelper-gpu-boot.service 2>/dev/null; then
-            _info "ghelper-gpu-boot.service enabled"
-        else
-            _warn "failed to enable ghelper-gpu-boot.service (systemd may not be running)"
-        fi
+    udevadm trigger
+    _info "udev trigger fired — re-applying all RUN commands"
+
+    # Keyboard remapper needs the input group to grab the integrated keyboard.
+    if [[ -n "${SUDO_USER:-}" ]] && ! id -nG "$SUDO_USER" | tr ' ' '\n' | grep -qx input; then
+        usermod -aG input "$SUDO_USER" \
+            && _inject "added $SUDO_USER to 'input' group (keyboard remapper)" \
+            || _warn "could not add $SUDO_USER to input group"
     fi
 fi
 
 # ══════════════════════════════════════════════════════════════════════════════
 #  [0x04] ESTABLISH SYSFS ACCESS LAYER
+#  `udevadm trigger` sends "change" events to devices only, so the module
+#  rules and the cpu "add" rules run at the next boot. Arm their files now.
 # ══════════════════════════════════════════════════════════════════════════════
 
-_step 5 "ESTABLISHING SYSFS ACCESS LAYER"
+_step 4 "ESTABLISHING SYSFS ACCESS LAYER"
 
 echo "  ${DIM}(permissions reset on reboot — always re-applied)${RESET}"
 
-# Fixed-path sysfs nodes
 for f in \
-    /sys/devices/platform/asus-nb-wmi/throttle_thermal_policy \
-    /sys/devices/platform/asus-nb-wmi/panel_od \
-    /sys/devices/platform/asus-nb-wmi/ppt_pl1_spl \
-    /sys/devices/platform/asus-nb-wmi/ppt_pl2_sppt \
-    /sys/devices/platform/asus-nb-wmi/ppt_fppt \
-    /sys/devices/platform/asus-nb-wmi/nv_dynamic_boost \
-    /sys/devices/platform/asus-nb-wmi/nv_temp_target \
-    /sys/bus/platform/devices/asus-nb-wmi/dgpu_disable \
-    /sys/bus/platform/devices/asus-nb-wmi/gpu_mux_mode \
-    /sys/bus/platform/devices/asus-nb-wmi/mini_led_mode \
+    /sys/devices/platform/asus-nb-wmi/{throttle_thermal_policy,panel_od,ppt_pl1_spl,ppt_pl2_sppt,ppt_fppt,nv_dynamic_boost,nv_temp_target} \
+    /sys/bus/platform/devices/asus-nb-wmi/{dgpu_disable,gpu_mux_mode,mini_led_mode} \
     /sys/module/pcie_aspm/parameters/policy \
     /sys/firmware/acpi/platform_profile \
     /sys/devices/system/cpu/intel_pstate/no_turbo \
     /sys/devices/system/cpu/cpufreq/boost \
-    /sys/class/leds/asus::kbd_backlight/brightness \
-    /sys/class/leds/asus::kbd_backlight/multi_intensity \
-    /sys/class/leds/asus::kbd_backlight/kbd_rgb_mode \
-    /sys/class/leds/asus::kbd_backlight/kbd_rgb_state; do
+    /sys/class/leds/asus::kbd_backlight/{brightness,multi_intensity,kbd_rgb_mode,kbd_rgb_state} \
+    /sys/class/firmware-attributes/asus-armoury/attributes/*/current_value \
+    /sys/class/power_supply/BAT*/charge_control_end_threshold \
+    /sys/class/backlight/*/brightness \
+    /sys/devices/system/cpu/cpu*/online; do
     _ensure_chmod "$f"
 done
 
-# ── ASUS firmware-attributes (asus-armoury, kernel 6.8+) ──
-_fa_count=0
-for f in /sys/class/firmware-attributes/asus-armoury/attributes/*/current_value; do
-    [[ -f "$f" ]] && { _ensure_chmod "$f"; ((_fa_count++)) || true; }
-done
-if [[ $_fa_count -gt 0 ]]; then
-    _info "firmware-attributes (asus-armoury): ${GREEN}${_fa_count} attrs${RESET} processed"
-else
-    _info "${DIM}no asus-armoury firmware-attributes found (using legacy sysfs)${RESET}"
-fi
-
-# ── Battery charge limit ──
-_bat_count=0
-for f in /sys/class/power_supply/BAT*/charge_control_end_threshold; do
-    [[ -f "$f" ]] && { _ensure_chmod "$f"; ((_bat_count++)) || true; }
-done
-[[ $_bat_count -eq 0 ]] && _info "${DIM}no battery charge_control_end_threshold found${RESET}"
-
-# ── Backlight ──
-_bl_count=0
-for f in /sys/class/backlight/*/brightness; do
-    [[ -f "$f" ]] && { _ensure_chmod "$f"; ((_bl_count++)) || true; }
-done
-[[ $_bl_count -eq 0 ]] && _info "${DIM}no backlight brightness nodes found${RESET}"
-
-# ── CPU online/offline ──
-_cpu_count=0
-for f in /sys/devices/system/cpu/cpu*/online; do
-    [[ -f "$f" ]] && { _ensure_chmod "$f"; ((_cpu_count++)) || true; }
-done
-if [[ $_cpu_count -gt 0 ]]; then
-    _info "CPU core online/offline: ${GREEN}${_cpu_count} nodes${RESET} processed"
-else
-    _info "${DIM}no CPU online/offline nodes found${RESET}"
-fi
-
 # ── Fan curves (hwmon) ──
-_hwmon_found=0
 for hwmon in /sys/class/hwmon/hwmon*; do
-    name=$(cat "$hwmon/name" 2>/dev/null || echo "")
-    if [[ "$name" == "asus_nb_wmi" || "$name" == "asus_custom_fan_curve" ]]; then
-        _fan_count=0
-        for f in "$hwmon"/pwm*_auto_point* "$hwmon"/pwm*_enable; do
-            [[ -f "$f" ]] && { _ensure_chmod "$f"; ((_fan_count++)) || true; }
-        done
-        _info "${CYAN}$(basename "$hwmon")${RESET} (${BOLD}$name${RESET}) — ${GREEN}${_fan_count} fan curve nodes${RESET}"
-        ((_hwmon_found++)) || true
-    fi
+    case "$(cat "$hwmon/name" 2>/dev/null)" in
+        asus_nb_wmi|asus_custom_fan_curve)
+            for f in "$hwmon"/pwm*_auto_point* "$hwmon"/pwm*_enable; do _ensure_chmod "$f"; done ;;
+    esac
 done
-[[ $_hwmon_found -eq 0 ]] && _info "${DIM}no asus fan curve hwmon devices found${RESET}"
 
 echo ""
 _info "sysfs summary: ${GREEN}${CHMOD_APPLIED} armed${RESET} / ${DIM}${CHMOD_SKIPPED} already 0666${RESET}"
 
 # ══════════════════════════════════════════════════════════════════════════════
-#  [0x05] DESKTOP INTEGRATION (install mode only)
+#  [0x05] USER FILES (install mode only): autostart, plus the menu entry and
+#  icon on immutable systems where /usr is read-only
 # ══════════════════════════════════════════════════════════════════════════════
 
 if [[ "$MODE" == "install" ]]; then
-    _step 6 "DESKTOP INTEGRATION LAYER"
-
-    if _install_desktop "$WORK_DIR/ghelper.desktop" "$DESKTOP_DEST" 2>/dev/null; then
-        chmod 644 "$DESKTOP_DEST" 2>/dev/null || true
-        _inject "desktop entry → $DESKTOP_DEST"
-    else
-        _warn "desktop entry → $DESKTOP_DEST (read-only, using autostart instead)"
-    fi
-
-    # Application icon (256x256 PNG) into the hicolor theme so "Icon=ghelper"
-    # resolves in the app grid / software centre and the launcher.
-    if [[ -w "/usr/share/icons/hicolor/256x256/apps" ]] 2>/dev/null \
-        || { [[ ! -e "/usr/share/icons/hicolor/256x256/apps" ]] && [[ -w "/usr/share/icons/hicolor" ]] 2>/dev/null; }; then
-        ICON_BASE="/usr/share/icons/hicolor"
-    else
-        ICON_BASE="$HOME/.local/share/icons/hicolor"
-    fi
-    ICON_DEST="$ICON_BASE/256x256/apps"
-    if [[ -f "$WORK_DIR/ghelper.png" ]]; then
-        mkdir -p "$ICON_DEST" 2>/dev/null || true
-        if install -m 644 "$WORK_DIR/ghelper.png" "$ICON_DEST/ghelper.png" 2>/dev/null; then
-            _inject "icon → $ICON_DEST/ghelper.png"
-            gtk-update-icon-cache -f -t "$ICON_BASE" 2>/dev/null || true
-            update-desktop-database "$(dirname "$DESKTOP_DEST")" 2>/dev/null || true
-        else
-            _warn "icon → $ICON_DEST/ghelper.png (install failed)"
-        fi
-    fi
-fi
-
-# ══════════════════════════════════════════════════════════════════════════════
-#  [0x06] AUTOSTART IMPLANT (install mode only)
-# ══════════════════════════════════════════════════════════════════════════════
-
-if [[ "$MODE" == "install" ]]; then
-    _step 7 "AUTOSTART IMPLANT"
+    _step 5 "AUTOSTART IMPLANT"
 
     if [[ -n "$REAL_USER" ]]; then
-        AUTOSTART_DIR="/home/$REAL_USER/.config/autostart"
-        AUTOSTART_DEST="$AUTOSTART_DIR/ghelper.desktop"
-        # Create dir as the real user so ownership is correct from the start
-        su -c "mkdir -p '$AUTOSTART_DIR'" "$REAL_USER"
-        _install_desktop "$WORK_DIR/ghelper.desktop" "$AUTOSTART_DEST"
-        chmod 644 "$AUTOSTART_DEST"
-        chown "$REAL_USER:$REAL_USER" "$AUTOSTART_DEST"
-        _inject "autostart for user ${BOLD}$REAL_USER${RESET} → $AUTOSTART_DEST"
+        USER_HOME="/home/$REAL_USER"
+        _user_file "$WORK_DIR/ghelper.desktop" "$USER_HOME/.config/autostart/ghelper.desktop" "autostart for user ${BOLD}$REAL_USER${RESET}"
+        # Same immutable-OS check as the app (it skips the system copies there).
+        if [[ ! -f /etc/NIXOS ]] && { [[ -f /run/ostree-booted ]] || grep -qE '^ID="?steamos"?$' /etc/os-release 2>/dev/null; }; then
+            DESKTOP_DEST="$USER_HOME/.local/share/applications/ghelper.desktop"
+            _user_file "$WORK_DIR/ghelper.desktop" "$DESKTOP_DEST" "desktop entry"
+            _user_file "$WORK_DIR/ghelper.png" "$USER_HOME/.local/share/icons/hicolor/256x256/apps/ghelper.png" "icon"
+        fi
     else
         _warn "Could not determine real user — skipping autostart"
     fi
@@ -866,9 +738,6 @@ if [[ "$MODE" == "appimage" ]]; then
     echo "${YELLOW}${BOLD}  ╚════════════════════════════════════════════════════════════════╝${RESET}"
     echo ""
     _typeout "${YELLOW}${BOLD}  > HARDWARE ACCESS LAYER READY :: Launch your AppImage now${RESET}" 0.03
-    echo ""
-    echo "  ${DIM}To uninstall:${RESET}"
-    echo "  ${DIM}curl -sL https://raw.githubusercontent.com/utajum/g-helper-linux/master/install/install.sh | sudo bash -s -- --uninstall${RESET}"
 else
     echo "${GREEN}${BOLD}  ╔════════════════════════════════════════════════════════════════╗${RESET}"
     echo "${GREEN}${BOLD}  ║                                                                ║${RESET}"
@@ -890,6 +759,9 @@ else
     echo "${GREEN}${BOLD}  ╚════════════════════════════════════════════════════════════════╝${RESET}"
     echo ""
     _typeout "${GREEN}${BOLD}  > NEURAL LINK ESTABLISHED :: LAUNCH WITH: ghelper${RESET}" 0.03
+fi
+
+if [[ "$SOURCE" == "remote" ]]; then
     echo ""
     echo "  ${DIM}To uninstall:${RESET}"
     echo "  ${DIM}curl -sL https://raw.githubusercontent.com/utajum/g-helper-linux/master/install/install.sh | sudo bash -s -- --uninstall${RESET}"

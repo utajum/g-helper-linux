@@ -535,7 +535,7 @@ internal static class GpuBootFiles
         "# Remove AMD dGPU Audio devices\n" +
         "ACTION==\"add\", SUBSYSTEM==\"pci\", ATTR{vendor}==\"0x1002\", ATTR{class}==\"0x040300\", ATTR{power/control}=\"auto\", ATTR{remove}=\"1\"\n";
 
-    /// <summary>Known locations for the GPU block helper script (installed by install-local.sh).</summary>
+    /// <summary>Known locations for the GPU block helper script.</summary>
     private static readonly string[] HelperSearchPaths = new[]
     {
         "/usr/local/lib/ghelper/gpu-block-helper.sh",
