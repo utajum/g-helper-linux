@@ -118,16 +118,17 @@ public static class SystemInfoCollector
     {
         var entries = new List<InfoEntry>();
 
-        var cpu = ReadCpuInfo();
+        // Parse /proc/cpuinfo
+        var (modelName, physicalCores, threads, _, _, _, _) = ReadCpuInfo();
 
-        if (cpu.ModelName.Length > 0)
-            entries.Add(new("sysinfo_cpu_model", cpu.ModelName));
+        if (!string.IsNullOrEmpty(modelName))
+            entries.Add(new("sysinfo_cpu_model", modelName));
 
-        if (cpu.Threads > 0)
+        if (threads > 0)
         {
-            string coreInfo = cpu.PhysicalCores > 0 && cpu.PhysicalCores != cpu.Threads
-                ? $"{cpu.PhysicalCores} / {cpu.Threads}"
-                : cpu.Threads.ToString();
+            string coreInfo = physicalCores > 0 && physicalCores != threads
+                ? $"{physicalCores} / {threads}"
+                : threads.ToString();
             entries.Add(new("sysinfo_cores_threads", coreInfo));
         }
 
