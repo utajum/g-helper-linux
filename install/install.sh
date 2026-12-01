@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # ╔══════════════════════════════════════════════════════════════════════════════╗
-# ║  G-HELPER LINUX — DEPLOYMENT SEQUENCE                                       ║
+# ║  G-HELPER LINUX - DEPLOYMENT SEQUENCE                                       ║
 # ║  Installs the latest release (or the local build in dist/) system-wide      ║
 # ║  100% idempotent — safe to re-run infinitely                                ║
 # ║                                                                              ║
@@ -379,7 +379,8 @@ if [[ "$MODE" == "uninstall" ]]; then
     echo "${RED}${BOLD}  ╚═════════════════════════════════════════════════════════╝${RESET}"
     echo ""
     printf "  ${BOLD}Type ${RED}YES${RESET}${BOLD} to confirm uninstall: ${RESET}"
-    read -r confirm < /dev/tty
+    # A piped remote script owns stdin, so read the answer from the terminal.
+    if [[ "$SOURCE" == "remote" ]]; then read -r confirm < /dev/tty; else read -r confirm; fi
     if [[ "$confirm" != "YES" ]]; then
         echo ""
         echo "  ${YELLOW}Aborted.${RESET}"
@@ -400,7 +401,7 @@ if [[ "$MODE" == "uninstall" ]]; then
     _step 2 "PURGING INSTALLED FILES"
 
     # Disable systemd boot service BEFORE removing its unit file
-    # (systemctl disable fails if unit file is already gone — orphaned symlink)
+    # (systemctl disable fails if unit file is already gone - orphaned symlink)
     if systemctl is-enabled ghelper-gpu-boot.service 2>/dev/null; then
         systemctl disable ghelper-gpu-boot.service 2>/dev/null
         _info "ghelper-gpu-boot.service disabled"
@@ -646,7 +647,7 @@ else
     fi
 
     udevadm trigger
-    _info "udev trigger fired — re-applying all RUN commands"
+    _info "udev trigger fired - re-applying all RUN commands"
 
     # Keyboard remapper needs the input group to grab the integrated keyboard.
     if [[ -n "${SUDO_USER:-}" ]] && ! id -nG "$SUDO_USER" | tr ' ' '\n' | grep -qx input; then
@@ -701,7 +702,7 @@ if [[ "$MODE" == "install" ]]; then
     _step 5 "AUTOSTART IMPLANT"
 
     if [[ -n "$REAL_USER" ]]; then
-        USER_HOME="/home/$REAL_USER"
+        USER_HOME=$(getent passwd "$REAL_USER" | cut -d: -f6)
         _user_file "$WORK_DIR/ghelper.desktop" "$USER_HOME/.config/autostart/ghelper.desktop" "autostart for user ${BOLD}$REAL_USER${RESET}"
         # Same immutable-OS check as the app (it skips the system copies there).
         if [[ ! -f /etc/NIXOS ]] && { [[ -f /run/ostree-booted ]] || grep -qE '^ID="?steamos"?$' /etc/os-release 2>/dev/null; }; then
