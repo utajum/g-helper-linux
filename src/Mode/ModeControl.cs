@@ -118,7 +118,7 @@ public class ModeControl
         Helpers.Logger.WriteLine($"SetPerformanceMode: {Modes.GetName(mode)} (base={baseMode})");
 
         // 1. Set thermal policy
-        // Workaround for GA403 2024/FA507X/FA707X: firmware doesn't properly reset power limits
+        // Workaround for GA403 2024 and FA507X/FA707X (XI/XU/XV): firmware doesn't properly reset power limits
         // when switching between custom modes with the same base. Briefly bounce to a
         // different base mode first, then switch to the target.
         bool needsReset = Helpers.AppConfig.IsResetRequired()
