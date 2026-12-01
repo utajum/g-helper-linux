@@ -167,7 +167,7 @@ _user_file() {
     _inject "$label → $dest"
 }
 
-# ── Download: curl, or wget where curl is not installed (Ubuntu Desktop) ───────
+# Download with curl, or with wget where curl is not installed (Ubuntu Desktop).
 _fetch() {
     if command -v curl >/dev/null 2>&1; then
         curl -fsSL "$1" -o "$2"
