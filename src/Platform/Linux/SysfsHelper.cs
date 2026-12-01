@@ -716,6 +716,11 @@ public static class SysfsHelper
 
     public static readonly string SudoPath = ResolveSudoPath();
 
+    /// <summary>The polkit launcher: pkexec, or systemd's run0 where pkexec is not
+    /// installed (an optional package on openSUSE Tumbleweed). Both run
+    /// "launcher command args..." as root after the polkit prompt.</summary>
+    public static readonly string PkexecPath = ResolvePkexecPath(Environment.GetEnvironmentVariable("PATH"));
+
     // Re-resolved per call so a Repair that moves the helper applies without restart.
     public static string GpuHelperPath => ResolveGpuHelperPath();
 
@@ -766,6 +771,28 @@ public static class SysfsHelper
         return DefaultRyzenadjInstallPath;
     }
 
+    internal static string ResolvePkexecPath(string? pathVariable)
+    {
+        var dirs = (pathVariable ?? "/usr/bin").Split(':', StringSplitOptions.RemoveEmptyEntries);
+        foreach (var name in new[] { "pkexec", "run0" })
+        {
+            foreach (var dir in dirs)
+            {
+                string path = System.IO.Path.Combine(dir, name);
+                if (System.IO.File.Exists(path))
+                    return path;
+            }
+        }
+        return "pkexec";
+    }
+
+    /// <summary>Exit code of a <see cref="PkexecPath"/> run in pkexec terms: run0
+    /// reports a refused authorization as exit 1 with its own message, pkexec as 127.</summary>
+    public static int PkexecExitCode(int exitCode, string stderr) =>
+        exitCode == 1 && stderr.Contains("Failed to start transient service unit", StringComparison.Ordinal)
+            ? 127
+            : exitCode;
+
     private static string ResolveSudoPath()
     {
         foreach (var p in new[]
@@ -792,7 +819,7 @@ public static class SysfsHelper
     /// avoiding the whitespace splitting issue with ProcessStartInfo.Arguments</summary>
     public static string? RunPkexecBash(string script)
     {
-        return RunCommandWithTimeout("pkexec", new[] { "bash", "-c", script }, 120000);
+        return RunCommandWithTimeout(PkexecPath, new[] { "bash", "-c", script }, 120000);
     }
 
     /// <summary>
@@ -841,7 +868,7 @@ public static class SysfsHelper
         var pkArgs = new string[args.Length + 1];
         pkArgs[0] = command;
         Array.Copy(args, 0, pkArgs, 1, args.Length);
-        return RunCommandWithTimeout("pkexec", pkArgs, pkexecTimeoutMs);
+        return RunCommandWithTimeout(PkexecPath, pkArgs, pkexecTimeoutMs);
     }
 
     // Polling / auto-apply paths must never pop an auth dialog: with broken
@@ -893,7 +920,7 @@ public static class SysfsHelper
         var pkArgs = new string[args.Length + 1];
         pkArgs[0] = command;
         Array.Copy(args, 0, pkArgs, 1, args.Length);
-        var (pkExit, pkOut, pkErr) = RunProcessWithStderr("pkexec", pkArgs, pkexecTimeoutMs);
+        var (pkExit, pkOut, pkErr) = RunProcessWithStderr(PkexecPath, pkArgs, pkexecTimeoutMs);
         return (pkExit == 0 ? pkOut : null, pkErr, pkExit);
     }
 
@@ -928,13 +955,13 @@ public static class SysfsHelper
         var pkArgs = new string[args.Length + 1];
         pkArgs[0] = command;
         Array.Copy(args, 0, pkArgs, 1, args.Length);
-        var (pkExit, pkOut, pkErr) = RunProcessWithStderr("pkexec", pkArgs, pkexecTimeoutMs);
+        var (pkExit, pkOut, pkErr) = RunProcessWithStderr(PkexecPath, pkArgs, pkexecTimeoutMs);
         return (pkOut, pkErr, pkExit);
     }
 
     // Test runs must never execute privileged commands on the host.
     private static bool BlockedInTests(string command) =>
-        (command == SudoPath || command == "pkexec")
+        (command == SudoPath || command == PkexecPath)
         && !string.IsNullOrEmpty(Environment.GetEnvironmentVariable("GHELPER_TEST_ROOT"));
 
     /// <summary>Run a command and return (exitCode, stdout, stderr). Never returns null.</summary>

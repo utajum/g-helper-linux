@@ -420,7 +420,7 @@ public static class NvidiaProcessScanner
         {
             var psi = new System.Diagnostics.ProcessStartInfo
             {
-                FileName = "pkexec",
+                FileName = SysfsHelper.PkexecPath,
                 UseShellExecute = false,
                 CreateNoWindow = true,
                 RedirectStandardOutput = true,

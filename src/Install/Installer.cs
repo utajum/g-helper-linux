@@ -982,7 +982,7 @@ public static partial class Installer
             using var self = LinuxSystemIntegration.ResolvePrivilegedSelf();
             var psi = new ProcessStartInfo
             {
-                FileName = "pkexec",
+                FileName = SysfsHelper.PkexecPath,
                 UseShellExecute = false,
                 RedirectStandardOutput = true,
                 RedirectStandardError = true,
@@ -1011,8 +1011,11 @@ public static partial class Installer
             string errp = p.StandardError.ReadToEnd();
             p.WaitForExit(180000);
             Logger.WriteLine($"Installer: pkexec apply exit={p.ExitCode}; out={outp.Trim()}; err={errp.Trim()}");
-            if (p.ExitCode == 127 && errp.Contains("Not authorized", StringComparison.OrdinalIgnoreCase)
-                && !PolkitAgentPresent())
+            int exit = SysfsHelper.PkexecExitCode(p.ExitCode, errp);
+            // pkexec: "Not authorized"; run0: "... requires interactive authentication ..."
+            if (exit == 127 && !PolkitAgentPresent()
+                && (errp.Contains("Not authorized", StringComparison.OrdinalIgnoreCase)
+                    || errp.Contains("interactive authentication", StringComparison.OrdinalIgnoreCase)))
             {
                 _lastAuthHint = "no polkit agent; run: sudo "
                     + (Environment.ProcessPath ?? "ghelper")
@@ -1021,9 +1024,9 @@ public static partial class Installer
                 return PkexecNoAgent;
             }
             // 126 = user dismissed the auth dialog, 127 = auth failed / not authorized.
-            if (p.ExitCode is 126 or 127)
+            if (exit is 126 or 127)
                 return PkexecCancelled;
-            return p.ExitCode;
+            return exit;
         }
         catch (Exception ex)
         {
@@ -1097,7 +1100,7 @@ public static partial class Installer
             using var self = LinuxSystemIntegration.ResolvePrivilegedSelf();
             var psi = new ProcessStartInfo
             {
-                FileName = "pkexec",
+                FileName = SysfsHelper.PkexecPath,
                 UseShellExecute = false,
                 RedirectStandardOutput = true,
                 RedirectStandardError = true,
@@ -1115,9 +1118,10 @@ public static partial class Installer
             p.WaitForExit(180000);
             Logger.WriteLine($"Installer: pkexec remove exit={p.ExitCode}; out={outp.Trim()}; err={errp.Trim()}");
             // 126 = user dismissed the auth dialog, 127 = auth failed / not authorized.
-            if (p.ExitCode is 126 or 127)
+            int exit = SysfsHelper.PkexecExitCode(p.ExitCode, errp);
+            if (exit is 126 or 127)
                 return PkexecCancelled;
-            return p.ExitCode;
+            return exit;
         }
         catch (Exception ex)
         {

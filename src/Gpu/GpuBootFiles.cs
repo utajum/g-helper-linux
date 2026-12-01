@@ -191,7 +191,7 @@ internal static class GpuBootFiles
             }
             else
             {
-                SysfsHelper.RunCommandWithTimeout("pkexec",
+                SysfsHelper.RunCommandWithTimeout(SysfsHelper.PkexecPath,
                     $"rm -f {ModprobeBlockPath} {UdevRemovePath} {TriggerPath}", 120000);
             }
         }
