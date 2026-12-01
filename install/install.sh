@@ -400,13 +400,15 @@ if [[ "$MODE" == "uninstall" ]]; then
     fi
 
     # eBPF GPU block: detach the filter and undo the kernel LSM change while the helper exists
-    if [[ -x /usr/local/lib/ghelper/gpu-helper ]]; then
+    for helper in /usr/local/lib/ghelper/gpu-helper /etc/ghelper/gpu-helper; do
+        [[ -x "$helper" ]] || continue
         ebpf_rc=0
-        /usr/local/lib/ghelper/gpu-helper bpf-block uninstall >/dev/null 2>&1 || ebpf_rc=$?
+        "$helper" bpf-block uninstall >/dev/null 2>&1 || ebpf_rc=$?
         if [[ $ebpf_rc -eq 5 ]]; then
             _info "eBPF: kernel LSM setting reverted, reboot to finish"
         fi
-    fi
+        break
+    done
     rm -rf /sys/fs/bpf/ghelper 2>/dev/null || true
 
     _safe_remove "$INSTALL_DIR"                          "install directory ($INSTALL_DIR)"
@@ -546,6 +548,8 @@ if [[ "$MODE" == "install" ]]; then
     # Symlink (ln -sf is already idempotent but we report status)
     if [[ "$(readlink -f /usr/local/bin/ghelper 2>/dev/null)" == "$INSTALL_DIR/ghelper" ]]; then
         _skip "symlink → /usr/local/bin/ghelper already targets $INSTALL_DIR/ghelper"
+    elif ! mkdir -p /usr/local/bin 2>/dev/null || [[ ! -w /usr/local/bin ]]; then
+        _skip "symlink → /usr/local/bin is read-only, use $INSTALL_DIR/ghelper"
     else
         ln -sf "$INSTALL_DIR/ghelper" /usr/local/bin/ghelper
         _inject "symlink → /usr/local/bin/ghelper"
@@ -700,7 +704,7 @@ if [[ "$MODE" == "install" ]]; then
         USER_HOME=$(getent passwd "$REAL_USER" | cut -d: -f6)
         _user_file "$WORK_DIR/ghelper.desktop" "$USER_HOME/.config/autostart/ghelper.desktop" "autostart for user ${BOLD}$REAL_USER${RESET}"
         # Same immutable-OS check as the app (it skips the system copies there).
-        if [[ ! -f /etc/NIXOS ]] && { [[ -f /run/ostree-booted ]] || grep -qE '^ID="?steamos"?$' /etc/os-release 2>/dev/null; }; then
+        if [[ ! -f /etc/NIXOS ]] && { [[ -f /run/ostree-booted ]] || grep -qE '^ID="?steamos"?$' /etc/os-release 2>/dev/null || [[ ! -w /usr ]]; }; then
             DESKTOP_DEST="$USER_HOME/.local/share/applications/ghelper.desktop"
             _user_file "$WORK_DIR/ghelper.desktop" "$DESKTOP_DEST" "desktop entry"
             _user_file "$WORK_DIR/ghelper.png" "$USER_HOME/.local/share/icons/hicolor/256x256/apps/ghelper.png" "icon"

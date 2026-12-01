@@ -1,17 +1,19 @@
+using System.Runtime.InteropServices;
+
 namespace GHelper.Linux.Platform.Linux;
 
 // Immutable OS detection (Fedora Atomic, Silverblue, Kinoite, Bazzite,
-// Universal Blue, openSUSE MicroOS, SteamOS). /usr/share is read-only on
+// Universal Blue, openSUSE MicroOS, KDE Linux, SteamOS). /usr/share is read-only on
 // these systems so desktop entries and icons go to ~/.local/share/ instead.
 public static class ImmutableOs
 {
     private static bool? _detected;
     private static bool? _steamOs;
 
-    // True on systems where /usr is read-only: OSTree-based distros and
-    // SteamOS (A/B image with steamos-readonly).
+    // True on systems where /usr is read-only: OSTree-based distros,
+    // SteamOS (A/B image with steamos-readonly) and any other read-only /usr.
     public static bool IsImmutable => _detected ??=
-        !NixOS.IsNixOS && (File.Exists("/run/ostree-booted") || IsSteamOs);
+        !NixOS.IsNixOS && (File.Exists("/run/ostree-booted") || IsSteamOs || IsReadOnly("/usr"));
 
     // SteamOS 3.x (Steam Deck, Legion Go S factory image and installs).
     public static bool IsSteamOs => _steamOs ??= DetectSteamOs();
@@ -29,23 +31,21 @@ public static class ImmutableOs
         return false;
     }
 
-    // True when the root filesystem is mounted read-only right now (stock
-    // SteamOS with steamos-readonly enabled). /etc stays writable there (an
-    // overlay), but anything on / itself (/opt, /usr/local) is sealed.
-    public static bool IsRootReadOnly()
+    // True when path, or its nearest existing parent, is on a read-only mount
+    // right now (symlinks followed). Examples: /usr/local on stock SteamOS with
+    // steamos-readonly enabled, and on KDE Linux, which has no /usr/local.
+    public static bool IsReadOnly(string path)
     {
-        try
-        {
-            foreach (var line in File.ReadLines("/proc/mounts"))
-            {
-                var parts = line.Split(' ');
-                if (parts.Length >= 4 && parts[1] == "/")
-                    return parts[3].Split(',').Contains("ro");
-            }
-        }
-        catch { }
-        return false;
+        while (!Directory.Exists(path) && Path.GetDirectoryName(path) is { } parent)
+            path = parent;
+        var buf = new ulong[32]; // struct statvfs; f_flag is the 10th field
+        return statvfs(path, buf) == 0 && (buf[9] & StRdOnly) != 0;
     }
+
+    private const ulong StRdOnly = 1;
+
+    [DllImport("libc")]
+    private static extern int statvfs(string path, [Out] ulong[] buf);
 
     // ~/.local/share/applications/ghelper.desktop
     public static string UserDesktopPath()
