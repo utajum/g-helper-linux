@@ -430,8 +430,8 @@ if [[ "$MODE" == "uninstall" ]]; then
     fi
 
     # Older versions of this script wrote these to root's home when /usr was read-only
-    _safe_remove "/root/.local/share/applications/ghelper.desktop" "desktop entry (root home, legacy)"
-    _safe_remove "/root/.local/share/icons/hicolor/256x256/apps/ghelper.png" "icon (root home, legacy)"
+    _safe_remove ~root/.local/share/applications/ghelper.desktop "desktop entry (root home, legacy)"
+    _safe_remove ~root/.local/share/icons/hicolor/256x256/apps/ghelper.png "icon (root home, legacy)"
 
     # User-local desktop entry
     if [[ -n "$REAL_USER" ]]; then
