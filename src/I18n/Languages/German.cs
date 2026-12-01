@@ -996,6 +996,7 @@ public static class German
         ["sysfiles_name_icon"] = "Anwendungssymbol",
         ["sysfiles_name_autostart"] = "Autostart-Eintrag",
         ["sysfiles_name_kernel_modules"] = "Kernelmodule (modules-load.d)",
+        ["sysfiles_name_steamos_keep"] = "Behaltliste für SteamOS-Updates",
         ["sysfiles_name_ebpf_lsm"] = "eBPF: bpf-Kerneleinstellung",
         ["sysfiles_name_ebpf_libbpf"] = "eBPF: libbpf-Bibliothek",
         ["sysfiles_name_ebpf_allowed_apps"] = "eBPF: Liste erlaubter Apps",

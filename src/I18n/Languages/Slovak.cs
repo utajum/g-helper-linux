@@ -1051,6 +1051,7 @@ public static class Slovak
         ["sysfiles_name_icon"] = "Ikona aplikácie",
         ["sysfiles_name_autostart"] = "Položka automatického spustenia",
         ["sysfiles_name_kernel_modules"] = "Moduly jadra (modules-load.d)",
+        ["sysfiles_name_steamos_keep"] = "Zoznam zachovania pre aktualizácie SteamOS",
         ["sysfiles_name_ebpf_lsm"] = "eBPF: nastavenie bpf v jadre",
         ["sysfiles_name_ebpf_libbpf"] = "eBPF: knižnica libbpf",
         ["sysfiles_name_ebpf_allowed_apps"] = "eBPF: zoznam povolených aplikácií",

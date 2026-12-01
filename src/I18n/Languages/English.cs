@@ -1054,6 +1054,7 @@ public static class English
         ["sysfiles_name_icon"] = "Application icon",
         ["sysfiles_name_autostart"] = "Autostart entry",
         ["sysfiles_name_kernel_modules"] = "Kernel modules (modules-load.d)",
+        ["sysfiles_name_steamos_keep"] = "SteamOS update keep list",
         ["sysfiles_name_ebpf_lsm"] = "eBPF: kernel bpf setting",
         ["sysfiles_name_ebpf_libbpf"] = "eBPF: libbpf library",
         ["sysfiles_name_ebpf_allowed_apps"] = "eBPF: allowed apps list",

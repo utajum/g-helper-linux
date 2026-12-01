@@ -420,6 +420,7 @@ if [[ "$MODE" == "uninstall" ]]; then
     _safe_remove "/etc/sudoers.d/ghelper-gpu"             "sudoers rule (legacy)"
     _safe_remove "/etc/modprobe.d/ghelper-gpu-block.conf"    "dGPU block (modprobe)"
     _safe_remove "/etc/udev/rules.d/50-ghelper-remove-dgpu.rules" "dGPU block (udev)"
+    _safe_remove "/etc/atomic-update.conf.d/ghelper.conf" "SteamOS update keep list"
     _safe_remove "/etc/ghelper"                           "ghelper config dir"
     _safe_remove "$DESKTOP_DEST"                          "desktop entry (system)"
 

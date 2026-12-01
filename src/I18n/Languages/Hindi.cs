@@ -1051,6 +1051,7 @@ public static class Hindi
         ["sysfiles_name_icon"] = "अनुप्रयोग आइकन",
         ["sysfiles_name_autostart"] = "ऑटोस्टार्ट प्रविष्टि",
         ["sysfiles_name_kernel_modules"] = "कर्नेल मॉड्यूल (modules-load.d)",
+        ["sysfiles_name_steamos_keep"] = "SteamOS अपडेट में रखने की सूची",
         ["sysfiles_name_ebpf_lsm"] = "eBPF: कर्नेल bpf सेटिंग",
         ["sysfiles_name_ebpf_libbpf"] = "eBPF: libbpf लाइब्रेरी",
         ["sysfiles_name_ebpf_allowed_apps"] = "eBPF: अनुमत ऐप्स की सूची",

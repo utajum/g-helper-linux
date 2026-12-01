@@ -996,6 +996,7 @@ public static class Turkish
         ["sysfiles_name_icon"] = "Uygulama simgesi",
         ["sysfiles_name_autostart"] = "Otomatik başlatma girişi",
         ["sysfiles_name_kernel_modules"] = "Çekirdek modülleri (modules-load.d)",
+        ["sysfiles_name_steamos_keep"] = "SteamOS güncellemesi koruma listesi",
         ["sysfiles_name_ebpf_lsm"] = "eBPF: çekirdek bpf ayarı",
         ["sysfiles_name_ebpf_libbpf"] = "eBPF: libbpf kitaplığı",
         ["sysfiles_name_ebpf_allowed_apps"] = "eBPF: izin verilen uygulamalar listesi",

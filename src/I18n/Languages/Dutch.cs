@@ -996,6 +996,7 @@ public static class Dutch
         ["sysfiles_name_icon"] = "Toepassingspictogram",
         ["sysfiles_name_autostart"] = "Autostart-item",
         ["sysfiles_name_kernel_modules"] = "Kernelmodules (modules-load.d)",
+        ["sysfiles_name_steamos_keep"] = "Bewaarlijst voor SteamOS-updates",
         ["sysfiles_name_ebpf_lsm"] = "eBPF: bpf-kernelinstelling",
         ["sysfiles_name_ebpf_libbpf"] = "eBPF: libbpf-bibliotheek",
         ["sysfiles_name_ebpf_allowed_apps"] = "eBPF: lijst met toegestane apps",

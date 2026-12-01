@@ -999,6 +999,7 @@ public static class Finnish
         ["sysfiles_name_icon"] = "Sovelluskuvake",
         ["sysfiles_name_autostart"] = "Automaattikäynnistyksen kohde",
         ["sysfiles_name_kernel_modules"] = "Ydinmoduulit (modules-load.d)",
+        ["sysfiles_name_steamos_keep"] = "SteamOS-päivitysten säilytyslista",
         ["sysfiles_name_ebpf_lsm"] = "eBPF: ytimen bpf-asetus",
         ["sysfiles_name_ebpf_libbpf"] = "eBPF: libbpf-kirjasto",
         ["sysfiles_name_ebpf_allowed_apps"] = "eBPF: sallittujen sovellusten luettelo",

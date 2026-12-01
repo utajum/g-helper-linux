@@ -1051,6 +1051,7 @@ public static class Bengali
         ["sysfiles_name_icon"] = "অ্যাপ্লিকেশন আইকন",
         ["sysfiles_name_autostart"] = "অটোস্টার্ট এন্ট্রি",
         ["sysfiles_name_kernel_modules"] = "কার্নেল মডিউল (modules-load.d)",
+        ["sysfiles_name_steamos_keep"] = "SteamOS আপডেটে রাখার তালিকা",
         ["sysfiles_name_ebpf_lsm"] = "eBPF: কার্নেলের bpf সেটিং",
         ["sysfiles_name_ebpf_libbpf"] = "eBPF: libbpf লাইব্রেরি",
         ["sysfiles_name_ebpf_allowed_apps"] = "eBPF: অনুমোদিত অ্যাপের তালিকা",

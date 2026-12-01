@@ -1051,6 +1051,7 @@ public static class Filipino
         ["sysfiles_name_icon"] = "Application icon",
         ["sysfiles_name_autostart"] = "Autostart entry",
         ["sysfiles_name_kernel_modules"] = "Mga kernel module (modules-load.d)",
+        ["sysfiles_name_steamos_keep"] = "Listahan ng itatabi sa SteamOS update",
         ["sysfiles_name_ebpf_lsm"] = "eBPF: bpf setting ng kernel",
         ["sysfiles_name_ebpf_libbpf"] = "eBPF: libbpf library",
         ["sysfiles_name_ebpf_allowed_apps"] = "eBPF: listahan ng pinapayagang app",

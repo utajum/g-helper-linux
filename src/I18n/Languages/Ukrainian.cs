@@ -996,6 +996,7 @@ public static class Ukrainian
         ["sysfiles_name_icon"] = "Значок програми",
         ["sysfiles_name_autostart"] = "Запис автозапуску",
         ["sysfiles_name_kernel_modules"] = "Модулі ядра (modules-load.d)",
+        ["sysfiles_name_steamos_keep"] = "Список збереження під час оновлень SteamOS",
         ["sysfiles_name_ebpf_lsm"] = "eBPF: параметр bpf ядра",
         ["sysfiles_name_ebpf_libbpf"] = "eBPF: бібліотека libbpf",
         ["sysfiles_name_ebpf_allowed_apps"] = "eBPF: список дозволених застосунків",

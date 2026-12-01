@@ -999,6 +999,7 @@ public static class Greek
         ["sysfiles_name_icon"] = "Εικονίδιο εφαρμογής",
         ["sysfiles_name_autostart"] = "Καταχώριση αυτόματης εκκίνησης",
         ["sysfiles_name_kernel_modules"] = "Λειτουργικές μονάδες πυρήνα (modules-load.d)",
+        ["sysfiles_name_steamos_keep"] = "Λίστα διατήρησης για ενημερώσεις SteamOS",
         ["sysfiles_name_ebpf_lsm"] = "eBPF: ρύθμιση bpf του πυρήνα",
         ["sysfiles_name_ebpf_libbpf"] = "eBPF: βιβλιοθήκη libbpf",
         ["sysfiles_name_ebpf_allowed_apps"] = "eBPF: λίστα επιτρεπόμενων εφαρμογών",

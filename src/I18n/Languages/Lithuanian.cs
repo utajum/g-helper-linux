@@ -1051,6 +1051,7 @@ public static class Lithuanian
         ["sysfiles_name_icon"] = "Programos piktograma",
         ["sysfiles_name_autostart"] = "Automatinio paleidimo įrašas",
         ["sysfiles_name_kernel_modules"] = "Branduolio moduliai (modules-load.d)",
+        ["sysfiles_name_steamos_keep"] = "SteamOS atnaujinimų išsaugojimo sąrašas",
         ["sysfiles_name_ebpf_lsm"] = "eBPF: branduolio bpf nustatymas",
         ["sysfiles_name_ebpf_libbpf"] = "eBPF: libbpf biblioteka",
         ["sysfiles_name_ebpf_allowed_apps"] = "eBPF: leidžiamų programų sąrašas",

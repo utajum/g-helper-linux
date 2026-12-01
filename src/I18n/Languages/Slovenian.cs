@@ -1051,6 +1051,7 @@ public static class Slovenian
         ["sysfiles_name_icon"] = "Ikona aplikacije",
         ["sysfiles_name_autostart"] = "Vnos samodejnega zagona",
         ["sysfiles_name_kernel_modules"] = "Moduli jedra (modules-load.d)",
+        ["sysfiles_name_steamos_keep"] = "Seznam ohranitve za posodobitve SteamOS",
         ["sysfiles_name_ebpf_lsm"] = "eBPF: nastavitev bpf v jedru",
         ["sysfiles_name_ebpf_libbpf"] = "eBPF: knjižnica libbpf",
         ["sysfiles_name_ebpf_allowed_apps"] = "eBPF: seznam dovoljenih aplikacij",

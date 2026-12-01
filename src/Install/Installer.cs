@@ -320,7 +320,29 @@ public static partial class Installer
                 Mode = M644, RootRequired = true, RootOwned = true,
                 Post = [PostModprobe],
             },
+            new ManagedFile
+            {
+                // SteamOS 3.6+ drops /etc edits on OS updates unless a keep list names them.
+                Id = "steamos_keep", NameKey = "sysfiles_name_steamos_keep",
+                Generate = SteamOsKeepListContent,
+                Dest = SteamOsKeepDir + "/ghelper.conf",
+                Mode = M644, RootRequired = true, RootOwned = true,
+                AppliesWhen = () => Directory.Exists(SteamOsKeepDir),
+            },
         ];
+    }
+
+    private const string SteamOsKeepDir = "/etc/atomic-update.conf.d";
+
+    /// <summary>rsync include patterns for SteamOS: every G-Helper file in /etc,
+    /// plus the state dir and the files gpu-block-helper.sh writes.</summary>
+    private static byte[] SteamOsKeepListContent()
+    {
+        var paths = Manifest.Select(f => f.Dest)
+            .Where(d => d.StartsWith("/etc/") && !d.StartsWith("/etc/ghelper/"))
+            .Concat(["/etc/ghelper/**", Gpu.GpuBootFiles.ModprobeBlockPath, Gpu.GpuBootFiles.UdevRemovePath]);
+        return Encoding.UTF8.GetBytes("## G-Helper files kept across SteamOS updates\n"
+            + string.Join('\n', paths) + "\n");
     }
 
     /// <summary>Kernel modules this machine actually needs. Off-mode

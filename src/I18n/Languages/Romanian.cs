@@ -996,6 +996,7 @@ public static class Romanian
         ["sysfiles_name_icon"] = "Pictograma aplicației",
         ["sysfiles_name_autostart"] = "Intrare de pornire automată",
         ["sysfiles_name_kernel_modules"] = "Module de kernel (modules-load.d)",
+        ["sysfiles_name_steamos_keep"] = "Listă de păstrare pentru actualizările SteamOS",
         ["sysfiles_name_ebpf_lsm"] = "eBPF: setarea bpf a nucleului",
         ["sysfiles_name_ebpf_libbpf"] = "eBPF: biblioteca libbpf",
         ["sysfiles_name_ebpf_allowed_apps"] = "eBPF: lista aplicațiilor permise",

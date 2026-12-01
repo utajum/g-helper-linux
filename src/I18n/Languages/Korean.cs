@@ -999,6 +999,7 @@ public static class Korean
         ["sysfiles_name_icon"] = "응용 프로그램 아이콘",
         ["sysfiles_name_autostart"] = "자동 시작 항목",
         ["sysfiles_name_kernel_modules"] = "커널 모듈 (modules-load.d)",
+        ["sysfiles_name_steamos_keep"] = "SteamOS 업데이트 유지 목록",
         ["sysfiles_name_ebpf_lsm"] = "eBPF: 커널 bpf 설정",
         ["sysfiles_name_ebpf_libbpf"] = "eBPF: libbpf 라이브러리",
         ["sysfiles_name_ebpf_allowed_apps"] = "eBPF: 허용된 앱 목록",

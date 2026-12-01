@@ -996,6 +996,7 @@ public static class Hungarian
         ["sysfiles_name_icon"] = "Alkalmazás ikon",
         ["sysfiles_name_autostart"] = "Automatikus indítási bejegyzés",
         ["sysfiles_name_kernel_modules"] = "Kernelmodulok (modules-load.d)",
+        ["sysfiles_name_steamos_keep"] = "SteamOS-frissítési megőrzési lista",
         ["sysfiles_name_ebpf_lsm"] = "eBPF: a kernel bpf-beállítása",
         ["sysfiles_name_ebpf_libbpf"] = "eBPF: libbpf függvénytár",
         ["sysfiles_name_ebpf_allowed_apps"] = "eBPF: engedélyezett alkalmazások listája",

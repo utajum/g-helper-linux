@@ -999,6 +999,7 @@ public static class Norwegian
         ["sysfiles_name_icon"] = "Programikon",
         ["sysfiles_name_autostart"] = "Autostart-oppføring",
         ["sysfiles_name_kernel_modules"] = "Kjernemoduler (modules-load.d)",
+        ["sysfiles_name_steamos_keep"] = "Beholdeliste for SteamOS-oppdateringer",
         ["sysfiles_name_ebpf_lsm"] = "eBPF: kjernens bpf-innstilling",
         ["sysfiles_name_ebpf_libbpf"] = "eBPF: libbpf-bibliotek",
         ["sysfiles_name_ebpf_allowed_apps"] = "eBPF: liste over tillatte apper",

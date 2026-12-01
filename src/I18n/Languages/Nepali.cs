@@ -1051,6 +1051,7 @@ public static class Nepali
         ["sysfiles_name_icon"] = "अनुप्रयोग आइकन",
         ["sysfiles_name_autostart"] = "स्वतः-सुरु प्रविष्टि",
         ["sysfiles_name_kernel_modules"] = "कर्नेल मोड्युलहरू (modules-load.d)",
+        ["sysfiles_name_steamos_keep"] = "SteamOS अपडेटमा राख्ने सूची",
         ["sysfiles_name_ebpf_lsm"] = "eBPF: कर्नेलको bpf सेटिङ",
         ["sysfiles_name_ebpf_libbpf"] = "eBPF: libbpf लाइब्रेरी",
         ["sysfiles_name_ebpf_allowed_apps"] = "eBPF: अनुमति दिइएका एपहरूको सूची",
