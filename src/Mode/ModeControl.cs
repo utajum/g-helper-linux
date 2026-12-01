@@ -40,6 +40,10 @@ public class ModeControl
     {
         if (Helpers.AppConfig.IsAdvantageEdition())
             return 250;
+        // IsOnlyAIMAX must be checked before IsX13: ProArt PX13 (HN7306EA)
+        // matches both, but it needs 115W max, not 75W.
+        if (Helpers.AppConfig.IsOnlyAIMAX())
+            return 115;
         if (Helpers.AppConfig.IsX13())
             return 75;
         if (Helpers.AppConfig.IsAlly())
@@ -52,8 +56,6 @@ public class ModeControl
             return 93;
         if (Helpers.AppConfig.IsCPULight())
             return 90;
-        if (Helpers.AppConfig.IsOnlyAIMAX())
-            return 115;
         return 150; // default
     }
 
