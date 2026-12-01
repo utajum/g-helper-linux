@@ -174,7 +174,11 @@ _user_file() {
 clear 2>/dev/null || true
 echo ""
 
-echo "${RED}${BOLD}"
+if [[ "$MODE" == "uninstall" ]]; then
+    echo "${RED}${BOLD}"
+else
+    echo "${RED}${BOLD}"
+fi
 cat << 'BANNER'
      ██████╗       ██╗  ██╗███████╗██╗     ██████╗ ███████╗██████╗
     ██╔════╝       ██║  ██║██╔════╝██║     ██╔══██╗██╔════╝██╔══██╗
@@ -240,8 +244,6 @@ GH_NIX_ROOT="/etc/nixos/ghelper"
 GH_NIX_WRAPPER="/etc/nixos/ghelper.nix"
 GH_NIX_CONF="/etc/nixos/configuration.nix"
 
-# Inject `[ /etc/nixos/ghelper.nix ] ++ ` after the first `imports =` in
-# configuration.nix. Returns 0 if injected/already present, 1 if no imports list.
 _gh_nix_inject() {
     if grep -q '/etc/nixos/ghelper.nix' "$GH_NIX_CONF"; then
         return 0
@@ -250,7 +252,6 @@ _gh_nix_inject() {
     sed -i '0,/imports[[:space:]]*=/s|imports[[:space:]]*=|imports =\n    [ /etc/nixos/ghelper.nix ] ++|' "$GH_NIX_CONF"
 }
 
-# Print the manual snippet when auto-edit is not possible.
 _gh_nix_guidance() {
     echo ""
     _warn "Could not auto-edit $GH_NIX_CONF (no recognizable 'imports = [ ... ]')."
@@ -259,7 +260,6 @@ _gh_nix_guidance() {
     echo "  ${DIM}(${GH_NIX_WRAPPER} and ${GH_NIX_ROOT}/ were staged for you.)${RESET}"
 }
 
-# Write the owned wrapper module that imports our module + enables the service.
 _gh_nix_write_wrapper() {
     cat > "$GH_NIX_WRAPPER" <<EOF
 # Managed by g-helper install script. Safe to delete (also remove the
@@ -278,7 +278,6 @@ _gh_nix_fetch() {
 }
 
 _gh_nixos_rebuild() {
-    # Eval-gate first so a bad edit never reaches activation.
     _info "Validating configuration (nixos-rebuild dry-build)..."
     if ! nixos-rebuild dry-build 2>&1 | tail -3; then
         return 1
@@ -349,7 +348,6 @@ if [[ -f /etc/NIXOS ]]; then
         _info "${GREEN}G-Helper deployed on NixOS.${RESET} Launch with: ${BOLD}ghelper${RESET}"
         exit 0
     else
-        # Roll back the edit; staged files are harmless to leave.
         nix_bak=$(ls -t "${GH_NIX_CONF}".bak-ghelper-* 2>/dev/null | head -1)
         [[ -n "$nix_bak" ]] && cp "$nix_bak" "$GH_NIX_CONF"
         _fail "nixos-rebuild failed - configuration.nix restored from backup"
@@ -396,7 +394,6 @@ if [[ "$MODE" == "uninstall" ]]; then
     _step 2 "PURGING INSTALLED FILES"
 
     # Disable systemd boot service BEFORE removing its unit file
-    # (systemctl disable fails if unit file is already gone - orphaned symlink)
     if systemctl is-enabled ghelper-gpu-boot.service 2>/dev/null; then
         systemctl disable ghelper-gpu-boot.service 2>/dev/null
         _info "ghelper-gpu-boot.service disabled"
@@ -535,7 +532,7 @@ else
 fi
 
 # ══════════════════════════════════════════════════════════════════════════════
-#  [0x02] INJECT BINARY (install mode only)
+#  [0x02] INJECT BINARIES (install mode only)
 # ══════════════════════════════════════════════════════════════════════════════
 
 if [[ "$MODE" == "install" ]]; then
