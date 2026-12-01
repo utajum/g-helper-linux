@@ -158,194 +158,66 @@ public partial class ExtraWindow : Window
         Title = Labels.Get("extra_title");
 
         // Tabs + search
-        labelTabGeneral.Text = Labels.Get("extra_tab_general");
-        labelTabPower.Text = Labels.Get("extra_tab_power");
-        labelTabGpu.Text = Labels.Get("tab_gpu");
-        labelTabDisplay.Text = Labels.Get("display_header");
-        labelTabLighting.Text = Labels.Get("extra_tab_lighting");
-        labelTabInput.Text = Labels.Get("extra_tab_input");
-        labelTabDevices.Text = Labels.Get("extra_tab_devices");
-        textSearch.PlaceholderText = Labels.Get("extra_search_placeholder");
-        labelSearchEmpty.Text = Labels.Get("extra_search_empty");
-        headerStartup.Text = Labels.Get("extra_section_startup");
-        headerBattery.Text = Labels.Get("sysinfo_battery_header");
-        headerSleep.Text = Labels.Get("sleep");
-        headerGpu.Text = Labels.Get("tab_gpu");
-        headerDevices.Text = Labels.Get("extra_tab_devices");
-        headerAudio.Text = Labels.Get("sysinfo_audio_header");
 
         // Language section
-        labelLanguageLabel.Text = Labels.Get("language_header");
 
         // Appearance section
-        labelAppearanceHeader.Text = Labels.Get("appearance_header");
-        labelIconSetLabel.Text = Labels.Get("icon_set_label");
 
         // Keyboard Backlight
-        headerKbdBacklight.Text = Labels.Get("kbd_backlight_header");
-        labelKbdBrightnessLabel.Text = Labels.Get("brightness");
-        labelAnimSpeed.Text = Labels.Get("animation_speed");
-        labelPowerZones.Text = Labels.Get("power_zones");
-        labelColAwake.Text = Labels.Get("awake");
-        labelColBoot.Text = Labels.Get("boot");
-        labelColSleep.Text = Labels.Get("sleep");
-        labelColShutdown.Text = Labels.Get("shutdown");
-        labelColBattery.Text = Labels.Get("battery");
-        labelRowKeyboard.Text = Labels.Get("kbd_keyboard");
-        labelRowLogo.Text = Labels.Get("kbd_logo");
-        labelRowLightbar.Text = Labels.Get("kbd_lightbar");
-        labelRowLid.Text = Labels.Get("kbd_lid");
 
         // Slash LED bar
-        labelSlashHeader.Text = Labels.Get("slash_header");
-        checkSlashEnabled.Content = Labels.Get("slash_enable");
-        labelSlashBrightness.Text = Labels.Get("brightness");
-        labelSlashMode.Text = Labels.Get("slash_animation");
-        labelSlashSpeed.Text = Labels.Get("slash_speed");
-        labelSlashPower.Text = Labels.Get("slash_power_states");
-        checkSlashBoot.Content = Labels.Get("slash_show_boot");
-        checkSlashSleep.Content = Labels.Get("slash_show_sleep");
-        checkSlashShutdown.Content = Labels.Get("slash_show_shutdown");
-        checkSlashBattery.Content = Labels.Get("slash_show_battery");
-        checkSlashLowBattery.Content = Labels.Get("slash_low_battery_warning");
-        checkSlashLidClosed.Content = Labels.Get("slash_show_lid_closed");
 
         // Display
-        headerDisplay.Text = Labels.Get("display_header");
-        labelControllerLabel.Text = Labels.Get("controller");
-        labelDisplayBrightnessLabel.Text = Labels.Get("brightness");
-        checkOverdrive.Content = Labels.Get("panel_overdrive_check");
-        labelOptimalBrightness.Text = Labels.Get("optimal_brightness_label");
-        labelGammaLabel.Text = Labels.Get("gamma");
 
         // Other
-        checkBootSound.Content = Labels.Get("boot_sound");
-        checkManualFan.Content = Labels.Get("manual_fan_control");
-        labelManualFanHint.Text = Labels.Get("manual_fan_hint");
-        checkTopmost.Content = Labels.Get("window_topmost");
-        checkBWIcon.Content = Labels.Get("bw_tray_icon");
-        checkClamshell.Content = Labels.Get("clamshell_mode");
         // Ally has no lid - clamshell-mode toggle is meaningless on a handheld.
         // No lid on any handheld (Ally or Legion Go), so no clamshell mode.
         checkClamshell.IsVisible = !Helpers.AppConfig.IsHandheldDevice();
 
-        labelDeepSleep.Text = Labels.Get("deep_sleep");
         ToolTip.SetTip(panelDeepSleep, Labels.Get("deep_sleep_tooltip"));
 
         // ROG Ally: APU UMA buffer combo. Read possible_values from the
         // kernel; show the panel only when the attribute is exposed (newer
         // asus-armoury on AMD APU systems).
-        labelApuMemHeader.Text = Labels.Get("ally_apu_mem_header");
-        labelApuMemValue.Text = Labels.Get("ally_apu_mem_label");
-        labelApuMemReboot.Text = Labels.Get("ally_apu_mem_reboot_required");
         InitApuMem();
 
         // XG Mobile dock controls. Visible only when a real dock is on the bus.
-        labelXgmHeader.Text = Labels.Get("xgm_extra_header");
-        checkXGMLights.Content = Labels.Get("xgm_extra_lights_label");
-        labelXgmBrightnessLabel.Text = Labels.Get("xgm_extra_brightness_label");
-        labelXgmPciePmHint.Text = Labels.Get("xgm_pcie_pm_hint");
         InitXgmPanel();
-        checkNvidiaPowerdBattery.Content = Labels.Get("nvidia_powerd_battery");
         InitNvidiaPowerdBattery();
-        checkSilentStart.Content = Labels.Get("start_minimized");
-        checkSkipSysfilesPopup.Content = Labels.Get("sysfiles_skip_startup_label");
-        checkUdevPerMachine.Content = Labels.Get("udev_per_machine_label");
-        labelUdevPerMachineHint.Text = Labels.Get("udev_per_machine_hint");
-        labelRenderMode.Text = Labels.Get("render_mode_label");
-        labelRenderModeHint.Text = Labels.Get("render_mode_hint");
         InitRenderModeCombo();
-        checkSkipUpdatePrompt.Content = Labels.Get("skip_update_prompt_label");
-        checkBetaChannel.Content = Labels.Get("beta_channel_label");
-        labelBetaChannelHint.Text = Labels.Get("beta_channel_hint");
         // NixOS updates through nixos-rebuild, which installs the latest release.
         rowBetaChannel.IsVisible = !NixOS.IsNixOS;
-        checkDisableAudio.Content = Labels.Get("disable_audio_label");
-        checkDisableOsd.Content = Labels.Get("disable_osd_label");
         checkHoverHelp.Content = HoverHelp.ToggleLabel;
-        checkKeepBacklight.Content = Labels.Get("keep_backlight_on");
-        checkCamera.Content = Labels.Get("camera");
-        checkTouchpad.Content = Labels.Get("touchpad");
-        checkTouchscreen.Content = Labels.Get("touchscreen");
 
         // System Tray Icons
-        headerTrayIcons.Text = Labels.Get("tray_icons_header");
-        checkCpuTrayIcon.Content = Labels.Get("cpu_temp_tray");
-        checkGpuTrayIcon.Content = Labels.Get("gpu_temp_tray");
-        checkDgpuTrayIcon.Content = Labels.Get("dgpu_status_tray");
-        labelDgpuTrayHint.Text = Labels.Get("dgpu_status_tray_hint");
-        checkDgpuMonitor.Content = Labels.Get("dgpu_monitor");
-        labelDgpuMonitorHint.Text = Labels.Get("dgpu_monitor_hint");
-        checkCpuTrayTransparent.Content = Labels.Get("tray_bg_transparent");
-        checkGpuTrayTransparent.Content = Labels.Get("tray_bg_transparent");
         ToolTip.SetTip(btnCpuTrayBg, Labels.Get("tray_bg_color"));
         ToolTip.SetTip(btnCpuTrayText, Labels.Get("tray_text_color"));
         ToolTip.SetTip(btnGpuTrayBg, Labels.Get("tray_bg_color"));
         ToolTip.SetTip(btnGpuTrayText, Labels.Get("tray_text_color"));
 
         // Key Bindings
-        headerKeyBindings.Text = Labels.Get("key_bindings_header");
         labelKeyM4.Text = Labels.Get("key_rog_m5");
         labelKeyFnF4.Text = Labels.Get("key_fnf4_aura");
         labelKeyFnF5.Text = Labels.Get("key_fnf5_m4");
 
         // Power Management
-        headerPowerMgmt.Text = Labels.Get("power_mgmt_header");
-        labelProfileSilent.Text = Labels.Get("profile_silent_label");
-        labelProfileBalanced.Text = Labels.Get("profile_balanced_label");
-        labelProfileTurbo.Text = Labels.Get("profile_turbo_label");
-        labelEppSilent.Text = Labels.Get("epp_silent_label");
-        labelEppBalanced.Text = Labels.Get("epp_balanced_label");
-        labelEppTurbo.Text = Labels.Get("epp_turbo_label");
         ToolTip.SetTip(panelEpp, Labels.Get("epp_tooltip"));
-        labelAppProfiles.Text = Labels.Get("app_profiles");
-        textAppProfileFilter.PlaceholderText = Labels.Get("app_profile_filter");
         ToolTip.SetTip(buttonAppProfileBrowse, Labels.Get("app_profile_browse"));
-        labelBatteryDetails.Text = Labels.Get("details");
 
         // System Info
-        headerSystemInfo.Text = Labels.Get("system_info_header");
-        labelSystemInfoMore.Text = Labels.Get("details");
 
         // Help
-        headerHelp.Text = Labels.Get("help");
-        labelDocs.Text = Labels.Get("documentation");
 
         // Function Key Remap (Details button under Key Bindings)
-        labelFnLockTeaser.Text = Labels.Get("fnlock_header");
-        labelFnLockTeaserSub.Text = Labels.Get("fnlock_teaser_sub");
-        labelFnLockDetails.Text = Labels.Get("details");
 
         // Peripherals
-        headerPeripherals.Text = Labels.Get("peripherals_header");
-        checkDisableLogitech.Content = Labels.Get("peripherals_disable_logitech");
-        labelDisableLogitechHint.Text = Labels.Get("peripherals_disable_logitech_hint");
-        labelLogitechReceivers.Text = Labels.Get("receivers_open");
-        checkDisableAsusPeripherals.Content = Labels.Get("peripherals_disable_asus");
-        labelDisableAsusPeripheralsHint.Text = Labels.Get("peripherals_disable_asus_hint");
 
         // Advanced
-        headerAdvanced.Text = Labels.Get("advanced_header");
-        checkAutoApplyPower.Content = Labels.Get("auto_apply_power");
-        checkScreenAuto.Content = Labels.Get("auto_switch_refresh");
         RefreshEcoPersistent();
-        labelCpuCoresLabel.Text = Labels.Get("cpu_cores");
 
         // GPU Backend - both opt-in flags live here so users can compare
         // the two approaches side by side instead of hunting through
         // Advanced for the second one.
-        headerGpuBackend.Text = Labels.Get("gpu_backend_header");
-        labelGpuBackendIntro.Text = Labels.Get("gpu_backend_intro");
-        checkPciGpuBackend.Content = Labels.Get("gpu_backend_pci_label");
-        labelPciGpuBackendHint.Text = Labels.Get("gpu_backend_pci_hint");
-        labelBpfGpuBackend.Text = Labels.Get("gpu_backend_bpf_label");
-        checkMuxGpuBackend.Content = Labels.Get("gpu_backend_mux_label");
-        labelMuxGpuBackendHint.Text = Labels.Get("gpu_backend_mux_hint");
-        labelBpfGpuBackendHint.Text = Labels.Get("gpu_backend_bpf_hint");
-        checkBpfOptimized.Content = Labels.Get("gpu_backend_bpf_optimized");
-        labelBpfOptimizedHint.Text = Labels.Get("gpu_tip_optimized");
-        checkRawWmi.Content = Labels.Get("raw_wmi_mode");
-        labelRawWmiHint.Text = Labels.Get("raw_wmi_hint");
 
         // Rebuild combo items with new language strings
         RefreshSpeedCombo();

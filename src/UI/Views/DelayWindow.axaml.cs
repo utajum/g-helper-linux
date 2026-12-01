@@ -1,8 +1,6 @@
 using Avalonia.Controls;
 using Avalonia.Interactivity;
-using Avalonia.Threading;
 using GHelper.Linux.Helpers;
-using GHelper.Linux.I18n;
 
 namespace GHelper.Linux.UI.Views;
 
@@ -13,23 +11,8 @@ public partial class DelayWindow : Window
     public DelayWindow()
     {
         InitializeComponent();
-        ApplyLabels();
         HydrateFromState();
-        Labels.LanguageChanged += OnLanguageChanged;
-        Closed += (_, _) => Labels.LanguageChanged -= OnLanguageChanged;
         _loading = false;
-    }
-
-    private void OnLanguageChanged() => Dispatcher.UIThread.Post(ApplyLabels);
-
-    private void ApplyLabels()
-    {
-        Title = Labels.Get("audio_delay_title");
-        labelHeader.Text = Labels.Get("audio_delay_title");
-        labelTimeHeader.Text = Labels.Get("audio_delay_time");
-        labelFbHeader.Text = Labels.Get("audio_delay_feedback");
-        labelMixHeader.Text = Labels.Get("audio_mix");
-        buttonReset.Content = Labels.Get("audio_reset");
     }
 
     private void HydrateFromState()

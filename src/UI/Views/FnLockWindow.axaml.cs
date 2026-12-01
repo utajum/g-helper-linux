@@ -51,19 +51,6 @@ public partial class FnLockWindow : Window
 
     private void ApplyLabels()
     {
-        Title = Labels.Get("fnlock_window_title");
-        headerBehavior.Text = Labels.Get("fnlock_behavior_section");
-        labelHotkey.Text = Labels.Get("fnlock_toggle_hotkey");
-        labelHotkeyHint.Text = Labels.Get("fnlock_hotkey_hint");
-        headerDevices.Text = Labels.Get("fnlock_devices_header");
-        labelDevicesIntro.Text = Labels.Get("fnlock_devices_intro");
-        labelRescan.Text = Labels.Get("fnlock_rescan_short");
-        headerMap.Text = Labels.Get("fnlock_map_header");
-        labelMapIntro.Text = Labels.Get("fnlock_map_intro");
-        labelReset.Text = Labels.Get("fnlock_reset_defaults");
-        headerAdvanced.Text = Labels.Get("fnlock_advanced_section");
-        checkDebug.Content = Labels.Get("fnlock_debug_label");
-        labelDebugHint.Text = Labels.Get("fnlock_debug_hint");
         RefreshComboLabels();
         // Rebuild the per-key map combos to pick up the new translations of
         // the FnLockTarget display names (Volume Down → Lautstärke verringern, etc.).

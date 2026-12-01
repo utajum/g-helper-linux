@@ -1,7 +1,8 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:i18n="clr-namespace:GHelper.Linux.UI"
         x:Class="GHelper.Linux.UI.Views.BatteryInfoWindow"
-        Title="Battery Information"
+        Title="{i18n:Tr battery_info_title}"
         Width="380"
         Height="420"
         MinWidth="320"
@@ -18,20 +19,20 @@
             <Border Classes="panel">
                 <StackPanel>
                     <Border Classes="panel-header" Margin="0,0,0,8">
-                        <TextBlock x:Name="headerHealth" Classes="header" Text="Health" />
+                        <TextBlock x:Name="headerHealth" Classes="header" Text="{i18n:Tr health_header}" />
                     </Border>
 
                     <Grid ColumnDefinitions="130,*" RowDefinitions="Auto,Auto,Auto,Auto" Margin="0,2">
-                        <TextBlock Grid.Row="0" Grid.Column="0" x:Name="labelHealthLabel" Classes="label-dim" Text="Health" />
+                        <TextBlock Grid.Row="0" Grid.Column="0" x:Name="labelHealthLabel" Classes="label-dim" Text="{i18n:Tr health}" />
                         <TextBlock Grid.Row="0" Grid.Column="1" x:Name="labelHealth" Classes="value" Text="--" />
 
-                        <TextBlock Grid.Row="1" Grid.Column="0" x:Name="labelCycleCountLabel" Classes="label-dim" Text="Cycle Count" Margin="0,4,0,0" />
+                        <TextBlock Grid.Row="1" Grid.Column="0" x:Name="labelCycleCountLabel" Classes="label-dim" Text="{i18n:Tr cycle_count}" Margin="0,4,0,0" />
                         <TextBlock Grid.Row="1" Grid.Column="1" x:Name="labelCycles" Classes="value" Text="--" Margin="0,4,0,0" />
 
-                        <TextBlock Grid.Row="2" Grid.Column="0" x:Name="labelStatusLabel" Classes="label-dim" Text="Status" Margin="0,4,0,0" />
+                        <TextBlock Grid.Row="2" Grid.Column="0" x:Name="labelStatusLabel" Classes="label-dim" Text="{i18n:Tr status}" Margin="0,4,0,0" />
                         <TextBlock Grid.Row="2" Grid.Column="1" x:Name="labelStatus" Classes="value" Text="--" Margin="0,4,0,0" />
 
-                        <TextBlock Grid.Row="3" Grid.Column="0" x:Name="labelCapLevelLabel" Classes="label-dim" Text="Capacity Level" Margin="0,4,0,0" />
+                        <TextBlock Grid.Row="3" Grid.Column="0" x:Name="labelCapLevelLabel" Classes="label-dim" Text="{i18n:Tr capacity_level}" Margin="0,4,0,0" />
                         <TextBlock Grid.Row="3" Grid.Column="1" x:Name="labelCapLevel" Classes="value" Text="--" Margin="0,4,0,0" />
                     </Grid>
                 </StackPanel>
@@ -41,26 +42,26 @@
             <Border Classes="panel">
                 <StackPanel>
                     <Border Classes="panel-header" Margin="0,0,0,8">
-                        <TextBlock x:Name="headerEnergy" Classes="header" Text="Energy" />
+                        <TextBlock x:Name="headerEnergy" Classes="header" Text="{i18n:Tr energy_header}" />
                     </Border>
 
                     <Grid ColumnDefinitions="130,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto" Margin="0,2">
-                        <TextBlock Grid.Row="0" Grid.Column="0" x:Name="labelRemainingLabel" Classes="label-dim" Text="Remaining" />
+                        <TextBlock Grid.Row="0" Grid.Column="0" x:Name="labelRemainingLabel" Classes="label-dim" Text="{i18n:Tr remaining}" />
                         <TextBlock Grid.Row="0" Grid.Column="1" x:Name="labelEnergyNow" Classes="value" Text="--" />
 
-                        <TextBlock Grid.Row="1" Grid.Column="0" x:Name="labelFullChargeLabel" Classes="label-dim" Text="Full Charge" Margin="0,4,0,0" />
+                        <TextBlock Grid.Row="1" Grid.Column="0" x:Name="labelFullChargeLabel" Classes="label-dim" Text="{i18n:Tr full_charge}" Margin="0,4,0,0" />
                         <TextBlock Grid.Row="1" Grid.Column="1" x:Name="labelEnergyFull" Classes="value" Text="--" Margin="0,4,0,0" />
 
-                        <TextBlock Grid.Row="2" Grid.Column="0" x:Name="labelDesignCapLabel" Classes="label-dim" Text="Design Capacity" Margin="0,4,0,0" />
+                        <TextBlock Grid.Row="2" Grid.Column="0" x:Name="labelDesignCapLabel" Classes="label-dim" Text="{i18n:Tr design_capacity}" Margin="0,4,0,0" />
                         <TextBlock Grid.Row="2" Grid.Column="1" x:Name="labelEnergyDesign" Classes="value" Text="--" Margin="0,4,0,0" />
 
-                        <TextBlock Grid.Row="3" Grid.Column="0" x:Name="labelPowerDrawLabel" Classes="label-dim" Text="Power Draw" Margin="0,4,0,0" />
+                        <TextBlock Grid.Row="3" Grid.Column="0" x:Name="labelPowerDrawLabel" Classes="label-dim" Text="{i18n:Tr power_draw}" Margin="0,4,0,0" />
                         <TextBlock Grid.Row="3" Grid.Column="1" x:Name="labelPowerDraw" Classes="value" Text="--" Margin="0,4,0,0" />
 
-                        <TextBlock Grid.Row="4" Grid.Column="0" x:Name="labelVoltageLabel" Classes="label-dim" Text="Voltage" Margin="0,4,0,0" />
+                        <TextBlock Grid.Row="4" Grid.Column="0" x:Name="labelVoltageLabel" Classes="label-dim" Text="{i18n:Tr voltage}" Margin="0,4,0,0" />
                         <TextBlock Grid.Row="4" Grid.Column="1" x:Name="labelVoltage" Classes="value" Text="--" Margin="0,4,0,0" />
 
-                        <TextBlock Grid.Row="5" Grid.Column="0" x:Name="labelTimeEstimateLabel" Classes="label-dim" Text="Time Estimate" Margin="0,4,0,0" />
+                        <TextBlock Grid.Row="5" Grid.Column="0" x:Name="labelTimeEstimateLabel" Classes="label-dim" Text="{i18n:Tr time_estimate}" Margin="0,4,0,0" />
                         <TextBlock Grid.Row="5" Grid.Column="1" x:Name="labelTimeEstimate" Classes="value" Text="--" Margin="0,4,0,0" />
                     </Grid>
                 </StackPanel>
@@ -70,20 +71,20 @@
             <Border Classes="panel">
                 <StackPanel>
                     <Border Classes="panel-header" Margin="0,0,0,8">
-                        <TextBlock x:Name="headerHardware" Classes="header" Text="Hardware" />
+                        <TextBlock x:Name="headerHardware" Classes="header" Text="{i18n:Tr hardware_header}" />
                     </Border>
 
                     <Grid ColumnDefinitions="130,*" RowDefinitions="Auto,Auto,Auto,Auto" Margin="0,2">
-                        <TextBlock Grid.Row="0" Grid.Column="0" x:Name="labelManufacturerLabel" Classes="label-dim" Text="Manufacturer" />
+                        <TextBlock Grid.Row="0" Grid.Column="0" x:Name="labelManufacturerLabel" Classes="label-dim" Text="{i18n:Tr manufacturer}" />
                         <TextBlock Grid.Row="0" Grid.Column="1" x:Name="labelManufacturer" Classes="value" Text="--" />
 
-                        <TextBlock Grid.Row="1" Grid.Column="0" x:Name="labelModelLabel" Classes="label-dim" Text="Model" Margin="0,4,0,0" />
+                        <TextBlock Grid.Row="1" Grid.Column="0" x:Name="labelModelLabel" Classes="label-dim" Text="{i18n:Tr model}" Margin="0,4,0,0" />
                         <TextBlock Grid.Row="1" Grid.Column="1" x:Name="labelModel" Classes="value" Text="--" Margin="0,4,0,0" />
 
-                        <TextBlock Grid.Row="2" Grid.Column="0" x:Name="labelTechnologyLabel" Classes="label-dim" Text="Technology" Margin="0,4,0,0" />
+                        <TextBlock Grid.Row="2" Grid.Column="0" x:Name="labelTechnologyLabel" Classes="label-dim" Text="{i18n:Tr technology}" Margin="0,4,0,0" />
                         <TextBlock Grid.Row="2" Grid.Column="1" x:Name="labelTechnology" Classes="value" Text="--" Margin="0,4,0,0" />
 
-                        <TextBlock Grid.Row="3" Grid.Column="0" x:Name="labelDesignVoltageLabel" Classes="label-dim" Text="Design Voltage" Margin="0,4,0,0" />
+                        <TextBlock Grid.Row="3" Grid.Column="0" x:Name="labelDesignVoltageLabel" Classes="label-dim" Text="{i18n:Tr design_voltage}" Margin="0,4,0,0" />
                         <TextBlock Grid.Row="3" Grid.Column="1" x:Name="labelDesignVoltage" Classes="value" Text="--" Margin="0,4,0,0" />
                     </Grid>
                 </StackPanel>

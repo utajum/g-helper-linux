@@ -301,19 +301,11 @@ public partial class MainWindow : Window
         SetButtonText(buttonExtra, Labels.Get("extra"));
         SetButtonText(buttonUpdates, Labels.Get("updates"));
         SetButtonText(buttonQuit, Labels.Get("quit"));
-        labelDonateText.Text = Labels.Get("donate");
 
         buttonColor1.SetValue(Avalonia.Controls.ToolTip.TipProperty, Labels.Get("color_primary"));
         buttonColor2.SetValue(Avalonia.Controls.ToolTip.TipProperty, Labels.Get("color_secondary"));
 
-        checkBatteryFull.Content = Labels.Get("battery_full_once");
-        labelKeyboard.Text = Labels.Get("keyboard_header");
-        labelPeripherals.Text = Labels.Get("peripherals_header");
-        labelReceivers.Text = Labels.Get("receivers_open");
-        checkStartup.Content = Labels.Get("run_on_startup");
-
         // Audio panel localisation.
-        labelAudio.Text = Labels.Get("audio_header_microphone");
         Avalonia.Controls.ToolTip.SetTip(buttonAudio,
             Labels.Get("audio_configure_chain"));
         Avalonia.Controls.ToolTip.SetTip(buttonAudioToggle,
@@ -321,8 +313,6 @@ public partial class MainWindow : Window
 
         // ROG Ally panel - static labels. Dynamic ones (mode, backlight %)
         // are refreshed by RefreshAllyPanel.
-        labelAllyHeader.Text = Labels.Get("ally_handheld_section");
-        labelOpenHandheld.Text = Labels.Get("ally_open_handheld");
 
         // Refresh dynamic labels
         RefreshPerformanceMode();

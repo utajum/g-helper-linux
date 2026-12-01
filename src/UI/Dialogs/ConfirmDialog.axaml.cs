@@ -24,8 +24,6 @@ public partial class ConfirmDialog : Window
 
         // Default button labels from the i18n catalog. Callers may override
         // via the constructor overload below.
-        buttonYes.Content = Labels.Get("confirm_yes");
-        buttonNo.Content = Labels.Get("confirm_no");
 
         // Treat window-close as "No" so the caller never sees an unfinished
         // task if the user dismisses via the window-manager close button.

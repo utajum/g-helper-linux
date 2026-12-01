@@ -2,7 +2,6 @@ using Avalonia.Controls;
 using Avalonia.Interactivity;
 using Avalonia.Threading;
 using GHelper.Linux.Helpers;
-using GHelper.Linux.I18n;
 
 namespace GHelper.Linux.UI.Views;
 
@@ -13,14 +12,12 @@ public partial class EqWindow : Window
     public EqWindow()
     {
         InitializeComponent();
-        ApplyLabels();
 
         HydrateFromState();
         eqView.BandChanged += OnBandChanged;
         eqView.BandQChanged += OnBandChanged;
         eqView.PostGainChanged += OnPostGainChanged;
         AudioHelper.Instance.FrameReceived += OnFrame;
-        Labels.LanguageChanged += OnLanguageChanged;
 
         _redraw = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(40) };
         _redraw.Tick += (_, _) => eqView.InvalidateVisual();
@@ -30,18 +27,7 @@ public partial class EqWindow : Window
         {
             _redraw.Stop();
             AudioHelper.Instance.FrameReceived -= OnFrame;
-            Labels.LanguageChanged -= OnLanguageChanged;
         };
-    }
-
-    private void OnLanguageChanged() => Dispatcher.UIThread.Post(ApplyLabels);
-
-    private void ApplyLabels()
-    {
-        Title = Labels.Get("audio_eq_title");
-        labelHint.Text = Labels.Get("audio_eq_hint");
-        buttonReset.Content = Labels.Get("audio_reset");
-        buttonBypass.Content = Labels.Get("audio_bypass");
     }
 
     private void HydrateFromState()

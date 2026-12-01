@@ -1,8 +1,9 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:i18n="clr-namespace:GHelper.Linux.UI"
         xmlns:controls="using:GHelper.Linux.UI.Controls"
         x:Class="GHelper.Linux.UI.Views.FansWindow"
-        Title="Fans &amp; Power"
+        Title="{i18n:Tr fans_title}"
         Width="850"
         Height="820"
         MinWidth="600"
@@ -21,15 +22,15 @@
                 <Border Grid.Row="0" Classes="panel-header" Margin="10,10,10,5" Padding="6">
                     <Grid ColumnDefinitions="*,*,*" >
                         <Button Grid.Column="0" x:Name="buttonTabCpu" Classes="ghelper"
-                                Content="CPU" Margin="2,0"
+                                Content="{i18n:Tr tab_cpu}" Margin="2,0"
                                 HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
                                 Click="ButtonTabCpu_Click" />
                         <Button Grid.Column="1" x:Name="buttonTabGpu" Classes="ghelper"
-                                Content="GPU" Margin="2,0"
+                                Content="{i18n:Tr tab_gpu}" Margin="2,0"
                                 HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
                                 Click="ButtonTabGpu_Click" />
                         <Button Grid.Column="2" x:Name="buttonTabAdvanced" Classes="ghelper"
-                                Content="Advanced" Margin="2,0"
+                                Content="{i18n:Tr tab_advanced}" Margin="2,0"
                                 HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
                                 Click="ButtonTabAdvanced_Click" />
                     </Grid>
@@ -44,7 +45,7 @@
                         <!-- CPU PANEL -->
                         <Border x:Name="panelCpu" Classes="panel" Margin="10,5,10,10">
                             <StackPanel>
-                                <TextBlock x:Name="headerPowerLimits" Classes="header" Text="Power Limits" Margin="0,0,0,8" />
+                                <TextBlock x:Name="headerPowerLimits" Classes="header" Text="{i18n:Tr power_limits}" Margin="0,0,0,8" />
 
                                 <!-- Handheld TDP quick presets (hhd-style), built in code.
                                      One tap sets PL1/PL2/fPPT together via the sliders. -->
@@ -52,7 +53,7 @@
                                             Spacing="6" Margin="0,0,0,8" IsVisible="False" />
 
                                 <Grid ColumnDefinitions="100,*,35" Margin="0,4">
-                                    <TextBlock Grid.Column="0" x:Name="labelPL1Label" Text="CPU PL1 (SPL)"
+                                    <TextBlock Grid.Column="0" x:Name="labelPL1Label" Text="{i18n:Tr cpu_pl1}"
                                                Classes="label-dim" VerticalAlignment="Center" />
                                     <Slider Grid.Column="1" x:Name="sliderPL1"
                                             Minimum="5" Maximum="120" Value="45"
@@ -64,7 +65,7 @@
                                 </Grid>
 
                                 <Grid ColumnDefinitions="100,*,45" Margin="0,4">
-                                    <TextBlock Grid.Column="0" x:Name="labelPL2Label" Text="CPU PL2 (SPPT)"
+                                    <TextBlock Grid.Column="0" x:Name="labelPL2Label" Text="{i18n:Tr cpu_pl2}"
                                                Classes="label-dim" VerticalAlignment="Center" />
                                     <Slider Grid.Column="1" x:Name="sliderPL2"
                                             Minimum="5" Maximum="150" Value="65"
@@ -76,7 +77,7 @@
                                 </Grid>
 
                                 <Grid x:Name="gridFppt" ColumnDefinitions="100,*,45" Margin="0,4" IsVisible="False">
-                                    <TextBlock Grid.Column="0" x:Name="labelFpptLabel" Text="CPU fPPT (Fast)"
+                                    <TextBlock Grid.Column="0" x:Name="labelFpptLabel" Text="{i18n:Tr cpu_fppt}"
                                                Classes="label-dim" VerticalAlignment="Center" />
                                     <Slider Grid.Column="1" x:Name="sliderFppt"
                                             Minimum="5" Maximum="150" Value="65"
@@ -88,18 +89,18 @@
                                 </Grid>
 
                                 <Grid ColumnDefinitions="100,*" Margin="0,8,0,0">
-                                    <TextBlock Grid.Column="0" x:Name="labelCpuBoostLabel" Text="CPU Boost"
+                                    <TextBlock Grid.Column="0" x:Name="labelCpuBoostLabel" Text="{i18n:Tr cpu_boost}"
                                                Classes="label-dim" VerticalAlignment="Center" />
                                     <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="4">
                                         <Button x:Name="buttonBoostOff" Classes="ghelper"
-                                                Content="Off" Click="ButtonBoostOff_Click" />
+                                                Content="{i18n:Tr off}" Click="ButtonBoostOff_Click" />
                                         <Button x:Name="buttonBoostOn" Classes="ghelper"
-                                                Content="On" Click="ButtonBoostOn_Click" />
+                                                Content="{i18n:Tr on}" Click="ButtonBoostOn_Click" />
                                     </StackPanel>
                                 </Grid>
 
                                 <CheckBox x:Name="checkApplyPower"
-                                          Content="Auto-apply power limits on mode change"
+                                          Content="{i18n:Tr auto_apply_power_limits}"
                                           ToolTip.Tip=""
                                           Margin="0,8,0,0"
                                            IsCheckedChanged="CheckApplyPower_Changed" />
@@ -252,12 +253,12 @@
                                 </StackPanel>
 
                                 <StackPanel x:Name="panelUV" Margin="0,16,0,0">
-                                    <TextBlock x:Name="headerUndervolt" Classes="header" Text="Undervolting (Experimental)" Margin="0,0,0,4" />
+                                    <TextBlock x:Name="headerUndervolt" Classes="header" Text="{i18n:Tr undervolt_header}" Margin="0,0,0,4" />
                                     <TextBlock x:Name="labelUndervoltDesc" Classes="label-dim" TextWrapping="Wrap" Margin="0,0,0,8"
-                                               Text="Curve Optimizer offset. More negative = lower voltage. Too-low values can cause instability or data corruption. Start small. Resets on reboot." />
+                                               Text="{i18n:Tr undervolt_desc}" />
 
                                     <Grid ColumnDefinitions="100,*,45" Margin="0,4">
-                                        <TextBlock Grid.Column="0" x:Name="labelUndervoltCpu" Text="CPU"
+                                        <TextBlock Grid.Column="0" x:Name="labelUndervoltCpu" Text="{i18n:Tr undervolt_cpu}"
                                                    Classes="label-dim" VerticalAlignment="Center" />
                                         <Slider Grid.Column="1" x:Name="sliderCpuUV"
                                                 Minimum="0" Maximum="40" Value="0"
@@ -269,7 +270,7 @@
                                     </Grid>
 
                                     <Grid x:Name="rowIgpuUV" ColumnDefinitions="100,*,45" Margin="0,4" IsVisible="False">
-                                        <TextBlock Grid.Column="0" x:Name="labelUndervoltIgpu" Text="iGPU"
+                                        <TextBlock Grid.Column="0" x:Name="labelUndervoltIgpu" Text="{i18n:Tr undervolt_igpu}"
                                                    Classes="label-dim" VerticalAlignment="Center" />
                                         <Slider Grid.Column="1" x:Name="sliderIgpuUV"
                                                 Minimum="0" Maximum="40" Value="0"
@@ -281,7 +282,7 @@
                                     </Grid>
 
                                     <Grid x:Name="rowCpuTemp" ColumnDefinitions="100,*,45" Margin="0,4" IsVisible="False">
-                                        <TextBlock Grid.Column="0" x:Name="labelCpuTempLabel" Text="CPU Temp Target"
+                                        <TextBlock Grid.Column="0" x:Name="labelCpuTempLabel" Text="{i18n:Tr cpu_temp_target}"
                                                    Classes="label-dim" VerticalAlignment="Center" />
                                         <Slider Grid.Column="1" x:Name="sliderCpuTemp"
                                                 Minimum="75" Maximum="100" Value="100"
@@ -294,11 +295,11 @@
 
                                     <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,8,0,0">
                                         <Button x:Name="buttonApplyUV" Classes="ghelper"
-                                                Content="Apply" Click="ButtonApplyUV_Click" />
+                                                Content="{i18n:Tr apply}" Click="ButtonApplyUV_Click" />
                                         <Button x:Name="buttonResetUV" Classes="ghelper"
-                                                Content="Reset" Click="ButtonResetUV_Click" />
+                                                Content="{i18n:Tr reset}" Click="ButtonResetUV_Click" />
                                         <CheckBox x:Name="checkApplyUV"
-                                                  Content="Auto-apply on mode change"
+                                                  Content="{i18n:Tr undervolt_auto_apply}"
                                                   VerticalAlignment="Center"
                                                   IsCheckedChanged="CheckApplyUV_Changed" />
                                     </StackPanel>
@@ -313,7 +314,7 @@
                         <!-- GPU PANEL -->
                         <Border x:Name="panelGpu" Classes="panel" Margin="10,5,10,10" IsVisible="False">
                             <StackPanel>
-                                <TextBlock x:Name="headerGpuTuning" Classes="header" Text="GPU Tuning" Margin="0,0,0,4" />
+                                <TextBlock x:Name="headerGpuTuning" Classes="header" Text="{i18n:Tr gpu_tuning_header}" Margin="0,0,0,4" />
                                 <TextBlock x:Name="labelGpuTuningInfo" Classes="label-dim" Margin="0,0,0,8" Text="" />
 
                                 <Grid x:Name="rowFansDgpuProcesses" ColumnDefinitions="*,Auto"
@@ -329,7 +330,7 @@
                                 </Grid>
 
                                 <Grid x:Name="rowNvBaseTgp" ColumnDefinitions="100,*,45" Margin="0,4" IsVisible="False">
-                                    <TextBlock Grid.Column="0" x:Name="labelNvBaseTgpLabel" Text="Sustained TGP"
+                                    <TextBlock Grid.Column="0" x:Name="labelNvBaseTgpLabel" Text="{i18n:Tr gpu_base_tgp}"
                                                Classes="label-dim" VerticalAlignment="Center" />
                                     <Slider Grid.Column="1" x:Name="sliderNvBaseTgp"
                                             Minimum="35" Maximum="100" Value="55"
@@ -341,7 +342,7 @@
                                 </Grid>
 
                                 <Grid x:Name="rowNvTgp" ColumnDefinitions="100,*,45" Margin="0,4" IsVisible="False">
-                                    <TextBlock Grid.Column="0" x:Name="labelNvTgpLabel" Text="Max TGP"
+                                    <TextBlock Grid.Column="0" x:Name="labelNvTgpLabel" Text="{i18n:Tr gpu_max_tgp}"
                                                Classes="label-dim" VerticalAlignment="Center" />
                                     <Slider Grid.Column="1" x:Name="sliderNvTgp"
                                             Minimum="35" Maximum="115" Value="100"
@@ -353,7 +354,7 @@
                                 </Grid>
 
                                 <Grid x:Name="rowGpuBoost" ColumnDefinitions="100,*,45" Margin="0,4" IsVisible="False">
-                                    <TextBlock Grid.Column="0" x:Name="labelGpuBoostLabel" Text="Dynamic Boost"
+                                    <TextBlock Grid.Column="0" x:Name="labelGpuBoostLabel" Text="{i18n:Tr gpu_dynamic_boost}"
                                                Classes="label-dim" VerticalAlignment="Center" />
                                     <Slider Grid.Column="1" x:Name="sliderGpuBoost"
                                             Minimum="5" Maximum="25" Value="15"
@@ -365,7 +366,7 @@
                                 </Grid>
 
                                 <Grid x:Name="rowGpuTemp" ColumnDefinitions="100,*,45" Margin="0,4" IsVisible="False">
-                                    <TextBlock Grid.Column="0" x:Name="labelGpuTempLabel" Text="Temp Target"
+                                    <TextBlock Grid.Column="0" x:Name="labelGpuTempLabel" Text="{i18n:Tr gpu_temp_target}"
                                                Classes="label-dim" VerticalAlignment="Center" />
                                     <Slider Grid.Column="1" x:Name="sliderGpuTemp"
                                             Minimum="75" Maximum="87" Value="87"
@@ -377,7 +378,7 @@
                                 </Grid>
 
                                 <Grid x:Name="rowGpuPowerLim" ColumnDefinitions="100,*,45" Margin="0,4" IsVisible="False">
-                                    <TextBlock Grid.Column="0" x:Name="labelGpuPowerLimLabel" Text="nvidia-smi Power"
+                                    <TextBlock Grid.Column="0" x:Name="labelGpuPowerLimLabel" Text="{i18n:Tr gpu_power_lim}"
                                                Classes="label-dim" VerticalAlignment="Center" />
                                     <Slider Grid.Column="1" x:Name="sliderGpuPowerLim"
                                             Minimum="25" Maximum="200" Value="100"
@@ -389,7 +390,7 @@
                                 </Grid>
 
                                 <Grid x:Name="rowGpuClockCore" ColumnDefinitions="100,*,45" Margin="0,4" IsVisible="False">
-                                    <TextBlock Grid.Column="0" x:Name="labelGpuClockCoreLabel" Text="Core Offset"
+                                    <TextBlock Grid.Column="0" x:Name="labelGpuClockCoreLabel" Text="{i18n:Tr gpu_clock_core_offset}"
                                                Classes="label-dim" VerticalAlignment="Center" />
                                     <Slider Grid.Column="1" x:Name="sliderGpuClockCore"
                                             Minimum="-200" Maximum="400" Value="0"
@@ -401,7 +402,7 @@
                                 </Grid>
 
                                 <Grid x:Name="rowGpuClockMem" ColumnDefinitions="100,*,45" Margin="0,4" IsVisible="False">
-                                    <TextBlock Grid.Column="0" x:Name="labelGpuClockMemLabel" Text="Memory Offset"
+                                    <TextBlock Grid.Column="0" x:Name="labelGpuClockMemLabel" Text="{i18n:Tr gpu_clock_mem_offset}"
                                                Classes="label-dim" VerticalAlignment="Center" />
                                     <Slider Grid.Column="1" x:Name="sliderGpuClockMem"
                                             Minimum="-500" Maximum="4000" Value="0"
@@ -417,7 +418,7 @@
                                            Foreground="#E0884B" IsVisible="False" Text="" />
 
                                 <Grid x:Name="rowGpuClockLock" ColumnDefinitions="100,*,45" Margin="0,4" IsVisible="False">
-                                    <CheckBox Grid.Column="0" x:Name="checkGpuClockLock" Content="Clock Lock"
+                                    <CheckBox Grid.Column="0" x:Name="checkGpuClockLock" Content="{i18n:Tr gpu_clock_lock}"
                                               VerticalAlignment="Center"
                                               IsCheckedChanged="CheckGpuClockLock_Changed" />
                                     <Slider Grid.Column="1" x:Name="sliderGpuClockLock"
@@ -431,7 +432,7 @@
                                 </Grid>
 
                                 <Grid x:Name="rowGpuMemClockLock" ColumnDefinitions="100,*,45" Margin="0,4" IsVisible="False">
-                                    <CheckBox Grid.Column="0" x:Name="checkGpuMemClockLock" Content="VRAM Lock"
+                                    <CheckBox Grid.Column="0" x:Name="checkGpuMemClockLock" Content="{i18n:Tr gpu_mem_clock_lock}"
                                               VerticalAlignment="Center"
                                               IsCheckedChanged="CheckGpuMemClockLock_Changed" />
                                     <Slider Grid.Column="1" x:Name="sliderGpuMemClockLock"
@@ -445,58 +446,58 @@
                                 </Grid>
 
                                 <CheckBox x:Name="checkApplyGpu"
-                                          Content="Auto-apply GPU settings on mode switch"
+                                          Content="{i18n:Tr auto_apply_gpu_settings}"
                                           ToolTip.Tip=""
                                           Margin="0,8,0,0"
                                           IsCheckedChanged="CheckApplyGpu_Changed" />
 
                                 <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,8,0,0">
                                     <Button x:Name="buttonGpuApply" Classes="ghelper"
-                                            Content="Apply" Click="ButtonGpuApply_Click" />
+                                            Content="{i18n:Tr apply}" Click="ButtonGpuApply_Click" />
                                     <Button x:Name="buttonGpuReset" Classes="ghelper"
-                                            Content="Reset" Click="ButtonGpuReset_Click" />
+                                            Content="{i18n:Tr reset}" Click="ButtonGpuReset_Click" />
                                 </StackPanel>
 
                                 <TextBlock x:Name="labelGpuHint" Classes="label-dim" FontSize="10"
                                            TextWrapping="Wrap" Margin="0,8,0,0"
-                                           Text="" />
+                                           Text="{i18n:Tr gpu_tuning_hint}" />
 
                                 <!-- Lenovo advanced GPU OC tunables (built in code) -->
                                 <StackPanel x:Name="panelGpuAdvanced" Margin="0,8,0,0" IsVisible="False">
                                     <TextBlock x:Name="headerGpuAdvanced" Classes="header" Text="Advanced GPU" Margin="0,4,0,4" />
                                 </StackPanel>
 
-                                <TextBlock x:Name="headerGpuLive" Classes="header" Text="GPU Status"
+                                <TextBlock x:Name="headerGpuLive" Classes="header" Text="{i18n:Tr gpu_status_header}"
                                            Margin="0,12,0,4" IsVisible="False" />
                                 <Grid x:Name="gridGpuLive" ColumnDefinitions="Auto,*,Auto,*"
                                       RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto" IsVisible="False">
                                     <!-- Row 0: Core | Mem -->
-                                    <TextBlock Grid.Row="0" Grid.Column="0" x:Name="labelLiveCoreKey" Classes="label-dim" Text="Core" Margin="0,1,6,1" />
+                                    <TextBlock Grid.Row="0" Grid.Column="0" x:Name="labelLiveCoreKey" Classes="label-dim" Text="{i18n:Tr gpu_live_core}" Margin="0,1,6,1" />
                                     <TextBlock Grid.Row="0" Grid.Column="1" x:Name="labelLiveCoreClock" Classes="value" Text="-" HorizontalAlignment="Left" TextWrapping="Wrap" Margin="0,1,10,1" />
-                                    <TextBlock Grid.Row="0" Grid.Column="2" x:Name="labelLiveMemKey" Classes="label-dim" Text="Mem" Margin="0,1,6,1" />
+                                    <TextBlock Grid.Row="0" Grid.Column="2" x:Name="labelLiveMemKey" Classes="label-dim" Text="{i18n:Tr gpu_live_mem}" Margin="0,1,6,1" />
                                     <TextBlock Grid.Row="0" Grid.Column="3" x:Name="labelLiveMemClock" Classes="value" Text="-" HorizontalAlignment="Left" TextWrapping="Wrap" Margin="0,1" />
                                     <!-- Row 1: SM | Temp -->
-                                    <TextBlock Grid.Row="1" Grid.Column="0" x:Name="labelLiveSmKey" Classes="label-dim" Text="SM" Margin="0,1,6,1" />
+                                    <TextBlock Grid.Row="1" Grid.Column="0" x:Name="labelLiveSmKey" Classes="label-dim" Text="{i18n:Tr gpu_live_sm}" Margin="0,1,6,1" />
                                     <TextBlock Grid.Row="1" Grid.Column="1" x:Name="labelLiveSmClock" Classes="value" Text="-" HorizontalAlignment="Left" TextWrapping="Wrap" Margin="0,1,10,1" />
-                                    <TextBlock Grid.Row="1" Grid.Column="2" x:Name="labelLiveTempKey" Classes="label-dim" Text="Temp" Margin="0,1,6,1" />
+                                    <TextBlock Grid.Row="1" Grid.Column="2" x:Name="labelLiveTempKey" Classes="label-dim" Text="{i18n:Tr gpu_live_temp}" Margin="0,1,6,1" />
                                     <TextBlock Grid.Row="1" Grid.Column="3" x:Name="labelLiveTemp" Classes="value" Text="-" HorizontalAlignment="Left" TextWrapping="Wrap" Margin="0,1" />
                                     <!-- Row 2: Usage | Power -->
-                                    <TextBlock Grid.Row="2" Grid.Column="0" x:Name="labelLiveUtilKey" Classes="label-dim" Text="Usage" Margin="0,1,6,1" />
+                                    <TextBlock Grid.Row="2" Grid.Column="0" x:Name="labelLiveUtilKey" Classes="label-dim" Text="{i18n:Tr gpu_live_usage}" Margin="0,1,6,1" />
                                     <TextBlock Grid.Row="2" Grid.Column="1" x:Name="labelLiveUtil" Classes="value" Text="-" HorizontalAlignment="Left" TextWrapping="Wrap" Margin="0,1,10,1" />
-                                    <TextBlock Grid.Row="2" Grid.Column="2" x:Name="labelLivePowerKey" Classes="label-dim" Text="Power" Margin="0,1,6,1" />
+                                    <TextBlock Grid.Row="2" Grid.Column="2" x:Name="labelLivePowerKey" Classes="label-dim" Text="{i18n:Tr gpu_live_power}" Margin="0,1,6,1" />
                                     <TextBlock Grid.Row="2" Grid.Column="3" x:Name="labelLivePower" Classes="value" Text="-" HorizontalAlignment="Left" TextWrapping="Wrap" Margin="0,1" />
                                     <!-- Row 3: VRAM | P-State -->
-                                    <TextBlock Grid.Row="3" Grid.Column="0" x:Name="labelLiveVramKey" Classes="label-dim" Text="VRAM" Margin="0,1,6,1" />
+                                    <TextBlock Grid.Row="3" Grid.Column="0" x:Name="labelLiveVramKey" Classes="label-dim" Text="{i18n:Tr gpu_live_vram}" Margin="0,1,6,1" />
                                     <TextBlock Grid.Row="3" Grid.Column="1" x:Name="labelLiveVram" Classes="value" Text="-" HorizontalAlignment="Left" TextWrapping="Wrap" Margin="0,1,10,1" />
-                                    <TextBlock Grid.Row="3" Grid.Column="2" x:Name="labelLivePstateKey" Classes="label-dim" Text="P-State" Margin="0,1,6,1" />
+                                    <TextBlock Grid.Row="3" Grid.Column="2" x:Name="labelLivePstateKey" Classes="label-dim" Text="{i18n:Tr gpu_live_pstate}" Margin="0,1,6,1" />
                                     <TextBlock Grid.Row="3" Grid.Column="3" x:Name="labelLivePstate" Classes="value" Text="-" HorizontalAlignment="Left" TextWrapping="Wrap" Margin="0,1" />
                                     <!-- Row 4: Offset | Throttle -->
-                                    <TextBlock Grid.Row="4" Grid.Column="0" x:Name="labelLiveOffsetsKey" Classes="label-dim" Text="Offset" Margin="0,1,6,1" />
+                                    <TextBlock Grid.Row="4" Grid.Column="0" x:Name="labelLiveOffsetsKey" Classes="label-dim" Text="{i18n:Tr gpu_live_offset}" Margin="0,1,6,1" />
                                     <TextBlock Grid.Row="4" Grid.Column="1" x:Name="labelLiveOffsets" Classes="value" Text="-" HorizontalAlignment="Left" TextWrapping="Wrap" Margin="0,1,10,1" />
-                                    <TextBlock Grid.Row="4" Grid.Column="2" x:Name="labelLiveThrottleKey" Classes="label-dim" Text="Throttle" Margin="0,1,6,1" />
+                                    <TextBlock Grid.Row="4" Grid.Column="2" x:Name="labelLiveThrottleKey" Classes="label-dim" Text="{i18n:Tr gpu_live_throttle}" Margin="0,1,6,1" />
                                     <TextBlock Grid.Row="4" Grid.Column="3" x:Name="labelLiveThrottle" Classes="value" Text="-" HorizontalAlignment="Left" TextWrapping="Wrap" Margin="0,1" />
                                     <!-- Row 5: PCIe -->
-                                    <TextBlock Grid.Row="5" Grid.Column="0" x:Name="labelLivePcieKey" Classes="label-dim" Text="PCIe" Margin="0,1,6,1" />
+                                    <TextBlock Grid.Row="5" Grid.Column="0" x:Name="labelLivePcieKey" Classes="label-dim" Text="{i18n:Tr gpu_live_pcie}" Margin="0,1,6,1" />
                                     <TextBlock Grid.Row="5" Grid.Column="1" x:Name="labelLivePcie" Classes="value" Text="-" HorizontalAlignment="Left" TextWrapping="Wrap" Margin="0,1,10,1" />
                                 </Grid>
                             </StackPanel>
@@ -505,30 +506,30 @@
                         <!-- ADVANCED PANEL -->
                         <Border x:Name="panelAdvanced" Classes="panel" Margin="10,5,10,10" IsVisible="False">
                             <StackPanel>
-                                <TextBlock x:Name="headerAdvanced" Classes="header" Text="Advanced" Margin="0,0,0,4" />
+                                <TextBlock x:Name="headerAdvanced" Classes="header" Text="{i18n:Tr advanced_header}" Margin="0,0,0,4" />
 
-                                <TextBlock x:Name="labelModeCmd" Text="Run on switch:"
+                                <TextBlock x:Name="labelModeCmd" Text="{i18n:Tr mode_command_label}"
                                            Classes="label-dim" Margin="0,4,0,2" />
                                 <TextBox x:Name="textModeCommand"
                                          FontFamily="monospace"
                                          TextChanged="TextModeCommand_TextChanged" />
                                 <TextBlock x:Name="labelModeCmdHint" Classes="label-dim" FontSize="10"
                                            TextWrapping="Wrap" Margin="0,2,0,4"
-                                           Text="Runs via /bin/sh -c after every mode switch (manual + auto AC/DC). Per-mode; switch modes to edit each." />
+                                           Text="{i18n:Tr mode_command_hint}" />
 
-                                <TextBlock x:Name="labelReapply" Text="Reapply power:"
+                                <TextBlock x:Name="labelReapply" Text="{i18n:Tr reapply_power_label}"
                                            Classes="label-dim" Margin="0,8,0,2" />
                                 <StackPanel Orientation="Horizontal" Spacing="8">
                                     <NumericUpDown x:Name="numReapplyTime"
                                                    Minimum="0" Maximum="600" Increment="5" Value="0"
                                                    Width="120"
                                                    ValueChanged="NumReapplyTime_ValueChanged" />
-                                    <TextBlock x:Name="labelReapplyUnit" Text="seconds (0 = off)"
+                                    <TextBlock x:Name="labelReapplyUnit" Text="{i18n:Tr reapply_power_unit}"
                                                Classes="label-dim" VerticalAlignment="Center" />
                                 </StackPanel>
                                 <TextBlock x:Name="labelReapplyHint" Classes="label-dim" FontSize="10"
                                            TextWrapping="Wrap" Margin="0,2,0,0"
-                                           Text="Re-write CPU/GPU power limits at this interval. Useful when BIOS clobbers PPT." />
+                                           Text="{i18n:Tr reapply_power_hint}" />
                             </StackPanel>
                         </Border>
 
@@ -555,17 +556,17 @@
                                 Click="ButtonMonitor_Click">
                             <StackPanel Orientation="Horizontal" Spacing="4">
                                 <controls:Icon IconName="bolt" Width="14" Height="14" VerticalAlignment="Center" />
-                                <TextBlock x:Name="labelMonitorButton" Text="Monitor" FontSize="11" VerticalAlignment="Center" />
+                                <TextBlock x:Name="labelMonitorButton" Text="{i18n:Tr monitor_button}" FontSize="11" VerticalAlignment="Center" />
                             </StackPanel>
                         </Button>
                         <Button x:Name="buttonApplyFans" Classes="ghelper"
-                                Content="Apply" Click="ButtonApplyFans_Click" />
+                                Content="{i18n:Tr apply}" Click="ButtonApplyFans_Click" />
                         <Button x:Name="buttonReset" Classes="ghelper"
-                                Content="Reset" Click="ButtonReset_Click" />
+                                Content="{i18n:Tr reset}" Click="ButtonReset_Click" />
                         <Button x:Name="buttonDisable" Classes="ghelper"
-                                Content="Disable" Click="ButtonDisable_Click" />
+                                Content="{i18n:Tr disable}" Click="ButtonDisable_Click" />
                         <CheckBox x:Name="checkApplyFans"
-                                  Content="Auto-apply" Margin="8,0,0,0"
+                                  Content="{i18n:Tr auto_apply}" Margin="8,0,0,0"
                                   VerticalAlignment="Center"
                                   IsCheckedChanged="CheckApplyFans_Changed" />
                     </StackPanel>

@@ -1,5 +1,6 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:i18n="clr-namespace:GHelper.Linux.UI"
         x:Class="GHelper.Linux.UI.Dialogs.ConfirmDialog"
         Width="420"
         SizeToContent="Height"
@@ -30,13 +31,13 @@
                         Width="92"
                         Height="32"
                         Click="ButtonNo_Click"
-                        Content="No" />
+                        Content="{i18n:Tr confirm_no}" />
                 <Button x:Name="buttonYes"
                         Classes="ghelper"
                         Width="92"
                         Height="32"
                         Click="ButtonYes_Click"
-                        Content="Yes" />
+                        Content="{i18n:Tr confirm_yes}" />
             </StackPanel>
         </StackPanel>
     </Border>

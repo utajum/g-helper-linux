@@ -1,5 +1,6 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:i18n="clr-namespace:GHelper.Linux.UI"
         x:Class="GHelper.Linux.UI.Views.UpdatesWindow"
         Title="BIOS &amp; Driver Updates"
         Width="700"
@@ -19,7 +20,7 @@
             <!-- Header -->
             <Grid ColumnDefinitions="*,Auto,Auto,Auto">
                 <TextBlock x:Name="labelTitle" Grid.Column="0"
-                           Text="BIOS &amp; Driver Updates"
+                           Text="{i18n:Tr updates_header}"
                            Foreground="#F0F0F0" FontSize="16" FontWeight="Bold"
                            VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
                 <TextBlock x:Name="labelUpdates" Grid.Column="1"
@@ -31,13 +32,13 @@
                         MinWidth="100" Margin="0,0,6,0">
                     <Button.Flyout>
                         <MenuFlyout Placement="BottomEdgeAlignedRight">
-                            <MenuItem x:Name="menuCopyDiag" Header="Copy Diagnostics" Click="ButtonDiagnostics_Click" />
-                            <MenuItem x:Name="menuExportDiag" Header="Export Diagnostics" Click="ButtonExportDiag_Click" />
+                            <MenuItem x:Name="menuCopyDiag" Header="{i18n:Tr copy_diagnostics}" Click="ButtonDiagnostics_Click" />
+                            <MenuItem x:Name="menuExportDiag" Header="{i18n:Tr export_diagnostics}" Click="ButtonExportDiag_Click" />
                         </MenuFlyout>
                     </Button.Flyout>
                 </Button>
                 <Button x:Name="buttonRefresh" Grid.Column="3"
-                        Content="Refresh" Click="ButtonRefresh_Click"
+                        Content="{i18n:Tr refresh}" Click="ButtonRefresh_Click"
                         MinWidth="80" />
             </Grid>
 
@@ -49,10 +50,10 @@
                                Foreground="#F0F0F0" FontSize="12"
                                VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
                     <Button x:Name="buttonReport" Grid.Column="1"
-                            Content="Report a Bug" Click="ButtonReport_Click"
+                            Content="{i18n:Tr report_bug}" Click="ButtonReport_Click"
                             MinWidth="100" Padding="8,2" Margin="8,0,6,0" />
                     <Button x:Name="buttonChangelog" Grid.Column="2"
-                            Content="What's new" Click="ButtonChangelog_Click"
+                            Content="{i18n:Tr changelog_title}" Click="ButtonChangelog_Click"
                             MinWidth="100" Padding="8,2" />
                 </Grid>
             </Border>
@@ -61,15 +62,15 @@
             <StackPanel Orientation="Horizontal" Spacing="16" Margin="0,4">
                 <StackPanel Orientation="Horizontal" Spacing="4">
                     <Border Width="12" Height="12" CornerRadius="2" Background="#06B48A" />
-                    <TextBlock x:Name="labelLegendUpToDate" Text="Up to date" Foreground="#999999" FontSize="11" VerticalAlignment="Center" />
+                    <TextBlock x:Name="labelLegendUpToDate" Text="{i18n:Tr up_to_date}" Foreground="#999999" FontSize="11" VerticalAlignment="Center" />
                 </StackPanel>
                 <StackPanel Orientation="Horizontal" Spacing="4">
                     <Border Width="12" Height="12" CornerRadius="2" Background="#FF2020" />
-                    <TextBlock x:Name="labelLegendUpdateAvailable" Text="Update available" Foreground="#999999" FontSize="11" VerticalAlignment="Center" />
+                    <TextBlock x:Name="labelLegendUpdateAvailable" Text="{i18n:Tr update_available}" Foreground="#999999" FontSize="11" VerticalAlignment="Center" />
                 </StackPanel>
                 <StackPanel Orientation="Horizontal" Spacing="4">
                     <Border Width="12" Height="12" CornerRadius="2" Background="#666666" />
-                    <TextBlock x:Name="labelLegendCantCheck" Text="Can't check" Foreground="#999999" FontSize="11" VerticalAlignment="Center" />
+                    <TextBlock x:Name="labelLegendCantCheck" Text="{i18n:Tr cant_check}" Foreground="#999999" FontSize="11" VerticalAlignment="Center" />
                 </StackPanel>
             </StackPanel>
 
@@ -80,7 +81,7 @@
                             VerticalAlignment="Center"
                             PointerPressed="SysFilesHeader_PointerPressed">
                     <TextBlock x:Name="labelSystemFilesSection"
-                               Text="System integration files"
+                               Text="{i18n:Tr sysfiles_section}"
                                Foreground="#F0F0F0" FontSize="14" FontWeight="SemiBold"
                                VerticalAlignment="Center" />
                     <Path x:Name="iconSysFilesToggle"
@@ -89,13 +90,13 @@
                           HorizontalAlignment="Center" VerticalAlignment="Center" />
                 </StackPanel>
                 <Button x:Name="buttonSysFilesRecheck" Grid.Column="1"
-                        Content="Re-check" Click="ButtonSysFilesRecheck_Click"
+                        Content="{i18n:Tr sysfiles_recheck}" Click="ButtonSysFilesRecheck_Click"
                         MinWidth="90" Margin="0,0,6,0" Padding="8,2" />
                 <Button x:Name="buttonSysFilesFix" Grid.Column="2"
-                        Content="Install / Repair" Click="ButtonSysFilesFix_Click"
+                        Content="{i18n:Tr sysfiles_fix}" Click="ButtonSysFilesFix_Click"
                         MinWidth="120" Padding="8,2" />
                 <Button x:Name="buttonSysFilesUninstall" Grid.Column="3"
-                        Content="Uninstall" Click="ButtonSysFilesUninstall_Click"
+                        Content="{i18n:Tr sysfiles_uninstall}" Click="ButtonSysFilesUninstall_Click"
                         MinWidth="90" Margin="6,0,0,0" Padding="8,2" />
             </Grid>
             <Border x:Name="panelSysFilesBody" Background="#262626" CornerRadius="6" Padding="10,8"
@@ -109,7 +110,7 @@
             </Border>
 
             <!-- G-Helper Linux self-update -->
-            <TextBlock x:Name="labelGHelperSection" Text="G-Helper Linux" Foreground="#F0F0F0" FontSize="14" FontWeight="SemiBold" Margin="0,8,0,4" />
+            <TextBlock x:Name="labelGHelperSection" Text="{i18n:Tr ghelper_linux}" Foreground="#F0F0F0" FontSize="14" FontWeight="SemiBold" Margin="0,8,0,4" />
             <Border Background="#262626" CornerRadius="6" Padding="10,6">
                 <StackPanel x:Name="panelSelfUpdate" Spacing="4">
                     <TextBlock x:Name="labelSelfUpdateStatus" Text="Checking for updates..." Foreground="#999999" FontSize="12" />
@@ -117,7 +118,7 @@
             </Border>
 
             <!-- BIOS Section -->
-            <TextBlock x:Name="labelBiosSection" Text="BIOS" Foreground="#F0F0F0" FontSize="14" FontWeight="SemiBold" Margin="0,8,0,4" />
+            <TextBlock x:Name="labelBiosSection" Text="{i18n:Tr bios}" Foreground="#F0F0F0" FontSize="14" FontWeight="SemiBold" Margin="0,8,0,4" />
             <Border Background="#262626" CornerRadius="6" Padding="8">
                 <StackPanel x:Name="panelBios" Spacing="2">
                     <TextBlock x:Name="labelBiosLoading" Text="Loading..." Foreground="#999999" FontSize="12" />
@@ -125,7 +126,7 @@
             </Border>
 
             <!-- Drivers Section -->
-            <TextBlock x:Name="labelDriversSection" Text="Drivers &amp; Software" Foreground="#F0F0F0" FontSize="14" FontWeight="SemiBold" Margin="0,8,0,4" />
+            <TextBlock x:Name="labelDriversSection" Text="{i18n:Tr drivers_software}" Foreground="#F0F0F0" FontSize="14" FontWeight="SemiBold" Margin="0,8,0,4" />
             <Border Background="#262626" CornerRadius="6" Padding="8">
                 <StackPanel x:Name="panelDrivers" Spacing="2">
                     <TextBlock x:Name="labelDriversLoading" Text="Loading..." Foreground="#999999" FontSize="12" />

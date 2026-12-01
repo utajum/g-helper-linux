@@ -1,8 +1,9 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:i18n="clr-namespace:GHelper.Linux.UI"
         xmlns:ctrl="clr-namespace:GHelper.Linux.UI.Controls"
         x:Class="GHelper.Linux.UI.Views.ReverbWindow"
-        Title="Reverb"
+        Title="{i18n:Tr audio_reverb_title}"
         Width="420"
         MinWidth="420"
         SizeToContent="Height"
@@ -17,17 +18,17 @@
                     <ctrl:Icon IconName="wave" Width="18" Height="18"
                                VerticalAlignment="Center" />
                     <TextBlock x:Name="labelHeader"
-                               Text="Deep Reverb" FontSize="16"
+                               Text="{i18n:Tr audio_reverb_header}" FontSize="16"
                                FontWeight="SemiBold" Foreground="White"
                                VerticalAlignment="Center" />
                 </StackPanel>
-                <Button Grid.Column="1" x:Name="buttonReset" Content="Reset"
+                <Button Grid.Column="1" x:Name="buttonReset" Content="{i18n:Tr audio_reset}"
                         Click="ButtonReset_Click" Width="80" Height="28" />
             </Grid>
             <StackPanel Spacing="4">
                 <Grid ColumnDefinitions="*,Auto">
                     <TextBlock Grid.Column="0" x:Name="labelRoomHeader"
-                               Text="Room size" Foreground="#AAA" />
+                               Text="{i18n:Tr audio_reverb_room}" Foreground="#AAA" />
                     <TextBlock Grid.Column="1" x:Name="labelRoom" Text="70%"
                                Foreground="#4CC2FF" />
                 </Grid>
@@ -37,7 +38,7 @@
             <StackPanel Spacing="4">
                 <Grid ColumnDefinitions="*,Auto">
                     <TextBlock Grid.Column="0" x:Name="labelDampHeader"
-                               Text="Damping" Foreground="#AAA" />
+                               Text="{i18n:Tr audio_reverb_damp}" Foreground="#AAA" />
                     <TextBlock Grid.Column="1" x:Name="labelDamp" Text="50%"
                                Foreground="#4CC2FF" />
                 </Grid>
@@ -47,7 +48,7 @@
             <StackPanel Spacing="4">
                 <Grid ColumnDefinitions="*,Auto">
                     <TextBlock Grid.Column="0" x:Name="labelWidthHeader"
-                               Text="Width" Foreground="#AAA" />
+                               Text="{i18n:Tr audio_reverb_width}" Foreground="#AAA" />
                     <TextBlock Grid.Column="1" x:Name="labelWidth" Text="80%"
                                Foreground="#4CC2FF" />
                 </Grid>
@@ -57,7 +58,7 @@
             <StackPanel Spacing="4">
                 <Grid ColumnDefinitions="*,Auto">
                     <TextBlock Grid.Column="0" x:Name="labelMixHeader"
-                               Text="Mix" Foreground="#AAA" />
+                               Text="{i18n:Tr audio_mix}" Foreground="#AAA" />
                     <TextBlock Grid.Column="1" x:Name="labelMix" Text="35%"
                                Foreground="#4CC2FF" />
                 </Grid>

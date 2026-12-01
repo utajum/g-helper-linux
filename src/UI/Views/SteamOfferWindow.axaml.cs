@@ -17,9 +17,6 @@ public partial class SteamOfferWindow : Window
     public SteamOfferWindow()
     {
         InitializeComponent();
-        labelText.Text = Labels.Get("steam_offer_text");
-        labelAdd.Text = Labels.Get("steam_offer_add");
-        labelNo.Text = Labels.Get("steam_offer_no");
     }
 
     private void ButtonAdd_Click(object? sender, RoutedEventArgs e)

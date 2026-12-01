@@ -129,25 +129,6 @@ public partial class VocoderWindow : Window
 
     private void ApplyLabels()
     {
-        Title = Labels.Get("audio_vocoder_title");
-        checkEnabled.Content = Labels.Get("audio_vocoder_title");
-        labelDescription.Text = Labels.Get("audio_vocoder_description");
-        labelPresetHeader.Text = Labels.Get("audio_vocoder_preset");
-        labelDryWet.Text = Labels.Get("audio_vocoder_drywet");
-        labelDetuneHeader.Text = Labels.Get("audio_vocoder_detune");
-        labelMatrixHeader.Text = Labels.Get("audio_vocoder_matrix");
-        labelAttackHeader.Text = Labels.Get("audio_vocoder_attack");
-        labelReleaseHeader.Text = Labels.Get("audio_vocoder_release");
-        labelVoiceHeader.Text = Labels.Get("audio_vocoder_voice");
-        labelPitchHeader.Text = Labels.Get("audio_vocoder_pitch");
-        checkAutotune.Content = Labels.Get("audio_vocoder_autotune");
-        labelLowCutHeader.Text = Labels.Get("audio_vocoder_lowcut");
-        labelHighCutHeader.Text = Labels.Get("audio_vocoder_highcut");
-        labelCrushHeader.Text = Labels.Get("audio_vocoder_crush");
-        labelDownsampleHeader.Text = Labels.Get("audio_vocoder_downsample");
-        labelStutterHeader.Text = Labels.Get("audio_vocoder_stutter");
-        buttonReset.Content = Labels.Get("audio_reset");
-        checkFollow.Content = Labels.Get("audio_vocoder_follow");
         ToolTip.SetTip(checkFollow, Labels.Get("audio_vocoder_follow_tooltip"));
         labelCarrierHeader.Text = Labels.Get(checkFollow.IsChecked == true
             ? "audio_vocoder_transpose"

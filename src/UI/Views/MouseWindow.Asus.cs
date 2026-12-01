@@ -67,31 +67,6 @@ public partial class MouseWindow
             action(am);
     }
 
-    private void ApplyAsusLabels()
-    {
-        lblAsusProfile.Text = Labels.Get("mouse_profile");
-        buttonAsusSync.Content = Labels.Get("mouse_synchronize");
-        buttonAsusImport.Content = Labels.Get("mouse_import");
-        buttonAsusExport.Content = Labels.Get("mouse_export");
-        lblDpiColor.Text = Labels.Get("mouse_color");
-        buttonDpiColor.Content = Labels.Get("mouse_pick_color");
-        buttonDpiAdd.Content = Labels.Get("mouse_dpi_add");
-        buttonDpiRemove.Content = Labels.Get("mouse_dpi_remove");
-        lblAngleTuning.Text = Labels.Get("mouse_angle_tuning");
-        lblAcceleration.Text = Labels.Get("mouse_acceleration");
-        lblDeceleration.Text = Labels.Get("mouse_deceleration");
-        lblMotionSync.Text = Labels.Get("mouse_motion_sync");
-        lblZoneMode.Text = Labels.Get("mouse_zone_mode");
-        lblZoneModeDpi.Text = Labels.Get("mouse_section_dpi");
-        lblZoneModePolling.Text = Labels.Get("mouse_polling_rate");
-        lblRandomColor.Text = Labels.Get("aura_random_color");
-        lblAnimationSpeed.Text = Labels.Get("mouse_animation_speed");
-        lblAnimationDirection.Text = Labels.Get("mouse_animation_direction");
-        lblSyncAura.Text = Labels.Get("mouse_sync_aura");
-        buttonBindingsNormal.Content = Labels.Get("mouse_section_buttons");
-        buttonBindingsReset.Content = Labels.Get("reset");
-    }
-
     /// <summary>Shows the ASUS-only rows for an ASUS mouse and hides them for any other.</summary>
     private void ShowAsus(AsusMouse? am)
     {

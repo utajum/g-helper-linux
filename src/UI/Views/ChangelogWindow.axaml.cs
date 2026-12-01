@@ -27,19 +27,8 @@ public partial class ChangelogWindow : Window
     {
         InitializeComponent();
 
-        Labels.LanguageChanged += ApplyLabels;
-        ApplyLabels();
-
         Loaded += (_, _) => _ = LoadAsync();
         Closed += (_, _) => DisposeBitmaps();
-    }
-
-    private void ApplyLabels()
-    {
-        Title = Labels.Get("changelog_title");
-        labelTitle.Text = Labels.Get("changelog_title");
-        buttonOpenBrowser.Content = Labels.Get("changelog_open_browser");
-        labelLoading.Text = Labels.Get("changelog_loading");
     }
 
     private async Task LoadAsync()

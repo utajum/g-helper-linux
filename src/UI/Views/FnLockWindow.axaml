@@ -1,8 +1,9 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:i18n="clr-namespace:GHelper.Linux.UI"
         xmlns:ctrl="clr-namespace:GHelper.Linux.UI.Controls"
         x:Class="GHelper.Linux.UI.Views.FnLockWindow"
-        Title="Function Key Remap"
+        Title="{i18n:Tr fnlock_window_title}"
         Width="560"
         Height="720"
         MinWidth="480"
@@ -49,11 +50,11 @@
                 <Border Classes="panel">
                     <StackPanel Spacing="8">
                         <Border Classes="panel-header" Margin="0,0,0,4">
-                            <TextBlock x:Name="headerBehavior" Classes="header" Text="Behavior" />
+                            <TextBlock x:Name="headerBehavior" Classes="header" Text="{i18n:Tr fnlock_behavior_section}" />
                         </Border>
 
                         <Grid ColumnDefinitions="140,*,*">
-                            <TextBlock Grid.Column="0" x:Name="labelHotkey" Text="Toggle hotkey"
+                            <TextBlock Grid.Column="0" x:Name="labelHotkey" Text="{i18n:Tr fnlock_toggle_hotkey}"
                                        Classes="label-dim" VerticalAlignment="Center" />
                             <ComboBox Grid.Column="1" x:Name="comboModifier"
                                       Height="30" Margin="0,0,4,0"
@@ -65,7 +66,7 @@
 
                         <TextBlock Classes="hint"
                                    x:Name="labelHotkeyHint"
-                                   Text="Tip: pick a combo your desktop environment doesn't use. The combo press is consumed by the remapper and won't reach apps."
+                                   Text="{i18n:Tr fnlock_hotkey_hint}"
                                    Margin="140,0,0,0" />
                     </StackPanel>
                 </Border>
@@ -75,7 +76,7 @@
                     <StackPanel>
                         <Grid ColumnDefinitions="*,Auto" Margin="0,0,0,4">
                             <Border Grid.Column="0" Classes="panel-header">
-                                <TextBlock x:Name="headerDevices" Classes="header" Text="Devices to capture" />
+                                <TextBlock x:Name="headerDevices" Classes="header" Text="{i18n:Tr fnlock_devices_header}" />
                             </Border>
                             <Button Grid.Column="1"
                                     x:Name="buttonRescan"
@@ -83,11 +84,11 @@
                                     Height="26" Padding="10,2"
                                     HorizontalAlignment="Right"
                                     Click="ButtonRescan_Click">
-                                <TextBlock x:Name="labelRescan" Text="Rescan" FontSize="11" />
+                                <TextBlock x:Name="labelRescan" Text="{i18n:Tr fnlock_rescan_short}" FontSize="11" />
                             </Button>
                         </Grid>
                         <TextBlock Classes="hint" x:Name="labelDevicesIntro"
-                                   Text="Pick which input devices the remapper grabs. The integrated keyboard typically appears as one or two entries (i8042 + ASUS N-KEY)."
+                                   Text="{i18n:Tr fnlock_devices_intro}"
                                    Margin="0,0,0,8" />
                         <Border Classes="inset">
                             <StackPanel x:Name="panelDevices" Spacing="3" />
@@ -100,7 +101,7 @@
                     <StackPanel>
                         <Grid ColumnDefinitions="*,Auto" Margin="0,0,0,4">
                             <Border Grid.Column="0" Classes="panel-header">
-                                <TextBlock x:Name="headerMap" Classes="header" Text="Per-key mapping" />
+                                <TextBlock x:Name="headerMap" Classes="header" Text="{i18n:Tr fnlock_map_header}" />
                             </Border>
                             <Button Grid.Column="1"
                                     x:Name="buttonReset"
@@ -108,11 +109,11 @@
                                     Height="26" Padding="10,2"
                                     HorizontalAlignment="Right"
                                     Click="ButtonReset_Click">
-                                <TextBlock x:Name="labelReset" Text="Reset to defaults" FontSize="11" />
+                                <TextBlock x:Name="labelReset" Text="{i18n:Tr fnlock_reset_defaults}" FontSize="11" />
                             </Button>
                         </Grid>
                         <TextBlock Classes="hint" x:Name="labelMapIntro"
-                                   Text="What each F-key produces when fn-lock is OFF (media-keys mode). With fn-lock ON, all keys pass through unchanged."
+                                   Text="{i18n:Tr fnlock_map_intro}"
                                    Margin="0,0,0,8" />
                         <Border Classes="inset">
                             <StackPanel x:Name="panelMap" Spacing="3" />
@@ -124,14 +125,14 @@
                 <Border Classes="panel">
                     <StackPanel>
                         <Border Classes="panel-header" Margin="0,0,0,8">
-                            <TextBlock x:Name="headerAdvanced" Classes="header" Text="Advanced" />
+                            <TextBlock x:Name="headerAdvanced" Classes="header" Text="{i18n:Tr fnlock_advanced_section}" />
                         </Border>
                         <CheckBox x:Name="checkDebug"
-                                  Content="Debug logging (F-keys + toggle hotkey only)"
+                                  Content="{i18n:Tr fnlock_debug_label}"
                                   Margin="0,2"
                                   IsCheckedChanged="CheckDebug_Changed" />
                         <TextBlock Classes="hint" x:Name="labelDebugHint"
-                                   Text="Logs only the keys involved in remapping. Alphanumeric and other keys are never logged."
+                                   Text="{i18n:Tr fnlock_debug_hint}"
                                    Margin="22,2,0,0" />
                     </StackPanel>
                 </Border>

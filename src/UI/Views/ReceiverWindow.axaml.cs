@@ -54,9 +54,6 @@ public partial class ReceiverWindow : Window
     private void ApplyLabels()
     {
         Title = Labels.Get("receivers_title");
-        labelHeader.Text = Labels.Get("receivers_title");
-        labelRefresh.Text = Labels.Get("refresh");
-        labelCancel.Text = Labels.Get("cancel");
     }
 
     private void ButtonRefresh_Click(object? sender, RoutedEventArgs e) => Refresh();

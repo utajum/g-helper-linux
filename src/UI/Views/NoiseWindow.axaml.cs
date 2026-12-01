@@ -29,10 +29,6 @@ public partial class NoiseWindow : Window
         // No Reset button here: the noise-suppression stage has only the
         // on/off bit, and that bit lives on the main window's chain tile.
         // A "Reset" inside this mini-window had nothing meaningful to do.
-        Title = Labels.Get("audio_noise_title");
-        labelDescription.Text = Labels.Get("audio_noise_description");
-        labelVadHeader.Text = Labels.Get("audio_noise_vad");
-        labelRedHeader.Text = Labels.Get("audio_noise_reduction");
     }
 
     private void ComboModel_Changed(object? sender, SelectionChangedEventArgs e)

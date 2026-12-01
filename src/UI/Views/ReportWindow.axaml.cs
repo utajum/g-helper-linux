@@ -54,14 +54,6 @@ public partial class ReportWindow : Window
     private void ApplyLabels()
     {
         Title = Labels.Get("report_bug");
-        labelHeader.Text = Labels.Get("report_bug");
-        labelReportTitle.Text = Labels.Get("report_title");
-        labelDescription.Text = Labels.Get("report_description");
-        textDescription.PlaceholderText = Labels.Get("report_description_hint");
-        labelSystem.Text = Labels.Get("report_system");
-        buttonPreview.Content = Labels.Get("report_preview");
-        labelPublicNote.Text = Labels.Get("report_public_note");
-        labelYourReports.Text = Labels.Get("report_your_reports");
         buttonSend.Content = Labels.Get(_retry ? "report_retry" : "report_send");
         labelOldVersion.IsVisible = _latestVersion != null;
         if (_latestVersion != null)
