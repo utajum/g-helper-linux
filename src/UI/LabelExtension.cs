@@ -8,7 +8,8 @@ namespace GHelper.Linux.UI;
 
 /// <summary>
 /// XAML label text: Text="{i18n:Label key}" shows Labels.Get(key) and follows
-/// language changes. Targets are held weakly, so closed windows are freed.
+/// language changes. For fixed text only: a language change overwrites any value
+/// the code sets on the same property. Targets are held weakly, so closed windows are freed.
 /// </summary>
 public sealed class LabelExtension(string key) : MarkupExtension
 {
