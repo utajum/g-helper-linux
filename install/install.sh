@@ -232,7 +232,7 @@ if [[ $EUID -ne 0 ]]; then
     exit 1
 fi
 
-REAL_USER=$(logname 2>/dev/null || echo "${SUDO_USER:-}")
+REAL_USER=${SUDO_USER:-$(logname 2>/dev/null || true)}
 
 # ══════════════════════════════════════════════════════════════════════════════
 #  NixOS BRANCH (declarative: fetch or stage source, edit configuration.nix,
