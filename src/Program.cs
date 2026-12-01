@@ -108,7 +108,7 @@ class Program
     // call may run before this.
     private static void UseInvariantGlobalizationWithoutIcu()
     {
-        for (int version = 60; version <= 255; version++)
+        for (int version = 60; version <= 255; version++) // 60: oldest ICU the runtime loads
         {
             if (NativeLibrary.TryLoad("libicuuc.so." + version.ToString(), out _))
                 return;
