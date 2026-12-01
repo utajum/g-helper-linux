@@ -1,5 +1,6 @@
 using System.Runtime.InteropServices;
 using Avalonia;
+using Avalonia.Media;
 using Avalonia.Skia;
 using Avalonia.X11;
 using GHelper.Linux;
@@ -77,6 +78,12 @@ class Program
             .UseX11()
             .With(BuildX11Options())
             .UseSkia()
+            // Status marks (U+2713, U+2717, U+26A0): some systems have no font with them.
+            // The font is a DejaVu Sans 2.37 subset (pyftsubset), license in vendor/dejavu-fonts.
+            .With(new FontManagerOptions
+            {
+                FontFallbacks = [new FontFallback { FontFamily = new FontFamily("avares://ghelper/UI/Assets/Fonts#DejaVu Sans") }],
+            })
             .UseHarfBuzz()
             .LogToTrace();
 
