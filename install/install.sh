@@ -477,6 +477,18 @@ if [[ "$MODE" == "install" ]]; then
     echo "${GREEN}  ▸ TARGET${RESET} ${DIM}............................${RESET} ${CYAN}$INSTALL_DIR/${RESET}"
 fi
 
+# ── libc check: the release binary and the AppImage need glibc 2.38 or newer ───
+if [[ "$SOURCE" == "remote" ]]; then
+    libc=$(getconf GNU_LIBC_VERSION 2>/dev/null || true)   # "glibc 2.39", empty on musl
+    IFS=. read -r libc_major libc_minor _ <<< "${libc#glibc }"
+    if (( ${libc_major:-0} < 2 || (${libc_major:-0} == 2 && ${libc_minor:-0} < 38) )); then
+        echo ""
+        _fail "G-Helper needs glibc 2.38 or newer (Ubuntu 24.04+, Debian 13+, Fedora 39+, Arch)."
+        _fail "This system has ${libc:-no glibc}."
+        exit 1
+    fi
+fi
+
 # ── Temp workspace ─────────────────────────────────────────────────────────────
 # Root home, not /tmp: /tmp can be noexec, and the system-file step runs the binary from here.
 WORK_DIR=$(mktemp -d -p ~root 2>/dev/null || mktemp -d)
