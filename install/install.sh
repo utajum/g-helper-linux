@@ -643,13 +643,15 @@ else
 
     udevadm trigger
     _info "udev trigger fired - re-applying all RUN commands"
+fi
 
-    # Keyboard remapper needs the input group to grab the integrated keyboard.
-    if [[ -n "${SUDO_USER:-}" ]] && ! id -nG "$SUDO_USER" | tr ' ' '\n' | grep -qx input; then
-        usermod -aG input "$SUDO_USER" \
-            && _inject "added $SUDO_USER to 'input' group (keyboard remapper)" \
-            || _warn "could not add $SUDO_USER to input group"
-    fi
+# Keyboard remapper needs the input group to grab the integrated keyboard.
+if [[ -n "${SUDO_USER:-}" ]] && ! id -nG "$SUDO_USER" | tr ' ' '\n' | grep -qx input; then
+    # Fedora Atomic keeps the group in /usr/lib/group; usermod only edits /etc/group.
+    grep -q '^input:' /etc/group || grep '^input:' /usr/lib/group >> /etc/group 2>/dev/null || true
+    usermod -aG input "$SUDO_USER" \
+        && _inject "added $SUDO_USER to 'input' group (keyboard remapper)" \
+        || _warn "could not add $SUDO_USER to input group"
 fi
 
 # ══════════════════════════════════════════════════════════════════════════════
