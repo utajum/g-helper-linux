@@ -601,6 +601,12 @@ test_contract_sudoers_grant_both_helpers() {
     grep -q 'NOPASSWD: /usr/local/lib/ghelper/gpu-block-helper.sh' "$REPO_DIR/src/Install/Installer.cs" || fail "Repair sudoers has no block helper line"
 }
 
+test_contract_root_never_runs_user_owned_binary() {
+    # /opt/ghelper belongs to the user; running its binary as root lets the user become root.
+    ! grep -nE '"\$INSTALL_DIR/ghelper" +--' "$INSTALL_DIR/install.sh" > "$SB/out" \
+        || fail "install.sh runs \$INSTALL_DIR/ghelper as root: $(cat "$SB/out")"
+}
+
 test_contract_uninstall_reverts_ebpf() {
     local f="$INSTALL_DIR/install.sh" nix
     nix=$(sed -n '/NixOS DETECTED/,/exit 0/p' "$f")
@@ -672,6 +678,7 @@ for name in \
     contract_boot_service_execstart \
     contract_boot_service_can_write_artifacts \
     contract_sudoers_grant_both_helpers \
+    contract_root_never_runs_user_owned_binary \
     contract_uninstall_reverts_ebpf \
     contract_helper_syntax \
 ; do

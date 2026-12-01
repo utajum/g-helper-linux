@@ -605,8 +605,10 @@ if [[ "$MODE" == "install" ]]; then
     IDS+=",udev_rules,kernel_modules,desktop,icon,sudoers"
 
     # HOME is the temp dir, so this root run never writes the user's config.
+    # Root runs the root-only temp copy: the user can replace files in $INSTALL_DIR.
+    chmod 755 "$WORK_DIR/ghelper"
     apply_rc=0
-    HOME="$WORK_DIR" "$INSTALL_DIR/ghelper" --apply-system-files "$IDS" --desktop-exec "$INSTALL_DIR/ghelper" \
+    HOME="$WORK_DIR" "$WORK_DIR/ghelper" --apply-system-files "$IDS" --desktop-exec "$INSTALL_DIR/ghelper" \
         > "$WORK_DIR/apply.out" 2> "$WORK_DIR/apply.err" || apply_rc=$?
     while read -r line; do _inject "$line"; done < "$WORK_DIR/apply.out"
     if [[ $apply_rc -ne 0 ]]; then
