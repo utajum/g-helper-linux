@@ -113,7 +113,7 @@ public static class RyzenPower
 
     /// <summary>True when a temp limit is saved on a CPU family whose firmware
     /// resets it under load (upstream g-helper IsReapplyTempRequired).</summary>
-    public static bool IsTempReapplyRequired => IsTempResetFamily && SavedValue("tctl-temp") != null;
+    public static bool NeedsTempReapply => IsTempResetFamily && SavedValue("tctl-temp") != null;
 
     // Renoir, Lucienne, Van Gogh, Mendocino, Cezanne, Rembrandt, Phoenix, Hawk Point (CPUID as in RyzenAdj lib/cpuid.c).
     private static bool IsTempResetFamily { get; } = DetectTempResetFamily();
@@ -425,11 +425,11 @@ public static class RyzenPower
     }
 
     /// <summary>Re-apply the saved temp limit on a reapply timer tick.
-    /// Non-interactive, and no log line on success.</summary>
+    /// Non-interactive, no probe, and no log line on success.</summary>
     public static void ReapplyTempLimit()
     {
         int? saved = SavedValue("tctl-temp");
-        if (saved != null && Available)
+        if (saved != null && _supported?.Contains("tctl-temp") == true)
             Apply([("tctl-temp", (int)Clamp("tctl-temp", saved.Value))], interactive: false, quiet: true);
     }
 
