@@ -477,8 +477,8 @@ if [[ "$MODE" == "install" ]]; then
     echo "${GREEN}  ▸ TARGET${RESET} ${DIM}............................${RESET} ${CYAN}$INSTALL_DIR/${RESET}"
 fi
 
-# ── libc check: the release binary and the AppImage need glibc 2.38 or newer ───
-if [[ "$SOURCE" == "remote" ]]; then
+# The release binary and the AppImage need glibc 2.38 or newer.
+if [[ "$SOURCE" == "remote" ]] && command -v getconf >/dev/null 2>&1; then
     libc=$(getconf GNU_LIBC_VERSION 2>/dev/null || true)   # "glibc 2.39", empty on musl
     IFS=. read -r libc_major libc_minor _ <<< "${libc#glibc }"
     if (( ${libc_major:-0} < 2 || (${libc_major:-0} == 2 && ${libc_minor:-0} < 38) )); then
