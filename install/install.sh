@@ -400,10 +400,10 @@ if [[ "$MODE" == "uninstall" ]]; then
     fi
 
     # eBPF GPU block: detach the filter and undo the kernel LSM change while the helper exists
-    for helper in /usr/local/lib/ghelper/gpu-helper /etc/ghelper/gpu-helper; do
-        [[ -x "$helper" ]] || continue
+    for dir in /usr/local/lib/ghelper /etc/ghelper; do
+        [[ -x $dir/gpu-helper ]] || continue
         ebpf_rc=0
-        "$helper" bpf-block uninstall >/dev/null 2>&1 || ebpf_rc=$?
+        $dir/gpu-helper bpf-block uninstall >/dev/null 2>&1 || ebpf_rc=$?
         if [[ $ebpf_rc -eq 5 ]]; then
             _info "eBPF: kernel LSM setting reverted, reboot to finish"
         fi
