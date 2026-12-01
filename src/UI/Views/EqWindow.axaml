@@ -3,7 +3,7 @@
         xmlns:i18n="clr-namespace:GHelper.Linux.UI"
         xmlns:ctrl="clr-namespace:GHelper.Linux.UI.Controls"
         x:Class="GHelper.Linux.UI.Views.EqWindow"
-        Title="{i18n:Tr audio_eq_title}"
+        Title="{i18n:Label audio_eq_title}"
         Width="640"
         Height="380"
         MinWidth="500"
@@ -18,12 +18,12 @@
         <Border Grid.Row="1" Classes="panel" Padding="6" Margin="0,8,0,0">
             <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Center">
                 <TextBlock x:Name="labelHint"
-                           Text="{i18n:Tr audio_eq_hint}"
+                           Text="{i18n:Label audio_eq_hint}"
                            FontSize="11" Foreground="#888" VerticalAlignment="Center"
                            TextWrapping="Wrap" MaxWidth="420" />
-                <Button x:Name="buttonReset" Content="{i18n:Tr audio_reset}" Click="ButtonReset_Click"
+                <Button x:Name="buttonReset" Content="{i18n:Label audio_reset}" Click="ButtonReset_Click"
                         Width="80" />
-                <Button x:Name="buttonBypass" Content="{i18n:Tr audio_bypass}" Click="ButtonBypass_Click"
+                <Button x:Name="buttonBypass" Content="{i18n:Label audio_bypass}" Click="ButtonBypass_Click"
                         Width="80" />
             </StackPanel>
         </Border>

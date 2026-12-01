@@ -31,13 +31,13 @@
                         Width="92"
                         Height="32"
                         Click="ButtonNo_Click"
-                        Content="{i18n:Tr confirm_no}" />
+                        Content="{i18n:Label confirm_no}" />
                 <Button x:Name="buttonYes"
                         Classes="ghelper"
                         Width="92"
                         Height="32"
                         Click="ButtonYes_Click"
-                        Content="{i18n:Tr confirm_yes}" />
+                        Content="{i18n:Label confirm_yes}" />
             </StackPanel>
         </StackPanel>
     </Border>

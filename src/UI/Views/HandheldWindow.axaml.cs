@@ -126,12 +126,6 @@ public partial class HandheldWindow : Window
     /// </summary>
     private void ApplyLabels()
     {
-
-        // Button labels for the descriptive ones (4 D-Pad + 4 trigger/bumper +
-        // 2 stick-click + View/Menu). Hardware-letter buttons stay literal.
-
-        // Sectional headers and chrome.
-
         // Stick calibration panel labels.
         labelStickCalCapture.Text = Labels.Get("ally_stickcal_capture");
 

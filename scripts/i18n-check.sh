@@ -135,9 +135,9 @@ collect_used_keys() {
             | grep -oE '"[a-zA-Z0-9_]+"' \
             | sed 's/"//g'
 
-        # XAML usages: {i18n:Tr key}
-        grep -rhoE '\{i18n:Tr [a-zA-Z0-9_]+\}' --include='*.axaml' "$SRC_DIR" 2>/dev/null \
-            | sed -E 's/\{i18n:Tr ([a-zA-Z0-9_]+)\}/\1/'
+        # XAML usages: {i18n:Label key}
+        grep -rhoE '\{i18n:Label [a-zA-Z0-9_]+\}' --include='*.axaml' "$SRC_DIR" 2>/dev/null \
+            | sed -E 's/\{i18n:Label ([a-zA-Z0-9_]+)\}/\1/'
 
         # Indirect usages - any literal matching a known dynamic prefix
         # anywhere in source (excluding the language dictionaries themselves).

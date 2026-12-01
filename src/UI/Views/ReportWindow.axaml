@@ -15,34 +15,34 @@
     <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
         <StackPanel Margin="14,10,14,12" Spacing="8">
 
-            <TextBlock x:Name="labelHeader" Text="{i18n:Tr report_bug}"
+            <TextBlock x:Name="labelHeader" Text="{i18n:Label report_bug}"
                        Foreground="#F0F0F0" FontSize="16" FontWeight="Bold" />
 
             <TextBlock x:Name="labelOldVersion" IsVisible="False"
                        Foreground="#FF2020" FontSize="12" FontWeight="Bold" TextWrapping="Wrap" />
 
-            <TextBlock x:Name="labelReportTitle" Text="{i18n:Tr report_title}" Foreground="#CCCCCC" FontSize="12" />
+            <TextBlock x:Name="labelReportTitle" Text="{i18n:Label report_title}" Foreground="#CCCCCC" FontSize="12" />
             <TextBox x:Name="textTitle" TextChanged="Input_TextChanged" />
 
-            <TextBlock x:Name="labelDescription" Text="{i18n:Tr report_description}" Foreground="#CCCCCC" FontSize="12" />
-            <TextBox x:Name="textDescription" PlaceholderText="{i18n:Tr report_description_hint}" Height="160"
+            <TextBlock x:Name="labelDescription" Text="{i18n:Label report_description}" Foreground="#CCCCCC" FontSize="12" />
+            <TextBox x:Name="textDescription" PlaceholderText="{i18n:Label report_description_hint}" Height="160"
                      AcceptsReturn="True" TextWrapping="Wrap"
                      TextChanged="Input_TextChanged" />
 
-            <TextBlock x:Name="labelSystem" Text="{i18n:Tr report_system}" Foreground="#CCCCCC" FontSize="12" />
+            <TextBlock x:Name="labelSystem" Text="{i18n:Label report_system}" Foreground="#CCCCCC" FontSize="12" />
             <Border Background="#262626" CornerRadius="6" Padding="10,6">
                 <TextBlock x:Name="textSystem" FontFamily="monospace" FontSize="11"
                            Foreground="#CCCCCC" TextWrapping="Wrap" />
             </Border>
 
-            <Button x:Name="buttonPreview" Content="{i18n:Tr report_preview}" Click="ButtonPreview_Click"
+            <Button x:Name="buttonPreview" Content="{i18n:Label report_preview}" Click="ButtonPreview_Click"
                     HorizontalAlignment="Left" MinWidth="100" />
             <TextBox x:Name="textPreview" IsVisible="False" IsReadOnly="True" Height="260"
                      AcceptsReturn="True" TextWrapping="NoWrap"
                      FontFamily="monospace" FontSize="11" />
 
             <TextBlock x:Name="labelPublicNote" Foreground="#999999" FontSize="11" TextWrapping="Wrap"
-                       Text="{i18n:Tr report_public_note}" />
+                       Text="{i18n:Label report_public_note}" />
 
             <Grid ColumnDefinitions="*,Auto">
                 <TextBlock x:Name="labelStatus" Grid.Column="0" Foreground="#CCCCCC" FontSize="12"
@@ -51,7 +51,7 @@
                         MinWidth="100" IsEnabled="False" />
             </Grid>
 
-            <TextBlock x:Name="labelYourReports" Text="{i18n:Tr report_your_reports}" IsVisible="False"
+            <TextBlock x:Name="labelYourReports" Text="{i18n:Label report_your_reports}" IsVisible="False"
                        Foreground="#F0F0F0" FontSize="14" FontWeight="SemiBold" Margin="0,8,0,0" />
             <StackPanel x:Name="panelReports" Spacing="2" />
 

@@ -7,14 +7,14 @@ using GHelper.Linux.I18n;
 namespace GHelper.Linux.UI;
 
 /// <summary>
-/// XAML label text: Text="{i18n:Tr key}" shows Labels.Get(key) and follows
+/// XAML label text: Text="{i18n:Label key}" shows Labels.Get(key) and follows
 /// language changes. Targets are held weakly, so closed windows are freed.
 /// </summary>
-public sealed class TrExtension(string key) : MarkupExtension
+public sealed class LabelExtension(string key) : MarkupExtension
 {
     private static readonly ConditionalWeakTable<AvaloniaObject, List<(AvaloniaProperty Property, string Key)>> Targets = new();
 
-    static TrExtension() => Labels.LanguageChanged += () => Dispatcher.UIThread.Post(Update);
+    static LabelExtension() => Labels.LanguageChanged += () => Dispatcher.UIThread.Post(Update);
 
     public override object ProvideValue(IServiceProvider serviceProvider)
     {

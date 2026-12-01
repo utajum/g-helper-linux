@@ -157,18 +157,6 @@ public partial class ExtraWindow : Window
     {
         Title = Labels.Get("extra_title");
 
-        // Tabs + search
-
-        // Language section
-
-        // Appearance section
-
-        // Keyboard Backlight
-
-        // Slash LED bar
-
-        // Display
-
         // Other
         // Ally has no lid - clamshell-mode toggle is meaningless on a handheld.
         // No lid on any handheld (Ally or Legion Go), so no clamshell mode.
@@ -204,20 +192,8 @@ public partial class ExtraWindow : Window
         ToolTip.SetTip(panelEpp, Labels.Get("epp_tooltip"));
         ToolTip.SetTip(buttonAppProfileBrowse, Labels.Get("app_profile_browse"));
 
-        // System Info
-
-        // Help
-
-        // Function Key Remap (Details button under Key Bindings)
-
-        // Peripherals
-
         // Advanced
         RefreshEcoPersistent();
-
-        // GPU Backend - both opt-in flags live here so users can compare
-        // the two approaches side by side instead of hunting through
-        // Advanced for the second one.
 
         // Rebuild combo items with new language strings
         RefreshSpeedCombo();

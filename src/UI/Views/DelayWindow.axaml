@@ -3,7 +3,7 @@
         xmlns:i18n="clr-namespace:GHelper.Linux.UI"
         xmlns:ctrl="clr-namespace:GHelper.Linux.UI.Controls"
         x:Class="GHelper.Linux.UI.Views.DelayWindow"
-        Title="{i18n:Tr audio_delay_title}"
+        Title="{i18n:Label audio_delay_title}"
         Width="420"
         MinWidth="420"
         SizeToContent="Height"
@@ -18,17 +18,17 @@
                     <ctrl:Icon IconName="delay" Width="18" Height="18"
                                VerticalAlignment="Center" />
                     <TextBlock x:Name="labelHeader"
-                               Text="{i18n:Tr audio_delay_title}" FontSize="16"
+                               Text="{i18n:Label audio_delay_title}" FontSize="16"
                                FontWeight="SemiBold" Foreground="White"
                                VerticalAlignment="Center" />
                 </StackPanel>
-                <Button Grid.Column="1" x:Name="buttonReset" Content="{i18n:Tr audio_reset}"
+                <Button Grid.Column="1" x:Name="buttonReset" Content="{i18n:Label audio_reset}"
                         Click="ButtonReset_Click" Width="80" Height="28" />
             </Grid>
             <StackPanel Spacing="4">
                 <Grid ColumnDefinitions="*,Auto">
                     <TextBlock Grid.Column="0" x:Name="labelTimeHeader"
-                               Text="{i18n:Tr audio_delay_time}" Foreground="#AAA" />
+                               Text="{i18n:Label audio_delay_time}" Foreground="#AAA" />
                     <TextBlock Grid.Column="1" x:Name="labelTime" Text="250 ms"
                                Foreground="#4CC2FF" />
                 </Grid>
@@ -38,7 +38,7 @@
             <StackPanel Spacing="4">
                 <Grid ColumnDefinitions="*,Auto">
                     <TextBlock Grid.Column="0" x:Name="labelFbHeader"
-                               Text="{i18n:Tr audio_delay_feedback}" Foreground="#AAA" />
+                               Text="{i18n:Label audio_delay_feedback}" Foreground="#AAA" />
                     <TextBlock Grid.Column="1" x:Name="labelFb" Text="35%"
                                Foreground="#4CC2FF" />
                 </Grid>
@@ -48,7 +48,7 @@
             <StackPanel Spacing="4">
                 <Grid ColumnDefinitions="*,Auto">
                     <TextBlock Grid.Column="0" x:Name="labelMixHeader"
-                               Text="{i18n:Tr audio_mix}" Foreground="#AAA" />
+                               Text="{i18n:Label audio_mix}" Foreground="#AAA" />
                     <TextBlock Grid.Column="1" x:Name="labelMix" Text="30%"
                                Foreground="#4CC2FF" />
                 </Grid>

@@ -3,7 +3,7 @@
         xmlns:i18n="clr-namespace:GHelper.Linux.UI"
         xmlns:ctrl="using:GHelper.Linux.UI.Controls"
         x:Class="GHelper.Linux.UI.Views.GpuAppsWindow"
-        Title="{i18n:Tr gpu_apps_title}"
+        Title="{i18n:Label gpu_apps_title}"
         Width="620"
         Height="620"
         MinWidth="520"
@@ -63,7 +63,7 @@
                 <Button Grid.Column="2" x:Name="buttonRefresh" Classes="ghelper"
                         Click="ButtonRefresh_Click" Padding="12,4" FontSize="11"
                         VerticalAlignment="Center">
-                    <TextBlock x:Name="labelRefresh" Text="{i18n:Tr refresh}" />
+                    <TextBlock x:Name="labelRefresh" Text="{i18n:Label refresh}" />
                 </Button>
             </Grid>
         </Border>
@@ -73,7 +73,7 @@
         <Border Grid.Row="1" Classes="panel" Margin="0,8,0,0">
             <Grid ColumnDefinitions="*,Auto">
                 <TextBox Grid.Column="0" x:Name="inputName"
-                         PlaceholderText="{i18n:Tr gpu_apps_search_hint}"
+                         PlaceholderText="{i18n:Label gpu_apps_search_hint}"
                          Text=""
                          VerticalAlignment="Center"
                          Background="#1C1C1C"
@@ -81,7 +81,7 @@
                 <Button Grid.Column="1" x:Name="buttonAdd" Classes="ghelper"
                         Click="ButtonAdd_Click" Padding="12,4" FontSize="11"
                         Margin="8,0,0,0">
-                    <TextBlock x:Name="labelAdd" Text="{i18n:Tr gpu_apps_add}" VerticalAlignment="Center" />
+                    <TextBlock x:Name="labelAdd" Text="{i18n:Label gpu_apps_add}" VerticalAlignment="Center" />
                 </Button>
             </Grid>
         </Border>

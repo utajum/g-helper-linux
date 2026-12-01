@@ -19,25 +19,25 @@
             <Border Classes="panel">
                 <StackPanel>
                     <Border Classes="panel-header" Margin="0,0,0,8">
-                        <TextBlock Classes="header" x:Name="lblHeaderDevice" Text="{i18n:Tr mouse_section_device}" />
+                        <TextBlock Classes="header" x:Name="lblHeaderDevice" Text="{i18n:Label mouse_section_device}" />
                     </Border>
 
                     <TextBlock x:Name="labelDevice" Classes="value" Text="No ASUS mouse detected" />
 
                     <Grid x:Name="rowBattery" ColumnDefinitions="130,*" Margin="0,6,0,0">
-                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblBattery" Text="{i18n:Tr mouse_battery}" />
+                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblBattery" Text="{i18n:Label mouse_battery}" />
                         <TextBlock Grid.Column="1" x:Name="labelBattery" Classes="value" Text="--" />
                     </Grid>
 
                     <Grid x:Name="rowAsusProfile" ColumnDefinitions="130,*" Margin="0,6,0,0">
-                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblAsusProfile" Text="{i18n:Tr mouse_profile}" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblAsusProfile" Text="{i18n:Label mouse_profile}" VerticalAlignment="Center" />
                         <ComboBox Grid.Column="1" x:Name="comboAsusProfile" HorizontalAlignment="Stretch" SelectionChanged="ComboAsusProfile_Changed" />
                     </Grid>
 
                     <WrapPanel x:Name="rowAsusActions" Margin="0,6,0,0">
-                        <Button x:Name="buttonAsusSync" Classes="ghelper" Content="{i18n:Tr mouse_synchronize}" Margin="0,0,6,6" Click="ButtonAsusSync_Click" />
-                        <Button x:Name="buttonAsusImport" Classes="ghelper" Content="{i18n:Tr mouse_import}" Margin="0,0,6,6" Click="ButtonAsusImport_Click" />
-                        <Button x:Name="buttonAsusExport" Classes="ghelper" Content="{i18n:Tr mouse_export}" Margin="0,0,6,6" Click="ButtonAsusExport_Click" />
+                        <Button x:Name="buttonAsusSync" Classes="ghelper" Content="{i18n:Label mouse_synchronize}" Margin="0,0,6,6" Click="ButtonAsusSync_Click" />
+                        <Button x:Name="buttonAsusImport" Classes="ghelper" Content="{i18n:Label mouse_import}" Margin="0,0,6,6" Click="ButtonAsusImport_Click" />
+                        <Button x:Name="buttonAsusExport" Classes="ghelper" Content="{i18n:Label mouse_export}" Margin="0,0,6,6" Click="ButtonAsusExport_Click" />
                     </WrapPanel>
                 </StackPanel>
             </Border>
@@ -46,11 +46,11 @@
             <Border x:Name="panelDpi" Classes="panel">
                 <StackPanel>
                     <Border Classes="panel-header" Margin="0,0,0,8">
-                        <TextBlock Classes="header" x:Name="lblHeaderDpi" Text="{i18n:Tr mouse_section_dpi}" />
+                        <TextBlock Classes="header" x:Name="lblHeaderDpi" Text="{i18n:Label mouse_section_dpi}" />
                     </Border>
 
                     <Grid ColumnDefinitions="130,*" Margin="0,4">
-                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblActiveProfile" Text="{i18n:Tr mouse_active_profile}"
+                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblActiveProfile" Text="{i18n:Label mouse_active_profile}"
                                    VerticalAlignment="Center" />
                         <ComboBox Grid.Column="1" x:Name="comboDpiProfile"
                                   HorizontalAlignment="Stretch"
@@ -58,7 +58,7 @@
                     </Grid>
 
                     <Grid ColumnDefinitions="130,*,60" Margin="0,4">
-                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblDpi" Text="{i18n:Tr mouse_section_dpi}"
+                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblDpi" Text="{i18n:Label mouse_section_dpi}"
                                    VerticalAlignment="Center" />
                         <Slider Grid.Column="1" x:Name="sliderDpi"
                                 Minimum="100" Maximum="36000" Value="800"
@@ -69,18 +69,18 @@
                     </Grid>
 
                     <Grid x:Name="rowDpiColor" ColumnDefinitions="130,Auto,Auto" Margin="0,4">
-                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblDpiColor" Text="{i18n:Tr mouse_color}" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblDpiColor" Text="{i18n:Label mouse_color}" VerticalAlignment="Center" />
                         <Border Grid.Column="1" x:Name="borderDpiColor" Width="40" Height="24" CornerRadius="4" Background="White" VerticalAlignment="Center" />
-                        <Button Grid.Column="2" x:Name="buttonDpiColor" Classes="ghelper" Content="{i18n:Tr mouse_pick_color}" Margin="8,0,0,0" Click="ButtonDpiColor_Click" />
+                        <Button Grid.Column="2" x:Name="buttonDpiColor" Classes="ghelper" Content="{i18n:Label mouse_pick_color}" Margin="8,0,0,0" Click="ButtonDpiColor_Click" />
                     </Grid>
 
                     <StackPanel x:Name="rowDpiCount" Orientation="Horizontal" Spacing="6" Margin="130,4,0,4">
-                        <Button x:Name="buttonDpiAdd" Classes="ghelper" Content="{i18n:Tr mouse_dpi_add}" Click="ButtonDpiAdd_Click" />
-                        <Button x:Name="buttonDpiRemove" Classes="ghelper" Content="{i18n:Tr mouse_dpi_remove}" Click="ButtonDpiRemove_Click" />
+                        <Button x:Name="buttonDpiAdd" Classes="ghelper" Content="{i18n:Label mouse_dpi_add}" Click="ButtonDpiAdd_Click" />
+                        <Button x:Name="buttonDpiRemove" Classes="ghelper" Content="{i18n:Label mouse_dpi_remove}" Click="ButtonDpiRemove_Click" />
                     </StackPanel>
 
                     <Grid x:Name="rowSensitivitySwitch" ColumnDefinitions="130,*" Margin="0,4">
-                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblSensitivitySwitch" Text="{i18n:Tr mouse_sensitivity_switch}" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblSensitivitySwitch" Text="{i18n:Label mouse_sensitivity_switch}" VerticalAlignment="Center" />
                         <CheckBox Grid.Column="1" x:Name="checkSensitivitySwitch" IsCheckedChanged="CheckSensitivitySwitch_Changed" />
                     </Grid>
                 </StackPanel>
@@ -90,11 +90,11 @@
             <Border x:Name="panelPerformance" Classes="panel">
                 <StackPanel>
                     <Border Classes="panel-header" Margin="0,0,0,8">
-                        <TextBlock Classes="header" x:Name="lblHeaderPerformance" Text="{i18n:Tr mouse_section_performance}" />
+                        <TextBlock Classes="header" x:Name="lblHeaderPerformance" Text="{i18n:Label mouse_section_performance}" />
                     </Border>
 
                     <Grid x:Name="rowPollingRate" ColumnDefinitions="130,*" Margin="0,4">
-                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblPollingRate" Text="{i18n:Tr mouse_polling_rate}"
+                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblPollingRate" Text="{i18n:Label mouse_polling_rate}"
                                    VerticalAlignment="Center" />
                         <ComboBox Grid.Column="1" x:Name="comboPollingRate"
                                   HorizontalAlignment="Stretch"
@@ -102,14 +102,14 @@
                     </Grid>
 
                     <Grid x:Name="rowAngleSnapping" ColumnDefinitions="130,*" Margin="0,4">
-                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblAngleSnapping" Text="{i18n:Tr mouse_angle_snapping}"
+                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblAngleSnapping" Text="{i18n:Label mouse_angle_snapping}"
                                    VerticalAlignment="Center" />
                         <CheckBox Grid.Column="1" x:Name="checkAngleSnapping"
                                   IsCheckedChanged="CheckAngleSnapping_Changed" />
                     </Grid>
 
                     <Grid x:Name="rowAngleTuning" ColumnDefinitions="130,*,60" Margin="0,4">
-                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblAngleTuning" Text="{i18n:Tr mouse_angle_tuning}" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblAngleTuning" Text="{i18n:Label mouse_angle_tuning}" VerticalAlignment="Center" />
                         <Slider Grid.Column="1" x:Name="sliderAngleTuning" Minimum="-30" Maximum="30" Value="0"
                                 TickFrequency="1" IsSnapToTickEnabled="True" ValueChanged="SliderAngleTuning_Changed" />
                         <TextBlock Grid.Column="2" x:Name="labelAngleTuning" Classes="value" Text="0"
@@ -117,7 +117,7 @@
                     </Grid>
 
                     <Grid x:Name="rowDebounce" ColumnDefinitions="130,*" Margin="0,4">
-                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblDebounce" Text="{i18n:Tr mouse_debounce}"
+                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblDebounce" Text="{i18n:Label mouse_debounce}"
                                    VerticalAlignment="Center" />
                         <ComboBox Grid.Column="1" x:Name="comboDebounce"
                                   HorizontalAlignment="Stretch"
@@ -125,7 +125,7 @@
                     </Grid>
 
                     <Grid x:Name="rowLiftOff" ColumnDefinitions="130,*" Margin="0,4">
-                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblLiftOff" Text="{i18n:Tr mouse_liftoff}"
+                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblLiftOff" Text="{i18n:Label mouse_liftoff}"
                                    VerticalAlignment="Center" />
                         <ComboBox Grid.Column="1" x:Name="comboLiftOff"
                                   HorizontalAlignment="Stretch"
@@ -133,7 +133,7 @@
                     </Grid>
 
                     <Grid x:Name="rowAcceleration" ColumnDefinitions="130,*,60" Margin="0,4">
-                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblAcceleration" Text="{i18n:Tr mouse_acceleration}" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblAcceleration" Text="{i18n:Label mouse_acceleration}" VerticalAlignment="Center" />
                         <Slider Grid.Column="1" x:Name="sliderAcceleration" Minimum="0" Maximum="9" Value="0"
                                 TickFrequency="1" IsSnapToTickEnabled="True" ValueChanged="SliderAcceleration_Changed" />
                         <TextBlock Grid.Column="2" x:Name="labelAcceleration" Classes="value" Text="0"
@@ -141,7 +141,7 @@
                     </Grid>
 
                     <Grid x:Name="rowDeceleration" ColumnDefinitions="130,*,60" Margin="0,4">
-                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblDeceleration" Text="{i18n:Tr mouse_deceleration}" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblDeceleration" Text="{i18n:Label mouse_deceleration}" VerticalAlignment="Center" />
                         <Slider Grid.Column="1" x:Name="sliderDeceleration" Minimum="0" Maximum="9" Value="0"
                                 TickFrequency="1" IsSnapToTickEnabled="True" ValueChanged="SliderDeceleration_Changed" />
                         <TextBlock Grid.Column="2" x:Name="labelDeceleration" Classes="value" Text="0"
@@ -149,17 +149,17 @@
                     </Grid>
 
                     <Grid x:Name="rowMotionSync" ColumnDefinitions="130,*" Margin="0,4">
-                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblMotionSync" Text="{i18n:Tr mouse_motion_sync}" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblMotionSync" Text="{i18n:Label mouse_motion_sync}" VerticalAlignment="Center" />
                         <CheckBox Grid.Column="1" x:Name="checkMotionSync" IsCheckedChanged="CheckMotionSync_Changed" />
                     </Grid>
 
                     <Grid x:Name="rowZoneMode" ColumnDefinitions="130,*" Margin="0,4">
-                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblZoneMode" Text="{i18n:Tr mouse_zone_mode}" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblZoneMode" Text="{i18n:Label mouse_zone_mode}" VerticalAlignment="Center" />
                         <CheckBox Grid.Column="1" x:Name="checkZoneMode" IsCheckedChanged="CheckZoneMode_Changed" />
                     </Grid>
 
                     <Grid x:Name="rowZoneModeDpi" ColumnDefinitions="130,*,60" Margin="0,4">
-                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblZoneModeDpi" Text="{i18n:Tr mouse_section_dpi}" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblZoneModeDpi" Text="{i18n:Label mouse_section_dpi}" VerticalAlignment="Center" />
                         <Slider Grid.Column="1" x:Name="sliderZoneModeDpi" Minimum="100" Maximum="36000" Value="1600"
                                 TickFrequency="50" IsSnapToTickEnabled="True" ValueChanged="SliderZoneModeDpi_Changed" />
                         <TextBlock Grid.Column="2" x:Name="labelZoneModeDpi" Classes="value" Text="1600"
@@ -167,19 +167,19 @@
                     </Grid>
 
                     <Grid x:Name="rowZoneModePolling" ColumnDefinitions="130,*" Margin="0,4">
-                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblZoneModePolling" Text="{i18n:Tr mouse_polling_rate}" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblZoneModePolling" Text="{i18n:Label mouse_polling_rate}" VerticalAlignment="Center" />
                         <ComboBox Grid.Column="1" x:Name="comboZoneModePolling" HorizontalAlignment="Stretch" SelectionChanged="ComboZoneModePolling_Changed" />
                     </Grid>
 
                     <Grid x:Name="rowOnboardProfiles" ColumnDefinitions="130,*" Margin="0,4">
-                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblOnboardProfiles" Text="{i18n:Tr mouse_onboard}"
+                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblOnboardProfiles" Text="{i18n:Label mouse_onboard}"
                                    VerticalAlignment="Center" />
                         <CheckBox Grid.Column="1" x:Name="checkOnboardProfiles"
                                   IsCheckedChanged="CheckOnboardProfiles_Changed" />
                     </Grid>
 
                     <Grid x:Name="rowHaptic" ColumnDefinitions="130,*" Margin="0,4">
-                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblHaptic" Text="{i18n:Tr mouse_haptic_feedback}"
+                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblHaptic" Text="{i18n:Label mouse_haptic_feedback}"
                                    VerticalAlignment="Center" />
                         <ComboBox Grid.Column="1" x:Name="comboHaptic"
                                   HorizontalAlignment="Stretch"
@@ -187,9 +187,9 @@
                     </Grid>
 
                     <Grid x:Name="rowHapticWaveform" ColumnDefinitions="130,*,Auto" Margin="0,4">
-                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblHapticWaveform" Text="{i18n:Tr mouse_haptic_waveform}" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblHapticWaveform" Text="{i18n:Label mouse_haptic_waveform}" VerticalAlignment="Center" />
                         <ComboBox Grid.Column="1" x:Name="comboHapticWaveform" HorizontalAlignment="Stretch" SelectionChanged="ComboHapticWaveform_Changed" />
-                        <Button Grid.Column="2" x:Name="buttonHapticPlay" Classes="ghelper" Content="{i18n:Tr mouse_haptic_play}" Margin="8,0,0,0" Click="ButtonHapticPlay_Click" />
+                        <Button Grid.Column="2" x:Name="buttonHapticPlay" Classes="ghelper" Content="{i18n:Label mouse_haptic_play}" Margin="8,0,0,0" Click="ButtonHapticPlay_Click" />
                     </Grid>
                 </StackPanel>
             </Border>
@@ -198,11 +198,11 @@
             <Border x:Name="panelEnergy" Classes="panel">
                 <StackPanel>
                     <Border Classes="panel-header" Margin="0,0,0,8">
-                        <TextBlock Classes="header" x:Name="lblHeaderEnergy" Text="{i18n:Tr mouse_section_energy}" />
+                        <TextBlock Classes="header" x:Name="lblHeaderEnergy" Text="{i18n:Label mouse_section_energy}" />
                     </Border>
 
                     <Grid x:Name="rowPowerOff" ColumnDefinitions="130,*" Margin="0,4">
-                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblPowerOff" Text="{i18n:Tr mouse_auto_poweroff}"
+                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblPowerOff" Text="{i18n:Label mouse_auto_poweroff}"
                                    VerticalAlignment="Center" />
                         <ComboBox Grid.Column="1" x:Name="comboPowerOff"
                                   HorizontalAlignment="Stretch"
@@ -210,7 +210,7 @@
                     </Grid>
 
                     <Grid x:Name="rowLowBattery" ColumnDefinitions="130,*,60" Margin="0,4">
-                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblLowBattery" Text="{i18n:Tr mouse_low_battery}"
+                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblLowBattery" Text="{i18n:Label mouse_low_battery}"
                                    TextWrapping="Wrap" VerticalAlignment="Center" />
                         <Slider Grid.Column="1" x:Name="sliderLowBattery"
                                 Minimum="0" Maximum="50" Value="25"
@@ -221,7 +221,7 @@
                     </Grid>
 
                     <Grid x:Name="rowSleepTimeout" ColumnDefinitions="130,*,60" Margin="0,4">
-                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblSleepTimeout" Text="{i18n:Tr mouse_sleep_timeout}" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblSleepTimeout" Text="{i18n:Label mouse_sleep_timeout}" VerticalAlignment="Center" />
                         <Slider Grid.Column="1" x:Name="sliderSleepTimeout"
                                 Minimum="0" Maximum="3600" Value="0"
                                 TickFrequency="30" IsSnapToTickEnabled="True"
@@ -236,11 +236,11 @@
             <Border x:Name="panelScroll" Classes="panel">
                 <StackPanel>
                     <Border Classes="panel-header" Margin="0,0,0,8">
-                        <TextBlock Classes="header" x:Name="lblHeaderScroll" Text="{i18n:Tr mouse_section_scroll}" />
+                        <TextBlock Classes="header" x:Name="lblHeaderScroll" Text="{i18n:Label mouse_section_scroll}" />
                     </Border>
 
                     <Grid x:Name="rowSmartShift" ColumnDefinitions="130,*" Margin="0,4">
-                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblSmartShift" Text="{i18n:Tr mouse_smartshift}"
+                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblSmartShift" Text="{i18n:Label mouse_smartshift}"
                                    VerticalAlignment="Center" />
                         <ComboBox Grid.Column="1" x:Name="comboSmartShift"
                                   HorizontalAlignment="Stretch"
@@ -248,7 +248,7 @@
                     </Grid>
 
                     <Grid x:Name="rowSmartShiftThreshold" ColumnDefinitions="130,*,60" Margin="0,4">
-                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblRatchetSpeed" Text="{i18n:Tr mouse_ratchet_speed}"
+                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblRatchetSpeed" Text="{i18n:Label mouse_ratchet_speed}"
                                    VerticalAlignment="Center" />
                         <Slider Grid.Column="1" x:Name="sliderSmartShiftThreshold"
                                 Minimum="1" Maximum="50" Value="10"
@@ -259,56 +259,56 @@
                     </Grid>
 
                     <Grid x:Name="rowHiResScroll" ColumnDefinitions="130,*" Margin="0,4">
-                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblHiResScroll" Text="{i18n:Tr mouse_hires_scroll}"
+                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblHiResScroll" Text="{i18n:Label mouse_hires_scroll}"
                                    VerticalAlignment="Center" />
                         <CheckBox Grid.Column="1" x:Name="checkHiResScroll"
                                    IsCheckedChanged="CheckHiResScroll_Changed" />
                     </Grid>
 
                     <Grid x:Name="rowHiResInvert" ColumnDefinitions="130,*" Margin="0,4">
-                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblHiResInvert" Text="{i18n:Tr mouse_invert_scroll}"
+                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblHiResInvert" Text="{i18n:Label mouse_invert_scroll}"
                                    VerticalAlignment="Center" />
                         <CheckBox Grid.Column="1" x:Name="checkHiResInvert"
                                    IsCheckedChanged="CheckHiResInvert_Changed" />
                     </Grid>
 
                     <Grid x:Name="rowHiResDivert" ColumnDefinitions="130,*" Margin="0,4">
-                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblHiResDivert" Text="{i18n:Tr mouse_divert_scroll}"
+                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblHiResDivert" Text="{i18n:Label mouse_divert_scroll}"
                                    VerticalAlignment="Center" />
                         <CheckBox Grid.Column="1" x:Name="checkHiResDivert"
                                    IsCheckedChanged="CheckHiResDivert_Changed" />
                     </Grid>
 
                     <Grid x:Name="rowCrownSmooth" ColumnDefinitions="130,*" Margin="0,4">
-                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblCrownSmooth" Text="{i18n:Tr mouse_crown_smooth}"
+                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblCrownSmooth" Text="{i18n:Label mouse_crown_smooth}"
                                    VerticalAlignment="Center" />
                         <CheckBox Grid.Column="1" x:Name="checkCrownSmooth"
                                    IsCheckedChanged="CheckCrownSmooth_Changed" />
                     </Grid>
 
                     <Grid x:Name="rowCrownDivert" ColumnDefinitions="130,*" Margin="0,4">
-                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblCrownDivert" Text="{i18n:Tr mouse_divert_crown}"
+                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblCrownDivert" Text="{i18n:Label mouse_divert_crown}"
                                    VerticalAlignment="Center" />
                         <CheckBox Grid.Column="1" x:Name="checkCrownDivert"
                                    IsCheckedChanged="CheckCrownDivert_Changed" />
                     </Grid>
 
                     <Grid x:Name="rowThumbInvert" ColumnDefinitions="130,*" Margin="0,4">
-                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblThumbInvert" Text="{i18n:Tr mouse_invert_thumb}"
+                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblThumbInvert" Text="{i18n:Label mouse_invert_thumb}"
                                    VerticalAlignment="Center" />
                         <CheckBox Grid.Column="1" x:Name="checkThumbInvert"
                                    IsCheckedChanged="CheckThumbInvert_Changed" />
                     </Grid>
 
                     <Grid x:Name="rowThumbDivert" ColumnDefinitions="130,*" Margin="0,4">
-                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblThumbDivert" Text="{i18n:Tr mouse_divert_thumb}"
+                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblThumbDivert" Text="{i18n:Label mouse_divert_thumb}"
                                    VerticalAlignment="Center" />
                         <CheckBox Grid.Column="1" x:Name="checkThumbDivert"
                                    IsCheckedChanged="CheckThumbDivert_Changed" />
                     </Grid>
 
                     <Grid x:Name="rowPointerSpeed" ColumnDefinitions="130,*,60" Margin="0,4">
-                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblPointerSpeed" Text="{i18n:Tr mouse_pointer_speed}"
+                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblPointerSpeed" Text="{i18n:Label mouse_pointer_speed}"
                                    VerticalAlignment="Center" />
                         <Slider Grid.Column="1" x:Name="sliderPointerSpeed"
                                 Minimum="46" Maximum="511" Value="256"
@@ -319,7 +319,7 @@
                     </Grid>
 
                     <Grid x:Name="rowLowresMode" ColumnDefinitions="130,*" Margin="0,4">
-                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblLowresMode" Text="{i18n:Tr mouse_lowres_mode}" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblLowresMode" Text="{i18n:Label mouse_lowres_mode}" VerticalAlignment="Center" />
                         <ComboBox Grid.Column="1" x:Name="comboLowresMode" HorizontalAlignment="Stretch" SelectionChanged="ComboLowresMode_Changed" />
                     </Grid>
                 </StackPanel>
@@ -329,11 +329,11 @@
             <Border x:Name="panelConnection" Classes="panel">
                 <StackPanel>
                     <Border Classes="panel-header" Margin="0,0,0,8">
-                        <TextBlock Classes="header" x:Name="lblHeaderConnection" Text="{i18n:Tr mouse_section_connection}" />
+                        <TextBlock Classes="header" x:Name="lblHeaderConnection" Text="{i18n:Label mouse_section_connection}" />
                     </Border>
 
                     <Grid x:Name="rowChangeHost" ColumnDefinitions="130,*" Margin="0,4">
-                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblChangeHost" Text="{i18n:Tr mouse_active_host}"
+                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblChangeHost" Text="{i18n:Label mouse_active_host}"
                                    VerticalAlignment="Center" />
                         <ComboBox Grid.Column="1" x:Name="comboChangeHost"
                                   HorizontalAlignment="Stretch"
@@ -346,14 +346,14 @@
             <Border x:Name="panelButtons" Classes="panel">
                 <StackPanel>
                     <Border Classes="panel-header" Margin="0,0,0,8">
-                        <TextBlock Classes="header" x:Name="lblHeaderButtons" Text="{i18n:Tr mouse_section_buttons}" />
+                        <TextBlock Classes="header" x:Name="lblHeaderButtons" Text="{i18n:Label mouse_section_buttons}" />
                     </Border>
                     <StackPanel x:Name="rowBindingLayer" Orientation="Horizontal" Spacing="6" Margin="0,0,0,4">
-                        <Button x:Name="buttonBindingsNormal" Classes="ghelper" Content="{i18n:Tr mouse_section_buttons}" Click="ButtonBindingsNormal_Click" />
+                        <Button x:Name="buttonBindingsNormal" Classes="ghelper" Content="{i18n:Label mouse_section_buttons}" Click="ButtonBindingsNormal_Click" />
                         <Button x:Name="buttonBindingsShift" Classes="ghelper" Content="SpeedShift" Click="ButtonBindingsShift_Click" />
                     </StackPanel>
                     <StackPanel x:Name="stackButtons" Spacing="4" />
-                    <Button x:Name="buttonBindingsReset" Classes="ghelper" Content="{i18n:Tr reset}" Margin="0,6,0,0" Click="ButtonBindingsReset_Click" />
+                    <Button x:Name="buttonBindingsReset" Classes="ghelper" Content="{i18n:Label reset}" Margin="0,6,0,0" Click="ButtonBindingsReset_Click" />
                 </StackPanel>
             </Border>
 
@@ -361,14 +361,14 @@
             <Border x:Name="panelGestures" Classes="panel">
                 <StackPanel>
                     <Border Classes="panel-header" Margin="0,0,0,8">
-                        <TextBlock Classes="header" x:Name="lblHeaderGestures" Text="{i18n:Tr mouse_section_gestures}" />
+                        <TextBlock Classes="header" x:Name="lblHeaderGestures" Text="{i18n:Label mouse_section_gestures}" />
                     </Border>
                     <StackPanel x:Name="stackGestures" Spacing="2" />
 
-                    <TextBlock x:Name="lblGestureDiversion" Classes="label-dim" Text="{i18n:Tr mouse_gesture_diversion}" Margin="0,8,0,4" />
+                    <TextBlock x:Name="lblGestureDiversion" Classes="label-dim" Text="{i18n:Label mouse_gesture_diversion}" Margin="0,8,0,4" />
                     <StackPanel x:Name="stackGestureDiverts" Spacing="2" />
 
-                    <TextBlock x:Name="lblGestureParams" Classes="label-dim" Text="{i18n:Tr mouse_gesture_params}" Margin="0,8,0,4" />
+                    <TextBlock x:Name="lblGestureParams" Classes="label-dim" Text="{i18n:Label mouse_gesture_params}" Margin="0,8,0,4" />
                     <StackPanel x:Name="stackGestureParams" Spacing="2" />
                 </StackPanel>
             </Border>
@@ -377,7 +377,7 @@
             <Border x:Name="panelForceSensing" Classes="panel">
                 <StackPanel>
                     <Border Classes="panel-header" Margin="0,0,0,8">
-                        <TextBlock Classes="header" x:Name="lblForceSensing" Text="{i18n:Tr mouse_force_sensing}" />
+                        <TextBlock Classes="header" x:Name="lblForceSensing" Text="{i18n:Label mouse_force_sensing}" />
                     </Border>
                     <StackPanel x:Name="stackForceSensing" Spacing="2" />
                 </StackPanel>
@@ -387,7 +387,7 @@
             <Border x:Name="panelAnalogButtons" Classes="panel">
                 <StackPanel>
                     <Border Classes="panel-header" Margin="0,0,0,8">
-                        <TextBlock Classes="header" x:Name="lblAnalogButtons" Text="{i18n:Tr mouse_analog_buttons}" />
+                        <TextBlock Classes="header" x:Name="lblAnalogButtons" Text="{i18n:Label mouse_analog_buttons}" />
                     </Border>
                     <StackPanel x:Name="stackAnalogButtons" Spacing="2" />
                 </StackPanel>
@@ -397,64 +397,64 @@
             <Border x:Name="panelKeyboard" Classes="panel">
                 <StackPanel>
                     <Border Classes="panel-header" Margin="0,0,0,8">
-                        <TextBlock Classes="header" x:Name="lblKeyboard" Text="{i18n:Tr mouse_section_keyboard}" />
+                        <TextBlock Classes="header" x:Name="lblKeyboard" Text="{i18n:Label mouse_section_keyboard}" />
                     </Border>
 
                     <Grid x:Name="rowFnInversion" ColumnDefinitions="130,*" Margin="0,4">
-                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblFnInversion" Text="{i18n:Tr mouse_fn_swap}" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblFnInversion" Text="{i18n:Label mouse_fn_swap}" VerticalAlignment="Center" />
                         <CheckBox Grid.Column="1" x:Name="checkFnInversion" IsCheckedChanged="CheckFnInversion_Changed" />
                     </Grid>
 
                     <Grid x:Name="rowOsPlatform" ColumnDefinitions="130,*" Margin="0,4">
-                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblOsPlatform" Text="{i18n:Tr mouse_os_platform}" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblOsPlatform" Text="{i18n:Label mouse_os_platform}" VerticalAlignment="Center" />
                         <ComboBox Grid.Column="1" x:Name="comboOsPlatform" HorizontalAlignment="Stretch" SelectionChanged="ComboOsPlatform_Changed" />
                     </Grid>
 
                     <Grid x:Name="rowGKey" ColumnDefinitions="130,*" Margin="0,4">
-                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblGKey" Text="{i18n:Tr mouse_gkey_divert}" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblGKey" Text="{i18n:Label mouse_gkey_divert}" VerticalAlignment="Center" />
                         <CheckBox Grid.Column="1" x:Name="checkGKey" IsCheckedChanged="CheckGKey_Changed" />
                     </Grid>
 
                     <Grid x:Name="rowMKey" ColumnDefinitions="130,*" Margin="0,4">
-                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblMKey" Text="{i18n:Tr mouse_mkey_leds}" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblMKey" Text="{i18n:Label mouse_mkey_leds}" VerticalAlignment="Center" />
                         <Slider Grid.Column="1" x:Name="sliderMKey" Minimum="0" Maximum="7" Value="0" TickFrequency="1" IsSnapToTickEnabled="True" ValueChanged="SliderMKey_Changed" />
                     </Grid>
 
                     <Grid x:Name="rowMrKey" ColumnDefinitions="130,*" Margin="0,4">
-                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblMrKey" Text="{i18n:Tr mouse_mr_key}" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblMrKey" Text="{i18n:Label mouse_mr_key}" VerticalAlignment="Center" />
                         <CheckBox Grid.Column="1" x:Name="checkMrKey" IsCheckedChanged="CheckMrKey_Changed" />
                     </Grid>
 
                     <Grid x:Name="rowDisableKeys" ColumnDefinitions="130,*" Margin="0,4">
-                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblDisableKeys" Text="{i18n:Tr mouse_disable_keys}" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblDisableKeys" Text="{i18n:Label mouse_disable_keys}" VerticalAlignment="Center" />
                         <TextBlock Grid.Column="1" x:Name="labelDisableKeys" Classes="value" Text="-" />
                     </Grid>
 
                     <Grid x:Name="rowBacklightDelayHandsIn" ColumnDefinitions="130,*,60" Margin="0,4">
-                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblBacklightDelayHandsIn" Text="{i18n:Tr mouse_backlight_delay_hands_in}" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblBacklightDelayHandsIn" Text="{i18n:Label mouse_backlight_delay_hands_in}" VerticalAlignment="Center" />
                         <Slider Grid.Column="1" x:Name="sliderBacklightDelayHandsIn" Minimum="0" Maximum="600" Value="0" TickFrequency="5" IsSnapToTickEnabled="True" ValueChanged="SliderBacklightDelayHandsIn_Changed" />
                         <TextBlock Grid.Column="2" x:Name="labelBacklightDelayHandsIn" Classes="value" Text="0" HorizontalAlignment="Center" VerticalAlignment="Center" />
                     </Grid>
 
                     <Grid x:Name="rowBacklightDelayHandsOut" ColumnDefinitions="130,*,60" Margin="0,4">
-                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblBacklightDelayHandsOut" Text="{i18n:Tr mouse_backlight_delay_hands_out}" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblBacklightDelayHandsOut" Text="{i18n:Label mouse_backlight_delay_hands_out}" VerticalAlignment="Center" />
                         <Slider Grid.Column="1" x:Name="sliderBacklightDelayHandsOut" Minimum="0" Maximum="600" Value="0" TickFrequency="5" IsSnapToTickEnabled="True" ValueChanged="SliderBacklightDelayHandsOut_Changed" />
                         <TextBlock Grid.Column="2" x:Name="labelBacklightDelayHandsOut" Classes="value" Text="0" HorizontalAlignment="Center" VerticalAlignment="Center" />
                     </Grid>
 
                     <Grid x:Name="rowBacklightDelayPowered" ColumnDefinitions="130,*,60" Margin="0,4">
-                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblBacklightDelayPowered" Text="{i18n:Tr mouse_backlight_delay_powered}" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblBacklightDelayPowered" Text="{i18n:Label mouse_backlight_delay_powered}" VerticalAlignment="Center" />
                         <Slider Grid.Column="1" x:Name="sliderBacklightDelayPowered" Minimum="0" Maximum="600" Value="0" TickFrequency="5" IsSnapToTickEnabled="True" ValueChanged="SliderBacklightDelayPowered_Changed" />
                         <TextBlock Grid.Column="2" x:Name="labelBacklightDelayPowered" Classes="value" Text="0" HorizontalAlignment="Center" VerticalAlignment="Center" />
                     </Grid>
 
                     <Grid x:Name="rowHandDetection" ColumnDefinitions="130,*" Margin="0,4">
-                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblHandDetection" Text="{i18n:Tr mouse_hand_detection}" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblHandDetection" Text="{i18n:Label mouse_hand_detection}" VerticalAlignment="Center" />
                         <CheckBox Grid.Column="1" x:Name="checkHandDetection" IsCheckedChanged="CheckHandDetection_Changed" />
                     </Grid>
 
                     <Grid x:Name="rowSideScrolling" ColumnDefinitions="130,*" Margin="0,4">
-                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblSideScrolling" Text="{i18n:Tr mouse_side_scrolling}" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblSideScrolling" Text="{i18n:Label mouse_side_scrolling}" VerticalAlignment="Center" />
                         <CheckBox Grid.Column="1" x:Name="checkSideScrolling" IsCheckedChanged="CheckSideScrolling_Changed" />
                     </Grid>
                 </StackPanel>
@@ -464,91 +464,91 @@
             <Border x:Name="panelHeadset" Classes="panel">
                 <StackPanel>
                     <Border Classes="panel-header" Margin="0,0,0,8">
-                        <TextBlock Classes="header" x:Name="lblHeadset" Text="{i18n:Tr mouse_section_headset}" />
+                        <TextBlock Classes="header" x:Name="lblHeadset" Text="{i18n:Label mouse_section_headset}" />
                     </Border>
 
                     <Grid x:Name="rowSidetone" ColumnDefinitions="130,*,60" Margin="0,4">
-                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblSidetone" Text="{i18n:Tr mouse_sidetone}" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblSidetone" Text="{i18n:Label mouse_sidetone}" VerticalAlignment="Center" />
                         <Slider Grid.Column="1" x:Name="sliderSidetone" Minimum="0" Maximum="100" Value="0" TickFrequency="1" IsSnapToTickEnabled="True" ValueChanged="SliderSidetone_Changed" />
                         <TextBlock Grid.Column="2" x:Name="labelSidetoneValue" Classes="value" Text="0" HorizontalAlignment="Center" VerticalAlignment="Center" />
                     </Grid>
 
                     <Grid x:Name="rowMicGain" ColumnDefinitions="130,*,60" Margin="0,4">
-                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblMicGain" Text="{i18n:Tr mouse_mic_gain}" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblMicGain" Text="{i18n:Label mouse_mic_gain}" VerticalAlignment="Center" />
                         <Slider Grid.Column="1" x:Name="sliderMicGain" Minimum="0" Maximum="100" Value="50" TickFrequency="1" IsSnapToTickEnabled="True" ValueChanged="SliderMicGain_Changed" />
                         <TextBlock Grid.Column="2" x:Name="labelMicGainValue" Classes="value" Text="50" HorizontalAlignment="Center" VerticalAlignment="Center" />
                     </Grid>
 
                     <Grid x:Name="rowMicMute" ColumnDefinitions="130,*" Margin="0,4">
-                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblMicMute" Text="{i18n:Tr mouse_mic_mute}" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblMicMute" Text="{i18n:Label mouse_mic_mute}" VerticalAlignment="Center" />
                         <CheckBox Grid.Column="1" x:Name="checkMicMute" IsCheckedChanged="CheckMicMute_Changed" />
                     </Grid>
 
                     <Grid x:Name="rowMicSnr" ColumnDefinitions="130,*" Margin="0,4">
-                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblMicSnr" Text="{i18n:Tr mouse_mic_snr}" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblMicSnr" Text="{i18n:Label mouse_mic_snr}" VerticalAlignment="Center" />
                         <CheckBox Grid.Column="1" x:Name="checkMicSnr" IsCheckedChanged="CheckMicSnr_Changed" />
                     </Grid>
 
                     <Grid x:Name="rowAiNoise" ColumnDefinitions="130,*" Margin="0,4">
-                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblAiNoise" Text="{i18n:Tr mouse_ai_noise}" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblAiNoise" Text="{i18n:Label mouse_ai_noise}" VerticalAlignment="Center" />
                         <CheckBox Grid.Column="1" x:Name="checkAiNoise" IsCheckedChanged="CheckAiNoise_Changed" />
                     </Grid>
 
                     <Grid x:Name="rowAiNoiseLevel" ColumnDefinitions="130,*,60" Margin="0,4">
-                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblAiNoiseLevel" Text="{i18n:Tr mouse_ai_noise_level}" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblAiNoiseLevel" Text="{i18n:Label mouse_ai_noise_level}" VerticalAlignment="Center" />
                         <Slider Grid.Column="1" x:Name="sliderAiNoiseLevel" Minimum="0" Maximum="100" Value="50" TickFrequency="1" IsSnapToTickEnabled="True" ValueChanged="SliderAiNoiseLevel_Changed" />
                         <TextBlock Grid.Column="2" x:Name="labelAiNoiseLevel" Classes="value" Text="50" HorizontalAlignment="Center" VerticalAlignment="Center" />
                     </Grid>
 
                     <Grid x:Name="rowDoNotDisturb" ColumnDefinitions="130,*" Margin="0,4">
-                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblDoNotDisturb" Text="{i18n:Tr mouse_dnd}" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblDoNotDisturb" Text="{i18n:Label mouse_dnd}" VerticalAlignment="Center" />
                         <CheckBox Grid.Column="1" x:Name="checkDoNotDisturb" IsCheckedChanged="CheckDoNotDisturb_Changed" />
                     </Grid>
 
                     <Grid x:Name="rowEcoMode" ColumnDefinitions="130,*" Margin="0,4">
-                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblEcoMode" Text="{i18n:Tr mouse_eco_mode}" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblEcoMode" Text="{i18n:Label mouse_eco_mode}" VerticalAlignment="Center" />
                         <CheckBox Grid.Column="1" x:Name="checkEcoMode" IsCheckedChanged="CheckEcoMode_Changed" />
                     </Grid>
 
                     <Grid x:Name="rowAudioMix" ColumnDefinitions="130,*,60" Margin="0,4">
-                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblAudioMix" Text="{i18n:Tr mouse_audio_mix}" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblAudioMix" Text="{i18n:Label mouse_audio_mix}" VerticalAlignment="Center" />
                         <Slider Grid.Column="1" x:Name="sliderAudioMix" Minimum="0" Maximum="100" Value="50" TickFrequency="1" IsSnapToTickEnabled="True" ValueChanged="SliderAudioMix_Changed" />
                         <TextBlock Grid.Column="2" x:Name="labelAudioMix" Classes="value" Text="50" HorizontalAlignment="Center" VerticalAlignment="Center" />
                     </Grid>
 
                     <Grid x:Name="rowHeadsetEq" ColumnDefinitions="130,*" Margin="0,4">
-                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblHeadsetEq" Text="{i18n:Tr mouse_equalizer}" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblHeadsetEq" Text="{i18n:Label mouse_equalizer}" VerticalAlignment="Center" />
                         <ComboBox Grid.Column="1" x:Name="comboHeadsetEq" HorizontalAlignment="Stretch" SelectionChanged="ComboHeadsetEq_Changed" />
                     </Grid>
 
                     <Grid x:Name="rowEqPreset" ColumnDefinitions="130,*" Margin="0,4">
-                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblEqPreset" Text="{i18n:Tr mouse_eq_preset}" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblEqPreset" Text="{i18n:Label mouse_eq_preset}" VerticalAlignment="Center" />
                         <ComboBox Grid.Column="1" x:Name="comboEqPreset" HorizontalAlignment="Stretch" SelectionChanged="ComboEqPreset_Changed" />
                     </Grid>
 
                     <Grid x:Name="rowAdvancedEq" ColumnDefinitions="130,*" Margin="0,4">
-                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblAdvancedEq" Text="{i18n:Tr mouse_advanced_eq}" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblAdvancedEq" Text="{i18n:Label mouse_advanced_eq}" VerticalAlignment="Center" />
                         <CheckBox Grid.Column="1" x:Name="checkAdvancedEq" IsCheckedChanged="CheckAdvancedEq_Changed" />
                     </Grid>
 
                     <Grid x:Name="rowAutoSleep" ColumnDefinitions="130,*,60" Margin="0,4">
-                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblAutoSleep" Text="{i18n:Tr mouse_auto_sleep}" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblAutoSleep" Text="{i18n:Label mouse_auto_sleep}" VerticalAlignment="Center" />
                         <Slider Grid.Column="1" x:Name="sliderAutoSleep" Minimum="0" Maximum="60" Value="15" TickFrequency="1" IsSnapToTickEnabled="True" ValueChanged="SliderAutoSleep_Changed" />
                         <TextBlock Grid.Column="2" x:Name="labelAutoSleep" Classes="value" Text="15" HorizontalAlignment="Center" VerticalAlignment="Center" />
                     </Grid>
 
                     <Grid x:Name="rowPowerMgmt" ColumnDefinitions="130,*" Margin="0,4">
-                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblPowerMgmt" Text="{i18n:Tr mouse_power_mgmt}" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblPowerMgmt" Text="{i18n:Label mouse_power_mgmt}" VerticalAlignment="Center" />
                         <CheckBox Grid.Column="1" x:Name="checkPowerMgmt" IsCheckedChanged="CheckPowerMgmt_Changed" />
                     </Grid>
 
                     <Grid x:Name="rowOnboardEffect" ColumnDefinitions="130,*" Margin="0,4">
-                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblOnboardEffect" Text="{i18n:Tr mouse_onboard_effect}" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblOnboardEffect" Text="{i18n:Label mouse_onboard_effect}" VerticalAlignment="Center" />
                         <ComboBox Grid.Column="1" x:Name="comboOnboardEffect" HorizontalAlignment="Stretch" SelectionChanged="ComboOnboardEffect_Changed" />
                     </Grid>
 
                     <Grid x:Name="rowPerZoneLighting" ColumnDefinitions="130,*" Margin="0,4">
-                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblPerZoneLighting" Text="{i18n:Tr mouse_per_zone}" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblPerZoneLighting" Text="{i18n:Label mouse_per_zone}" VerticalAlignment="Center" />
                         <CheckBox Grid.Column="1" x:Name="checkPerZoneLighting" IsCheckedChanged="CheckPerZoneLighting_Changed" />
                     </Grid>
                 </StackPanel>
@@ -558,11 +558,11 @@
             <Border x:Name="panelLighting" Classes="panel">
                 <StackPanel>
                     <Border Classes="panel-header" Margin="0,0,0,8">
-                        <TextBlock Classes="header" x:Name="lblHeaderLighting" Text="{i18n:Tr mouse_section_lighting}" />
+                        <TextBlock Classes="header" x:Name="lblHeaderLighting" Text="{i18n:Label mouse_section_lighting}" />
                     </Border>
 
                     <Grid x:Name="rowZone" ColumnDefinitions="130,*" Margin="0,4">
-                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblZone" Text="{i18n:Tr mouse_zone}"
+                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblZone" Text="{i18n:Label mouse_zone}"
                                    VerticalAlignment="Center" />
                         <ComboBox Grid.Column="1" x:Name="comboLightingZone"
                                   HorizontalAlignment="Stretch"
@@ -570,7 +570,7 @@
                     </Grid>
 
                     <Grid ColumnDefinitions="130,*" Margin="0,4">
-                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblMode" Text="{i18n:Tr mouse_mode}"
+                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblMode" Text="{i18n:Label mouse_mode}"
                                    VerticalAlignment="Center" />
                         <ComboBox Grid.Column="1" x:Name="comboLightingMode"
                                   HorizontalAlignment="Stretch"
@@ -578,7 +578,7 @@
                     </Grid>
 
                     <Grid ColumnDefinitions="130,*,60" Margin="0,4">
-                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblBrightness" Text="{i18n:Tr mouse_brightness}"
+                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblBrightness" Text="{i18n:Label mouse_brightness}"
                                    VerticalAlignment="Center" />
                         <Slider Grid.Column="1" x:Name="sliderBrightness"
                                 Minimum="0" Maximum="100" Value="100"
@@ -589,43 +589,43 @@
                     </Grid>
 
                     <Grid x:Name="rowColor" ColumnDefinitions="130,Auto,Auto" Margin="0,4">
-                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblColor" Text="{i18n:Tr mouse_color}"
+                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblColor" Text="{i18n:Label mouse_color}"
                                    VerticalAlignment="Center" />
                         <Border Grid.Column="1" x:Name="borderColor"
                                 Width="40" Height="24" CornerRadius="4"
                                 Background="White" VerticalAlignment="Center" />
                         <Button Grid.Column="2" x:Name="buttonColor" Classes="ghelper"
-                                Content="{i18n:Tr mouse_pick_color}" Margin="8,0,0,0"
+                                Content="{i18n:Label mouse_pick_color}" Margin="8,0,0,0"
                                 Click="ButtonColor_Click" />
                     </Grid>
 
                     <Grid x:Name="rowRandomColor" ColumnDefinitions="130,*" Margin="0,4">
-                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblRandomColor" Text="{i18n:Tr aura_random_color}" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblRandomColor" Text="{i18n:Label aura_random_color}" VerticalAlignment="Center" />
                         <CheckBox Grid.Column="1" x:Name="checkRandomColor" IsCheckedChanged="CheckRandomColor_Changed" />
                     </Grid>
 
                     <Grid x:Name="rowAnimationSpeed" ColumnDefinitions="130,*" Margin="0,4">
-                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblAnimationSpeed" Text="{i18n:Tr mouse_animation_speed}" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblAnimationSpeed" Text="{i18n:Label mouse_animation_speed}" VerticalAlignment="Center" />
                         <ComboBox Grid.Column="1" x:Name="comboAnimationSpeed" HorizontalAlignment="Stretch" SelectionChanged="ComboAnimationSpeed_Changed" />
                     </Grid>
 
                     <Grid x:Name="rowAnimationDirection" ColumnDefinitions="130,*" Margin="0,4">
-                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblAnimationDirection" Text="{i18n:Tr mouse_animation_direction}" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblAnimationDirection" Text="{i18n:Label mouse_animation_direction}" VerticalAlignment="Center" />
                         <ComboBox Grid.Column="1" x:Name="comboAnimationDirection" HorizontalAlignment="Stretch" SelectionChanged="ComboAnimationDirection_Changed" />
                     </Grid>
 
                     <Grid x:Name="rowSyncAura" ColumnDefinitions="130,*" Margin="0,4">
-                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblSyncAura" Text="{i18n:Tr mouse_sync_aura}" TextWrapping="Wrap" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblSyncAura" Text="{i18n:Label mouse_sync_aura}" TextWrapping="Wrap" VerticalAlignment="Center" />
                         <CheckBox Grid.Column="1" x:Name="checkSyncAura" IsCheckedChanged="CheckSyncAura_Changed" />
                     </Grid>
 
                     <Grid x:Name="rowIdleEffect" ColumnDefinitions="130,*" Margin="0,4">
-                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblIdleEffect" Text="{i18n:Tr mouse_idle_effect}" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblIdleEffect" Text="{i18n:Label mouse_idle_effect}" VerticalAlignment="Center" />
                         <ComboBox Grid.Column="1" x:Name="comboIdleEffect" HorizontalAlignment="Stretch" SelectionChanged="ComboIdleEffect_Changed" />
                     </Grid>
 
                     <Grid x:Name="rowIdleTimeout" ColumnDefinitions="130,*,60" Margin="0,4">
-                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblIdleTimeout" Text="{i18n:Tr mouse_idle_timeout}" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="0" Classes="label-dim" x:Name="lblIdleTimeout" Text="{i18n:Label mouse_idle_timeout}" VerticalAlignment="Center" />
                         <Slider Grid.Column="1" x:Name="sliderIdleTimeout"
                                 Minimum="0" Maximum="3600" Value="0"
                                 TickFrequency="30" IsSnapToTickEnabled="True"

@@ -116,11 +116,7 @@ public partial class AudioWindow : Window
         ToolTip.SetTip(knobMaster, Labels.Get("audio_master_volume_tooltip"));
         knobMaster.InvalidateVisual();
 
-
         ShowNoiseModel();
-
-
-
 
         // Repopulate the source dropdown so the "System default" entry's
         // label reflects the new language without losing user selection.

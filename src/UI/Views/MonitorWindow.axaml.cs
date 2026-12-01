@@ -102,7 +102,6 @@ public partial class MonitorWindow : Window
 
     private void ApplyLabels()
     {
-
         // Chart titles
         SetChartTitle(chartTemperature, Labels.Get("monitor_temperature"));
         SetChartTitle(chartFanSpeed, Labels.Get("monitor_fan_speed"));

@@ -311,9 +311,6 @@ public partial class MainWindow : Window
         Avalonia.Controls.ToolTip.SetTip(buttonAudioToggle,
             Labels.Get("audio_toggle_tooltip"));
 
-        // ROG Ally panel - static labels. Dynamic ones (mode, backlight %)
-        // are refreshed by RefreshAllyPanel.
-
         // Refresh dynamic labels
         RefreshPerformanceMode();
         RefreshGpuMode();

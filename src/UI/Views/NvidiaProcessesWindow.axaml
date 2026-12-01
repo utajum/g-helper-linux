@@ -46,7 +46,7 @@
                 </StackPanel>
                 <Button Grid.Column="1" x:Name="buttonRefresh" Classes="ghelper"
                         Click="ButtonRefresh_Click" Padding="10,4" FontSize="11">
-                    <TextBlock x:Name="labelRefresh" Text="{i18n:Tr gpu_refresh}" VerticalAlignment="Center" />
+                    <TextBlock x:Name="labelRefresh" Text="{i18n:Label gpu_refresh}" VerticalAlignment="Center" />
                 </Button>
             </Grid>
         </Border>
