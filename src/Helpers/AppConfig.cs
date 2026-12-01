@@ -612,7 +612,9 @@ public static class AppConfig
     // Performance mode
     public static bool IsAlwaysUltimate() => ContainsModel("FA507NUR") || ContainsModel("FA506NCR") || ContainsModel("FA507NVR");
     public static bool IsModeReapply() => IsNotFalse("mode_reapply");
-    public static bool IsResetRequired() => ContainsModel("GA403UI") || ContainsModel("GA403UU") || ContainsModel("GA403UV") || ContainsModel("FA507XV");
+    public static bool IsResetRequired() => ContainsModel("GA403UI") || ContainsModel("GA403UU") || ContainsModel("GA403UV") ||
+        ContainsModel("FA507XI") || ContainsModel("FA507XU") || ContainsModel("FA507XV") ||
+        ContainsModel("FA707XI") || ContainsModel("FA707XU") || ContainsModel("FA707XV");
     public static bool IsPowerRequired() => ContainsModel("GU605M") || ContainsModel("FX507") || ContainsModel("FX517") || ContainsModel("FX707");
 
     public static bool IsReapplyTempRequired() => ContainsModel("GA402") || ContainsModel("GV601");
