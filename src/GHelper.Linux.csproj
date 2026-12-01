@@ -12,8 +12,9 @@
     <RuntimeIdentifier>linux-x64</RuntimeIdentifier>
     <StripSymbols>true</StripSymbols>
 
-    <!-- Keep globalization for localization support -->
-    <InvariantGlobalization>false</InvariantGlobalization>
+    <!-- Globalization stays on (the default). Do not set InvariantGlobalization here:
+         an explicit value is compiled in and Program.cs can no longer switch to
+         invariant mode on a system without libicu. -->
 
     <!-- Trim aggressively -->
     <TrimMode>full</TrimMode>
