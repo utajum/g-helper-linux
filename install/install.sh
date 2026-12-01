@@ -268,6 +268,7 @@ _gh_nix_write_wrapper() {
 {
   imports = [ ${GH_NIX_ROOT}/nixos/module.nix ];
   services.ghelper.enable = true;
+  services.ghelper.user = "${REAL_USER}";
 }
 EOF
 }
