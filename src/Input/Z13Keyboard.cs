@@ -128,8 +128,14 @@ internal static class Z13Keyboard
         bool tablet = _keyboardDevices.Length == 0;
         if (_switchTablet == tablet)
             return;
-        Emit(EvdevInterop.EV_SW, EvdevInterop.SW_TABLET_MODE, tablet ? 1 : 0);
-        Emit(EvdevInterop.EV_SYN, EvdevInterop.SYN_REPORT, 0);
+        // A failed write drops the switch; the next reading creates it again.
+        if (!Emit(EvdevInterop.EV_SW, EvdevInterop.SW_TABLET_MODE, tablet ? 1 : 0)
+            || !Emit(EvdevInterop.EV_SYN, EvdevInterop.SYN_REPORT, 0))
+        {
+            Logger.WriteLine($"Z13 tablet mode: write failed (errno={Marshal.GetLastWin32Error()})");
+            CloseSwitch();
+            return;
+        }
         _switchTablet = tablet;
         Logger.WriteLine($"Z13 tablet mode: {(tablet ? "on" : "off")}");
     }
@@ -208,14 +214,14 @@ internal static class Z13Keyboard
         Logger.WriteLine("Z13 tablet mode: switch removed");
     }
 
-    private static void Emit(ushort type, ushort code, int value)
+    private static bool Emit(ushort type, ushort code, int value)
     {
         var ev = new EvdevInterop.InputEvent { type = type, code = code, value = value };
         IntPtr buf = Marshal.AllocHGlobal(EvdevInterop.InputEventSize);
         try
         {
             Marshal.StructureToPtr(ev, buf, false);
-            EvdevInterop.write(_switchFd, buf, (ulong)EvdevInterop.InputEventSize);
+            return EvdevInterop.write(_switchFd, buf, (ulong)EvdevInterop.InputEventSize) == EvdevInterop.InputEventSize;
         }
         finally { Marshal.FreeHGlobal(buf); }
     }
