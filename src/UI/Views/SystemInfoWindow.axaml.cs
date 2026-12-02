@@ -39,7 +39,6 @@ public partial class SystemInfoWindow : Window
 
     private void ApplyLabels()
     {
-        Title = Labels.Get("sysinfo_title");
         labelCopyButton.Text = Labels.Get("sysinfo_copy");
     }
 

@@ -79,24 +79,8 @@ public partial class UpdatesWindow : Window
     private void ApplyLabels()
     {
         Title = Labels.Get("updates_title");
-        labelTitle.Text = Labels.Get("updates_header");
         buttonDiagnostics.Content = Labels.Get("diagnostics");
-        menuCopyDiag.Header = Labels.Get("copy_diagnostics");
-        menuExportDiag.Header = Labels.Get("export_diagnostics");
-        buttonRefresh.Content = Labels.Get("refresh");
-        buttonReport.Content = Labels.Get("report_bug");
         buttonReport.IsVisible = Helpers.BugReport.Enabled;
-        buttonChangelog.Content = Labels.Get("changelog_title");
-        labelLegendUpToDate.Text = Labels.Get("up_to_date");
-        labelLegendUpdateAvailable.Text = Labels.Get("update_available");
-        labelLegendCantCheck.Text = Labels.Get("cant_check");
-        labelGHelperSection.Text = Labels.Get("ghelper_linux");
-        labelBiosSection.Text = Labels.Get("bios");
-        labelDriversSection.Text = Labels.Get("drivers_software");
-        labelSystemFilesSection.Text = Labels.Get("sysfiles_section");
-        buttonSysFilesRecheck.Content = Labels.Get("sysfiles_recheck");
-        buttonSysFilesFix.Content = Labels.Get("sysfiles_fix");
-        buttonSysFilesUninstall.Content = Labels.Get("sysfiles_uninstall");
         // NixOS: removal is declarative (services.ghelper.enable = false +
         // rebuild, or install-local.sh --uninstall); the in-app uninstall
         // can't remove module-managed files, so hide it.

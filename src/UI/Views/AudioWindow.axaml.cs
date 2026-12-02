@@ -110,38 +110,13 @@ public partial class AudioWindow : Window
     /// </summary>
     private void ApplyLabels()
     {
-        Title = Labels.Get("audio_window_title");
-        labelInputSource.Text = Labels.Get("audio_input_source");
         ToolTip.SetTip(buttonSourceRefresh, Labels.Get("audio_refresh_tooltip"));
         ToolTip.SetTip(toggleMonitor, Labels.Get("audio_monitor_tooltip"));
-        labelMonitor.Text = Labels.Get("audio_monitor");
         knobMaster.Caption = Labels.Get("audio_master_volume");
         ToolTip.SetTip(knobMaster, Labels.Get("audio_master_volume_tooltip"));
         knobMaster.InvalidateVisual();
 
-        checkRnn.Content = Labels.Get("audio_effect_denoise");
-        checkVocoder.Content = Labels.Get("audio_effect_vocoder");
-        checkEq.Content = Labels.Get("audio_effect_eq");
-        checkDelay.Content = Labels.Get("audio_effect_delay");
-        checkReverb.Content = Labels.Get("audio_effect_reverb");
-
         ShowNoiseModel();
-        labelVocoderSubtitle.Text = Labels.Get("audio_effect_vocoder_sub");
-        labelEqSubtitle.Text = Labels.Get("audio_effect_eq_sub");
-        labelDelaySubtitle.Text = Labels.Get("audio_effect_delay_sub");
-        labelReverbSubtitle.Text = Labels.Get("audio_effect_reverb_sub");
-
-        labelMeterIn.Text = Labels.Get("audio_meter_in");
-        labelMeterOut.Text = Labels.Get("audio_meter_out");
-        labelMeterRed.Text = Labels.Get("audio_meter_reduction");
-        labelMeterVad.Text = Labels.Get("audio_meter_vad");
-
-        labelWaveIn.Text = Labels.Get("audio_chart_wave_in");
-        labelWaveOut.Text = Labels.Get("audio_chart_wave_out");
-        labelSpecIn.Text = Labels.Get("audio_chart_spec_in");
-        labelSpecOut.Text = Labels.Get("audio_chart_spec_out");
-
-        labelHint.Text = Labels.Get("audio_hint");
 
         // Repopulate the source dropdown so the "System default" entry's
         // label reflects the new language without losing user selection.

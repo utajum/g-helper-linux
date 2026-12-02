@@ -102,9 +102,6 @@ public partial class MonitorWindow : Window
 
     private void ApplyLabels()
     {
-        Title = Labels.Get("monitor_title");
-        headerMonitor.Text = Labels.Get("monitor_title");
-
         // Chart titles
         SetChartTitle(chartTemperature, Labels.Get("monitor_temperature"));
         SetChartTitle(chartFanSpeed, Labels.Get("monitor_fan_speed"));

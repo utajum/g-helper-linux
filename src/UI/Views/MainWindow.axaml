@@ -1,5 +1,6 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:i18n="clr-namespace:GHelper.Linux.UI"
         xmlns:ctrl="clr-namespace:GHelper.Linux.UI.Controls"
         x:Class="GHelper.Linux.UI.Views.MainWindow"
         Title="G-Helper"
@@ -227,7 +228,7 @@
                                    Width="18" Height="18"
                                    VerticalAlignment="Center" Margin="0,0,8,0" />
                         <TextBlock Grid.Column="1" x:Name="labelAllyHeader" Classes="header"
-                                   Text="Handheld" VerticalAlignment="Center" />
+                                   Text="{i18n:Label ally_handheld_section}" VerticalAlignment="Center" />
                         <TextBlock Grid.Column="2" x:Name="labelAllyMetrics" Classes="label-dim"
                                    Text="" VerticalAlignment="Center" />
                     </Grid>
@@ -255,7 +256,7 @@
                             Click="ButtonOpenHandheld_Click"
                             HorizontalAlignment="Stretch"
                             Height="36" Margin="0,0,0,0">
-                        <TextBlock x:Name="labelOpenHandheld" Text="Bindings &amp; Deadzones..."
+                        <TextBlock x:Name="labelOpenHandheld" Text="{i18n:Label ally_open_handheld}"
                                    HorizontalAlignment="Center" FontSize="11" />
                     </Button>
                 </StackPanel>
@@ -269,7 +270,7 @@
                                    Width="18" Height="18"
                                    VerticalAlignment="Center" Margin="0,0,8,0" />
                         <TextBlock Grid.Column="1" x:Name="labelKeyboard" Classes="header"
-                                   Text="Laptop Keyboard" VerticalAlignment="Center" />
+                                   Text="{i18n:Label keyboard_header}" VerticalAlignment="Center" />
                         <TextBlock Grid.Column="2" x:Name="labelBacklight" Classes="label-dim"
                                    Text="" VerticalAlignment="Center"
                                    HorizontalAlignment="Center" />
@@ -352,7 +353,7 @@
                                FontSize="16"
                                VerticalAlignment="Center" Margin="0,0,8,0" />
                     <TextBlock Grid.Column="1" x:Name="labelAudio" Classes="header"
-                               Text="Microphone"
+                               Text="{i18n:Label audio_header_microphone}"
                                VerticalAlignment="Center" />
                     <Button Grid.Column="2" x:Name="buttonAudio" Classes="ghelper"
                             Click="ButtonAudio_Click"
@@ -458,7 +459,7 @@
                         </Button>
                     </UniformGrid>
 
-                    <CheckBox x:Name="checkBatteryFull" Content="Charge to 100% once"
+                    <CheckBox x:Name="checkBatteryFull" Content="{i18n:Label battery_full_once}"
                               Margin="2,6,0,0"
                               IsCheckedChanged="CheckBatteryFull_Changed" />
                     <TextBlock x:Name="labelBatteryFullHint" Classes="label-dim"
@@ -473,7 +474,7 @@
             <Border x:Name="panelPeripherals" Classes="panel" IsVisible="False">
                 <Grid ColumnDefinitions="Auto,*">
                     <TextBlock Grid.Column="0" x:Name="labelPeripherals" Classes="header"
-                               Text="Peripherals"
+                               Text="{i18n:Label peripherals_header}"
                                VerticalAlignment="Center" Margin="0,0,10,0" />
                     <WrapPanel Grid.Column="1" Orientation="Horizontal"
                                HorizontalAlignment="Right" VerticalAlignment="Center">
@@ -501,7 +502,7 @@
                         <Button x:Name="buttonReceivers" Classes="ghelper" IsVisible="False"
                                 HorizontalAlignment="Left" Margin="4,2,0,2" Padding="10,0" Height="26"
                                 Click="ButtonReceivers_Click">
-                            <TextBlock x:Name="labelReceivers" Text="Logitech receivers..."
+                            <TextBlock x:Name="labelReceivers" Text="{i18n:Label receivers_open}"
                                        FontSize="11" TextTrimming="CharacterEllipsis"
                                        VerticalAlignment="Center" />
                         </Button>
@@ -514,7 +515,7 @@
                 <StackPanel Spacing="6">
                     <!-- Run on Startup + dev launchers + Charge info -->
                     <Grid ColumnDefinitions="Auto,Auto,*,Auto" ColumnSpacing="10">
-                        <CheckBox Grid.Column="0" x:Name="checkStartup" Content="Run on Startup"
+                        <CheckBox Grid.Column="0" x:Name="checkStartup" Content="{i18n:Label run_on_startup}"
                                   IsCheckedChanged="CheckStartup_Changed" />
                         <Button Grid.Column="1" x:Name="buttonDevPanels" Classes="ghelper"
                                 Content="Dev Panels" FontSize="11" Height="26"
@@ -574,7 +575,7 @@
                                                    HorizontalAlignment="Center" VerticalAlignment="Center"
                                                    Margin="1,0,0,2" />
                                     </Border>
-                                    <TextBlock x:Name="labelDonateText" Text="Support" FontSize="12" FontWeight="Bold"
+                                    <TextBlock x:Name="labelDonateText" Text="{i18n:Label donate}" FontSize="12" FontWeight="Bold"
                                                Foreground="#4A3800" VerticalAlignment="Center" />
                                     <TextBlock x:Name="labelCoinCount" Text="" FontSize="12"
                                                VerticalAlignment="Center" FontWeight="Bold"

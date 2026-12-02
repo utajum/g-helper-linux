@@ -1,8 +1,9 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:i18n="clr-namespace:GHelper.Linux.UI"
         xmlns:ctrl="clr-namespace:GHelper.Linux.UI.Controls"
         x:Class="GHelper.Linux.UI.Views.VocoderWindow"
-        Title="Vocoder"
+        Title="{i18n:Label audio_vocoder_title}"
         Width="520"
         MinWidth="520"
         SizeToContent="Height"
@@ -21,16 +22,16 @@
                                VerticalAlignment="Center" />
                     <CheckBox x:Name="checkEnabled"
                               IsCheckedChanged="CheckEnabled_Changed"
-                              Content="Vocoder"
+                              Content="{i18n:Label audio_vocoder_title}"
                               FontSize="16" FontWeight="SemiBold" Foreground="White"
                               VerticalAlignment="Center" />
                 </StackPanel>
-                <Button Grid.Column="1" x:Name="buttonReset" Content="Reset"
+                <Button Grid.Column="1" x:Name="buttonReset" Content="{i18n:Label audio_reset}"
                         Click="ButtonReset_Click" Width="80" Height="28" />
             </Grid>
 
             <TextBlock x:Name="labelDescription"
-                       Text="16-band filterbank vocoder."
+                       Text="{i18n:Label audio_vocoder_description}"
                        TextWrapping="Wrap" FontSize="11" Foreground="#888" />
 
             <!-- Preset picker. Each entry stamps every control in this window;
@@ -38,7 +39,7 @@
             <Border CornerRadius="4" Padding="8,6" Background="#0F1419">
                 <StackPanel Spacing="4">
                     <TextBlock x:Name="labelPresetHeader"
-                               Text="Preset" Foreground="#FFFFFF"
+                               Text="{i18n:Label audio_vocoder_preset}" Foreground="#FFFFFF"
                                FontWeight="SemiBold" />
                     <ComboBox x:Name="comboPreset"
                               HorizontalAlignment="Stretch"
@@ -52,7 +53,7 @@
                 <StackPanel Spacing="4">
                     <Grid ColumnDefinitions="*,Auto">
                         <TextBlock Grid.Column="0" x:Name="labelDryWet"
-                                   Text="Dry / Wet" Foreground="#FFFFFF"
+                                   Text="{i18n:Label audio_vocoder_drywet}" Foreground="#FFFFFF"
                                    FontWeight="SemiBold" />
                         <TextBlock Grid.Column="1" x:Name="labelMix" Text="70%"
                                    Foreground="#50C878" FontWeight="SemiBold" />
@@ -70,7 +71,7 @@
                     <Grid ColumnDefinitions="Auto,*,Auto">
                         <CheckBox Grid.Column="0" x:Name="checkFollow"
                                   IsCheckedChanged="CheckFollow_Changed"
-                                  Content="Follow voice pitch"
+                                  Content="{i18n:Label audio_vocoder_follow}"
                                   Foreground="#FFFFFF" FontWeight="SemiBold" />
                         <TextBlock Grid.Column="2" x:Name="labelTrackedPitch"
                                    Text="-" Foreground="#888" FontSize="11"
@@ -93,7 +94,7 @@
                     <StackPanel Grid.Column="0" Spacing="2">
                         <Grid ColumnDefinitions="*,Auto">
                             <TextBlock Grid.Column="0" x:Name="labelDetuneHeader"
-                                       Text="Detune" Foreground="#AAA" />
+                                       Text="{i18n:Label audio_vocoder_detune}" Foreground="#AAA" />
                             <TextBlock Grid.Column="1" x:Name="labelDetune" Text="2%"
                                        Foreground="#4CC2FF" />
                         </Grid>
@@ -103,7 +104,7 @@
                     <StackPanel Grid.Column="2" Spacing="2">
                         <Grid ColumnDefinitions="*,Auto">
                             <TextBlock Grid.Column="0" x:Name="labelMatrixHeader"
-                                       Text="Metallic" Foreground="#AAA" />
+                                       Text="{i18n:Label audio_vocoder_matrix}" Foreground="#AAA" />
                             <TextBlock Grid.Column="1" x:Name="labelMatrix" Text="50%"
                                        Foreground="#4CC2FF" />
                         </Grid>
@@ -116,7 +117,7 @@
                     <StackPanel Grid.Column="0" Spacing="2">
                         <Grid ColumnDefinitions="*,Auto">
                             <TextBlock Grid.Column="0" x:Name="labelAttackHeader"
-                                       Text="Envelope attack" Foreground="#AAA" />
+                                       Text="{i18n:Label audio_vocoder_attack}" Foreground="#AAA" />
                             <TextBlock Grid.Column="1" x:Name="labelAttack" Text="5 ms"
                                        Foreground="#4CC2FF" />
                         </Grid>
@@ -126,7 +127,7 @@
                     <StackPanel Grid.Column="2" Spacing="2">
                         <Grid ColumnDefinitions="*,Auto">
                             <TextBlock Grid.Column="0" x:Name="labelReleaseHeader"
-                                       Text="Release" Foreground="#AAA" />
+                                       Text="{i18n:Label audio_vocoder_release}" Foreground="#AAA" />
                             <TextBlock Grid.Column="1" x:Name="labelRelease" Text="30 ms"
                                        Foreground="#4CC2FF" />
                         </Grid>
@@ -140,7 +141,7 @@
                  Robot Phone and Cylon are built from. They act on the whole
                  vocoder output, dry voice included, so they work at any mix. -->
             <Border CornerRadius="4" Padding="8,6" Background="#0F1419">
-                <TextBlock x:Name="labelVoiceHeader" Text="Voice effects"
+                <TextBlock x:Name="labelVoiceHeader" Text="{i18n:Label audio_vocoder_voice}"
                            Foreground="#FFFFFF" FontWeight="SemiBold" />
             </Border>
 
@@ -148,7 +149,7 @@
                 <StackPanel Grid.Column="0" x:Name="panelPitch" Spacing="2">
                     <Grid ColumnDefinitions="*,Auto">
                         <TextBlock Grid.Column="0" x:Name="labelPitchHeader"
-                                   Text="Pitch shift" Foreground="#AAA" />
+                                   Text="{i18n:Label audio_vocoder_pitch}" Foreground="#AAA" />
                         <TextBlock Grid.Column="1" x:Name="labelPitch" Text="0 st"
                                    Foreground="#4CC2FF" />
                     </Grid>
@@ -158,7 +159,7 @@
                 </StackPanel>
                 <CheckBox Grid.Column="2" x:Name="checkAutotune"
                           IsCheckedChanged="CheckAutotune_Changed"
-                          Content="Autotune" Foreground="#AAA"
+                          Content="{i18n:Label audio_vocoder_autotune}" Foreground="#AAA"
                           VerticalAlignment="Center" />
             </Grid>
 
@@ -166,7 +167,7 @@
                 <StackPanel Grid.Column="0" Spacing="2">
                     <Grid ColumnDefinitions="*,Auto">
                         <TextBlock Grid.Column="0" x:Name="labelLowCutHeader"
-                                   Text="Low cut" Foreground="#AAA" />
+                                   Text="{i18n:Label audio_vocoder_lowcut}" Foreground="#AAA" />
                         <TextBlock Grid.Column="1" x:Name="labelLowCut" Text="Off"
                                    Foreground="#4CC2FF" />
                     </Grid>
@@ -177,7 +178,7 @@
                 <StackPanel Grid.Column="2" Spacing="2">
                     <Grid ColumnDefinitions="*,Auto">
                         <TextBlock Grid.Column="0" x:Name="labelHighCutHeader"
-                                   Text="High cut" Foreground="#AAA" />
+                                   Text="{i18n:Label audio_vocoder_highcut}" Foreground="#AAA" />
                         <TextBlock Grid.Column="1" x:Name="labelHighCut" Text="Off"
                                    Foreground="#4CC2FF" />
                     </Grid>
@@ -191,7 +192,7 @@
                 <StackPanel Grid.Column="0" Spacing="2">
                     <Grid ColumnDefinitions="*,Auto">
                         <TextBlock Grid.Column="0" x:Name="labelCrushHeader"
-                                   Text="Bit crush" Foreground="#AAA" />
+                                   Text="{i18n:Label audio_vocoder_crush}" Foreground="#AAA" />
                         <TextBlock Grid.Column="1" x:Name="labelCrush" Text="Off"
                                    Foreground="#4CC2FF" />
                     </Grid>
@@ -202,7 +203,7 @@
                 <StackPanel Grid.Column="2" Spacing="2">
                     <Grid ColumnDefinitions="*,Auto">
                         <TextBlock Grid.Column="0" x:Name="labelDownsampleHeader"
-                                   Text="Downsample" Foreground="#AAA" />
+                                   Text="{i18n:Label audio_vocoder_downsample}" Foreground="#AAA" />
                         <TextBlock Grid.Column="1" x:Name="labelDownsample" Text="Off"
                                    Foreground="#4CC2FF" />
                     </Grid>
@@ -216,7 +217,7 @@
                 <StackPanel Grid.Column="0" Spacing="2">
                     <Grid ColumnDefinitions="*,Auto">
                         <TextBlock Grid.Column="0" x:Name="labelStutterHeader"
-                                   Text="Stutter" Foreground="#AAA" />
+                                   Text="{i18n:Label audio_vocoder_stutter}" Foreground="#AAA" />
                         <TextBlock Grid.Column="1" x:Name="labelStutter" Text="Off"
                                    Foreground="#4CC2FF" />
                     </Grid>

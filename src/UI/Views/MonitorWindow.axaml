@@ -1,8 +1,9 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:i18n="clr-namespace:GHelper.Linux.UI"
         xmlns:lvc="using:LiveChartsCore.SkiaSharpView.Avalonia"
         x:Class="GHelper.Linux.UI.Views.MonitorWindow"
-        Title="Hardware Monitor"
+        Title="{i18n:Label monitor_title}"
         Width="820"
         Height="820"
         MinWidth="620"
@@ -15,7 +16,7 @@
 
         <!-- HEADER -->
         <StackPanel Grid.Row="0" Margin="4,0,0,6">
-            <TextBlock x:Name="headerMonitor" Classes="header" Text="Hardware Monitor"
+            <TextBlock x:Name="headerMonitor" Classes="header" Text="{i18n:Label monitor_title}"
                        FontSize="14" Margin="0,0,0,2" TextWrapping="Wrap" />
             <TextBlock x:Name="labelLiveStats" Classes="label-dim"
                        Text="" Margin="0,0,0,2" TextWrapping="Wrap" />

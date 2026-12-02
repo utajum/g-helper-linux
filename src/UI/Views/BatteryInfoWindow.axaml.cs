@@ -19,9 +19,6 @@ public partial class BatteryInfoWindow : Window
         InitializeComponent();
         _batteryDir = SysfsHelper.FindBattery();
 
-        Labels.LanguageChanged += ApplyLabels;
-        ApplyLabels();
-
         _refreshTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(2) };
         _refreshTimer.Tick += (_, _) => RefreshLive();
 
@@ -33,28 +30,6 @@ public partial class BatteryInfoWindow : Window
         };
 
         Closing += (_, _) => _refreshTimer.Stop();
-    }
-
-    private void ApplyLabels()
-    {
-        Title = Labels.Get("battery_info_title");
-        headerHealth.Text = Labels.Get("health_header");
-        labelHealthLabel.Text = Labels.Get("health");
-        labelCycleCountLabel.Text = Labels.Get("cycle_count");
-        labelStatusLabel.Text = Labels.Get("status");
-        labelCapLevelLabel.Text = Labels.Get("capacity_level");
-        headerEnergy.Text = Labels.Get("energy_header");
-        labelRemainingLabel.Text = Labels.Get("remaining");
-        labelFullChargeLabel.Text = Labels.Get("full_charge");
-        labelDesignCapLabel.Text = Labels.Get("design_capacity");
-        labelPowerDrawLabel.Text = Labels.Get("power_draw");
-        labelVoltageLabel.Text = Labels.Get("voltage");
-        labelTimeEstimateLabel.Text = Labels.Get("time_estimate");
-        headerHardware.Text = Labels.Get("hardware_header");
-        labelManufacturerLabel.Text = Labels.Get("manufacturer");
-        labelModelLabel.Text = Labels.Get("model");
-        labelTechnologyLabel.Text = Labels.Get("technology");
-        labelDesignVoltageLabel.Text = Labels.Get("design_voltage");
     }
 
     /// <summary>Read values that don't change while the window is open.</summary>

@@ -37,7 +37,6 @@ public partial class NvidiaProcessesWindow : Window
     private void ApplyLabels()
     {
         Title = Labels.Get("gpu_dgpu_processes_title");
-        labelRefresh.Text = Labels.Get("gpu_refresh");
     }
 
     private void ButtonRefresh_Click(object? sender, Avalonia.Interactivity.RoutedEventArgs e)

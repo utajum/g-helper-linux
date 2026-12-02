@@ -1,8 +1,6 @@
 using Avalonia.Controls;
 using Avalonia.Interactivity;
-using Avalonia.Threading;
 using GHelper.Linux.Helpers;
-using GHelper.Linux.I18n;
 
 namespace GHelper.Linux.UI.Views;
 
@@ -13,24 +11,8 @@ public partial class ReverbWindow : Window
     public ReverbWindow()
     {
         InitializeComponent();
-        ApplyLabels();
         HydrateFromState();
-        Labels.LanguageChanged += OnLanguageChanged;
-        Closed += (_, _) => Labels.LanguageChanged -= OnLanguageChanged;
         _loading = false;
-    }
-
-    private void OnLanguageChanged() => Dispatcher.UIThread.Post(ApplyLabels);
-
-    private void ApplyLabels()
-    {
-        Title = Labels.Get("audio_reverb_title");
-        labelHeader.Text = Labels.Get("audio_reverb_header");
-        labelRoomHeader.Text = Labels.Get("audio_reverb_room");
-        labelDampHeader.Text = Labels.Get("audio_reverb_damp");
-        labelWidthHeader.Text = Labels.Get("audio_reverb_width");
-        labelMixHeader.Text = Labels.Get("audio_mix");
-        buttonReset.Content = Labels.Get("audio_reset");
     }
 
     private void HydrateFromState()

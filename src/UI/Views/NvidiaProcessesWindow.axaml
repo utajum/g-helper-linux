@@ -1,5 +1,6 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:i18n="clr-namespace:GHelper.Linux.UI"
         xmlns:ctrl="using:GHelper.Linux.UI.Controls"
         x:Class="GHelper.Linux.UI.Views.NvidiaProcessesWindow"
         Title="Processes using dGPU"
@@ -45,7 +46,7 @@
                 </StackPanel>
                 <Button Grid.Column="1" x:Name="buttonRefresh" Classes="ghelper"
                         Click="ButtonRefresh_Click" Padding="10,4" FontSize="11">
-                    <TextBlock x:Name="labelRefresh" Text="Refresh" VerticalAlignment="Center" />
+                    <TextBlock x:Name="labelRefresh" Text="{i18n:Label gpu_refresh}" VerticalAlignment="Center" />
                 </Button>
             </Grid>
         </Border>

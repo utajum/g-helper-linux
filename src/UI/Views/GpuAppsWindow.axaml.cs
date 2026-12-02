@@ -37,10 +37,6 @@ public partial class GpuAppsWindow : Window
 
     private void ApplyLabels()
     {
-        Title = Labels.Get("gpu_apps_title");
-        labelAdd.Text = Labels.Get("gpu_apps_add");
-        labelRefresh.Text = Labels.Get("refresh");
-        inputName.PlaceholderText = Labels.Get("gpu_apps_search_hint");
         labelFooter.Text = Labels.Get("gpu_apps_desc") + "\n" + Labels.Get("gpu_apps_launch_hint");
         ApplyStateLabels();
     }

@@ -1,7 +1,8 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:i18n="clr-namespace:GHelper.Linux.UI"
         x:Class="GHelper.Linux.UI.Views.HandheldWindow"
-        Title="ROG Ally Controller"
+        Title="{i18n:Label ally_window_title}"
         Width="640"
         Height="780"
         MinWidth="540"
@@ -17,11 +18,11 @@
             <Border Classes="panel">
                 <StackPanel>
                     <Border Classes="panel-header" Margin="0,0,0,8">
-                        <TextBlock x:Name="labelButtonBindingsHeader" Classes="header" Text="Button Bindings" />
+                        <TextBlock x:Name="labelButtonBindingsHeader" Classes="header" Text="{i18n:Label ally_button_bindings}" />
                     </Border>
 
                     <TextBlock x:Name="labelClickToBind"
-                               Text="Click a button below to bind primary / secondary actions."
+                               Text="{i18n:Label ally_click_to_bind}"
                                Classes="label-dim" Margin="0,0,0,8" />
 
                     <!-- 4-column grid of 18 binding buttons -->
@@ -32,18 +33,18 @@
                         <Button x:Name="buttonB"       Content="B"              Margin="2" />
                         <Button x:Name="buttonX"       Content="X"              Margin="2" />
                         <Button x:Name="buttonY"       Content="Y"              Margin="2" />
-                        <Button x:Name="buttonDPU"     Content="D-Pad Up"       Margin="2" />
-                        <Button x:Name="buttonDPD"     Content="D-Pad Down"     Margin="2" />
-                        <Button x:Name="buttonDPL"     Content="D-Pad Left"     Margin="2" />
-                        <Button x:Name="buttonDPR"     Content="D-Pad Right"    Margin="2" />
-                        <Button x:Name="buttonLT"      Content="L-Trigger"      Margin="2" />
-                        <Button x:Name="buttonRT"      Content="R-Trigger"      Margin="2" />
-                        <Button x:Name="buttonLB"      Content="L-Bumper"       Margin="2" />
-                        <Button x:Name="buttonRB"      Content="R-Bumper"       Margin="2" />
-                        <Button x:Name="buttonLS"      Content="L-Stick Click"  Margin="2" />
-                        <Button x:Name="buttonRS"      Content="R-Stick Click"  Margin="2" />
-                        <Button x:Name="buttonView"    Content="View"           Margin="2" />
-                        <Button x:Name="buttonMenu"    Content="Menu"           Margin="2" />
+                        <Button x:Name="buttonDPU"     Content="{i18n:Label btn_dpad_up}"       Margin="2" />
+                        <Button x:Name="buttonDPD"     Content="{i18n:Label btn_dpad_down}"     Margin="2" />
+                        <Button x:Name="buttonDPL"     Content="{i18n:Label btn_dpad_left}"     Margin="2" />
+                        <Button x:Name="buttonDPR"     Content="{i18n:Label btn_dpad_right}"    Margin="2" />
+                        <Button x:Name="buttonLT"      Content="{i18n:Label btn_l_trigger}"      Margin="2" />
+                        <Button x:Name="buttonRT"      Content="{i18n:Label btn_r_trigger}"      Margin="2" />
+                        <Button x:Name="buttonLB"      Content="{i18n:Label btn_l_bumper}"       Margin="2" />
+                        <Button x:Name="buttonRB"      Content="{i18n:Label btn_r_bumper}"       Margin="2" />
+                        <Button x:Name="buttonLS"      Content="{i18n:Label btn_l_stick_click}"  Margin="2" />
+                        <Button x:Name="buttonRS"      Content="{i18n:Label btn_r_stick_click}"  Margin="2" />
+                        <Button x:Name="buttonView"    Content="{i18n:Label btn_view}"           Margin="2" />
+                        <Button x:Name="buttonMenu"    Content="{i18n:Label btn_menu}"           Margin="2" />
                     </UniformGrid>
                 </StackPanel>
             </Border>
@@ -56,28 +57,28 @@
                     </Border>
 
                     <Grid ColumnDefinitions="120,*" Margin="0,4">
-                        <TextBlock Grid.Column="0" x:Name="labelPrimary" Text="Primary"
+                        <TextBlock Grid.Column="0" x:Name="labelPrimary" Text="{i18n:Label ally_primary}"
                                    Classes="label-dim" VerticalAlignment="Center" />
                         <ComboBox Grid.Column="1" x:Name="comboPrimary"
                                   HorizontalAlignment="Stretch"
                                   SelectionChanged="ComboBinding_Primary_Changed" />
                     </Grid>
                     <Grid ColumnDefinitions="120,*" Margin="0,4">
-                        <TextBlock Grid.Column="0" x:Name="labelSecondary" Text="Secondary"
+                        <TextBlock Grid.Column="0" x:Name="labelSecondary" Text="{i18n:Label ally_secondary}"
                                    Classes="label-dim" VerticalAlignment="Center" />
                         <ComboBox Grid.Column="1" x:Name="comboSecondary"
                                   HorizontalAlignment="Stretch"
                                   SelectionChanged="ComboBinding_Secondary_Changed" />
                     </Grid>
                     <Grid ColumnDefinitions="120,*" Margin="0,4">
-                        <TextBlock Grid.Column="0" x:Name="labelTurboPrimary" Text="Turbo Primary"
+                        <TextBlock Grid.Column="0" x:Name="labelTurboPrimary" Text="{i18n:Label ally_turbo_primary}"
                                    Classes="label-dim" VerticalAlignment="Center" />
                         <ComboBox Grid.Column="1" x:Name="comboTurboPrimary"
                                   HorizontalAlignment="Stretch"
                                   SelectionChanged="ComboTurbo_Primary_Changed" />
                     </Grid>
                     <Grid ColumnDefinitions="120,*" Margin="0,4">
-                        <TextBlock Grid.Column="0" x:Name="labelTurboSecondary" Text="Turbo Secondary"
+                        <TextBlock Grid.Column="0" x:Name="labelTurboSecondary" Text="{i18n:Label ally_turbo_secondary}"
                                    Classes="label-dim" VerticalAlignment="Center" />
                         <ComboBox Grid.Column="1" x:Name="comboTurboSecondary"
                                   HorizontalAlignment="Stretch"
@@ -90,12 +91,12 @@
             <Border Classes="panel">
                 <StackPanel>
                     <Border Classes="panel-header" Margin="0,0,0,8">
-                        <TextBlock x:Name="labelDeadzonesHeader" Classes="header" Text="Deadzones &amp; Vibration" />
+                        <TextBlock x:Name="labelDeadzonesHeader" Classes="header" Text="{i18n:Label ally_deadzones_vibration}" />
                     </Border>
 
                     <!-- Left stick -->
                     <Grid ColumnDefinitions="100,*,*,80" Margin="0,4">
-                        <TextBlock Grid.Column="0" x:Name="labelLSRow" Text="L-Stick" Classes="label-dim" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="0" x:Name="labelLSRow" Text="{i18n:Label ally_l_stick}" Classes="label-dim" VerticalAlignment="Center" />
                         <Slider Grid.Column="1" x:Name="trackLSMin" Minimum="0" Maximum="100"
                                 ValueChanged="Track_LS_Changed" />
                         <Slider Grid.Column="2" x:Name="trackLSMax" Minimum="0" Maximum="100"
@@ -106,7 +107,7 @@
 
                     <!-- Right stick -->
                     <Grid ColumnDefinitions="100,*,*,80" Margin="0,4">
-                        <TextBlock Grid.Column="0" x:Name="labelRSRow" Text="R-Stick" Classes="label-dim" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="0" x:Name="labelRSRow" Text="{i18n:Label ally_r_stick}" Classes="label-dim" VerticalAlignment="Center" />
                         <Slider Grid.Column="1" x:Name="trackRSMin" Minimum="0" Maximum="100"
                                 ValueChanged="Track_RS_Changed" />
                         <Slider Grid.Column="2" x:Name="trackRSMax" Minimum="0" Maximum="100"
@@ -117,7 +118,7 @@
 
                     <!-- Left trigger -->
                     <Grid ColumnDefinitions="100,*,*,80" Margin="0,4">
-                        <TextBlock Grid.Column="0" x:Name="labelLTRow" Text="L-Trigger" Classes="label-dim" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="0" x:Name="labelLTRow" Text="{i18n:Label ally_l_trigger_short}" Classes="label-dim" VerticalAlignment="Center" />
                         <Slider Grid.Column="1" x:Name="trackLTMin" Minimum="0" Maximum="100"
                                 ValueChanged="Track_LT_Changed" />
                         <Slider Grid.Column="2" x:Name="trackLTMax" Minimum="0" Maximum="100"
@@ -128,7 +129,7 @@
 
                     <!-- Right trigger -->
                     <Grid ColumnDefinitions="100,*,*,80" Margin="0,4">
-                        <TextBlock Grid.Column="0" x:Name="labelRTRow" Text="R-Trigger" Classes="label-dim" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="0" x:Name="labelRTRow" Text="{i18n:Label ally_r_trigger_short}" Classes="label-dim" VerticalAlignment="Center" />
                         <Slider Grid.Column="1" x:Name="trackRTMin" Minimum="0" Maximum="100"
                                 ValueChanged="Track_RT_Changed" />
                         <Slider Grid.Column="2" x:Name="trackRTMax" Minimum="0" Maximum="100"
@@ -139,7 +140,7 @@
 
                     <!-- Vibration -->
                     <Grid ColumnDefinitions="100,*,80" Margin="0,4">
-                        <TextBlock Grid.Column="0" x:Name="labelVibraRow" Text="Vibration" Classes="label-dim" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="0" x:Name="labelVibraRow" Text="{i18n:Label ally_vibration}" Classes="label-dim" VerticalAlignment="Center" />
                         <Slider Grid.Column="1" x:Name="trackVibra" Minimum="0" Maximum="100"
                                 ValueChanged="Track_Vibra_Changed" />
                         <TextBlock Grid.Column="2" x:Name="labelVibra" Classes="value"
@@ -152,25 +153,25 @@
             <Border Classes="panel">
                 <StackPanel>
                     <Border Classes="panel-header" Margin="0,0,0,8">
-                        <TextBlock x:Name="labelStickCalHeader" Classes="header" Text="Stick Calibration" />
+                        <TextBlock x:Name="labelStickCalHeader" Classes="header" Text="{i18n:Label ally_stickcal_header}" />
                     </Border>
 
                     <TextBlock x:Name="labelStickCalHint"
-                               Text="Reset to factory defaults, or enter custom raw ADC values (0-4095)."
+                               Text="{i18n:Label ally_stickcal_hint}"
                                Classes="label-dim" Margin="0,0,0,8" TextWrapping="Wrap" />
 
                     <Button x:Name="buttonStickCalReset"
                             Click="ButtonStickCalReset_Click"
                             HorizontalAlignment="Stretch"
                             Height="32" Margin="0,0,0,8">
-                        <TextBlock x:Name="labelStickCalReset" Text="Reset Calibration" HorizontalAlignment="Center" FontSize="11" />
+                        <TextBlock x:Name="labelStickCalReset" Text="{i18n:Label ally_stickcal_reset}" HorizontalAlignment="Center" FontSize="11" />
                     </Button>
 
-                    <TextBlock x:Name="labelStickCalAdvanced" Text="Advanced - left stick raw values"
+                    <TextBlock x:Name="labelStickCalAdvanced" Text="{i18n:Label ally_stickcal_advanced}"
                                Classes="label-dim" Margin="0,4,0,4" />
 
                     <Grid ColumnDefinitions="80,*,*,*" Margin="0,2">
-                        <TextBlock Grid.Column="0" x:Name="labelCalAxisX" Text="X axis"
+                        <TextBlock Grid.Column="0" x:Name="labelCalAxisX" Text="{i18n:Label ally_stickcal_axis_x}"
                                    Classes="label-dim" VerticalAlignment="Center" />
                         <NumericUpDown Grid.Column="1" x:Name="numCalXStable" Minimum="0" Maximum="4095"
                                        FormatString="0" ShowButtonSpinner="False" />
@@ -180,7 +181,7 @@
                                        FormatString="0" ShowButtonSpinner="False" />
                     </Grid>
                     <Grid ColumnDefinitions="80,*,*,*" Margin="0,2">
-                        <TextBlock Grid.Column="0" x:Name="labelCalAxisY" Text="Y axis"
+                        <TextBlock Grid.Column="0" x:Name="labelCalAxisY" Text="{i18n:Label ally_stickcal_axis_y}"
                                    Classes="label-dim" VerticalAlignment="Center" />
                         <NumericUpDown Grid.Column="1" x:Name="numCalYStable" Minimum="0" Maximum="4095"
                                        FormatString="0" ShowButtonSpinner="False" />
@@ -191,11 +192,11 @@
                     </Grid>
                     <Grid ColumnDefinitions="80,*,*,*" Margin="0,2,0,8">
                         <TextBlock Grid.Column="0" Text="" />
-                        <TextBlock Grid.Column="1" x:Name="labelCalStable" Text="Center"
+                        <TextBlock Grid.Column="1" x:Name="labelCalStable" Text="{i18n:Label ally_stickcal_stable}"
                                    Classes="label-dim" HorizontalAlignment="Center" FontSize="10" />
-                        <TextBlock Grid.Column="2" x:Name="labelCalMin" Text="Min"
+                        <TextBlock Grid.Column="2" x:Name="labelCalMin" Text="{i18n:Label ally_stickcal_min}"
                                    Classes="label-dim" HorizontalAlignment="Center" FontSize="10" />
-                        <TextBlock Grid.Column="3" x:Name="labelCalMax" Text="Max"
+                        <TextBlock Grid.Column="3" x:Name="labelCalMax" Text="{i18n:Label ally_stickcal_max}"
                                    Classes="label-dim" HorizontalAlignment="Center" FontSize="10" />
                     </Grid>
 
@@ -203,11 +204,11 @@
                             Click="ButtonStickCalApply_Click"
                             HorizontalAlignment="Stretch"
                             Height="32">
-                        <TextBlock x:Name="labelStickCalApply" Text="Apply Left Stick" HorizontalAlignment="Center" FontSize="11" />
+                        <TextBlock x:Name="labelStickCalApply" Text="{i18n:Label ally_stickcal_apply}" HorizontalAlignment="Center" FontSize="11" />
                     </Button>
 
                     <!-- Right stick -->
-                    <TextBlock x:Name="labelStickCalAdvancedR" Text="Advanced - right stick raw values"
+                    <TextBlock x:Name="labelStickCalAdvancedR" Text="{i18n:Label ally_stickcal_advanced_r}"
                                Classes="label-dim" Margin="0,12,0,4" />
 
                     <Grid ColumnDefinitions="80,*,*,*" Margin="0,2">
@@ -233,11 +234,11 @@
                             Click="ButtonStickCalApplyR_Click"
                             HorizontalAlignment="Stretch"
                             Height="32" Margin="0,0,0,8">
-                        <TextBlock x:Name="labelStickCalApplyR" Text="Apply Right Stick" HorizontalAlignment="Center" FontSize="11" />
+                        <TextBlock x:Name="labelStickCalApplyR" Text="{i18n:Label ally_stickcal_apply_r}" HorizontalAlignment="Center" FontSize="11" />
                     </Button>
 
                     <!-- Triggers -->
-                    <TextBlock x:Name="labelTriggerCalAdvanced" Text="Advanced - trigger raw values (rest / max)"
+                    <TextBlock x:Name="labelTriggerCalAdvanced" Text="{i18n:Label ally_triggercal_advanced}"
                                Classes="label-dim" Margin="0,4,0,4" />
 
                     <Grid ColumnDefinitions="80,*,*" Margin="0,2">
@@ -259,7 +260,7 @@
                             Click="ButtonTriggerCalApply_Click"
                             HorizontalAlignment="Stretch"
                             Height="32" Margin="0,0,0,8">
-                        <TextBlock x:Name="labelTriggerCalApply" Text="Apply Triggers" HorizontalAlignment="Center" FontSize="11" />
+                        <TextBlock x:Name="labelTriggerCalApply" Text="{i18n:Label ally_triggercal_apply}" HorizontalAlignment="Center" FontSize="11" />
                     </Button>
 
                     <!-- Auto-capture: read live evdev for 3 seconds and
@@ -278,15 +279,15 @@
             <Border Classes="panel">
                 <StackPanel>
                     <Border Classes="panel-header" Margin="0,0,0,8">
-                        <TextBlock x:Name="labelControllerHeader" Classes="header" Text="Controller" />
+                        <TextBlock x:Name="labelControllerHeader" Classes="header" Text="{i18n:Label ally_controller}" />
                     </Border>
                     <Grid ColumnDefinitions="*,*" Margin="0,4">
                         <CheckBox Grid.Column="0" x:Name="checkController"
-                                  Content="Disable Controller"
+                                  Content="{i18n:Label ally_disable_controller}"
                                   IsCheckedChanged="CheckController_Changed"
                                   VerticalAlignment="Center" />
                         <Button Grid.Column="1" x:Name="buttonReset"
-                                Content="Reset to Defaults"
+                                Content="{i18n:Label ally_reset_defaults}"
                                 HorizontalAlignment="Right"
                                 Click="ButtonReset_Click" />
                     </Grid>

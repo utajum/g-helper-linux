@@ -879,25 +879,10 @@ public partial class FansWindow : Window
 
     private void ApplyLabels()
     {
-        Title = Labels.Get("fans_title");
         headerFanCurves.Text = Labels.Get("fan_curves");
         InitModeCombo();
-        labelMonitorButton.Text = Labels.Get("monitor_button");
-        buttonApplyFans.Content = Labels.Get("apply");
-        buttonReset.Content = Labels.Get("reset");
-        buttonDisable.Content = Labels.Get("disable");
-        checkApplyFans.Content = Labels.Get("auto_apply");
         Avalonia.Controls.ToolTip.SetTip(checkApplyFans, Labels.Get("auto_apply_fans_tooltip"));
-        headerPowerLimits.Text = Labels.Get("power_limits");
-        labelPL1Label.Text = Labels.Get("cpu_pl1");
-        labelPL2Label.Text = Labels.Get("cpu_pl2");
-        labelFpptLabel.Text = Labels.Get("cpu_fppt");
-        labelCpuBoostLabel.Text = Labels.Get("cpu_boost");
-        buttonBoostOff.Content = Labels.Get("off");
-        buttonBoostOn.Content = Labels.Get("on");
-        checkApplyPower.Content = Labels.Get("auto_apply_power_limits");
         Avalonia.Controls.ToolTip.SetTip(checkApplyPower, Labels.Get("auto_apply_power_tooltip"));
-        checkApplyGpu.Content = Labels.Get("auto_apply_gpu_settings");
         Avalonia.Controls.ToolTip.SetTip(checkApplyGpu, Labels.Get("auto_apply_gpu_tooltip"));
         chartCPU.FanLabel = Labels.Get("cpu_fan");
         chartGPU.FanLabel = Labels.Get("gpu_fan");
@@ -908,48 +893,6 @@ public partial class FansWindow : Window
         Avalonia.Controls.ToolTip.SetTip(chartGPU, dragHint);
         Avalonia.Controls.ToolTip.SetTip(chartMid, dragHint);
         Avalonia.Controls.ToolTip.SetTip(chartXGM, dragHint);
-        headerUndervolt.Text = Labels.Get("undervolt_header");
-        labelUndervoltDesc.Text = Labels.Get("undervolt_desc");
-        labelUndervoltCpu.Text = Labels.Get("undervolt_cpu");
-        buttonApplyUV.Content = Labels.Get("apply");
-        buttonResetUV.Content = Labels.Get("reset");
-        checkApplyUV.Content = Labels.Get("undervolt_auto_apply");
-        headerAdvanced.Text = Labels.Get("advanced_header");
-        labelModeCmd.Text = Labels.Get("mode_command_label");
-        labelModeCmdHint.Text = Labels.Get("mode_command_hint");
-        labelReapply.Text = Labels.Get("reapply_power_label");
-        labelReapplyUnit.Text = Labels.Get("reapply_power_unit");
-        labelReapplyHint.Text = Labels.Get("reapply_power_hint");
-        buttonTabCpu.Content = Labels.Get("tab_cpu");
-        buttonTabGpu.Content = Labels.Get("tab_gpu");
-        buttonTabAdvanced.Content = Labels.Get("tab_advanced");
-        headerGpuTuning.Text = Labels.Get("gpu_tuning_header");
-        labelNvBaseTgpLabel.Text = Labels.Get("gpu_base_tgp");
-        labelNvTgpLabel.Text = Labels.Get("gpu_max_tgp");
-        labelGpuBoostLabel.Text = Labels.Get("gpu_dynamic_boost");
-        labelGpuTempLabel.Text = Labels.Get("gpu_temp_target");
-        labelGpuPowerLimLabel.Text = Labels.Get("gpu_power_lim");
-        labelGpuClockCoreLabel.Text = Labels.Get("gpu_clock_core_offset");
-        labelGpuClockMemLabel.Text = Labels.Get("gpu_clock_mem_offset");
-        checkGpuClockLock.Content = Labels.Get("gpu_clock_lock");
-        checkGpuMemClockLock.Content = Labels.Get("gpu_mem_clock_lock");
-        labelGpuHint.Text = Labels.Get("gpu_tuning_hint");
-        buttonGpuApply.Content = Labels.Get("apply");
-        buttonGpuReset.Content = Labels.Get("reset");
-        headerGpuLive.Text = Labels.Get("gpu_status_header");
-        labelLiveCoreKey.Text = Labels.Get("gpu_live_core");
-        labelLiveMemKey.Text = Labels.Get("gpu_live_mem");
-        labelLiveSmKey.Text = Labels.Get("gpu_live_sm");
-        labelLiveTempKey.Text = Labels.Get("gpu_live_temp");
-        labelLiveUtilKey.Text = Labels.Get("gpu_live_usage");
-        labelLivePowerKey.Text = Labels.Get("gpu_live_power");
-        labelLiveVramKey.Text = Labels.Get("gpu_live_vram");
-        labelLivePstateKey.Text = Labels.Get("gpu_live_pstate");
-        labelLiveOffsetsKey.Text = Labels.Get("gpu_live_offset");
-        labelLiveThrottleKey.Text = Labels.Get("gpu_live_throttle");
-        labelLivePcieKey.Text = Labels.Get("gpu_live_pcie");
-        labelUndervoltIgpu.Text = Labels.Get("undervolt_igpu");
-        labelCpuTempLabel.Text = Labels.Get("cpu_temp_target");
     }
 
     private void InitModeCombo()

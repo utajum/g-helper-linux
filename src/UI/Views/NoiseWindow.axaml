@@ -1,8 +1,9 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:i18n="clr-namespace:GHelper.Linux.UI"
         xmlns:ctrl="clr-namespace:GHelper.Linux.UI.Controls"
         x:Class="GHelper.Linux.UI.Views.NoiseWindow"
-        Title="Noise Suppression"
+        Title="{i18n:Label audio_noise_title}"
         Width="420"
         MinWidth="420"
         SizeToContent="Height"
@@ -20,16 +21,16 @@
                           SelectionChanged="ComboModel_Changed" />
             </StackPanel>
             <TextBlock x:Name="labelDescription"
-                       Text="Neural-network voice/noise discrimination. The model is bundled and runs in the helper RT thread."
+                       Text="{i18n:Label audio_noise_description}"
                        TextWrapping="Wrap" FontSize="11" Foreground="#888" />
             <StackPanel Spacing="4">
-                <TextBlock x:Name="labelVadHeader" Text="Live voice activity" Foreground="#AAA" />
+                <TextBlock x:Name="labelVadHeader" Text="{i18n:Label audio_noise_vad}" Foreground="#AAA" />
                 <ProgressBar x:Name="meterVad" Minimum="0" Maximum="100" Height="14"
                              Foreground="#C778DD" Background="#202428" />
                 <TextBlock x:Name="labelVad" Text="0%" Foreground="#4CC2FF" />
             </StackPanel>
             <StackPanel Spacing="4">
-                <TextBlock x:Name="labelRedHeader" Text="Noise reduction" Foreground="#AAA" />
+                <TextBlock x:Name="labelRedHeader" Text="{i18n:Label audio_noise_reduction}" Foreground="#AAA" />
                 <ProgressBar x:Name="meterRed" Minimum="0" Maximum="40" Height="14"
                              Foreground="#FFA500" Background="#202428" />
                 <TextBlock x:Name="labelRed" Text="0 dB" Foreground="#4CC2FF" />

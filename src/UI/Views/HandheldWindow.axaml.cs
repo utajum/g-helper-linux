@@ -126,55 +126,7 @@ public partial class HandheldWindow : Window
     /// </summary>
     private void ApplyLabels()
     {
-        Title = Labels.Get("ally_window_title");
-
-        // Button labels for the descriptive ones (4 D-Pad + 4 trigger/bumper +
-        // 2 stick-click + View/Menu). Hardware-letter buttons stay literal.
-        buttonDPU.Content = Labels.Get("btn_dpad_up");
-        buttonDPD.Content = Labels.Get("btn_dpad_down");
-        buttonDPL.Content = Labels.Get("btn_dpad_left");
-        buttonDPR.Content = Labels.Get("btn_dpad_right");
-        buttonLT.Content = Labels.Get("btn_l_trigger");
-        buttonRT.Content = Labels.Get("btn_r_trigger");
-        buttonLB.Content = Labels.Get("btn_l_bumper");
-        buttonRB.Content = Labels.Get("btn_r_bumper");
-        buttonLS.Content = Labels.Get("btn_l_stick_click");
-        buttonRS.Content = Labels.Get("btn_r_stick_click");
-        buttonView.Content = Labels.Get("btn_view");
-        buttonMenu.Content = Labels.Get("btn_menu");
-
-        // Sectional headers and chrome.
-        labelButtonBindingsHeader.Text = Labels.Get("ally_button_bindings");
-        labelClickToBind.Text = Labels.Get("ally_click_to_bind");
-        labelPrimary.Text = Labels.Get("ally_primary");
-        labelSecondary.Text = Labels.Get("ally_secondary");
-        labelTurboPrimary.Text = Labels.Get("ally_turbo_primary");
-        labelTurboSecondary.Text = Labels.Get("ally_turbo_secondary");
-        labelDeadzonesHeader.Text = Labels.Get("ally_deadzones_vibration");
-        labelLSRow.Text = Labels.Get("ally_l_stick");
-        labelRSRow.Text = Labels.Get("ally_r_stick");
-        labelLTRow.Text = Labels.Get("ally_l_trigger_short");
-        labelRTRow.Text = Labels.Get("ally_r_trigger_short");
-        labelVibraRow.Text = Labels.Get("ally_vibration");
-        labelControllerHeader.Text = Labels.Get("ally_controller");
-        checkController.Content = Labels.Get("ally_disable_controller");
-        buttonReset.Content = Labels.Get("ally_reset_defaults");
-
         // Stick calibration panel labels.
-        labelStickCalHeader.Text = Labels.Get("ally_stickcal_header");
-        labelStickCalHint.Text = Labels.Get("ally_stickcal_hint");
-        labelStickCalReset.Text = Labels.Get("ally_stickcal_reset");
-        labelStickCalAdvanced.Text = Labels.Get("ally_stickcal_advanced");
-        labelCalAxisX.Text = Labels.Get("ally_stickcal_axis_x");
-        labelCalAxisY.Text = Labels.Get("ally_stickcal_axis_y");
-        labelCalStable.Text = Labels.Get("ally_stickcal_stable");
-        labelCalMin.Text = Labels.Get("ally_stickcal_min");
-        labelCalMax.Text = Labels.Get("ally_stickcal_max");
-        labelStickCalApply.Text = Labels.Get("ally_stickcal_apply");
-        labelStickCalAdvancedR.Text = Labels.Get("ally_stickcal_advanced_r");
-        labelStickCalApplyR.Text = Labels.Get("ally_stickcal_apply_r");
-        labelTriggerCalAdvanced.Text = Labels.Get("ally_triggercal_advanced");
-        labelTriggerCalApply.Text = Labels.Get("ally_triggercal_apply");
         labelStickCalCapture.Text = Labels.Get("ally_stickcal_capture");
 
         // Default header for the active-binding panel (overwritten when a

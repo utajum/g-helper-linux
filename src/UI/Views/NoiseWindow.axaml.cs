@@ -1,38 +1,20 @@
 using Avalonia.Controls;
-using Avalonia.Threading;
 using GHelper.Linux.Helpers;
-using GHelper.Linux.I18n;
 
 namespace GHelper.Linux.UI.Views;
 
 public partial class NoiseWindow : Window
 {
+    // No Reset button here: the noise-suppression stage has only the
+    // on/off bit, and that bit lives on the main window's chain tile.
+    // A "Reset" inside this mini-window had nothing meaningful to do.
     public NoiseWindow()
     {
         InitializeComponent();
         comboModel.ItemsSource = AudioState.NoiseModelNames;
         comboModel.SelectedIndex = AudioState.Instance.NoiseModel;
-        ApplyLabels();
         AudioHelper.Instance.FrameReceived += OnFrame;
-        Labels.LanguageChanged += OnLanguageChanged;
-        Closed += (_, _) =>
-        {
-            AudioHelper.Instance.FrameReceived -= OnFrame;
-            Labels.LanguageChanged -= OnLanguageChanged;
-        };
-    }
-
-    private void OnLanguageChanged() => Dispatcher.UIThread.Post(ApplyLabels);
-
-    private void ApplyLabels()
-    {
-        // No Reset button here: the noise-suppression stage has only the
-        // on/off bit, and that bit lives on the main window's chain tile.
-        // A "Reset" inside this mini-window had nothing meaningful to do.
-        Title = Labels.Get("audio_noise_title");
-        labelDescription.Text = Labels.Get("audio_noise_description");
-        labelVadHeader.Text = Labels.Get("audio_noise_vad");
-        labelRedHeader.Text = Labels.Get("audio_noise_reduction");
+        Closed += (_, _) => AudioHelper.Instance.FrameReceived -= OnFrame;
     }
 
     private void ComboModel_Changed(object? sender, SelectionChangedEventArgs e)
