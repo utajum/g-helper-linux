@@ -1,3 +1,4 @@
+using System.Runtime.InteropServices;
 using Avalonia;
 using Avalonia.Skia;
 using Avalonia.X11;
@@ -11,6 +12,8 @@ class Program
     [STAThread]
     public static void Main(string[] args)
     {
+        UseInvariantGlobalizationWithoutIcu();
+
         // Before anything touches the environment the program inherits.
         if (args.Length > 0 && args[0] == "--dgpu")
         {
@@ -98,6 +101,20 @@ class Program
             _ => opts.RenderingMode,
         };
         return opts;
+    }
+
+    // Without libicu the runtime aborts at the first culture lookup. Fall back to
+    // invariant globalization (English number and date formats). No culture-aware
+    // call may run before this.
+    private static void UseInvariantGlobalizationWithoutIcu()
+    {
+        for (int version = 60; version <= 255; version++) // 60: oldest ICU the runtime loads
+        {
+            if (NativeLibrary.TryLoad("libicuuc.so." + version.ToString(), out _))
+                return;
+        }
+        AppContext.SetSwitch("System.Globalization.Invariant", true);
+        AppContext.SetSwitch("System.Globalization.PredefinedCulturesOnly", false);
     }
 
     private static void SetGpuPreferenceEnv()
