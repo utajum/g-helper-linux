@@ -114,7 +114,8 @@ _step() {
 _install_file() {
     local src="$1" dest="$2" mode="$3" label="$4"
     if [[ -f "$dest" ]]; then
-        if cmp -s "$src" "$dest"; then
+        if { command -v cmp >/dev/null && cmp -s "$src" "$dest"; } \
+            || [[ "$(sha256sum < "$src")" == "$(sha256sum < "$dest")" ]]; then
             _skip "$label → already deployed at $dest"
             return 0
         else
@@ -478,8 +479,8 @@ if [[ "$MODE" == "install" ]]; then
 fi
 
 # ── Temp workspace ─────────────────────────────────────────────────────────────
-# Root home, not /tmp: /tmp can be noexec, and the system-file step runs the binary from here.
-WORK_DIR=$(mktemp -d -p ~root 2>/dev/null || mktemp -d)
+# Root home, else /tmp, never $TMPDIR: /tmp can be noexec, and the system-file step runs the binary from here.
+WORK_DIR=$(mktemp -d -p ~root 2>/dev/null || mktemp -d -p /tmp)
 trap 'rm -rf "$WORK_DIR"' EXIT
 
 # ══════════════════════════════════════════════════════════════════════════════
@@ -611,7 +612,9 @@ if [[ "$MODE" == "install" ]]; then
     apply_rc=0
     HOME="$WORK_DIR" "$WORK_DIR/ghelper" --apply-system-files "$IDS" --desktop-exec "$INSTALL_DIR/ghelper" \
         > "$WORK_DIR/apply.out" 2> "$WORK_DIR/apply.err" || apply_rc=$?
-    while read -r line; do _inject "$line"; done < "$WORK_DIR/apply.out"
+    while read -r line; do
+        case "$line" in unchanged*) _skip "$line" ;; *) _inject "$line" ;; esac
+    done < "$WORK_DIR/apply.out"
     if [[ $apply_rc -ne 0 ]]; then
         # stderr lines that start with "[" are the app log, not errors.
         while read -r line; do [[ "$line" == \[* ]] || _warn "$line"; done < "$WORK_DIR/apply.err"
