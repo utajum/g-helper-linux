@@ -607,6 +607,12 @@ test_contract_root_never_runs_user_owned_binary() {
         || fail "install.sh runs \$INSTALL_DIR/ghelper as root: $(cat "$SB/out")"
 }
 
+test_contract_work_dir_ignores_tmpdir() {
+    # Root runs the binary from the work dir; a kept $TMPDIR can point into a user-owned dir.
+    ! grep -nE 'mktemp -d *(\)|\|\||$)' "$INSTALL_DIR/install.sh" > "$SB/out" \
+        || fail "install.sh makes a work dir that follows \$TMPDIR: $(cat "$SB/out")"
+}
+
 test_contract_uninstall_reverts_ebpf() {
     local f="$INSTALL_DIR/install.sh" nix
     nix=$(sed -n '/NixOS DETECTED/,/exit 0/p' "$f")
@@ -679,6 +685,7 @@ for name in \
     contract_boot_service_can_write_artifacts \
     contract_sudoers_grant_both_helpers \
     contract_root_never_runs_user_owned_binary \
+    contract_work_dir_ignores_tmpdir \
     contract_uninstall_reverts_ebpf \
     contract_helper_syntax \
 ; do
