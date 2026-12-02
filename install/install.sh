@@ -478,7 +478,8 @@ if [[ "$MODE" == "install" ]]; then
 fi
 
 # ── Temp workspace ─────────────────────────────────────────────────────────────
-WORK_DIR=$(mktemp -d)
+# Root home, not /tmp: /tmp can be noexec, and the system-file step runs the binary from here.
+WORK_DIR=$(mktemp -d -p ~root 2>/dev/null || mktemp -d)
 trap 'rm -rf "$WORK_DIR"' EXIT
 
 # ══════════════════════════════════════════════════════════════════════════════
