@@ -269,6 +269,7 @@ _gh_nix_write_wrapper() {
 {
   imports = [ ${GH_NIX_ROOT}/nixos/module.nix ];
   services.ghelper.enable = true;
+  users.groups.input.members = [ ${REAL_USER:+\"$REAL_USER\"} ];
 }
 EOF
 }
