@@ -205,3 +205,5 @@ jobs:
             release/ghelper
             release/GHelper-x86_64.AppImage
           generate_release_notes: true
+          # Without it GitHub can compare with a beta-<number> tag
+          previous_tag: ${{ needs.version.outputs.prev_version }}

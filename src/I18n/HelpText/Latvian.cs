@@ -72,6 +72,7 @@ internal static class Latvian
         ["ExtraWindow.checkHoverHelp"] = "Rāda šos skaidrojumus, kad pele ir virs vadīklas. Izslēdziet, lai tos paslēptu visos logos.",
         ["ExtraWindow.checkSilentStart"] = "Palaiž G-Helper teknē, neatverot galveno logu.",
         ["ExtraWindow.checkSkipUpdatePrompt"] = "Aptur jaunas G-Helper versijas pārbaudi palaišanas laikā. Jūs joprojām varat pārbaudīt sadaļā Atjauninājumi.",
+        ["ExtraWindow.checkBetaChannel"] = "Atjaunina G-Helper uz beta būvējumiem. Jauns beta būvējums iznāk pēc katras izmaiņas un nav pārbaudīts kā laidiens, tāpēc kaut kas var salūzt. Izslēdziet, lai atgrieztos pie jaunākā laidiena.",
         ["ExtraWindow.checkSkipSysfilesPopup"] = "Aptur palaišanas jautājumu, ja sistēmas faili (udev noteikumi, sudo noteikumi, palīgrīki) trūkst vai ir veci. Jūs joprojām varat tos labot sadaļā Atjauninājumi.",
         ["ExtraWindow.checkBWIcon"] = "Izmanto melnbaltu teknes ikonu, kas der vienkrāsainiem paneļiem.",
         ["ExtraWindow.checkCpuTrayIcon"] = "Pievieno otru teknes ikonu, kas rāda CPU temperatūru.",

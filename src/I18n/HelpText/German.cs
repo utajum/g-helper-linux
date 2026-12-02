@@ -72,6 +72,7 @@ internal static class German
         ["ExtraWindow.checkHoverHelp"] = "Zeigt diese Erklärungen, wenn die Maus über einem Element ist. Ausschalten versteckt sie in allen Fenstern.",
         ["ExtraWindow.checkSilentStart"] = "Startet G-Helper im Tray, ohne das Hauptfenster zu öffnen.",
         ["ExtraWindow.checkSkipUpdatePrompt"] = "Stoppt die Suche nach einer neuen G-Helper-Version beim Start. Du kannst weiter unter Updates prüfen.",
+        ["ExtraWindow.checkBetaChannel"] = "Aktualisiert G-Helper auf Beta-Builds. Nach jeder Änderung kommt ein neuer Beta-Build, der nicht wie ein Release getestet ist, daher kann etwas kaputtgehen. Schalte es aus, um zum neuesten Release zurückzukehren.",
         ["ExtraWindow.checkSkipSysfilesPopup"] = "Stoppt die Startabfrage, wenn Systemdateien (udev-Regeln, sudo-Regeln, Helfer) fehlen oder alt sind. Du kannst sie weiter unter Updates reparieren.",
         ["ExtraWindow.checkBWIcon"] = "Nutzt ein schwarz-weißes Tray-Symbol, das zu einfarbigen Leisten passt.",
         ["ExtraWindow.checkCpuTrayIcon"] = "Fügt ein zweites Tray-Symbol hinzu, das die CPU-Temperatur zeigt.",

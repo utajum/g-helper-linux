@@ -951,6 +951,8 @@ public static class Turkish
         ["render_mode_hint"] = "Pencerenin nasıl çizileceği. Otomatik, Wayland'de EGL ve Xorg'da GLX kullanır. Bunu yalnızca pencere donarsa veya yanlış görüntülenirse değiştirin. Bir sonraki başlatmada etkinleşir.",
         ["render_mode_auto"] = "Otomatik (önerilen)",
         ["skip_update_prompt_label"] = "Başlangıçta güncellemeleri kontrol etme",
+        ["beta_channel_label"] = "Beta kanalı",
+        ["beta_channel_hint"] = "Her değişiklikten sonra, sürüm yayınlanmadan önce yeni bir derleme al. Bazı şeyler bozulabilir.",
         ["disable_audio_label"] = "Sanal mikrofonu devre dışı bırak",
         ["sysfiles_recheck"] = "Yeniden denetle",
         ["sysfiles_popup_title"] = "Sistem dosyaları dikkat gerektiriyor",

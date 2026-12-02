@@ -954,6 +954,8 @@ public static class Finnish
         ["render_mode_hint"] = "Kuinka ikkuna piirretään. Auto käyttää EGL:ää Waylandissa ja GLX:ää Xorgissa. Muuta tätä vain, jos ikkuna jumittuu tai piirtyy väärin. Tulee voimaan seuraavalla käynnistyksellä.",
         ["render_mode_auto"] = "Auto (suositeltu)",
         ["skip_update_prompt_label"] = "Älä tarkista päivityksiä käynnistyksessä",
+        ["beta_channel_label"] = "Beetakanava",
+        ["beta_channel_hint"] = "Saat uuden koontiversion jokaisen muutoksen jälkeen, ennen julkaisua. Jokin voi mennä rikki.",
         ["disable_audio_label"] = "Poista virtuaalimikrofoni käytöstä",
         ["sysfiles_recheck"] = "Tarkista uudelleen",
         ["sysfiles_popup_title"] = "Järjestelmätiedostot vaativat huomiota",

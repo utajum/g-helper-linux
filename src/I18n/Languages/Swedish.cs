@@ -954,6 +954,8 @@ public static class Swedish
         ["render_mode_hint"] = "Hur fönstret ritas. Auto använder EGL på Wayland och GLX på Xorg. Ändra endast detta om fönstret fryser eller visas fel. Träder i kraft vid nästa start.",
         ["render_mode_auto"] = "Auto (rekommenderas)",
         ["skip_update_prompt_label"] = "Kontrollera inte uppdateringar vid start",
+        ["beta_channel_label"] = "Betakanal",
+        ["beta_channel_hint"] = "Få ett nytt bygge efter varje ändring, före utgåvan. Saker kan gå sönder.",
         ["disable_audio_label"] = "Inaktivera virtuell mikrofon",
         ["sysfiles_recheck"] = "Kontrollera igen",
         ["sysfiles_popup_title"] = "Systemfiler kräver uppmärksamhet",

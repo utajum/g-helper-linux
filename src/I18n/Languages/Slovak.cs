@@ -1012,6 +1012,8 @@ public static class Slovak
         ["render_mode_hint"] = "Ako sa okno vykresľuje. Automaticky používa EGL na Waylande a GLX na Xorgu. Zmeňte to len ak okno zamŕza alebo sa zobrazuje nesprávne. Prejaví sa pri ďalšom spustení.",
         ["render_mode_auto"] = "Automaticky (odporúčané)",
         ["skip_update_prompt_label"] = "Nekontrolovať aktualizácie pri spustení",
+        ["beta_channel_label"] = "Beta kanál",
+        ["beta_channel_hint"] = "Získajte nové zostavenie po každej zmene, ešte pred vydaním. Niečo sa môže pokaziť.",
         ["disable_audio_label"] = "Zakázať virtuálny mikrofón",
         ["sysfiles_all_ok"] = "Všetky systémové súbory sú aktuálne",
         ["sysfiles_applied"] = "Aktualizovaných {0} súborov",

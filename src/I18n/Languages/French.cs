@@ -951,6 +951,8 @@ public static class French
         ["render_mode_hint"] = "Comment la fenêtre est dessinée. Auto utilise EGL sur Wayland et GLX sur Xorg. Ne modifiez ceci que si la fenêtre se fige ou s'affiche mal. Prend effet au prochain démarrage.",
         ["render_mode_auto"] = "Auto (recommandé)",
         ["skip_update_prompt_label"] = "Ne pas vérifier les mises à jour au démarrage",
+        ["beta_channel_label"] = "Canal bêta",
+        ["beta_channel_hint"] = "Recevez une nouvelle version après chaque modification, avant la publication. Des choses peuvent casser.",
         ["disable_audio_label"] = "Désactiver le microphone virtuel",
         ["sysfiles_recheck"] = "Revérifier",
         ["sysfiles_popup_title"] = "Des fichiers système nécessitent attention",

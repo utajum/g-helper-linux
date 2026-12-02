@@ -72,6 +72,7 @@ internal static class Danish
         ["ExtraWindow.checkHoverHelp"] = "Viser disse forklaringer, når musen er over et element. Slå fra for at skjule dem i alle vinduer.",
         ["ExtraWindow.checkSilentStart"] = "Starter G-Helper i systembakken uden at åbne hovedvinduet.",
         ["ExtraWindow.checkSkipUpdatePrompt"] = "Stopper søgningen efter en ny G-Helper-version ved opstart. Du kan stadig tjekke under Opdateringer.",
+        ["ExtraWindow.checkBetaChannel"] = "Opdaterer G-Helper til betabuilds. Et nyt betabuild kommer efter hver ændring og er ikke testet som en udgivelse, så ting kan gå i stykker. Slå fra for at gå tilbage til den seneste udgivelse.",
         ["ExtraWindow.checkSkipSysfilesPopup"] = "Stopper spørgsmålet ved opstart, når systemfiler (udev-regler, sudo-regler, hjælpere) mangler eller er gamle. Du kan stadig reparere dem under Opdateringer.",
         ["ExtraWindow.checkBWIcon"] = "Bruger et sort-hvidt ikon i systembakken, der passer til ensfarvede paneler.",
         ["ExtraWindow.checkCpuTrayIcon"] = "Tilføjer et andet ikon i systembakken, der viser CPU-temperaturen.",

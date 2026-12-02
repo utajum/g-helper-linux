@@ -954,6 +954,8 @@ public static class Danish
         ["render_mode_hint"] = "Hvordan vinduet tegnes. Auto bruger EGL på Wayland og GLX på Xorg. Ændr kun dette, hvis vinduet fryser eller vises forkert. Træder i kraft ved næste opstart.",
         ["render_mode_auto"] = "Auto (anbefalet)",
         ["skip_update_prompt_label"] = "Tjek ikke for opdateringer ved opstart",
+        ["beta_channel_label"] = "Betakanal",
+        ["beta_channel_hint"] = "Få et nyt build efter hver ændring, før udgivelsen. Ting kan gå i stykker.",
         ["disable_audio_label"] = "Deaktiver virtuel mikrofon",
         ["sysfiles_recheck"] = "Tjek igen",
         ["sysfiles_popup_title"] = "Systemfiler kræver opmærksomhed",

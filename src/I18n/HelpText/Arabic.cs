@@ -72,6 +72,7 @@ internal static class Arabic
         ["ExtraWindow.checkHoverHelp"] = "يعرض هذه الشروح عندما يكون الماوس فوق عنصر تحكم. أطفئه لإخفائها في كل النوافذ.",
         ["ExtraWindow.checkSilentStart"] = "يشغّل G-Helper في شريط النظام دون فتح النافذة الرئيسية.",
         ["ExtraWindow.checkSkipUpdatePrompt"] = "يوقف البحث عن إصدار جديد من G-Helper عند بدء التشغيل. يمكنك الفحص من التحديثات.",
+        ["ExtraWindow.checkBetaChannel"] = "يحدّث G-Helper إلى النسخ التجريبية. تصدر نسخة تجريبية جديدة بعد كل تغيير ولا تُختبر مثل الإصدار، لذا قد تتعطل بعض الأشياء. أوقفه للعودة إلى أحدث إصدار.",
         ["ExtraWindow.checkSkipSysfilesPopup"] = "يوقف سؤال بدء التشغيل عند فقدان ملفات النظام (قواعد udev، وقواعد sudo، والأدوات المساعدة) أو قِدمها. يمكنك إصلاحها من التحديثات.",
         ["ExtraWindow.checkBWIcon"] = "يستخدم أيقونة شريط نظام بالأبيض والأسود تناسب اللوحات أحادية اللون.",
         ["ExtraWindow.checkCpuTrayIcon"] = "يضيف أيقونة شريط نظام ثانية تعرض حرارة CPU.",

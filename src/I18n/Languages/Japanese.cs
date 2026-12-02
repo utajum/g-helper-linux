@@ -954,6 +954,8 @@ public static class Japanese
         ["render_mode_hint"] = "ウィンドウの描画方法。自動は Wayland では EGL、Xorg では GLX を使用します。ウィンドウが固まる、または表示が乱れる場合のみ変更してください。次回起動時に有効になります。",
         ["render_mode_auto"] = "自動（推奨）",
         ["skip_update_prompt_label"] = "起動時にアップデートを確認しない",
+        ["beta_channel_label"] = "ベータチャンネル",
+        ["beta_channel_hint"] = "リリース前に、変更のたびに新しいビルドを受け取ります。不具合が起きる場合があります。",
         ["disable_audio_label"] = "仮想マイクを無効にする",
         ["sysfiles_recheck"] = "再チェック",
         ["sysfiles_popup_title"] = "システムファイルの確認が必要です",

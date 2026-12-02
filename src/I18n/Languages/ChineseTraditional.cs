@@ -954,6 +954,8 @@ public static class ChineseTraditional
         ["render_mode_hint"] = "視窗的繪製方式。自動模式在 Wayland 上使用 EGL，在 Xorg 上使用 GLX。僅在視窗凍結或顯示異常時更改。下次啟動時生效。",
         ["render_mode_auto"] = "自動（建議）",
         ["skip_update_prompt_label"] = "啟動時不檢查更新",
+        ["beta_channel_label"] = "測試版通道",
+        ["beta_channel_hint"] = "在正式發布前，每次變更後取得新組建。可能會出現問題。",
         ["disable_audio_label"] = "停用虛擬麥克風",
         ["sysfiles_recheck"] = "重新檢查",
         ["sysfiles_popup_title"] = "系統檔案需要注意",

@@ -954,6 +954,8 @@ public static class Norwegian
         ["render_mode_hint"] = "Hvordan vinduet tegnes. Auto bruker EGL på Wayland og GLX på Xorg. Endre dette bare hvis vinduet fryser eller vises feil. Trer i kraft ved neste oppstart.",
         ["render_mode_auto"] = "Auto (anbefalt)",
         ["skip_update_prompt_label"] = "Ikke sjekk for oppdateringer ved oppstart",
+        ["beta_channel_label"] = "Betakanal",
+        ["beta_channel_hint"] = "Få et nytt bygg etter hver endring, før utgivelsen. Ting kan slutte å virke.",
         ["disable_audio_label"] = "Deaktiver virtuell mikrofon",
         ["sysfiles_recheck"] = "Sjekk på nytt",
         ["sysfiles_popup_title"] = "Systemfiler krever oppmerksomhet",

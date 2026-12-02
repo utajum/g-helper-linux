@@ -951,6 +951,8 @@ public static class Vietnamese
         ["render_mode_hint"] = "Cách cửa sổ được vẽ. Tự động dùng EGL trên Wayland và GLX trên Xorg. Chỉ thay đổi nếu cửa sổ bị treo hoặc hiển thị sai. Có hiệu lực trong lần khởi chạy tiếp theo.",
         ["render_mode_auto"] = "Tự động (khuyến nghị)",
         ["skip_update_prompt_label"] = "Không kiểm tra cập nhật khi khởi động",
+        ["beta_channel_label"] = "Kênh beta",
+        ["beta_channel_hint"] = "Nhận bản dựng mới sau mỗi thay đổi, trước khi phát hành. Một số thứ có thể bị lỗi.",
         ["disable_audio_label"] = "Tắt micrô ảo",
         ["sysfiles_recheck"] = "Kiểm tra lại",
         ["sysfiles_popup_title"] = "Tệp hệ thống cần chú ý",

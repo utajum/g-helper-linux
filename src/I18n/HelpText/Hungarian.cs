@@ -72,6 +72,7 @@ internal static class Hungarian
         ["ExtraWindow.checkHoverHelp"] = "Megjeleníti ezeket a magyarázatokat, amikor az egér egy elem felett van. Kapcsold ki, hogy minden ablakban elrejtsd őket.",
         ["ExtraWindow.checkSilentStart"] = "A G-Helpert a tálcán indítja el a főablak megnyitása nélkül.",
         ["ExtraWindow.checkSkipUpdatePrompt"] = "Leállítja az új G-Helper verzió keresését indításkor. Továbbra is ellenőrizheted a Frissítések részben.",
+        ["ExtraWindow.checkBetaChannel"] = "A G-Helpert béta buildekre frissíti. Minden változtatás után új béta build készül, amely nincs úgy tesztelve, mint egy kiadás, ezért előfordulhatnak hibák. Kapcsold ki, hogy visszatérj a legújabb kiadáshoz.",
         ["ExtraWindow.checkSkipSysfilesPopup"] = "Leállítja az indítási kérdést, ha a rendszerfájlok (udev szabályok, sudo szabályok, segédprogramok) hiányoznak vagy régiek. Továbbra is javíthatod őket a Frissítések részben.",
         ["ExtraWindow.checkBWIcon"] = "Fekete-fehér tálcaikont használ, amely illik az egyszínű panelekhez.",
         ["ExtraWindow.checkCpuTrayIcon"] = "Második tálcaikont ad hozzá, amely a CPU hőmérsékletét mutatja.",

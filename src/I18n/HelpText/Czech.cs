@@ -72,6 +72,7 @@ internal static class Czech
         ["ExtraWindow.checkHoverHelp"] = "Zobrazuje tato vysvětlení, když je myš nad prvkem. Vypnutím je skryjete ve všech oknech.",
         ["ExtraWindow.checkSilentStart"] = "Spustí G-Helper v oznamovací oblasti bez otevření hlavního okna.",
         ["ExtraWindow.checkSkipUpdatePrompt"] = "Vypne hledání nové verze G-Helper při spuštění. Zkontrolovat můžete i nadále v Aktualizace.",
+        ["ExtraWindow.checkBetaChannel"] = "Aktualizuje G-Helper na beta sestavení. Nové beta sestavení vzniká po každé změně a není testováno jako vydání, takže se něco může rozbít. Vypnutím se vrátíte k poslednímu vydání.",
         ["ExtraWindow.checkSkipSysfilesPopup"] = "Vypne dotaz při spuštění, když systémové soubory (pravidla udev, pravidla sudo, pomocníci) chybí nebo jsou staré. Opravit je můžete i nadále v Aktualizace.",
         ["ExtraWindow.checkBWIcon"] = "Použije černobílou ikonu v oznamovací oblasti, která se hodí k jednobarevným panelům.",
         ["ExtraWindow.checkCpuTrayIcon"] = "Přidá druhou ikonu v oznamovací oblasti, která ukazuje teplotu CPU.",

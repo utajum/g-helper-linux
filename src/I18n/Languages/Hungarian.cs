@@ -951,6 +951,8 @@ public static class Hungarian
         ["render_mode_hint"] = "Hogyan rajzolódik ki az ablak. Az Auto EGL-t használ Waylanden és GLX-et Xorgon. Csak akkor módosítsa, ha az ablak lefagy vagy hibásan jelenik meg. A következő indításkor lép életbe.",
         ["render_mode_auto"] = "Auto (ajánlott)",
         ["skip_update_prompt_label"] = "Ne ellenőrizze a frissítéseket indításkor",
+        ["beta_channel_label"] = "Béta csatorna",
+        ["beta_channel_hint"] = "Minden változtatás után új buildet kapsz, még a kiadás előtt. Előfordulhatnak hibák.",
         ["disable_audio_label"] = "Virtuális mikrofon letiltása",
         ["sysfiles_recheck"] = "Újraellenőrzés",
         ["sysfiles_popup_title"] = "A rendszerfájlok figyelmet igényelnek",

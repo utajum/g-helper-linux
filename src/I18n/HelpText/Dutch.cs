@@ -72,6 +72,7 @@ internal static class Dutch
         ["ExtraWindow.checkHoverHelp"] = "Toont deze uitleg als de muis boven een onderdeel staat. Zet uit om ze in alle vensters te verbergen.",
         ["ExtraWindow.checkSilentStart"] = "Start G-Helper in het systeemvak zonder het hoofdvenster te openen.",
         ["ExtraWindow.checkSkipUpdatePrompt"] = "Stopt de controle op een nieuwe G-Helper-versie bij het opstarten. Je kunt nog steeds controleren onder Updates.",
+        ["ExtraWindow.checkBetaChannel"] = "Werkt G-Helper bij naar bètabuilds. Na elke wijziging komt er een nieuwe bètabuild die niet is getest zoals een release, dus er kan iets kapotgaan. Zet uit om terug te gaan naar de nieuwste release.",
         ["ExtraWindow.checkSkipSysfilesPopup"] = "Stopt de vraag bij het opstarten als systeembestanden (udev-regels, sudo-regels, helpers) ontbreken of oud zijn. Je kunt ze nog steeds herstellen onder Updates.",
         ["ExtraWindow.checkBWIcon"] = "Gebruikt een zwart-wit systeemvakpictogram dat past bij eenkleurige panelen.",
         ["ExtraWindow.checkCpuTrayIcon"] = "Voegt een tweede systeemvakpictogram toe dat de CPU-temperatuur toont.",

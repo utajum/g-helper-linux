@@ -72,6 +72,7 @@ internal static class Norwegian
         ["ExtraWindow.checkHoverHelp"] = "Viser disse forklaringene når musen er over et element. Slå av for å skjule dem i alle vinduer.",
         ["ExtraWindow.checkSilentStart"] = "Starter G-Helper i systemstatusfeltet uten å åpne hovedvinduet.",
         ["ExtraWindow.checkSkipUpdatePrompt"] = "Stopper søket etter en ny G-Helper-versjon ved oppstart. Du kan fortsatt sjekke under Oppdateringer.",
+        ["ExtraWindow.checkBetaChannel"] = "Oppdaterer G-Helper til betabygg. Et nytt betabygg kommer etter hver endring og er ikke testet som en utgivelse, så ting kan slutte å virke. Slå av for å gå tilbake til den nyeste utgivelsen.",
         ["ExtraWindow.checkSkipSysfilesPopup"] = "Stopper spørsmålet ved oppstart når systemfiler (udev-regler, sudo-regler, hjelpere) mangler eller er gamle. Du kan fortsatt reparere dem under Oppdateringer.",
         ["ExtraWindow.checkBWIcon"] = "Bruker et svart-hvitt ikon i systemstatusfeltet som passer til ensfargede paneler.",
         ["ExtraWindow.checkCpuTrayIcon"] = "Legger til et andre ikon i systemstatusfeltet som viser CPU-temperaturen.",

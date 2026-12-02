@@ -954,6 +954,8 @@ public static class ChineseSimplified
         ["render_mode_hint"] = "窗口的绘制方式。自动模式在 Wayland 上使用 EGL，在 Xorg 上使用 GLX。仅在窗口冻结或显示异常时更改。下次启动时生效。",
         ["render_mode_auto"] = "自动（推荐）",
         ["skip_update_prompt_label"] = "启动时不检查更新",
+        ["beta_channel_label"] = "测试版通道",
+        ["beta_channel_hint"] = "在正式发布前，每次更改后获取新构建。可能会出现问题。",
         ["disable_audio_label"] = "禁用虚拟麦克风",
         ["sysfiles_recheck"] = "重新检查",
         ["sysfiles_popup_title"] = "系统文件需要注意",

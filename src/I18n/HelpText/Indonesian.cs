@@ -72,6 +72,7 @@ internal static class Indonesian
         ["ExtraWindow.checkHoverHelp"] = "Menampilkan penjelasan ini saat mouse berada di atas kontrol. Matikan untuk menyembunyikannya di semua jendela.",
         ["ExtraWindow.checkSilentStart"] = "Menjalankan G-Helper di tray tanpa membuka jendela utama.",
         ["ExtraWindow.checkSkipUpdatePrompt"] = "Menghentikan pemeriksaan versi G-Helper baru saat startup. Anda tetap bisa memeriksa di Pembaruan.",
+        ["ExtraWindow.checkBetaChannel"] = "Memperbarui G-Helper ke build beta. Build beta baru dibuat setelah setiap perubahan dan tidak diuji seperti rilis, jadi beberapa hal bisa rusak. Matikan untuk kembali ke rilis terbaru.",
         ["ExtraWindow.checkSkipSysfilesPopup"] = "Menghentikan pertanyaan saat startup jika file sistem (aturan udev, aturan sudo, helper) hilang atau usang. Anda tetap bisa memperbaikinya di Pembaruan.",
         ["ExtraWindow.checkBWIcon"] = "Memakai ikon tray hitam putih yang cocok dengan panel monokrom.",
         ["ExtraWindow.checkCpuTrayIcon"] = "Menambahkan ikon tray kedua yang menampilkan suhu CPU.",

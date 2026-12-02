@@ -72,6 +72,7 @@ internal static class Thai
         ["ExtraWindow.checkHoverHelp"] = "แสดงคำอธิบายเหล่านี้เมื่อเมาส์อยู่เหนือตัวควบคุม ปิดเพื่อซ่อนในทุกหน้าต่าง",
         ["ExtraWindow.checkSilentStart"] = "เริ่ม G-Helper ในถาดระบบโดยไม่เปิดหน้าต่างหลัก",
         ["ExtraWindow.checkSkipUpdatePrompt"] = "หยุดการตรวจหา G-Helper เวอร์ชันใหม่ตอนเริ่มต้น คุณยังตรวจได้ในส่วนอัปเดต",
+        ["ExtraWindow.checkBetaChannel"] = "อัปเดต G-Helper เป็นบิลด์เบต้า บิลด์เบต้าใหม่จะออกหลังการเปลี่ยนแปลงทุกครั้งและไม่ได้ทดสอบเหมือนรุ่นจริง บางอย่างจึงอาจใช้งานไม่ได้ ปิดเพื่อกลับไปใช้รุ่นจริงล่าสุด",
         ["ExtraWindow.checkSkipSysfilesPopup"] = "หยุดคำถามตอนเริ่มต้นเมื่อไฟล์ระบบ (กฎ udev กฎ sudo ตัวช่วย) หายไปหรือเก่า คุณยังซ่อมได้ในส่วนอัปเดต",
         ["ExtraWindow.checkBWIcon"] = "ใช้ไอคอนถาดระบบขาวดำที่เข้ากับแผงสีเดียว",
         ["ExtraWindow.checkCpuTrayIcon"] = "เพิ่มไอคอนถาดระบบที่สองที่แสดงอุณหภูมิ CPU",

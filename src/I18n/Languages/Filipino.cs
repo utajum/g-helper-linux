@@ -1012,6 +1012,8 @@ public static class Filipino
         ["render_mode_hint"] = "Kung paano iginuguhit ang window. Ginagamit ng Auto ang EGL sa Wayland at GLX sa Xorg. Baguhin lang ito kung nagfe-freeze o maling nagre-render ang window. Magkakabisa sa susunod na paglunsad.",
         ["render_mode_auto"] = "Auto (inirerekomenda)",
         ["skip_update_prompt_label"] = "Huwag suriin ang mga update sa startup",
+        ["beta_channel_label"] = "Beta channel",
+        ["beta_channel_hint"] = "Kunin ang bagong build pagkatapos ng bawat pagbabago, bago ang release. Maaaring may masira.",
         ["disable_audio_label"] = "I-disable ang virtual na mikropono",
         ["sysfiles_all_ok"] = "Napapanahon ang lahat ng system file",
         ["sysfiles_applied"] = "Na-update ang {0} file",

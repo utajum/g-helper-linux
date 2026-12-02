@@ -1012,6 +1012,8 @@ public static class Lithuanian
         ["render_mode_hint"] = "Kaip piešiamas langas. Automatinis naudoja EGL Wayland aplinkoje ir GLX Xorg aplinkoje. Keiskite tik jei langas užstringa arba rodomas neteisingai. Įsigalioja kito paleidimo metu.",
         ["render_mode_auto"] = "Automatinis (rekomenduojama)",
         ["skip_update_prompt_label"] = "Netikrinti atnaujinimų paleidžiant",
+        ["beta_channel_label"] = "Beta kanalas",
+        ["beta_channel_hint"] = "Gaukite naują versiją po kiekvieno pakeitimo, dar prieš išleidimą. Kai kas gali sugesti.",
         ["disable_audio_label"] = "Išjungti virtualų mikrofoną",
         ["sysfiles_all_ok"] = "Visi sistemos failai yra naujausi",
         ["sysfiles_applied"] = "Atnaujinta {0} failų",

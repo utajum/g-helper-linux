@@ -1012,6 +1012,8 @@ public static class Latvian
         ["render_mode_hint"] = "Kā tiek zīmēts logs. Auto izmanto EGL Wayland vidē un GLX Xorg vidē. Mainiet to tikai tad, ja logs sasalst vai tiek attēlots nepareizi. Stājas spēkā nākamajā palaišanā.",
         ["render_mode_auto"] = "Auto (ieteicams)",
         ["skip_update_prompt_label"] = "Nepārbaudīt atjauninājumus startēšanā",
+        ["beta_channel_label"] = "Beta kanāls",
+        ["beta_channel_hint"] = "Saņemiet jaunu būvējumu pēc katras izmaiņas, pirms laidiena. Kaut kas var salūzt.",
         ["disable_audio_label"] = "Atspējot virtuālo mikrofonu",
         ["sysfiles_all_ok"] = "Visi sistēmas faili ir aktuāli",
         ["sysfiles_applied"] = "Atjaunināti {0} faili",

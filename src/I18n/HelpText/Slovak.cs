@@ -72,6 +72,7 @@ internal static class Slovak
         ["ExtraWindow.checkHoverHelp"] = "Zobrazuje tieto vysvetlenia, keď je myš nad prvkom. Vypnutím ich skryjete vo všetkých oknách.",
         ["ExtraWindow.checkSilentStart"] = "Spustí G-Helper v oblasti oznámení bez otvorenia hlavného okna.",
         ["ExtraWindow.checkSkipUpdatePrompt"] = "Vypne hľadanie novej verzie G-Helper pri spustení. Skontrolovať môžete aj naďalej v Aktualizácie.",
+        ["ExtraWindow.checkBetaChannel"] = "Aktualizuje G-Helper na beta zostavenia. Nové beta zostavenie vzniká po každej zmene a nie je testované ako vydanie, takže sa niečo môže pokaziť. Vypnutím sa vrátite k poslednému vydaniu.",
         ["ExtraWindow.checkSkipSysfilesPopup"] = "Vypne otázku pri spustení, keď systémové súbory (pravidlá udev, pravidlá sudo, pomocníci) chýbajú alebo sú staré. Opraviť ich môžete aj naďalej v Aktualizácie.",
         ["ExtraWindow.checkBWIcon"] = "Použije čiernobielu ikonu v oblasti oznámení, ktorá sa hodí k jednofarebným panelom.",
         ["ExtraWindow.checkCpuTrayIcon"] = "Pridá druhú ikonu v oblasti oznámení, ktorá ukazuje teplotu CPU.",

@@ -72,6 +72,7 @@ internal static class Polish
         ["ExtraWindow.checkHoverHelp"] = "Pokazuje te objaśnienia, gdy mysz jest nad elementem. Wyłącz, aby ukryć je we wszystkich oknach.",
         ["ExtraWindow.checkSilentStart"] = "Uruchamia G-Helper w zasobniku bez otwierania głównego okna.",
         ["ExtraWindow.checkSkipUpdatePrompt"] = "Wyłącza sprawdzanie nowej wersji G-Helper przy starcie. Nadal możesz sprawdzić w oknie Aktualizacje.",
+        ["ExtraWindow.checkBetaChannel"] = "Aktualizuje G-Helper do kompilacji beta. Nowa kompilacja beta powstaje po każdej zmianie i nie jest testowana jak wydanie, więc coś może przestać działać. Wyłącz, aby wrócić do najnowszego wydania.",
         ["ExtraWindow.checkSkipSysfilesPopup"] = "Wyłącza pytanie przy starcie, gdy brakuje plików systemowych (reguły udev, reguły sudo, pomocnicy) lub są stare. Nadal możesz je naprawić w oknie Aktualizacje.",
         ["ExtraWindow.checkBWIcon"] = "Używa czarno-białej ikony w zasobniku, pasującej do jednokolorowych paneli.",
         ["ExtraWindow.checkCpuTrayIcon"] = "Dodaje drugą ikonę w zasobniku, która pokazuje temperaturę CPU.",

@@ -72,6 +72,7 @@ internal static class Italian
         ["ExtraWindow.checkHoverHelp"] = "Mostra queste spiegazioni quando il mouse è su un controllo. Disattiva per nasconderle in tutte le finestre.",
         ["ExtraWindow.checkSilentStart"] = "Avvia G-Helper nell'area di notifica senza aprire la finestra principale.",
         ["ExtraWindow.checkSkipUpdatePrompt"] = "Ferma il controllo di una nuova versione di G-Helper all'avvio. Puoi sempre controllare in Aggiornamenti.",
+        ["ExtraWindow.checkBetaChannel"] = "Aggiorna G-Helper alle build beta. Una nuova build beta arriva dopo ogni modifica e non è testata come un rilascio, quindi qualcosa potrebbe non funzionare. Disattiva per tornare all'ultimo rilascio.",
         ["ExtraWindow.checkSkipSysfilesPopup"] = "Ferma l'avviso all'avvio quando i file di sistema (regole udev, regole sudo, helper) mancano o sono vecchi. Puoi sempre ripararli in Aggiornamenti.",
         ["ExtraWindow.checkBWIcon"] = "Usa un'icona in bianco e nero nell'area di notifica, adatta ai pannelli monocromatici.",
         ["ExtraWindow.checkCpuTrayIcon"] = "Aggiunge una seconda icona nell'area di notifica che mostra la temperatura della CPU.",

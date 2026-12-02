@@ -72,6 +72,7 @@ internal static class ChineseSimplified
         ["ExtraWindow.checkHoverHelp"] = "鼠标悬停在控件上时显示这些说明。关闭后所有窗口都会隐藏说明。",
         ["ExtraWindow.checkSilentStart"] = "在托盘中启动 G-Helper，不打开主窗口。",
         ["ExtraWindow.checkSkipUpdatePrompt"] = "停止在启动时检查新的 G-Helper 版本。你仍然可以在更新中检查。",
+        ["ExtraWindow.checkBetaChannel"] = "将 G-Helper 更新到测试版构建。每次更改后都会生成新的测试版构建，它没有像正式版那样经过测试，因此可能会出现问题。关闭后可回到最新正式版。",
         ["ExtraWindow.checkSkipSysfilesPopup"] = "当系统文件（udev 规则、sudo 规则、辅助程序）缺失或过旧时，停止在启动时提示。你仍然可以在更新中修复。",
         ["ExtraWindow.checkBWIcon"] = "使用黑白托盘图标，适合单色面板。",
         ["ExtraWindow.checkCpuTrayIcon"] = "添加第二个显示 CPU 温度的托盘图标。",

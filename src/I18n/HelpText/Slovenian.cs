@@ -72,6 +72,7 @@ internal static class Slovenian
         ["ExtraWindow.checkHoverHelp"] = "Prikaže ta pojasnila, ko je miška nad elementom. Izklopite, da jih skrijete v vseh oknih.",
         ["ExtraWindow.checkSilentStart"] = "Zažene G-Helper v sistemski vrstici, ne da bi odprl glavno okno.",
         ["ExtraWindow.checkSkipUpdatePrompt"] = "Izklopi iskanje nove različice G-Helper ob zagonu. Še vedno lahko preverite v Posodobitve.",
+        ["ExtraWindow.checkBetaChannel"] = "Posodobi G-Helper na gradnje beta. Nova gradnja beta izide po vsaki spremembi in ni preizkušena kot izdaja, zato lahko kaj preneha delovati. Izklopite, da se vrnete na najnovejšo izdajo.",
         ["ExtraWindow.checkSkipSysfilesPopup"] = "Izklopi vprašanje ob zagonu, ko sistemske datoteke (pravila udev, pravila sudo, pomočniki) manjkajo ali so stare. Še vedno jih lahko popravite v Posodobitve.",
         ["ExtraWindow.checkBWIcon"] = "Uporabi črno-belo ikono v sistemski vrstici, ki se ujema z enobarvnimi ploščami.",
         ["ExtraWindow.checkCpuTrayIcon"] = "Doda drugo ikono v sistemski vrstici, ki kaže temperaturo CPU.",

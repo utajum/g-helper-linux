@@ -72,6 +72,7 @@ internal static class Malay
         ["ExtraWindow.checkHoverHelp"] = "Menunjukkan penerangan ini apabila tetikus berada di atas kawalan. Matikan untuk menyembunyikannya dalam semua tetingkap.",
         ["ExtraWindow.checkSilentStart"] = "Memulakan G-Helper dalam dulang tanpa membuka tetingkap utama.",
         ["ExtraWindow.checkSkipUpdatePrompt"] = "Menghentikan semakan versi G-Helper baharu semasa permulaan. Anda masih boleh menyemak dalam Kemas kini.",
+        ["ExtraWindow.checkBetaChannel"] = "Mengemas kini G-Helper kepada binaan beta. Binaan beta baharu dibuat selepas setiap perubahan dan tidak diuji seperti keluaran, jadi sesetengah perkara mungkin rosak. Matikan untuk kembali kepada keluaran terkini.",
         ["ExtraWindow.checkSkipSysfilesPopup"] = "Menghentikan gesaan permulaan apabila fail sistem (peraturan udev, peraturan sudo, pembantu) hilang atau lama. Anda masih boleh membaikinya dalam Kemas kini.",
         ["ExtraWindow.checkBWIcon"] = "Menggunakan ikon dulang hitam putih yang sesuai dengan panel monokrom.",
         ["ExtraWindow.checkCpuTrayIcon"] = "Menambah ikon dulang kedua yang menunjukkan suhu CPU.",

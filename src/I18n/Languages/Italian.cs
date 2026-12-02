@@ -951,6 +951,8 @@ public static class Italian
         ["render_mode_hint"] = "Come viene disegnata la finestra. Auto usa EGL su Wayland e GLX su Xorg. Modificalo solo se la finestra si blocca o viene visualizzata male. Ha effetto al prossimo avvio.",
         ["render_mode_auto"] = "Auto (consigliato)",
         ["skip_update_prompt_label"] = "Non controllare gli aggiornamenti all'avvio",
+        ["beta_channel_label"] = "Canale beta",
+        ["beta_channel_hint"] = "Ricevi una nuova build dopo ogni modifica, prima del rilascio. Qualcosa potrebbe non funzionare.",
         ["disable_audio_label"] = "Disattiva microfono virtuale",
         ["sysfiles_recheck"] = "Ricontrolla",
         ["sysfiles_popup_title"] = "I file di sistema richiedono attenzione",
