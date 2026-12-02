@@ -1,6 +1,6 @@
 #!/bin/sh
-# Runs inside the VM as root. "probe" and "launcher" are one static binary under two names;
-# neither name is allowed, so their results show what the filter does to ordinary apps.
+# Runs inside the VM as root. "probe", "launcher" and "ghelper-beta" are one static binary.
+# Only ghelper-beta is allowed, so probe and launcher show what the filter does to ordinary apps.
 echo VMTEST-BEGIN
 H=/usr/local/lib/ghelper/gpu-helper
 P=0; F=0
@@ -44,6 +44,7 @@ fi
 no "dgpu sysfs denied" "probe open $V"
 ok "igpu sysfs open" "probe open /sys/bus/pci/devices/$IG/vendor"
 ok "allowed comm passes" "$H bpf-caps"
+ok "beta app name passes" "ghelper-beta open $V"
 case "$RP" in pci*) ;; *) no "lone parent bridge denied" "probe open /sys/bus/pci/devices/$RP/vendor" ;; esac
 if [ -n "$IC" ] && [ -n "$DC" ]; then
     no "dgpu card denied" "probe open /dev/dri/$DC"

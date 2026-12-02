@@ -40,7 +40,7 @@ struct gh_file_key
 
 /* Built-in names that keep GPU access; denying them breaks the system or the power monitor. */
 static const char *const ALLOWED_COMMS[] = {
-    "ghelper", "gpu-helper", "(udev-worker)", "systemd-udevd",
+    "ghelper", "ghelper-beta", "gpu-helper", "(udev-worker)", "systemd-udevd",
     "pacman", "dnf", "apt", "apt-get", "dpkg", "rpm",
     "nix", "nix-daemon", "rpm-ostree", "zypper", "switcheroo-cont", NULL};
 
