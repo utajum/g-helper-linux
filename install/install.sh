@@ -168,6 +168,15 @@ _user_file() {
     _inject "$label → $dest"
 }
 
+# Download with curl, or with wget where curl is not installed (Ubuntu Desktop).
+_fetch() {
+    if command -v curl >/dev/null 2>&1; then
+        curl -fsSL "$1" -o "$2"
+    else
+        wget -qO "$2" "$1"
+    fi
+}
+
 # ══════════════════════════════════════════════════════════════════════════════
 #  BANNER
 # ══════════════════════════════════════════════════════════════════════════════
@@ -538,7 +547,7 @@ else
         else
             url="https://raw.githubusercontent.com/$REPO/master/install/$file"
         fi
-        if ! curl -fsSL "$url" -o "$WORK_DIR/$file" 2>/dev/null; then
+        if ! _fetch "$url" "$WORK_DIR/$file" 2>/dev/null; then
             echo ""
             _fail "Download failed: $file"
             _fail "Check connection → https://github.com/$REPO/releases"

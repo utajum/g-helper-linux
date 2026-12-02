@@ -270,6 +270,12 @@ lsmod | grep asus
 curl -sL https://raw.githubusercontent.com/utajum/g-helper-linux/master/install/install.sh | sudo bash
 ```
 
+Without `curl` (Ubuntu Desktop does not install it):
+
+```bash
+wget -qO- https://raw.githubusercontent.com/utajum/g-helper-linux/master/install/install.sh | sudo bash
+```
+
 On NixOS the same command stages a module in `/etc/nixos` and runs `nixos-rebuild switch`.
 
 The binary and the AppImage also check their system files on every start and offer to install or repair them with one password prompt (state in the Updates window).
