@@ -447,8 +447,8 @@ public static partial class Installer
         return Encoding.UTF8.GetBytes(string.Join("\n", kept));
     }
 
-    /// <summary>Install location of the general privileged helper. Sealed
-    /// SteamOS relocates it to the writable /etc overlay.</summary>
+    /// <summary>Install location of the general privileged helper. A read-only
+    /// /usr/local moves it to /etc/ghelper.</summary>
     internal static string GpuHelperDest => SysfsHelper.DefaultGpuHelperInstallPath;
 
     internal static string RyzenadjDest => SysfsHelper.DefaultRyzenadjInstallPath;

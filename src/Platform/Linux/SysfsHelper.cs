@@ -720,9 +720,9 @@ public static class SysfsHelper
     public static string GpuHelperPath => ResolveGpuHelperPath();
 
     /// <summary>Where gpu-helper should be installed on this machine.
-    /// Sealed-root SteamOS cannot write /usr/local; /etc is a writable overlay.</summary>
+    /// A read-only /usr/local (sealed SteamOS, KDE Linux) moves it to /etc.</summary>
     internal static string DefaultGpuHelperInstallPath =>
-        ImmutableOs.IsSteamOs && ImmutableOs.IsRootReadOnly()
+        ImmutableOs.IsReadOnly("/usr/local")
             ? "/etc/ghelper/gpu-helper"
             : "/usr/local/lib/ghelper/gpu-helper";
 
@@ -733,7 +733,7 @@ public static class SysfsHelper
         if (nixPath != null)
             return nixPath;
 
-        // /etc/ghelper is the sealed-root SteamOS location (writable overlay).
+        // /etc/ghelper is the location when /usr/local is read-only.
         // TODO needs to be removed at some point. /opt/ghelper is the legacy user-owned location, used only until Repair.
         foreach (var p in new[] { "/usr/local/lib/ghelper/gpu-helper", "/etc/ghelper/gpu-helper", "/opt/ghelper/gpu-helper" })
             if (System.IO.File.Exists(p))
@@ -745,9 +745,9 @@ public static class SysfsHelper
     public static string RyzenadjPath => ResolveRyzenadjPath();
 
     /// <summary>Where the bundled ryzenadj CLI should be installed.
-    /// Sealed-root SteamOS cannot write /usr/local; /etc is a writable overlay.</summary>
+    /// A read-only /usr/local (sealed SteamOS, KDE Linux) moves it to /etc.</summary>
     internal static string DefaultRyzenadjInstallPath =>
-        ImmutableOs.IsSteamOs && ImmutableOs.IsRootReadOnly()
+        ImmutableOs.IsReadOnly("/usr/local")
             ? "/etc/ghelper/ryzenadj"
             : "/usr/local/lib/ghelper/ryzenadj";
 
