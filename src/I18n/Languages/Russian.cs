@@ -74,6 +74,8 @@ public static class Russian
 
         // BATTERY
         ["battery_limit_prefix"] = "Лимит заряда: {0}%",
+        ["battery_full_once"] = "Зарядить до 100% один раз",
+        ["battery_full_once_hint"] = "Разовая зарядка до 100%. Лимит {0}% вернется при 100% или после отключения зарядного устройства.",
         ["discharging_watts"] = "Разряд: {0}W",
         ["charging_watts"] = "Зарядка: {0}W",
         ["plugged_in"] = "Подключено к сети",

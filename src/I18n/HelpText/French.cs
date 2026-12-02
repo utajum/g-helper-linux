@@ -41,6 +41,7 @@ internal static class French
         ["MainWindow.buttonBattery60"] = "Charger jusqu'à 60% seulement. Le mieux pour la batterie si le portable est presque toujours branché.",
         ["MainWindow.buttonBattery80"] = "Charger jusqu'à 80%. Un bon compromis entre durée de vie de la batterie et autonomie.",
         ["MainWindow.buttonBattery100"] = "Charger jusqu'à 100%. À utiliser avant un voyage quand il faut toute l'autonomie.",
+        ["MainWindow.checkBatteryFull"] = "Charge la batterie à 100% une seule fois, par exemple avant un voyage. Votre limite de charge revient quand la batterie est pleine ou quand vous débranchez le chargeur.",
         ["MainWindow.buttonPeripheral1"] = "Ouvre les réglages de cette souris ou de ce clavier connecté : DPI, fréquence d'interrogation, éclairage, boutons et plus.",
         ["MainWindow.buttonPeripheral2"] = "Ouvre les réglages de cette souris ou de ce clavier connecté : DPI, fréquence d'interrogation, éclairage, boutons et plus.",
         ["MainWindow.buttonPeripheral3"] = "Ouvre les réglages de cette souris ou de ce clavier connecté : DPI, fréquence d'interrogation, éclairage, boutons et plus.",

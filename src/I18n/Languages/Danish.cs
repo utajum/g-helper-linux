@@ -77,6 +77,8 @@ public static class Danish
 
         // BATTERY
         ["battery_limit_prefix"] = "Opladningsgrænse: {0}%",
+        ["battery_full_once"] = "Oplad til 100% én gang",
+        ["battery_full_once_hint"] = "Oplader til 100% én gang. Grænsen på {0}% kommer tilbage ved 100%, eller når du tager opladeren ud.",
         ["discharging_watts"] = "Afladning: {0}W",
         ["charging_watts"] = "Opladning: {0}W",
         ["plugged_in"] = "Tilsluttet strøm",

@@ -41,6 +41,7 @@ internal static class Lithuanian
         ["MainWindow.buttonBattery60"] = "Įkrauti tik iki 60%. Geriausia baterijos tarnavimui, kai nešiojamasis kompiuteris beveik visada prijungtas prie tinklo.",
         ["MainWindow.buttonBattery80"] = "Įkrauti iki 80%. Gera pusiausvyra tarp baterijos tarnavimo ir veikimo laiko.",
         ["MainWindow.buttonBattery100"] = "Įkrauti iki 100%. Naudokite prieš kelionę, kai reikia viso veikimo laiko.",
+        ["MainWindow.checkBatteryFull"] = "Vieną kartą įkrauna bateriją iki 100%, pavyzdžiui, prieš kelionę. Įkrovimo riba grįžta, kai baterija pilna arba kai atjungiate įkroviklį.",
         ["MainWindow.buttonPeripheral1"] = "Atidaro šios prijungtos pelės ar klaviatūros nustatymus: DPI, apklausos dažnis, apšvietimas, mygtukai ir kita.",
         ["MainWindow.buttonPeripheral2"] = "Atidaro šios prijungtos pelės ar klaviatūros nustatymus: DPI, apklausos dažnis, apšvietimas, mygtukai ir kita.",
         ["MainWindow.buttonPeripheral3"] = "Atidaro šios prijungtos pelės ar klaviatūros nustatymus: DPI, apklausos dažnis, apšvietimas, mygtukai ir kita.",

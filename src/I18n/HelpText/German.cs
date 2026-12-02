@@ -41,6 +41,7 @@ internal static class German
         ["MainWindow.buttonBattery60"] = "Nur bis 60% laden. Am besten für die Akkulebensdauer, wenn der Laptop meist am Netz hängt.",
         ["MainWindow.buttonBattery80"] = "Bis 80% laden. Ein guter Kompromiss zwischen Akkulebensdauer und Laufzeit.",
         ["MainWindow.buttonBattery100"] = "Bis 100% laden. Nutze es vor einer Reise, wenn du die volle Laufzeit brauchst.",
+        ["MainWindow.checkBatteryFull"] = "Lädt den Akku einmal auf 100%, zum Beispiel vor einer Reise. Dein Ladelimit gilt wieder, wenn der Akku voll ist oder wenn du das Ladegerät trennst.",
         ["MainWindow.buttonPeripheral1"] = "Öffnet die Einstellungen dieser verbundenen Maus oder Tastatur: DPI, Abfragerate, Beleuchtung, Tasten und mehr.",
         ["MainWindow.buttonPeripheral2"] = "Öffnet die Einstellungen dieser verbundenen Maus oder Tastatur: DPI, Abfragerate, Beleuchtung, Tasten und mehr.",
         ["MainWindow.buttonPeripheral3"] = "Öffnet die Einstellungen dieser verbundenen Maus oder Tastatur: DPI, Abfragerate, Beleuchtung, Tasten und mehr.",

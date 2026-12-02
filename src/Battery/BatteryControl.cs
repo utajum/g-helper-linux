@@ -18,21 +18,16 @@ public static class BatteryControl
     public static bool ChargeFull
     {
         get => AppConfig.Is(KeyChargeFull);
-        set => AppConfig.Set(KeyChargeFull, value ? 1 : 0);
+        private set => AppConfig.Set(KeyChargeFull, value ? 1 : 0);
     }
 
     /// <summary>Toggle between "charge to saved limit" and "charge to 100%".</summary>
     public static void ToggleBatteryLimitFull()
     {
         if (ChargeFull)
-        {
-            ChargeFull = false;
-            AutoBattery();
-        }
+            UnSetBatteryLimitFull();
         else
-        {
             SetBatteryLimitFull();
-        }
     }
 
     /// <summary>Temporarily override charge limit to 100%.</summary>
@@ -41,13 +36,29 @@ public static class BatteryControl
         ChargeFull = true;
         App.Wmi?.SetBatteryChargeLimit(100);
         Logger.WriteLine("BatteryControl: charge limit temporarily set to 100% (charge_full)");
+        _fullWatch ??= new Timer(_ => CheckFull(), null, FullCheckMs, FullCheckMs);
     }
 
-    /// <summary>Clear the full-charge flag. Called when battery reaches 100%.</summary>
+    /// <summary>Clear the full-charge flag and restore the saved limit.</summary>
     public static void UnSetBatteryLimitFull()
     {
         ChargeFull = false;
-        Logger.WriteLine("BatteryControl: charge_full cleared - battery fully charged");
+        AutoBattery();
+        Logger.WriteLine("BatteryControl: charge_full cleared, saved limit restored");
+    }
+
+    private const int FullCheckMs = 10000;
+    private static Timer? _fullWatch;
+
+    // The one-time charge ends when the battery is full or the charger is unplugged.
+    private static void CheckFull()
+    {
+        var power = App.Power;
+        if (!ChargeFull || power == null || (power.IsOnAcPower() && power.GetBatteryPercentage() < 100))
+            return;
+
+        UnSetBatteryLimitFull();
+        Avalonia.Threading.Dispatcher.UIThread.Post(() => App.MainWindowInstance?.RefreshBatteryPublic());
     }
 
     /// <summary>
@@ -112,6 +123,7 @@ public static class BatteryControl
         }
 
         AppConfig.Set(KeyChargeLimit, limit);
+        ChargeFull = false;
         Logger.WriteLine($"BatteryControl: charge limit set to {limit}%");
         return limit;
     }

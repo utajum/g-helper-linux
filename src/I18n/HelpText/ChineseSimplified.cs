@@ -41,6 +41,7 @@ internal static class ChineseSimplified
         ["MainWindow.buttonBattery60"] = "仅充电到 60%。如果笔记本大部分时间都接通电源，这对电池寿命最好。",
         ["MainWindow.buttonBattery80"] = "充电到 80%。在电池寿命和续航之间取得良好平衡。",
         ["MainWindow.buttonBattery100"] = "充电到 100%。出行前需要完整续航时使用。",
+        ["MainWindow.checkBatteryFull"] = "将电池一次性充电到 100%，例如出行前。电池充满或拔下充电器后，充电限制会恢复。",
         ["MainWindow.buttonPeripheral1"] = "打开此已连接鼠标或键盘的设置：DPI、回报率、灯光、按键等。",
         ["MainWindow.buttonPeripheral2"] = "打开此已连接鼠标或键盘的设置：DPI、回报率、灯光、按键等。",
         ["MainWindow.buttonPeripheral3"] = "打开此已连接鼠标或键盘的设置：DPI、回报率、灯光、按键等。",

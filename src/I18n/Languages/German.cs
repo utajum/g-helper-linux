@@ -74,6 +74,8 @@ public static class German
 
         // BATTERY
         ["battery_limit_prefix"] = "Akku-Ladelimit: {0}%",
+        ["battery_full_once"] = "Einmal auf 100% laden",
+        ["battery_full_once_hint"] = "Lädt einmal auf 100%. Das {0}%-Limit gilt wieder bei 100% oder wenn du das Ladegerät trennst.",
         ["discharging_watts"] = "Entladung: {0}W",
         ["charging_watts"] = "Laden: {0}W",
         ["plugged_in"] = "Angeschlossen",

@@ -74,6 +74,8 @@ public static class French
 
         // BATTERY
         ["battery_limit_prefix"] = "Limite de charge : {0}%",
+        ["battery_full_once"] = "Charger à 100% une fois",
+        ["battery_full_once_hint"] = "Charge à 100% une seule fois. La limite de {0}% revient à 100% ou quand vous débranchez le chargeur.",
         ["discharging_watts"] = "Décharge : {0}W",
         ["charging_watts"] = "Charge : {0}W",
         ["plugged_in"] = "Branché",

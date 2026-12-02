@@ -77,6 +77,8 @@ public static class Indonesian
 
         // BATTERY
         ["battery_limit_prefix"] = "Batas Pengisian Baterai: {0}%",
+        ["battery_full_once"] = "Isi sampai 100% sekali",
+        ["battery_full_once_hint"] = "Mengisi sampai 100% sekali. Batas {0}% kembali saat 100% atau saat Anda mencabut pengisi daya.",
         ["discharging_watts"] = "Mengosongkan: {0}W",
         ["charging_watts"] = "Mengisi: {0}W",
         ["plugged_in"] = "Terhubung ke listrik",

@@ -41,6 +41,7 @@ internal static class Romanian
         ["MainWindow.buttonBattery60"] = "Încarcă doar până la 60%. Cel mai bine pentru durata de viață a bateriei când laptopul e aproape mereu la priză.",
         ["MainWindow.buttonBattery80"] = "Încarcă până la 80%. Un echilibru bun între durata de viață a bateriei și autonomie.",
         ["MainWindow.buttonBattery100"] = "Încarcă până la 100%. Folosește-l înainte de o călătorie când ai nevoie de toată autonomia.",
+        ["MainWindow.checkBatteryFull"] = "Încarcă bateria o singură dată până la 100%, de exemplu înainte de o călătorie. Limita de încărcare revine când bateria este plină sau când deconectezi încărcătorul.",
         ["MainWindow.buttonPeripheral1"] = "Deschide setările acestui mouse sau acestei tastaturi conectate: DPI, rată de interogare, iluminare, butoane și altele.",
         ["MainWindow.buttonPeripheral2"] = "Deschide setările acestui mouse sau acestei tastaturi conectate: DPI, rată de interogare, iluminare, butoane și altele.",
         ["MainWindow.buttonPeripheral3"] = "Deschide setările acestui mouse sau acestei tastaturi conectate: DPI, rată de interogare, iluminare, butoane și altele.",

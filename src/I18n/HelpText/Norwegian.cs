@@ -41,6 +41,7 @@ internal static class Norwegian
         ["MainWindow.buttonBattery60"] = "Lad bare til 60%. Best for batteriets levetid når den bærbare nesten alltid er koblet til.",
         ["MainWindow.buttonBattery80"] = "Lad til 80%. En god balanse mellom batteriets levetid og brukstid.",
         ["MainWindow.buttonBattery100"] = "Lad til 100%. Bruk det før en reise når du trenger full brukstid.",
+        ["MainWindow.checkBatteryFull"] = "Lader batteriet til 100% én gang, for eksempel før en reise. Ladegrensen kommer tilbake når batteriet er fullt eller når du kobler fra laderen.",
         ["MainWindow.buttonPeripheral1"] = "Åpner innstillingene for denne tilkoblede musen eller dette tastaturet: DPI, avspørringsfrekvens, belysning, knapper og mer.",
         ["MainWindow.buttonPeripheral2"] = "Åpner innstillingene for denne tilkoblede musen eller dette tastaturet: DPI, avspørringsfrekvens, belysning, knapper og mer.",
         ["MainWindow.buttonPeripheral3"] = "Åpner innstillingene for denne tilkoblede musen eller dette tastaturet: DPI, avspørringsfrekvens, belysning, knapper og mer.",

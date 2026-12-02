@@ -457,6 +457,13 @@
                             <TextBlock Text="100%" HorizontalAlignment="Center" FontSize="11" />
                         </Button>
                     </UniformGrid>
+
+                    <CheckBox x:Name="checkBatteryFull" Content="Charge to 100% once"
+                              Margin="2,6,0,0"
+                              IsCheckedChanged="CheckBatteryFull_Changed" />
+                    <TextBlock x:Name="labelBatteryFullHint" Classes="label-dim"
+                               FontSize="11" TextWrapping="Wrap"
+                               Margin="2,6,2,0" IsVisible="False" />
                 </StackPanel>
             </Border>
 

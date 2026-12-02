@@ -77,6 +77,8 @@ public static class Thai
 
         // BATTERY
         ["battery_limit_prefix"] = "ขีดจำกัดการชาร์จแบตเตอรี่: {0}%",
+        ["battery_full_once"] = "ชาร์จถึง 100% หนึ่งครั้ง",
+        ["battery_full_once_hint"] = "กำลังชาร์จถึง 100% หนึ่งครั้ง ขีดจำกัด {0}% จะกลับมาเมื่อถึง 100% หรือเมื่อถอดที่ชาร์จ",
         ["discharging_watts"] = "กำลังคายประจุ: {0}W",
         ["charging_watts"] = "กำลังชาร์จ: {0}W",
         ["plugged_in"] = "เสียบปลั๊กอยู่",

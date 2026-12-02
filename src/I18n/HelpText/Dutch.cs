@@ -41,6 +41,7 @@ internal static class Dutch
         ["MainWindow.buttonBattery60"] = "Alleen laden tot 60%. Het beste voor de levensduur van de accu als de laptop meestal aan het net hangt.",
         ["MainWindow.buttonBattery80"] = "Laden tot 80%. Een goede balans tussen levensduur van de accu en gebruiksduur.",
         ["MainWindow.buttonBattery100"] = "Laden tot 100%. Gebruik dit voor een reis als je de volle gebruiksduur nodig hebt.",
+        ["MainWindow.checkBatteryFull"] = "Laadt de accu één keer tot 100%, bijvoorbeeld voor een reis. Je laadlimiet komt terug als de accu vol is of als je de lader loskoppelt.",
         ["MainWindow.buttonPeripheral1"] = "Opent de instellingen van deze verbonden muis of dit toetsenbord: DPI, pollingsnelheid, verlichting, knoppen en meer.",
         ["MainWindow.buttonPeripheral2"] = "Opent de instellingen van deze verbonden muis of dit toetsenbord: DPI, pollingsnelheid, verlichting, knoppen en meer.",
         ["MainWindow.buttonPeripheral3"] = "Opent de instellingen van deze verbonden muis of dit toetsenbord: DPI, pollingsnelheid, verlichting, knoppen en meer.",

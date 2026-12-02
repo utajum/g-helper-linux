@@ -74,6 +74,8 @@ public static class Vietnamese
 
         // BATTERY
         ["battery_limit_prefix"] = "Giới hạn sạc pin: {0}%",
+        ["battery_full_once"] = "Sạc đến 100% một lần",
+        ["battery_full_once_hint"] = "Đang sạc đến 100% một lần. Giới hạn {0}% sẽ trở lại khi đạt 100% hoặc khi bạn rút bộ sạc.",
         ["discharging_watts"] = "Xả: {0}W",
         ["charging_watts"] = "Sạc: {0}W",
         ["plugged_in"] = "Đã cắm sạc",

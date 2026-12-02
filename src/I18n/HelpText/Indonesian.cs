@@ -41,6 +41,7 @@ internal static class Indonesian
         ["MainWindow.buttonBattery60"] = "Isi hanya sampai 60%. Terbaik untuk umur baterai jika laptop hampir selalu tersambung listrik.",
         ["MainWindow.buttonBattery80"] = "Isi sampai 80%. Keseimbangan yang baik antara umur baterai dan waktu pakai.",
         ["MainWindow.buttonBattery100"] = "Isi sampai 100%. Pakai sebelum bepergian saat Anda butuh waktu pakai penuh.",
+        ["MainWindow.checkBatteryFull"] = "Mengisi baterai sampai 100% satu kali, misalnya sebelum bepergian. Batas pengisian kembali saat baterai penuh atau saat Anda mencabut pengisi daya.",
         ["MainWindow.buttonPeripheral1"] = "Membuka pengaturan mouse atau keyboard yang tersambung ini: DPI, polling rate, pencahayaan, tombol, dan lainnya.",
         ["MainWindow.buttonPeripheral2"] = "Membuka pengaturan mouse atau keyboard yang tersambung ini: DPI, polling rate, pencahayaan, tombol, dan lainnya.",
         ["MainWindow.buttonPeripheral3"] = "Membuka pengaturan mouse atau keyboard yang tersambung ini: DPI, polling rate, pencahayaan, tombol, dan lainnya.",

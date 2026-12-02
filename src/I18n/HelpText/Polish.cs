@@ -41,6 +41,7 @@ internal static class Polish
         ["MainWindow.buttonBattery60"] = "Ładuj tylko do 60%. Najlepsze dla żywotności baterii, gdy laptop jest prawie zawsze podłączony.",
         ["MainWindow.buttonBattery80"] = "Ładuj do 80%. Dobry kompromis między żywotnością baterii a czasem pracy.",
         ["MainWindow.buttonBattery100"] = "Ładuj do 100%. Użyj przed podróżą, gdy potrzebujesz pełnego czasu pracy.",
+        ["MainWindow.checkBatteryFull"] = "Ładuje baterię do 100% jeden raz, na przykład przed podróżą. Limit ładowania wraca, gdy bateria jest pełna lub gdy odłączysz ładowarkę.",
         ["MainWindow.buttonPeripheral1"] = "Otwiera ustawienia tej podłączonej myszy lub klawiatury: DPI, częstotliwość odpytywania, oświetlenie, przyciski i więcej.",
         ["MainWindow.buttonPeripheral2"] = "Otwiera ustawienia tej podłączonej myszy lub klawiatury: DPI, częstotliwość odpytywania, oświetlenie, przyciski i więcej.",
         ["MainWindow.buttonPeripheral3"] = "Otwiera ustawienia tej podłączonej myszy lub klawiatury: DPI, częstotliwość odpytywania, oświetlenie, przyciski i więcej.",

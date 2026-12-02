@@ -41,6 +41,7 @@ internal static class Turkish
         ["MainWindow.buttonBattery60"] = "Sadece %60'a kadar şarj et. Dizüstü çoğu zaman prize takılıysa pil ömrü için en iyisi.",
         ["MainWindow.buttonBattery80"] = "%80'e kadar şarj et. Pil ömrü ile kullanım süresi arasında iyi bir denge.",
         ["MainWindow.buttonBattery100"] = "%100'e kadar şarj et. Tam kullanım süresine ihtiyacın olduğunda yolculuktan önce kullan.",
+        ["MainWindow.checkBatteryFull"] = "Bataryayı bir kez %100'e şarj eder, örneğin yolculuktan önce. Şarj limitin batarya dolunca veya şarj cihazını çıkardığında geri gelir.",
         ["MainWindow.buttonPeripheral1"] = "Bu bağlı farenin veya klavyenin ayarlarını açar: DPI, yoklama hızı, aydınlatma, tuşlar ve daha fazlası.",
         ["MainWindow.buttonPeripheral2"] = "Bu bağlı farenin veya klavyenin ayarlarını açar: DPI, yoklama hızı, aydınlatma, tuşlar ve daha fazlası.",
         ["MainWindow.buttonPeripheral3"] = "Bu bağlı farenin veya klavyenin ayarlarını açar: DPI, yoklama hızı, aydınlatma, tuşlar ve daha fazlası.",

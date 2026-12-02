@@ -41,6 +41,7 @@ internal static class Korean
         ["MainWindow.buttonBattery60"] = "60%까지만 충전합니다. 노트북을 대부분 전원에 연결해 쓴다면 배터리 수명에 가장 좋습니다.",
         ["MainWindow.buttonBattery80"] = "80%까지 충전합니다. 배터리 수명과 사용 시간 사이의 좋은 균형입니다.",
         ["MainWindow.buttonBattery100"] = "100%까지 충전합니다. 여행 전처럼 최대 사용 시간이 필요할 때 사용하세요.",
+        ["MainWindow.checkBatteryFull"] = "여행 전처럼 배터리를 한 번만 100%까지 충전합니다. 배터리가 가득 차거나 충전기를 분리하면 충전 제한으로 돌아갑니다.",
         ["MainWindow.buttonPeripheral1"] = "연결된 이 마우스 또는 키보드의 설정을 엽니다: DPI, 폴링 레이트, 조명, 버튼 등.",
         ["MainWindow.buttonPeripheral2"] = "연결된 이 마우스 또는 키보드의 설정을 엽니다: DPI, 폴링 레이트, 조명, 버튼 등.",
         ["MainWindow.buttonPeripheral3"] = "연결된 이 마우스 또는 키보드의 설정을 엽니다: DPI, 폴링 레이트, 조명, 버튼 등.",

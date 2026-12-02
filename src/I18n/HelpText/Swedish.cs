@@ -41,6 +41,7 @@ internal static class Swedish
         ["MainWindow.buttonBattery60"] = "Ladda bara till 60%. Bäst för batteriets livslängd när den bärbara nästan alltid är ansluten.",
         ["MainWindow.buttonBattery80"] = "Ladda till 80%. En bra balans mellan batteriets livslängd och drifttid.",
         ["MainWindow.buttonBattery100"] = "Ladda till 100%. Använd det före en resa när du behöver full drifttid.",
+        ["MainWindow.checkBatteryFull"] = "Laddar batteriet till 100% en gång, till exempel före en resa. Laddningsgränsen kommer tillbaka när batteriet är fullt eller när du kopplar ur laddaren.",
         ["MainWindow.buttonPeripheral1"] = "Öppnar inställningarna för den här anslutna musen eller det här tangentbordet: DPI, pollningsfrekvens, belysning, knappar och mer.",
         ["MainWindow.buttonPeripheral2"] = "Öppnar inställningarna för den här anslutna musen eller det här tangentbordet: DPI, pollningsfrekvens, belysning, knappar och mer.",
         ["MainWindow.buttonPeripheral3"] = "Öppnar inställningarna för den här anslutna musen eller det här tangentbordet: DPI, pollningsfrekvens, belysning, knappar och mer.",

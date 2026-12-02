@@ -77,6 +77,8 @@ public static class Slovenian
 
         // BATTERY
         ["battery_limit_prefix"] = "Omejitev polnjenja baterije: {0} %",
+        ["battery_full_once"] = "Enkrat napolni do 100%",
+        ["battery_full_once_hint"] = "Enkratno polnjenje do 100%. Omejitev {0} % se vrne pri 100% ali ko izklopite polnilnik.",
         ["discharging_watts"] = "Praznjenje: {0} W",
         ["charging_watts"] = "Polnjenje: {0} W",
         ["plugged_in"] = "Priključen na napajanje",

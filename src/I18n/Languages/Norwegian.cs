@@ -77,6 +77,8 @@ public static class Norwegian
 
         // BATTERY
         ["battery_limit_prefix"] = "Ladegrense: {0}%",
+        ["battery_full_once"] = "Lad til 100% én gang",
+        ["battery_full_once_hint"] = "Lader til 100% én gang. Grensen på {0}% kommer tilbake ved 100% eller når du kobler fra laderen.",
         ["discharging_watts"] = "Utlading: {0}W",
         ["charging_watts"] = "Lading: {0}W",
         ["plugged_in"] = "Koblet til strøm",
