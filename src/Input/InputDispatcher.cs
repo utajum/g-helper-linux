@@ -40,6 +40,8 @@ public static class InputDispatcher
         { "miniled",           "Toggle MiniLED" },
         { "camera",            "Toggle Camera" },
         { "touchpad",          "Toggle Touchpad" },
+        { "screenpad_up",      "ScreenPad Brightness Up" },
+        { "screenpad_down",    "ScreenPad Brightness Down" },
         // ROG Ally controller-mode toggle. Bind this to the M1/M2 buttons on
         // the Ally chassis. Evdev codes for those buttons vary by kernel /
         // BIOS revision and aren't standard XInput - Ally users will need to
@@ -100,6 +102,8 @@ public static class InputDispatcher
             "miniled" => Labels.Get("action_miniled"),
             "camera" => Labels.Get("action_camera"),
             "touchpad" => Labels.Get("action_touchpad"),
+            "screenpad_up" => Labels.Get("action_screenpad_up"),
+            "screenpad_down" => Labels.Get("action_screenpad_down"),
             "ally_toggle_mode" => Labels.Get("action_ally_toggle_mode"),
             "audio_toggle" => Labels.Get("action_audio_toggle"),
             "audio_rnnoise" => Labels.Get("action_audio_rnnoise"),
@@ -291,6 +295,16 @@ public static class InputDispatcher
                 App.System?.ShowNotification(Labels.Get("camera"),
                     !camOn ? Labels.Get("enabled") : Labels.Get("disabled"),
                     !camOn ? "camera-on" : "camera-off");
+                break;
+
+            case "screenpad_up":
+            case "screenpad_down":
+                if (Display.Screenpad.IsAvailable())
+                {
+                    int percent = Display.Screenpad.ChangeBrightness(action == "screenpad_up" ? 10 : -10);
+                    App.System?.ShowNotification(Labels.Get("screenpad"), $"{percent}%",
+                        "preferences-desktop-display");
+                }
                 break;
 
             case "ally_toggle_mode":

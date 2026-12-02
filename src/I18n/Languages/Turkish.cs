@@ -228,6 +228,8 @@ public static class Turkish
         ["action_miniled"] = "MiniLED'i Aç/Kapat",
         ["action_camera"] = "Kamerayı Aç/Kapat",
         ["action_touchpad"] = "Dokunmatik Yüzeyi Aç/Kapat",
+        ["action_screenpad_up"] = "ScreenPad Parlaklığını Artır",
+        ["action_screenpad_down"] = "ScreenPad Parlaklığını Azalt",
         ["mkey_bindings_header"] = "M Tuşları",
         ["mkey_default"] = "Varsayılan",
         ["mkey_volume_up"] = "Volume Up",
@@ -280,6 +282,9 @@ public static class Turkish
         ["load_module"] = "{0} Yükle",
         ["panel_overdrive_check"] = "Panel Overdrive",
         ["gamma"] = "Gamma",
+        ["screenpad"] = "ScreenPad",
+        ["screenpad_on"] = "ScreenPad açık",
+        ["screenpad_sync"] = "Ekran parlaklığını izle",
         ["backlight_failed"] = "Arka ışık etkinleştirilemedi. Modül yüklendi ancak cihaz görünmedi.",
 
         // Backlight hints

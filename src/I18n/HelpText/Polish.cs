@@ -136,6 +136,9 @@ internal static class Polish
         ["ExtraWindow.checkScreenAuto"] = "Przełącza częstotliwość odświeżania według źródła zasilania: maksymalna na zasilaczu, 60 Hz na baterii.",
         ["ExtraWindow.comboOptimalBrightness"] = "Adaptacyjne przyciemnianie w firmware, które obniża podświetlenie przy ciemnej treści. Wyłączone, zawsze włączone lub tylko na baterii.",
         ["ExtraWindow.sliderGamma"] = "Gamma ekranu, programowo. Wyższa rozjaśnia ciemne obszary. 1.00 to normalna wartość.",
+        ["ExtraWindow.checkScreenpad"] = "Włącza lub wyłącza ScreenPad, drugi ekran nad klawiaturą.",
+        ["ExtraWindow.sliderScreenpad"] = "Jasność ScreenPad. Poziom zostaje, gdy wyłączysz i znowu włączysz ScreenPad.",
+        ["ExtraWindow.checkScreenpadSync"] = "Jasność ScreenPad podąża za głównym ekranem, także przy klawiszach jasności.",
 
         // Extra window: Lighting
         ["ExtraWindow.sliderKbdBrightness"] = "Jasność podświetlenia klawiatury.",

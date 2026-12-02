@@ -721,6 +721,10 @@ public partial class ExtraWindow : Window
                 }
             }
 
+            // ScreenPad follows the screen or a key action changed it
+            if (panelScreenpad.IsVisible)
+                RefreshScreenpad();
+
             // Keyboard brightness
             int kbdBrightness = App.Wmi?.GetKeyboardBrightness() ?? -1;
             if (kbdBrightness >= 0 && kbdBrightness != (int)sliderKbdBrightness.Value)
@@ -869,6 +873,8 @@ public partial class ExtraWindow : Window
 
         foreach (var (actionId, _) in Input.InputDispatcher.AvailableKeyActions)
         {
+            if (actionId.StartsWith("screenpad_") && !Screenpad.IsAvailable())
+                continue;
             combo.Items.Add(new ComboBoxItem { Content = Input.InputDispatcher.GetKeyActionDisplayName(actionId), Tag = actionId });
             if (actionId == currentAction)
                 selectedIdx = idx;
@@ -1067,6 +1073,51 @@ public partial class ExtraWindow : Window
         rowGamma.IsVisible = supportsGamma;
         if (supportsGamma)
             sliderGamma.Value = 100;
+
+        RefreshScreenpad();
+    }
+
+    private void RefreshScreenpad()
+    {
+        panelScreenpad.IsVisible = Screenpad.IsAvailable();
+        if (!panelScreenpad.IsVisible)
+            return;
+
+        bool prev = _suppressEvents;
+        _suppressEvents = true;
+        checkScreenpad.IsChecked = Screenpad.IsOn();
+        int brightness = Screenpad.GetBrightness();
+        if (brightness >= 0)
+        {
+            sliderScreenpad.Value = brightness;
+            labelScreenpad.Text = $"{brightness}%";
+        }
+        checkScreenpadSync.IsChecked = Screenpad.Sync;
+        _suppressEvents = prev;
+    }
+
+    private void CheckScreenpad_Changed(object? sender, RoutedEventArgs e)
+    {
+        if (_suppressEvents)
+            return;
+        Screenpad.SetOn(checkScreenpad.IsChecked == true);
+    }
+
+    private void SliderScreenpad_ValueChanged(object? sender,
+        Avalonia.Controls.Primitives.RangeBaseValueChangedEventArgs e)
+    {
+        if (_suppressEvents)
+            return;
+        int percent = (int)e.NewValue;
+        labelScreenpad.Text = $"{percent}%";
+        Screenpad.SetBrightness(percent);
+    }
+
+    private void CheckScreenpadSync_Changed(object? sender, RoutedEventArgs e)
+    {
+        if (_suppressEvents)
+            return;
+        Screenpad.Sync = checkScreenpadSync.IsChecked == true;
     }
 
     private void RefreshOptimalBrightness()

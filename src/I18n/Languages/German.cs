@@ -228,6 +228,8 @@ public static class German
         ["action_miniled"] = "MiniLED umschalten",
         ["action_camera"] = "Kamera umschalten",
         ["action_touchpad"] = "Touchpad umschalten",
+        ["action_screenpad_up"] = "ScreenPad-Helligkeit erhöhen",
+        ["action_screenpad_down"] = "ScreenPad-Helligkeit verringern",
         ["mkey_bindings_header"] = "M-Tasten",
         ["mkey_default"] = "Standard",
         ["mkey_volume_up"] = "Volume Up",
@@ -280,6 +282,9 @@ public static class German
         ["load_module"] = "{0} laden",
         ["panel_overdrive_check"] = "Panel Overdrive",
         ["gamma"] = "Gamma",
+        ["screenpad"] = "ScreenPad",
+        ["screenpad_on"] = "ScreenPad an",
+        ["screenpad_sync"] = "Bildschirmhelligkeit folgen",
         ["backlight_failed"] = "Bildschirmbeleuchtung konnte nicht aktiviert werden. Modul geladen, aber kein Gerät erkannt.",
 
         // Backlight hints

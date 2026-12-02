@@ -228,6 +228,8 @@ public static class Dutch
         ["action_miniled"] = "MiniLED in-/uitschakelen",
         ["action_camera"] = "Camera in-/uitschakelen",
         ["action_touchpad"] = "Touchpad in-/uitschakelen",
+        ["action_screenpad_up"] = "ScreenPad-helderheid verhogen",
+        ["action_screenpad_down"] = "ScreenPad-helderheid verlagen",
         ["mkey_bindings_header"] = "M-toetsen",
         ["mkey_default"] = "Standaard",
         ["mkey_volume_up"] = "Volume Up",
@@ -280,6 +282,9 @@ public static class Dutch
         ["load_module"] = "{0} laden",
         ["panel_overdrive_check"] = "Panel Overdrive",
         ["gamma"] = "Gamma",
+        ["screenpad"] = "ScreenPad",
+        ["screenpad_on"] = "ScreenPad aan",
+        ["screenpad_sync"] = "Schermhelderheid volgen",
         ["backlight_failed"] = "Kan verlichting niet inschakelen. Module geladen maar geen apparaat gevonden.",
 
         // Backlight hints

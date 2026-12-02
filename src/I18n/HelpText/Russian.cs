@@ -136,6 +136,9 @@ internal static class Russian
         ["ExtraWindow.checkScreenAuto"] = "Переключает частоту обновления по источнику питания: максимальная от сети, 60 Гц от батареи.",
         ["ExtraWindow.comboOptimalBrightness"] = "Адаптивное затемнение в прошивке, которое снижает подсветку на тёмном содержимом. Выключено, всегда включено или только от батареи.",
         ["ExtraWindow.sliderGamma"] = "Гамма экрана, программно. Выше делает тёмные участки светлее. Норма: 1.00.",
+        ["ExtraWindow.checkScreenpad"] = "Включает или выключает ScreenPad, второй экран над клавиатурой.",
+        ["ExtraWindow.sliderScreenpad"] = "Яркость ScreenPad. Уровень сохраняется, когда вы выключаете и снова включаете ScreenPad.",
+        ["ExtraWindow.checkScreenpadSync"] = "Яркость ScreenPad следует за основным экраном, в том числе при нажатии клавиш яркости.",
 
         // Extra window: Lighting
         ["ExtraWindow.sliderKbdBrightness"] = "Яркость подсветки клавиатуры.",

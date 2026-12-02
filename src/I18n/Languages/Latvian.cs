@@ -231,6 +231,8 @@ public static class Latvian
         ["action_miniled"] = "Pārslēgt MiniLED",
         ["action_camera"] = "Pārslēgt kameru",
         ["action_touchpad"] = "Pārslēgt skārienpaliktni",
+        ["action_screenpad_up"] = "Palielināt ScreenPad spilgtumu",
+        ["action_screenpad_down"] = "Samazināt ScreenPad spilgtumu",
         ["mkey_bindings_header"] = "M-Key Bindings",
         ["mkey_default"] = "Default",
         ["mkey_volume_up"] = "Volume Up",
@@ -379,6 +381,9 @@ public static class Latvian
         ["load_module"] = "Ielādēt {0}",
         ["panel_overdrive_check"] = "Panel Overdrive",
         ["gamma"] = "Gamma",
+        ["screenpad"] = "ScreenPad",
+        ["screenpad_on"] = "ScreenPad ieslēgts",
+        ["screenpad_sync"] = "Sekot ekrāna spilgtumam",
         ["backlight_failed"] = "Neizdevās iespējot pretgaismu. Modulis ielādēts, taču neparādījās neviena ierīce.",
 
         // Backlight hints

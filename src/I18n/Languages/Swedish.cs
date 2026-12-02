@@ -231,6 +231,8 @@ public static class Swedish
         ["action_miniled"] = "Växla MiniLED",
         ["action_camera"] = "Växla kamera",
         ["action_touchpad"] = "Växla pekplatta",
+        ["action_screenpad_up"] = "ScreenPad-ljusstyrka upp",
+        ["action_screenpad_down"] = "ScreenPad-ljusstyrka ned",
         ["mkey_bindings_header"] = "M-Key Bindings",
         ["mkey_default"] = "Default",
         ["mkey_volume_up"] = "Volume Up",
@@ -283,6 +285,9 @@ public static class Swedish
         ["load_module"] = "Ladda {0}",
         ["panel_overdrive_check"] = "Panel Overdrive",
         ["gamma"] = "Gamma",
+        ["screenpad"] = "ScreenPad",
+        ["screenpad_on"] = "ScreenPad på",
+        ["screenpad_sync"] = "Följ skärmens ljusstyrka",
         ["backlight_failed"] = "Kunde inte aktivera bakgrundsbelysning. Modul laddad men ingen enhet hittades.",
 
         // Backlight hints

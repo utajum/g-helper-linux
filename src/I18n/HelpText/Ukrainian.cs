@@ -136,6 +136,9 @@ internal static class Ukrainian
         ["ExtraWindow.checkScreenAuto"] = "Перемикає частоту оновлення за джерелом живлення: максимальна від мережі, 60 Гц від батареї.",
         ["ExtraWindow.comboOptimalBrightness"] = "Адаптивне затемнення в прошивці, що знижує підсвітку на темному вмісті. Вимкнено, завжди увімкнено або лише від батареї.",
         ["ExtraWindow.sliderGamma"] = "Гамма екрана, програмно. Вище робить темні ділянки світлішими. Норма: 1.00.",
+        ["ExtraWindow.checkScreenpad"] = "Вмикає або вимикає ScreenPad, другий екран над клавіатурою.",
+        ["ExtraWindow.sliderScreenpad"] = "Яскравість ScreenPad. Рівень зберігається, коли ви вимикаєте й знову вмикаєте ScreenPad.",
+        ["ExtraWindow.checkScreenpadSync"] = "Яскравість ScreenPad стежить за основним екраном, також коли ви натискаєте клавіші яскравості.",
 
         // Extra window: Lighting
         ["ExtraWindow.sliderKbdBrightness"] = "Яскравість підсвітки клавіатури.",

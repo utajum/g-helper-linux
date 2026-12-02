@@ -231,6 +231,8 @@ public static class Slovak
         ["action_miniled"] = "Prepnúť MiniLED",
         ["action_camera"] = "Prepnúť kameru",
         ["action_touchpad"] = "Prepnúť touchpad",
+        ["action_screenpad_up"] = "Zvýšiť jas ScreenPad",
+        ["action_screenpad_down"] = "Znížiť jas ScreenPad",
         ["mkey_bindings_header"] = "M-Key Bindings",
         ["mkey_default"] = "Default",
         ["mkey_volume_up"] = "Volume Up",
@@ -379,6 +381,9 @@ public static class Slovak
         ["load_module"] = "Načítať {0}",
         ["panel_overdrive_check"] = "Panel Overdrive",
         ["gamma"] = "Gama",
+        ["screenpad"] = "ScreenPad",
+        ["screenpad_on"] = "ScreenPad zapnutý",
+        ["screenpad_sync"] = "Riadiť sa jasom obrazovky",
         ["backlight_failed"] = "Nepodarilo sa povoliť podsvietenie. Modul je načítaný, no neobjavilo sa žiadne zariadenie.",
 
         // Backlight hints

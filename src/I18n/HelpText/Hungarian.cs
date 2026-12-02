@@ -136,6 +136,9 @@ internal static class Hungarian
         ["ExtraWindow.checkScreenAuto"] = "Az áramforrás szerint váltja a frissítési frekvenciát: hálózatról a legnagyobb, akkuról 60 Hz.",
         ["ExtraWindow.comboOptimalBrightness"] = "Tartalomfüggő tompítás a firmware-ben, amely sötét tartalomnál csökkenti a háttérvilágítást. Ki, mindig be vagy csak akkuról.",
         ["ExtraWindow.sliderGamma"] = "A képernyő gammája, szoftveresen. A nagyobb világosabbá teszi a sötét részeket. Az 1.00 a normál.",
+        ["ExtraWindow.checkScreenpad"] = "Be- vagy kikapcsolja a ScreenPadet, a billentyűzet feletti második kijelzőt.",
+        ["ExtraWindow.sliderScreenpad"] = "A ScreenPad fényereje. A szint megmarad, ha ki- és újra bekapcsolod a ScreenPadet.",
+        ["ExtraWindow.checkScreenpadSync"] = "A ScreenPad fényereje a fő kijelzőt követi, a fényerőgombok használatakor is.",
 
         // Extra window: Lighting
         ["ExtraWindow.sliderKbdBrightness"] = "A billentyűzet háttérvilágításának fényereje.",

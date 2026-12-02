@@ -231,6 +231,8 @@ public static class ChineseTraditional
         ["action_miniled"] = "MiniLED 切換",
         ["action_camera"] = "攝影機切換",
         ["action_touchpad"] = "觸控板切換",
+        ["action_screenpad_up"] = "ScreenPad 亮度增加",
+        ["action_screenpad_down"] = "ScreenPad 亮度降低",
         ["mkey_bindings_header"] = "M 鍵",
         ["mkey_default"] = "預設",
         ["mkey_volume_up"] = "Volume Up",
@@ -283,6 +285,9 @@ public static class ChineseTraditional
         ["load_module"] = "載入 {0}",
         ["panel_overdrive_check"] = "面板超頻",
         ["gamma"] = "伽瑪",
+        ["screenpad"] = "ScreenPad",
+        ["screenpad_on"] = "開啟 ScreenPad",
+        ["screenpad_sync"] = "跟隨螢幕亮度",
         ["backlight_failed"] = "啟用背光失敗。模組已載入但未偵測到裝置。",
 
         // Backlight hints

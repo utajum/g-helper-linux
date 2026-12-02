@@ -228,6 +228,8 @@ public static class Russian
         ["action_miniled"] = "Вкл/выкл MiniLED",
         ["action_camera"] = "Вкл/выкл камеру",
         ["action_touchpad"] = "Вкл/выкл тачпад",
+        ["action_screenpad_up"] = "Увеличить яркость ScreenPad",
+        ["action_screenpad_down"] = "Уменьшить яркость ScreenPad",
         ["mkey_bindings_header"] = "Клавиши M",
         ["mkey_default"] = "По умолчанию",
         ["mkey_volume_up"] = "Volume Up",
@@ -280,6 +282,9 @@ public static class Russian
         ["load_module"] = "Загрузить {0}",
         ["panel_overdrive_check"] = "Panel Overdrive",
         ["gamma"] = "Гамма",
+        ["screenpad"] = "ScreenPad",
+        ["screenpad_on"] = "ScreenPad включен",
+        ["screenpad_sync"] = "Следовать за яркостью экрана",
         ["backlight_failed"] = "Не удалось включить подсветку. Модуль загружен, но устройство не появилось.",
 
         // Backlight hints

@@ -136,6 +136,9 @@ internal static class Dutch
         ["ExtraWindow.checkScreenAuto"] = "Wisselt de verversingssnelheid per stroombron: maximum op netstroom, 60 Hz op de accu.",
         ["ExtraWindow.comboOptimalBrightness"] = "Inhoudsafhankelijk dimmen door de firmware, dat de achtergrondverlichting verlaagt bij donkere inhoud. Uit, altijd aan of alleen op de accu.",
         ["ExtraWindow.sliderGamma"] = "Schermgamma, in software. Hoger maakt donkere delen lichter. 1.00 is normaal.",
+        ["ExtraWindow.checkScreenpad"] = "Zet de ScreenPad, het tweede scherm boven het toetsenbord, aan of uit.",
+        ["ExtraWindow.sliderScreenpad"] = "Helderheid van de ScreenPad. Het niveau blijft als je de ScreenPad uit- en weer aanzet.",
+        ["ExtraWindow.checkScreenpadSync"] = "De ScreenPad-helderheid volgt het hoofdscherm, ook als je de helderheidstoetsen gebruikt.",
 
         // Extra window: Lighting
         ["ExtraWindow.sliderKbdBrightness"] = "Helderheid van de toetsenbordverlichting.",

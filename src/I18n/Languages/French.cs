@@ -228,6 +228,8 @@ public static class French
         ["action_miniled"] = "Activer/désactiver MiniLED",
         ["action_camera"] = "Activer/désactiver la caméra",
         ["action_touchpad"] = "Activer/désactiver le pavé tactile",
+        ["action_screenpad_up"] = "Augmenter la luminosité du ScreenPad",
+        ["action_screenpad_down"] = "Diminuer la luminosité du ScreenPad",
         ["mkey_bindings_header"] = "Touches M",
         ["mkey_default"] = "Par défaut",
         ["mkey_volume_up"] = "Volume Up",
@@ -280,6 +282,9 @@ public static class French
         ["load_module"] = "Charger {0}",
         ["panel_overdrive_check"] = "Panel Overdrive",
         ["gamma"] = "Gamma",
+        ["screenpad"] = "ScreenPad",
+        ["screenpad_on"] = "ScreenPad allumé",
+        ["screenpad_sync"] = "Suivre la luminosité de l'écran",
         ["backlight_failed"] = "Impossible d'activer le rétroéclairage. Module chargé mais aucun périphérique détecté.",
 
         // Backlight hints

@@ -832,6 +832,34 @@
                             </Grid>
                         </StackPanel>
                     </Border>
+
+                    <!-- ScreenPad (Duo models): visible when the asus_screenpad backlight exists -->
+                    <Border x:Name="panelScreenpad" Classes="panel" IsVisible="False">
+                        <StackPanel>
+                            <Border Classes="panel-header" Margin="0,0,0,8">
+                                <TextBlock x:Name="headerScreenpad" Classes="header" Text="{i18n:Label screenpad}" />
+                            </Border>
+
+                            <CheckBox x:Name="checkScreenpad" Content="{i18n:Label screenpad_on}"
+                                      Margin="0,4"
+                                      IsCheckedChanged="CheckScreenpad_Changed" />
+
+                            <Grid ColumnDefinitions="120,*,50" Margin="0,4">
+                                <TextBlock Grid.Column="0" x:Name="labelScreenpadBrightnessLabel" Text="{i18n:Label brightness}"
+                                           Classes="label-dim" VerticalAlignment="Center" />
+                                <Slider Grid.Column="1" x:Name="sliderScreenpad"
+                                        Minimum="0" Maximum="100" Value="100"
+                                        ValueChanged="SliderScreenpad_ValueChanged" />
+                                <TextBlock Grid.Column="2" x:Name="labelScreenpad"
+                                           Classes="value" Text="100%"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Grid>
+
+                            <CheckBox x:Name="checkScreenpadSync" Content="{i18n:Label screenpad_sync}"
+                                      Margin="0,4"
+                                      IsCheckedChanged="CheckScreenpadSync_Changed" />
+                        </StackPanel>
+                    </Border>
                 </StackPanel>
 
                 <!-- LIGHTING -->

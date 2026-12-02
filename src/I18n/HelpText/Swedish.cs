@@ -136,6 +136,9 @@ internal static class Swedish
         ["ExtraWindow.checkScreenAuto"] = "Byter uppdateringsfrekvens efter strömkälla: maximal på nätström, 60 Hz på batteri.",
         ["ExtraWindow.comboOptimalBrightness"] = "Innehållsstyrd dimning i firmwaren som sänker bakgrundsbelysningen vid mörkt innehåll. Av, alltid på eller bara på batteri.",
         ["ExtraWindow.sliderGamma"] = "Skärmens gamma, i programvara. Högre gör mörka områden ljusare. 1.00 är normalt.",
+        ["ExtraWindow.checkScreenpad"] = "Slår på eller av ScreenPad, den andra skärmen ovanför tangentbordet.",
+        ["ExtraWindow.sliderScreenpad"] = "ScreenPad-ljusstyrka. Nivån finns kvar när du stänger av och slår på ScreenPad igen.",
+        ["ExtraWindow.checkScreenpadSync"] = "ScreenPad-ljusstyrkan följer huvudskärmen, även när du använder ljusstyrkeknapparna.",
 
         // Extra window: Lighting
         ["ExtraWindow.sliderKbdBrightness"] = "Ljusstyrka för tangentbordets bakgrundsbelysning.",

@@ -136,6 +136,9 @@ internal static class Slovenian
         ["ExtraWindow.checkScreenAuto"] = "Preklaplja frekvenco osveževanja glede na vir napajanja: največja na omrežju, 60 Hz na bateriji.",
         ["ExtraWindow.comboOptimalBrightness"] = "Prilagodljivo zatemnjevanje v strojni programski opremi, ki zniža osvetlitev pri temni vsebini. Izklopljeno, vedno vklopljeno ali samo na bateriji.",
         ["ExtraWindow.sliderGamma"] = "Gama zaslona, programsko. Višja posvetli temna območja. 1.00 je običajna.",
+        ["ExtraWindow.checkScreenpad"] = "Vklopi ali izklopi ScreenPad, drugi zaslon nad tipkovnico.",
+        ["ExtraWindow.sliderScreenpad"] = "Svetlost ScreenPad. Raven ostane, ko ScreenPad izklopite in znova vklopite.",
+        ["ExtraWindow.checkScreenpadSync"] = "Svetlost ScreenPad sledi glavnemu zaslonu, tudi ko uporabite tipke za svetlost.",
 
         // Extra window: Lighting
         ["ExtraWindow.sliderKbdBrightness"] = "Svetlost osvetlitve tipkovnice.",

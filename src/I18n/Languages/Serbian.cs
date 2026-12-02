@@ -231,6 +231,8 @@ public static class Serbian
         ["action_miniled"] = "Укључи/Искључи MiniLED",
         ["action_camera"] = "Укључи/Искључи камеру",
         ["action_touchpad"] = "Укључи/Искључи тачпед",
+        ["action_screenpad_up"] = "Повећај осветљеност за ScreenPad",
+        ["action_screenpad_down"] = "Смањи осветљеност за ScreenPad",
         ["mkey_bindings_header"] = "M-Key Bindings",
         ["mkey_default"] = "Default",
         ["mkey_volume_up"] = "Volume Up",
@@ -283,6 +285,9 @@ public static class Serbian
         ["load_module"] = "Учитај {0}",
         ["panel_overdrive_check"] = "Panel Overdrive",
         ["gamma"] = "Гама",
+        ["screenpad"] = "ScreenPad",
+        ["screenpad_on"] = "ScreenPad укључен",
+        ["screenpad_sync"] = "Прати осветљеност екрана",
         ["backlight_failed"] = "Неуспешно укључивање позадинског осветљења. Модул је учитан али уређај се није појавио.",
 
         // Backlight hints

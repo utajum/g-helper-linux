@@ -234,6 +234,8 @@ public class App : Application
             // Re-apply auto refresh rate on startup (backends spawn xrandr)
             Task.Run(() => AutoScreen(init: true));
 
+            GHelper.Linux.Display.Screenpad.Init();
+
             // Init fan sensor defaults for model-specific RPM formatting
             Fan.FanSensorControl.InitFanMax();
 

@@ -136,6 +136,9 @@ internal static class Slovak
         ["ExtraWindow.checkScreenAuto"] = "Prepína obnovovaciu frekvenciu podľa zdroja napájania: maximálna na sieti, 60 Hz na batérii.",
         ["ExtraWindow.comboOptimalBrightness"] = "Adaptívne stmievanie vo firmvéri, ktoré znižuje podsvietenie pri tmavom obsahu. Vypnuté, vždy zapnuté alebo len na batérii.",
         ["ExtraWindow.sliderGamma"] = "Gama obrazovky, softvérovo. Vyššia zosvetlí tmavé oblasti. 1.00 je normálna.",
+        ["ExtraWindow.checkScreenpad"] = "Zapne alebo vypne ScreenPad, druhú obrazovku nad klávesnicou.",
+        ["ExtraWindow.sliderScreenpad"] = "Jas ScreenPad. Úroveň zostane, keď ScreenPad vypnete a znova zapnete.",
+        ["ExtraWindow.checkScreenpadSync"] = "Jas ScreenPad sa riadi hlavnou obrazovkou, aj keď použijete klávesy jasu.",
 
         // Extra window: Lighting
         ["ExtraWindow.sliderKbdBrightness"] = "Jas podsvietenia klávesnice.",

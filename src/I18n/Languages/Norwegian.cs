@@ -231,6 +231,8 @@ public static class Norwegian
         ["action_miniled"] = "Veksle MiniLED",
         ["action_camera"] = "Veksle kamera",
         ["action_touchpad"] = "Veksle styreplate",
+        ["action_screenpad_up"] = "ScreenPad-lysstyrke opp",
+        ["action_screenpad_down"] = "ScreenPad-lysstyrke ned",
         ["mkey_bindings_header"] = "M-Key Bindings",
         ["mkey_default"] = "Default",
         ["mkey_volume_up"] = "Volume Up",
@@ -283,6 +285,9 @@ public static class Norwegian
         ["load_module"] = "Last {0}",
         ["panel_overdrive_check"] = "Panel Overdrive",
         ["gamma"] = "Gamma",
+        ["screenpad"] = "ScreenPad",
+        ["screenpad_on"] = "ScreenPad på",
+        ["screenpad_sync"] = "Følg skjermens lysstyrke",
         ["backlight_failed"] = "Kunne ikke aktivere bakbelysning. Modul lastet, men ingen enhet dukket opp.",
 
         // Backlight hints

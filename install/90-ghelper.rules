@@ -205,6 +205,10 @@ SUBSYSTEM=="leds", KERNEL=="asus::lightbar", \
 SUBSYSTEM=="leds", KERNEL=="asus:xgm*", \
   RUN+="/bin/sh -c 'chmod 0666 /sys/class/leds/%k/brightness 2>/dev/null || true'"
 
+# ScreenPad on/off (Duo models). Its brightness is in the Backlight block.
+SUBSYSTEM=="backlight", KERNEL=="asus_screenpad", \
+  RUN+="/bin/sh -c 'chmod 0666 /sys/class/backlight/%k/bl_power 2>/dev/null || true'"
+
 SUBSYSTEM=="leds", KERNEL=="asus::kbd_backlight*", \
   ATTR{multi_intensity}!="", \
   RUN+="/bin/sh -c 'chmod 0666 /sys/class/leds/%k/multi_intensity 2>/dev/null || true'"

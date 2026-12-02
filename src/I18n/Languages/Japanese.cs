@@ -231,6 +231,8 @@ public static class Japanese
         ["action_miniled"] = "MiniLED 切替",
         ["action_camera"] = "カメラ切替",
         ["action_touchpad"] = "タッチパッド切替",
+        ["action_screenpad_up"] = "ScreenPad 輝度アップ",
+        ["action_screenpad_down"] = "ScreenPad 輝度ダウン",
         ["mkey_bindings_header"] = "M キー",
         ["mkey_default"] = "デフォルト",
         ["mkey_volume_up"] = "Volume Up",
@@ -283,6 +285,9 @@ public static class Japanese
         ["load_module"] = "{0} をロード",
         ["panel_overdrive_check"] = "パネルオーバードライブ",
         ["gamma"] = "ガンマ",
+        ["screenpad"] = "ScreenPad",
+        ["screenpad_on"] = "ScreenPad をオン",
+        ["screenpad_sync"] = "画面の輝度に合わせる",
         ["backlight_failed"] = "バックライトの有効化に失敗しました。モジュールはロードされましたがデバイスが見つかりませんでした。",
 
         // Backlight hints

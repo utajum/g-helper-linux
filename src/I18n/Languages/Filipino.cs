@@ -231,6 +231,8 @@ public static class Filipino
         ["action_miniled"] = "I-toggle ang MiniLED",
         ["action_camera"] = "I-toggle ang Camera",
         ["action_touchpad"] = "I-toggle ang Touchpad",
+        ["action_screenpad_up"] = "Taasan ang Brightness ng ScreenPad",
+        ["action_screenpad_down"] = "Babaan ang Brightness ng ScreenPad",
         ["mkey_bindings_header"] = "M-Key Bindings",
         ["mkey_default"] = "Default",
         ["mkey_volume_up"] = "Volume Up",
@@ -379,6 +381,9 @@ public static class Filipino
         ["load_module"] = "I-load ang {0}",
         ["panel_overdrive_check"] = "Panel Overdrive",
         ["gamma"] = "Gamma",
+        ["screenpad"] = "ScreenPad",
+        ["screenpad_on"] = "Naka-on ang ScreenPad",
+        ["screenpad_sync"] = "Sundan ang brightness ng screen",
         ["backlight_failed"] = "Nabigong i-enable ang backlight. Na-load ang module ngunit walang lumitaw na device.",
 
         // Backlight hints

@@ -136,6 +136,9 @@ internal static class Malay
         ["ExtraWindow.checkScreenAuto"] = "Menukar kadar segar semula mengikut sumber kuasa: maksimum semasa kuasa AC, 60 Hz semasa bateri.",
         ["ExtraWindow.comboOptimalBrightness"] = "Peredupan mengikut kandungan dalam perisian tegar yang merendahkan lampu latar untuk kandungan gelap. Mati, sentiasa hidup, atau hanya semasa bateri.",
         ["ExtraWindow.sliderGamma"] = "Gama skrin, melalui perisian. Lebih tinggi menjadikan kawasan gelap lebih cerah. 1.00 ialah normal.",
+        ["ExtraWindow.checkScreenpad"] = "Menghidupkan atau mematikan ScreenPad, skrin kedua di atas papan kekunci.",
+        ["ExtraWindow.sliderScreenpad"] = "Kecerahan ScreenPad. Tahapnya kekal apabila anda mematikan dan menghidupkan semula ScreenPad.",
+        ["ExtraWindow.checkScreenpadSync"] = "Kecerahan ScreenPad mengikut skrin utama, juga apabila anda menggunakan kekunci kecerahan.",
 
         // Extra window: Lighting
         ["ExtraWindow.sliderKbdBrightness"] = "Kecerahan lampu latar papan kekunci.",

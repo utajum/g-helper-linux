@@ -136,6 +136,9 @@ internal static class Thai
         ["ExtraWindow.checkScreenAuto"] = "สลับอัตรารีเฟรชตามแหล่งพลังงาน: สูงสุดเมื่อเสียบไฟ 60 Hz เมื่อใช้แบตเตอรี่",
         ["ExtraWindow.comboOptimalBrightness"] = "การหรี่ไฟตามเนื้อหาของเฟิร์มแวร์ ซึ่งลดไฟพื้นหลังเมื่อเนื้อหามืด ปิด เปิดตลอด หรือเฉพาะเมื่อใช้แบตเตอรี่",
         ["ExtraWindow.sliderGamma"] = "แกมมาหน้าจอ ปรับด้วยซอฟต์แวร์ ค่าสูงขึ้นทำให้ส่วนมืดสว่างขึ้น 1.00 คือปกติ",
+        ["ExtraWindow.checkScreenpad"] = "เปิดหรือปิด ScreenPad ซึ่งเป็นหน้าจอที่สองเหนือแป้นพิมพ์",
+        ["ExtraWindow.sliderScreenpad"] = "ความสว่างของ ScreenPad ระดับยังคงเดิมเมื่อปิดแล้วเปิด ScreenPad อีกครั้ง",
+        ["ExtraWindow.checkScreenpadSync"] = "ความสว่างของ ScreenPad เป็นไปตามหน้าจอหลัก รวมถึงเมื่อใช้ปุ่มปรับความสว่าง",
 
         // Extra window: Lighting
         ["ExtraWindow.sliderKbdBrightness"] = "ความสว่างไฟคีย์บอร์ด",

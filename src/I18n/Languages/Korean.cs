@@ -231,6 +231,8 @@ public static class Korean
         ["action_miniled"] = "MiniLED 전환",
         ["action_camera"] = "카메라 전환",
         ["action_touchpad"] = "터치패드 전환",
+        ["action_screenpad_up"] = "ScreenPad 밝기 높이기",
+        ["action_screenpad_down"] = "ScreenPad 밝기 낮추기",
         ["mkey_bindings_header"] = "M 키",
         ["mkey_default"] = "기본값",
         ["mkey_volume_up"] = "Volume Up",
@@ -283,6 +285,9 @@ public static class Korean
         ["load_module"] = "{0} 로드",
         ["panel_overdrive_check"] = "패널 오버드라이브",
         ["gamma"] = "감마",
+        ["screenpad"] = "ScreenPad",
+        ["screenpad_on"] = "ScreenPad 켜기",
+        ["screenpad_sync"] = "화면 밝기 따라가기",
         ["backlight_failed"] = "백라이트 활성화에 실패했습니다. 모듈은 로드되었으나 장치가 나타나지 않았습니다.",
 
         // Backlight hints

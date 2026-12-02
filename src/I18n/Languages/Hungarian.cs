@@ -228,6 +228,8 @@ public static class Hungarian
         ["action_miniled"] = "MiniLED váltása",
         ["action_camera"] = "Kamera váltása",
         ["action_touchpad"] = "Érintőpad váltása",
+        ["action_screenpad_up"] = "ScreenPad fényerő növelése",
+        ["action_screenpad_down"] = "ScreenPad fényerő csökkentése",
         ["mkey_bindings_header"] = "M-Key Bindings",
         ["mkey_default"] = "Default",
         ["mkey_volume_up"] = "Volume Up",
@@ -280,6 +282,9 @@ public static class Hungarian
         ["load_module"] = "{0} betöltése",
         ["panel_overdrive_check"] = "Panel Overdrive",
         ["gamma"] = "Gamma",
+        ["screenpad"] = "ScreenPad",
+        ["screenpad_on"] = "ScreenPad bekapcsolva",
+        ["screenpad_sync"] = "A képernyő fényerejét követi",
         ["backlight_failed"] = "Nem sikerült engedélyezni a háttérvilágítást. A modul betöltődött, de az eszköz nem jelent meg.",
 
         // Backlight hints

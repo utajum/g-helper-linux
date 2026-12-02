@@ -137,6 +137,9 @@ internal static class English
         ["ExtraWindow.checkScreenAuto"] = "Switches the refresh rate by power source: maximum on AC power, 60 Hz on battery.",
         ["ExtraWindow.comboOptimalBrightness"] = "Firmware content-adaptive dimming that lowers the backlight on dark content. Off, always on, or only on battery.",
         ["ExtraWindow.sliderGamma"] = "Screen gamma, in software. Higher makes dark areas brighter. 1.00 is normal.",
+        ["ExtraWindow.checkScreenpad"] = "Turns the ScreenPad, the second screen above the keyboard, on or off.",
+        ["ExtraWindow.sliderScreenpad"] = "Brightness of the ScreenPad. The level stays when you turn the ScreenPad off and on.",
+        ["ExtraWindow.checkScreenpadSync"] = "The ScreenPad brightness follows the main screen, also when you use the brightness keys.",
 
         // Extra window: Lighting
         ["ExtraWindow.sliderKbdBrightness"] = "Keyboard backlight brightness.",

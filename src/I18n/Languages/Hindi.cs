@@ -231,6 +231,8 @@ public static class Hindi
         ["action_miniled"] = "MiniLED टॉगल करें",
         ["action_camera"] = "कैमरा टॉगल करें",
         ["action_touchpad"] = "टचपैड टॉगल करें",
+        ["action_screenpad_up"] = "ScreenPad चमक बढ़ाएँ",
+        ["action_screenpad_down"] = "ScreenPad चमक घटाएँ",
         ["mkey_bindings_header"] = "M-Key Bindings",
         ["mkey_default"] = "Default",
         ["mkey_volume_up"] = "Volume Up",
@@ -379,6 +381,9 @@ public static class Hindi
         ["load_module"] = "{0} लोड करें",
         ["panel_overdrive_check"] = "Panel Overdrive",
         ["gamma"] = "गामा",
+        ["screenpad"] = "ScreenPad",
+        ["screenpad_on"] = "ScreenPad चालू",
+        ["screenpad_sync"] = "स्क्रीन की चमक के अनुसार",
         ["backlight_failed"] = "बैकलाइट सक्षम करने में विफल। मॉड्यूल लोड हुआ लेकिन कोई डिवाइस नहीं दिखा।",
 
         // Backlight hints

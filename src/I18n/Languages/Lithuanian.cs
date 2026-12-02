@@ -231,6 +231,8 @@ public static class Lithuanian
         ["action_miniled"] = "Perjungti MiniLED",
         ["action_camera"] = "Perjungti kamerą",
         ["action_touchpad"] = "Perjungti jutiklinį kilimėlį",
+        ["action_screenpad_up"] = "Padidinti ScreenPad ryškumą",
+        ["action_screenpad_down"] = "Sumažinti ScreenPad ryškumą",
         ["mkey_bindings_header"] = "M-Key Bindings",
         ["mkey_default"] = "Default",
         ["mkey_volume_up"] = "Volume Up",
@@ -379,6 +381,9 @@ public static class Lithuanian
         ["load_module"] = "Įkelti {0}",
         ["panel_overdrive_check"] = "Panel Overdrive",
         ["gamma"] = "Gama",
+        ["screenpad"] = "ScreenPad",
+        ["screenpad_on"] = "ScreenPad įjungtas",
+        ["screenpad_sync"] = "Sekti ekrano ryškumą",
         ["backlight_failed"] = "Nepavyko įjungti foninio apšvietimo. Modulis įkeltas, bet jokio įrenginio nepasirodė.",
 
         // Backlight hints

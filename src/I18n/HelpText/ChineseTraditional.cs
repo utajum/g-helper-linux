@@ -136,6 +136,9 @@ internal static class ChineseTraditional
         ["ExtraWindow.checkScreenAuto"] = "依電源切換更新率：接上電源時為最高，使用電池時為 60 Hz。",
         ["ExtraWindow.comboOptimalBrightness"] = "韌體的內容自適應調光，在暗色內容上降低背光。關閉、永遠開啟或僅使用電池時開啟。",
         ["ExtraWindow.sliderGamma"] = "螢幕伽瑪，由軟體調整。值越高，暗部越亮。1.00 為正常。",
+        ["ExtraWindow.checkScreenpad"] = "開啟或關閉 ScreenPad，即鍵盤上方的第二個螢幕。",
+        ["ExtraWindow.sliderScreenpad"] = "ScreenPad 的亮度。關閉再開啟 ScreenPad 後，亮度維持不變。",
+        ["ExtraWindow.checkScreenpadSync"] = "ScreenPad 亮度跟隨主螢幕，使用亮度鍵時也一樣。",
 
         // Extra window: Lighting
         ["ExtraWindow.sliderKbdBrightness"] = "鍵盤背光亮度。",

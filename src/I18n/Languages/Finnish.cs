@@ -231,6 +231,8 @@ public static class Finnish
         ["action_miniled"] = "Vaihda MiniLED",
         ["action_camera"] = "Vaihda kamera",
         ["action_touchpad"] = "Vaihda kosketuslevy",
+        ["action_screenpad_up"] = "ScreenPadin kirkkaus ylös",
+        ["action_screenpad_down"] = "ScreenPadin kirkkaus alas",
         ["mkey_bindings_header"] = "M-Key Bindings",
         ["mkey_default"] = "Default",
         ["mkey_volume_up"] = "Volume Up",
@@ -283,6 +285,9 @@ public static class Finnish
         ["load_module"] = "Lataa {0}",
         ["panel_overdrive_check"] = "Panel Overdrive",
         ["gamma"] = "Gamma",
+        ["screenpad"] = "ScreenPad",
+        ["screenpad_on"] = "ScreenPad päällä",
+        ["screenpad_sync"] = "Seuraa näytön kirkkautta",
         ["backlight_failed"] = "Taustavalaistuksen käyttöönotto epäonnistui. Moduuli ladattu, mutta laitetta ei ilmestynyt.",
 
         // Backlight hints

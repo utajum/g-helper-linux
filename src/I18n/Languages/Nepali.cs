@@ -231,6 +231,8 @@ public static class Nepali
         ["action_miniled"] = "MiniLED टगल गर्नुहोस्",
         ["action_camera"] = "क्यामेरा टगल गर्नुहोस्",
         ["action_touchpad"] = "टचप्याड टगल गर्नुहोस्",
+        ["action_screenpad_up"] = "ScreenPad चमक बढाउनुहोस्",
+        ["action_screenpad_down"] = "ScreenPad चमक घटाउनुहोस्",
         ["mkey_bindings_header"] = "M-Key Bindings",
         ["mkey_default"] = "Default",
         ["mkey_volume_up"] = "Volume Up",
@@ -379,6 +381,9 @@ public static class Nepali
         ["load_module"] = "{0} लोड गर्नुहोस्",
         ["panel_overdrive_check"] = "Panel Overdrive",
         ["gamma"] = "ग्यामा",
+        ["screenpad"] = "ScreenPad",
+        ["screenpad_on"] = "ScreenPad सक्रिय",
+        ["screenpad_sync"] = "स्क्रिनको चमक पछ्याउनुहोस्",
         ["backlight_failed"] = "ब्याकलाइट सक्षम गर्न असफल। मोड्युल लोड भयो तर कुनै उपकरण देखा परेन।",
 
         // Backlight hints

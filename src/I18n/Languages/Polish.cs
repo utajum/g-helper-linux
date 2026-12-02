@@ -228,6 +228,8 @@ public static class Polish
         ["action_miniled"] = "Przełącz MiniLED",
         ["action_camera"] = "Przełącz kamerę",
         ["action_touchpad"] = "Przełącz touchpad",
+        ["action_screenpad_up"] = "Jasność ScreenPad w górę",
+        ["action_screenpad_down"] = "Jasność ScreenPad w dół",
         ["mkey_bindings_header"] = "Klawisze M",
         ["mkey_default"] = "Domyślny",
         ["mkey_volume_up"] = "Volume Up",
@@ -280,6 +282,9 @@ public static class Polish
         ["load_module"] = "Załaduj {0}",
         ["panel_overdrive_check"] = "Panel Overdrive",
         ["gamma"] = "Gamma",
+        ["screenpad"] = "ScreenPad",
+        ["screenpad_on"] = "ScreenPad włączony",
+        ["screenpad_sync"] = "Podążaj za jasnością ekranu",
         ["backlight_failed"] = "Nie udało się włączyć podświetlenia. Moduł załadowany, ale urządzenie nie pojawiło się.",
 
         // Backlight hints

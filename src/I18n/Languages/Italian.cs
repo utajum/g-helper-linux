@@ -228,6 +228,8 @@ public static class Italian
         ["action_miniled"] = "Attiva/disattiva MiniLED",
         ["action_camera"] = "Attiva/disattiva fotocamera",
         ["action_touchpad"] = "Attiva/disattiva touchpad",
+        ["action_screenpad_up"] = "Aumenta luminosità ScreenPad",
+        ["action_screenpad_down"] = "Diminuisci luminosità ScreenPad",
         ["mkey_bindings_header"] = "Tasti M",
         ["mkey_default"] = "Predefinito",
         ["mkey_volume_up"] = "Volume Up",
@@ -280,6 +282,9 @@ public static class Italian
         ["load_module"] = "Carica {0}",
         ["panel_overdrive_check"] = "Panel Overdrive",
         ["gamma"] = "Gamma",
+        ["screenpad"] = "ScreenPad",
+        ["screenpad_on"] = "ScreenPad acceso",
+        ["screenpad_sync"] = "Segui la luminosità dello schermo",
         ["backlight_failed"] = "Impossibile attivare la retroilluminazione. Modulo caricato ma nessun dispositivo rilevato.",
 
         // Backlight hints

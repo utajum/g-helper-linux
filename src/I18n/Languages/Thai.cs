@@ -231,6 +231,8 @@ public static class Thai
         ["action_miniled"] = "สลับ MiniLED",
         ["action_camera"] = "สลับกล้อง",
         ["action_touchpad"] = "สลับทัชแพด",
+        ["action_screenpad_up"] = "เพิ่มความสว่าง ScreenPad",
+        ["action_screenpad_down"] = "ลดความสว่าง ScreenPad",
         ["mkey_bindings_header"] = "M-Key Bindings",
         ["mkey_default"] = "Default",
         ["mkey_volume_up"] = "Volume Up",
@@ -283,6 +285,9 @@ public static class Thai
         ["load_module"] = "โหลด {0}",
         ["panel_overdrive_check"] = "โอเวอร์ไดรว์จอ",
         ["gamma"] = "แกมมา",
+        ["screenpad"] = "ScreenPad",
+        ["screenpad_on"] = "เปิด ScreenPad",
+        ["screenpad_sync"] = "ปรับตามความสว่างหน้าจอ",
         ["backlight_failed"] = "เปิดใช้งานไฟส่องสว่างล้มเหลว โมดูลโหลดแล้วแต่ไม่พบอุปกรณ์",
 
         // Backlight hints
