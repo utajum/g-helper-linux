@@ -996,6 +996,7 @@ public static class Vietnamese
         ["sysfiles_name_icon"] = "Biểu tượng ứng dụng",
         ["sysfiles_name_autostart"] = "Mục tự khởi động",
         ["sysfiles_name_kernel_modules"] = "Mô-đun nhân (modules-load.d)",
+        ["sysfiles_name_steamos_keep"] = "Danh sách giữ lại khi cập nhật SteamOS",
         ["sysfiles_name_ebpf_lsm"] = "eBPF: cài đặt bpf của nhân",
         ["sysfiles_name_ebpf_libbpf"] = "eBPF: thư viện libbpf",
         ["sysfiles_name_ebpf_allowed_apps"] = "eBPF: danh sách ứng dụng được phép",

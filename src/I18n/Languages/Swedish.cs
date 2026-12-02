@@ -999,6 +999,7 @@ public static class Swedish
         ["sysfiles_name_icon"] = "Programikon",
         ["sysfiles_name_autostart"] = "Autostartpost",
         ["sysfiles_name_kernel_modules"] = "Kärnmoduler (modules-load.d)",
+        ["sysfiles_name_steamos_keep"] = "Behållningslista för SteamOS-uppdateringar",
         ["sysfiles_name_ebpf_lsm"] = "eBPF: kärnans bpf-inställning",
         ["sysfiles_name_ebpf_libbpf"] = "eBPF: libbpf-bibliotek",
         ["sysfiles_name_ebpf_allowed_apps"] = "eBPF: lista över tillåtna appar",

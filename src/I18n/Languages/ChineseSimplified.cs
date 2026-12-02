@@ -999,6 +999,7 @@ public static class ChineseSimplified
         ["sysfiles_name_icon"] = "应用程序图标",
         ["sysfiles_name_autostart"] = "自启动项",
         ["sysfiles_name_kernel_modules"] = "内核模块 (modules-load.d)",
+        ["sysfiles_name_steamos_keep"] = "SteamOS 更新保留列表",
         ["sysfiles_name_ebpf_lsm"] = "eBPF：内核 bpf 设置",
         ["sysfiles_name_ebpf_libbpf"] = "eBPF：libbpf 库",
         ["sysfiles_name_ebpf_allowed_apps"] = "eBPF：允许的应用列表",

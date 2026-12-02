@@ -999,6 +999,7 @@ public static class Danish
         ["sysfiles_name_icon"] = "Programikon",
         ["sysfiles_name_autostart"] = "Autostart-punkt",
         ["sysfiles_name_kernel_modules"] = "Kernemoduler (modules-load.d)",
+        ["sysfiles_name_steamos_keep"] = "Bevaringsliste til SteamOS-opdateringer",
         ["sysfiles_name_ebpf_lsm"] = "eBPF: kernens bpf-indstilling",
         ["sysfiles_name_ebpf_libbpf"] = "eBPF: libbpf-bibliotek",
         ["sysfiles_name_ebpf_allowed_apps"] = "eBPF: liste over tilladte apps",

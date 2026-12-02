@@ -999,6 +999,7 @@ public static class Indonesian
         ["sysfiles_name_icon"] = "Ikon aplikasi",
         ["sysfiles_name_autostart"] = "Entri mulai otomatis",
         ["sysfiles_name_kernel_modules"] = "Modul kernel (modules-load.d)",
+        ["sysfiles_name_steamos_keep"] = "Daftar simpan pembaruan SteamOS",
         ["sysfiles_name_ebpf_lsm"] = "eBPF: pengaturan bpf kernel",
         ["sysfiles_name_ebpf_libbpf"] = "eBPF: pustaka libbpf",
         ["sysfiles_name_ebpf_allowed_apps"] = "eBPF: daftar aplikasi yang diizinkan",

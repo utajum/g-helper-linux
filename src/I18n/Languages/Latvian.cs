@@ -1051,6 +1051,7 @@ public static class Latvian
         ["sysfiles_name_icon"] = "Lietotnes ikona",
         ["sysfiles_name_autostart"] = "Automātiskās palaišanas ieraksts",
         ["sysfiles_name_kernel_modules"] = "Kodola moduļi (modules-load.d)",
+        ["sysfiles_name_steamos_keep"] = "SteamOS atjauninājumu saglabāšanas saraksts",
         ["sysfiles_name_ebpf_lsm"] = "eBPF: kodola bpf iestatījums",
         ["sysfiles_name_ebpf_libbpf"] = "eBPF: libbpf bibliotēka",
         ["sysfiles_name_ebpf_allowed_apps"] = "eBPF: atļauto lietotņu saraksts",

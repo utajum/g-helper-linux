@@ -996,6 +996,7 @@ public static class Polish
         ["sysfiles_name_icon"] = "Ikona aplikacji",
         ["sysfiles_name_autostart"] = "Pozycja autostartu",
         ["sysfiles_name_kernel_modules"] = "Moduły jądra (modules-load.d)",
+        ["sysfiles_name_steamos_keep"] = "Lista zachowania dla aktualizacji SteamOS",
         ["sysfiles_name_ebpf_lsm"] = "eBPF: ustawienie bpf jądra",
         ["sysfiles_name_ebpf_libbpf"] = "eBPF: biblioteka libbpf",
         ["sysfiles_name_ebpf_allowed_apps"] = "eBPF: lista dozwolonych aplikacji",

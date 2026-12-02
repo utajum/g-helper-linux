@@ -996,6 +996,7 @@ public static class Russian
         ["sysfiles_name_icon"] = "Значок приложения",
         ["sysfiles_name_autostart"] = "Запись автозапуска",
         ["sysfiles_name_kernel_modules"] = "Модули ядра (modules-load.d)",
+        ["sysfiles_name_steamos_keep"] = "Список сохранения при обновлениях SteamOS",
         ["sysfiles_name_ebpf_lsm"] = "eBPF: параметр bpf ядра",
         ["sysfiles_name_ebpf_libbpf"] = "eBPF: библиотека libbpf",
         ["sysfiles_name_ebpf_allowed_apps"] = "eBPF: список разрешённых приложений",

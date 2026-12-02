@@ -996,6 +996,7 @@ public static class Czech
         ["sysfiles_name_icon"] = "Ikona aplikace",
         ["sysfiles_name_autostart"] = "Položka po spuštění",
         ["sysfiles_name_kernel_modules"] = "Moduly jádra (modules-load.d)",
+        ["sysfiles_name_steamos_keep"] = "Seznam zachovaných souborů pro aktualizace SteamOS",
         ["sysfiles_name_ebpf_lsm"] = "eBPF: nastavení bpf v jádře",
         ["sysfiles_name_ebpf_libbpf"] = "eBPF: knihovna libbpf",
         ["sysfiles_name_ebpf_allowed_apps"] = "eBPF: seznam povolených aplikací",

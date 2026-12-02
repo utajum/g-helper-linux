@@ -999,6 +999,7 @@ public static class Thai
         ["sysfiles_name_icon"] = "ไอคอนแอปพลิเคชัน",
         ["sysfiles_name_autostart"] = "รายการเริ่มอัตโนมัติ",
         ["sysfiles_name_kernel_modules"] = "โมดูลเคอร์เนล (modules-load.d)",
+        ["sysfiles_name_steamos_keep"] = "รายการเก็บไว้สำหรับการอัปเดต SteamOS",
         ["sysfiles_name_ebpf_lsm"] = "eBPF: การตั้งค่า bpf ของเคอร์เนล",
         ["sysfiles_name_ebpf_libbpf"] = "eBPF: ไลบรารี libbpf",
         ["sysfiles_name_ebpf_allowed_apps"] = "eBPF: รายการแอปที่อนุญาต",

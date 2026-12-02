@@ -999,6 +999,7 @@ public static class Japanese
         ["sysfiles_name_icon"] = "アプリケーションアイコン",
         ["sysfiles_name_autostart"] = "自動起動項目",
         ["sysfiles_name_kernel_modules"] = "カーネルモジュール (modules-load.d)",
+        ["sysfiles_name_steamos_keep"] = "SteamOS 更新時の保持リスト",
         ["sysfiles_name_ebpf_lsm"] = "eBPF: カーネルの bpf 設定",
         ["sysfiles_name_ebpf_libbpf"] = "eBPF: libbpf ライブラリ",
         ["sysfiles_name_ebpf_allowed_apps"] = "eBPF: 許可アプリの一覧",

@@ -1051,6 +1051,7 @@ public static class Malay
         ["sysfiles_name_icon"] = "Ikon aplikasi",
         ["sysfiles_name_autostart"] = "Entri automula",
         ["sysfiles_name_kernel_modules"] = "Modul kernel (modules-load.d)",
+        ["sysfiles_name_steamos_keep"] = "Senarai simpan kemas kini SteamOS",
         ["sysfiles_name_ebpf_lsm"] = "eBPF: tetapan bpf kernel",
         ["sysfiles_name_ebpf_libbpf"] = "eBPF: pustaka libbpf",
         ["sysfiles_name_ebpf_allowed_apps"] = "eBPF: senarai aplikasi yang dibenarkan",

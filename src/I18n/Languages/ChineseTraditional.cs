@@ -999,6 +999,7 @@ public static class ChineseTraditional
         ["sysfiles_name_icon"] = "應用程式圖示",
         ["sysfiles_name_autostart"] = "自動啟動項目",
         ["sysfiles_name_kernel_modules"] = "核心模組 (modules-load.d)",
+        ["sysfiles_name_steamos_keep"] = "SteamOS 更新保留清單",
         ["sysfiles_name_ebpf_lsm"] = "eBPF：核心 bpf 設定",
         ["sysfiles_name_ebpf_libbpf"] = "eBPF：libbpf 函式庫",
         ["sysfiles_name_ebpf_allowed_apps"] = "eBPF：允許的應用程式清單",

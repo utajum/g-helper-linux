@@ -999,6 +999,7 @@ public static class Arabic
         ["sysfiles_name_icon"] = "أيقونة التطبيق",
         ["sysfiles_name_autostart"] = "إدخال البدء التلقائي",
         ["sysfiles_name_kernel_modules"] = "وحدات النواة (modules-load.d)",
+        ["sysfiles_name_steamos_keep"] = "قائمة الحفظ لتحديثات SteamOS",
         ["sysfiles_name_ebpf_lsm"] = "eBPF: إعداد bpf في النواة",
         ["sysfiles_name_ebpf_libbpf"] = "eBPF: مكتبة libbpf",
         ["sysfiles_name_ebpf_allowed_apps"] = "eBPF: قائمة التطبيقات المسموح بها",

@@ -999,6 +999,7 @@ public static class Serbian
         ["sysfiles_name_icon"] = "Икона апликације",
         ["sysfiles_name_autostart"] = "Ставка аутоматског покретања",
         ["sysfiles_name_kernel_modules"] = "Модули кернела (modules-load.d)",
+        ["sysfiles_name_steamos_keep"] = "Листа чувања при ажурирањима система SteamOS",
         ["sysfiles_name_ebpf_lsm"] = "eBPF: bpf подешавање кернела",
         ["sysfiles_name_ebpf_libbpf"] = "eBPF: библиотека libbpf",
         ["sysfiles_name_ebpf_allowed_apps"] = "eBPF: листа дозвољених апликација",

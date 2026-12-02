@@ -996,6 +996,7 @@ public static class Spanish
         ["sysfiles_name_icon"] = "Icono de la aplicación",
         ["sysfiles_name_autostart"] = "Entrada de inicio automático",
         ["sysfiles_name_kernel_modules"] = "Módulos del kernel (modules-load.d)",
+        ["sysfiles_name_steamos_keep"] = "Lista de conservación para actualizaciones de SteamOS",
         ["sysfiles_name_ebpf_lsm"] = "eBPF: ajuste bpf del kernel",
         ["sysfiles_name_ebpf_libbpf"] = "eBPF: biblioteca libbpf",
         ["sysfiles_name_ebpf_allowed_apps"] = "eBPF: lista de apps permitidas",
