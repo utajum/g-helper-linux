@@ -72,6 +72,7 @@ internal static class Finnish
         ["ExtraWindow.checkHoverHelp"] = "Näyttää nämä selitykset, kun hiiri on elementin päällä. Poista käytöstä piilottaaksesi ne kaikista ikkunoista.",
         ["ExtraWindow.checkSilentStart"] = "Käynnistää G-Helperin ilmoitusalueelle avaamatta pääikkunaa.",
         ["ExtraWindow.checkSkipUpdatePrompt"] = "Lopettaa uuden G-Helper-version etsimisen käynnistyksessä. Voit silti tarkistaa kohdassa Päivitykset.",
+        ["ExtraWindow.checkBetaChannel"] = "Päivittää G-Helperin beetaversioihin. Uusi beetaversio tulee jokaisen muutoksen jälkeen, eikä sitä testata kuten julkaisua, joten jokin voi mennä rikki. Poista käytöstä palataksesi uusimpaan julkaisuun.",
         ["ExtraWindow.checkSkipSysfilesPopup"] = "Lopettaa käynnistyskyselyn, kun järjestelmätiedostot (udev-säännöt, sudo-säännöt, apuohjelmat) puuttuvat tai ovat vanhoja. Voit silti korjata ne kohdassa Päivitykset.",
         ["ExtraWindow.checkBWIcon"] = "Käyttää mustavalkoista ilmoitusalueen kuvaketta, joka sopii yksivärisiin paneeleihin.",
         ["ExtraWindow.checkCpuTrayIcon"] = "Lisää toisen ilmoitusalueen kuvakkeen, joka näyttää CPU:n lämpötilan.",

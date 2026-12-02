@@ -954,6 +954,8 @@ public static class Korean
         ["render_mode_hint"] = "창을 그리는 방식입니다. 자동은 Wayland에서 EGL, Xorg에서 GLX를 사용합니다. 창이 멈추거나 잘못 표시될 때만 변경하세요. 다음 실행 시 적용됩니다.",
         ["render_mode_auto"] = "자동(권장)",
         ["skip_update_prompt_label"] = "시작 시 업데이트 확인 안 함",
+        ["beta_channel_label"] = "베타 채널",
+        ["beta_channel_hint"] = "릴리스 전에 변경이 있을 때마다 새 빌드를 받습니다. 문제가 생길 수 있습니다.",
         ["disable_audio_label"] = "가상 마이크 비활성화",
         ["sysfiles_recheck"] = "다시 확인",
         ["sysfiles_popup_title"] = "시스템 파일에 주의가 필요합니다",

@@ -72,6 +72,7 @@ internal static class Romanian
         ["ExtraWindow.checkHoverHelp"] = "Arată aceste explicații când mouse-ul e peste un element. Oprește pentru a le ascunde în toate ferestrele.",
         ["ExtraWindow.checkSilentStart"] = "Pornește G-Helper în zona de notificare fără să deschidă fereastra principală.",
         ["ExtraWindow.checkSkipUpdatePrompt"] = "Oprește căutarea unei versiuni noi de G-Helper la pornire. Poți verifica oricând în Actualizări.",
+        ["ExtraWindow.checkBetaChannel"] = "Actualizează G-Helper la versiuni beta. O versiune beta nouă apare după fiecare modificare și nu este testată ca o lansare, deci unele lucruri se pot strica. Dezactivează pentru a reveni la cea mai recentă lansare.",
         ["ExtraWindow.checkSkipSysfilesPopup"] = "Oprește întrebarea de la pornire când fișierele de sistem (reguli udev, reguli sudo, ajutoare) lipsesc sau sunt vechi. Le poți repara oricând în Actualizări.",
         ["ExtraWindow.checkBWIcon"] = "Folosește o pictogramă alb-negru în zona de notificare, potrivită pentru panouri monocrome.",
         ["ExtraWindow.checkCpuTrayIcon"] = "Adaugă o a doua pictogramă în zona de notificare care arată temperatura CPU.",

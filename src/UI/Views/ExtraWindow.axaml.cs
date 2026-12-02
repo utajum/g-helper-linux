@@ -256,6 +256,10 @@ public partial class ExtraWindow : Window
         labelRenderModeHint.Text = Labels.Get("render_mode_hint");
         InitRenderModeCombo();
         checkSkipUpdatePrompt.Content = Labels.Get("skip_update_prompt_label");
+        checkBetaChannel.Content = Labels.Get("beta_channel_label");
+        labelBetaChannelHint.Text = Labels.Get("beta_channel_hint");
+        // NixOS updates through nixos-rebuild, which installs the latest release.
+        rowBetaChannel.IsVisible = !NixOS.IsNixOS;
         checkDisableAudio.Content = Labels.Get("disable_audio_label");
         checkDisableOsd.Content = Labels.Get("disable_osd_label");
         checkHoverHelp.Content = HoverHelp.ToggleLabel;
@@ -1389,6 +1393,7 @@ public partial class ExtraWindow : Window
         checkUdevPerMachine.IsChecked = Helpers.AppConfig.Is("udev_per_machine");
 
         checkSkipUpdatePrompt.IsChecked = Helpers.AppConfig.Is("skip_update_prompt");
+        checkBetaChannel.IsChecked = Helpers.AppConfig.Is("beta_channel");
 
         checkDisableAudio.IsChecked = Helpers.AppConfig.Is("disable_audio");
 
@@ -2070,6 +2075,15 @@ public partial class ExtraWindow : Window
         if (_suppressEvents)
             return;
         Helpers.AppConfig.Set("skip_update_prompt", (checkSkipUpdatePrompt.IsChecked ?? false) ? 1 : 0);
+    }
+
+    private void CheckBetaChannel_Changed(object? sender, RoutedEventArgs e)
+    {
+        if (_suppressEvents)
+            return;
+        Helpers.AppConfig.Set("beta_channel", (checkBetaChannel.IsChecked ?? false) ? 1 : 0);
+        // Offer the build of the new channel now, not at the next start.
+        UpdatesWindow.CheckForUpdateAtStartup(this);
     }
 
     private void CheckDisableAudio_Changed(object? sender, RoutedEventArgs e)

@@ -1015,6 +1015,8 @@ public static class English
         ["render_mode_hint"] = "How the window is drawn. Auto uses EGL on Wayland and GLX on Xorg. Change this only if the window freezes or renders wrong. Takes effect on the next launch.",
         ["render_mode_auto"] = "Auto (recommended)",
         ["skip_update_prompt_label"] = "Don't check for updates on startup",
+        ["beta_channel_label"] = "Beta channel",
+        ["beta_channel_hint"] = "Get a new build after every change, before the release. Things may break.",
         ["disable_audio_label"] = "Disable virtual microphone",
         ["sysfiles_all_ok"] = "All system files are up to date",
         ["sysfiles_applied"] = "Updated {0} file(s)",

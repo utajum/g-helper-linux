@@ -72,6 +72,7 @@ internal static class French
         ["ExtraWindow.checkHoverHelp"] = "Affiche ces explications quand la souris est sur un élément. Désactivez pour les masquer dans toutes les fenêtres.",
         ["ExtraWindow.checkSilentStart"] = "Lance G-Helper dans la barre système sans ouvrir la fenêtre principale.",
         ["ExtraWindow.checkSkipUpdatePrompt"] = "Arrête la recherche d'une nouvelle version de G-Helper au démarrage. Vous pouvez toujours vérifier dans Mises à jour.",
+        ["ExtraWindow.checkBetaChannel"] = "Met à jour G-Helper vers les versions bêta. Une nouvelle version bêta sort après chaque modification et n'est pas testée comme une version stable, donc des choses peuvent casser. Désactivez pour revenir à la dernière version stable.",
         ["ExtraWindow.checkSkipSysfilesPopup"] = "Arrête la demande au démarrage quand les fichiers système (règles udev, règles sudo, assistants) manquent ou sont anciens. Vous pouvez toujours les réparer dans Mises à jour.",
         ["ExtraWindow.checkBWIcon"] = "Utilise une icône noir et blanc dans la barre système, adaptée aux panneaux monochromes.",
         ["ExtraWindow.checkCpuTrayIcon"] = "Ajoute une deuxième icône dans la barre système qui affiche la température du CPU.",

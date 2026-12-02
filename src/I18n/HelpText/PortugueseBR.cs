@@ -72,6 +72,7 @@ internal static class PortugueseBR
         ["ExtraWindow.checkHoverHelp"] = "Mostra estas explicações quando o mouse está sobre um controle. Desligue para escondê-las em todas as janelas.",
         ["ExtraWindow.checkSilentStart"] = "Inicia o G-Helper na bandeja sem abrir a janela principal.",
         ["ExtraWindow.checkSkipUpdatePrompt"] = "Para a busca por uma nova versão do G-Helper na inicialização. Você ainda pode verificar em Atualizações.",
+        ["ExtraWindow.checkBetaChannel"] = "Atualiza o G-Helper para builds beta. Uma nova build beta sai após cada alteração e não é testada como um lançamento, então algo pode quebrar. Desative para voltar ao lançamento mais recente.",
         ["ExtraWindow.checkSkipSysfilesPopup"] = "Para o aviso na inicialização quando os arquivos do sistema (regras udev, regras sudo, ajudantes) faltam ou estão antigos. Você ainda pode repará-los em Atualizações.",
         ["ExtraWindow.checkBWIcon"] = "Usa um ícone preto e branco na bandeja, que combina com painéis monocromáticos.",
         ["ExtraWindow.checkCpuTrayIcon"] = "Adiciona um segundo ícone na bandeja que mostra a temperatura da CPU.",

@@ -951,6 +951,8 @@ public static class Polish
         ["render_mode_hint"] = "Sposób rysowania okna. Auto używa EGL na Waylandzie i GLX na Xorgu. Zmień to tylko, jeśli okno się zawiesza lub wyświetla się nieprawidłowo. Zacznie działać przy następnym uruchomieniu.",
         ["render_mode_auto"] = "Auto (zalecane)",
         ["skip_update_prompt_label"] = "Nie sprawdzaj aktualizacji przy starcie",
+        ["beta_channel_label"] = "Kanał beta",
+        ["beta_channel_hint"] = "Otrzymuj nową kompilację po każdej zmianie, jeszcze przed wydaniem. Coś może przestać działać.",
         ["disable_audio_label"] = "Wyłącz wirtualny mikrofon",
         ["sysfiles_recheck"] = "Sprawdź ponownie",
         ["sysfiles_popup_title"] = "Pliki systemowe wymagają uwagi",

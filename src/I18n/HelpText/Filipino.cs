@@ -72,6 +72,7 @@ internal static class Filipino
         ["ExtraWindow.checkHoverHelp"] = "Ipinapakita ang mga paliwanag na ito kapag nakatapat ang mouse sa isang control. I-off para itago ang mga ito sa lahat ng window.",
         ["ExtraWindow.checkSilentStart"] = "Sinisimulan ang G-Helper sa tray nang hindi binubuksan ang main window.",
         ["ExtraWindow.checkSkipUpdatePrompt"] = "Pinapahinto ang pag-check ng bagong bersyon ng G-Helper sa startup. Puwede ka pa ring mag-check sa Mga update.",
+        ["ExtraWindow.checkBetaChannel"] = "Ina-update ang G-Helper sa mga beta build. May bagong beta build pagkatapos ng bawat pagbabago at hindi ito nasusubok tulad ng release, kaya maaaring may masira. I-off para bumalik sa pinakabagong release.",
         ["ExtraWindow.checkSkipSysfilesPopup"] = "Pinapahinto ang tanong sa startup kapag nawawala o luma ang system files (udev rules, sudo rules, helpers). Puwede mo pa rin silang ayusin sa Mga update.",
         ["ExtraWindow.checkBWIcon"] = "Gumagamit ng black and white na tray icon na bagay sa monochrome na panel.",
         ["ExtraWindow.checkCpuTrayIcon"] = "Nagdaragdag ng ikalawang tray icon na nagpapakita ng temperatura ng CPU.",

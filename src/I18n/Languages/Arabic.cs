@@ -954,6 +954,8 @@ public static class Arabic
         ["render_mode_hint"] = "طريقة رسم النافذة. تلقائي يستخدم EGL على Wayland و GLX على Xorg. غيّر هذا فقط إذا تجمّدت النافذة أو ظهرت بشكل خاطئ. يسري عند التشغيل التالي.",
         ["render_mode_auto"] = "تلقائي (موصى به)",
         ["skip_update_prompt_label"] = "عدم البحث عن تحديثات عند بدء التشغيل",
+        ["beta_channel_label"] = "القناة التجريبية",
+        ["beta_channel_hint"] = "احصل على نسخة جديدة بعد كل تغيير، قبل الإصدار. قد تتعطل بعض الأشياء.",
         ["disable_audio_label"] = "تعطيل الميكروفون الافتراضي",
         ["sysfiles_recheck"] = "إعادة الفحص",
         ["sysfiles_popup_title"] = "ملفات النظام تحتاج إلى انتباه",

@@ -72,6 +72,7 @@ internal static class Vietnamese
         ["ExtraWindow.checkHoverHelp"] = "Hiện các giải thích này khi chuột ở trên một điều khiển. Tắt để ẩn chúng trong mọi cửa sổ.",
         ["ExtraWindow.checkSilentStart"] = "Khởi động G-Helper trên khay mà không mở cửa sổ chính.",
         ["ExtraWindow.checkSkipUpdatePrompt"] = "Dừng kiểm tra phiên bản G-Helper mới khi khởi động. Bạn vẫn có thể kiểm tra trong Cập nhật.",
+        ["ExtraWindow.checkBetaChannel"] = "Cập nhật G-Helper lên các bản dựng beta. Bản dựng beta mới ra sau mỗi thay đổi và không được kiểm thử như bản phát hành, nên một số thứ có thể bị lỗi. Tắt để quay lại bản phát hành mới nhất.",
         ["ExtraWindow.checkSkipSysfilesPopup"] = "Dừng lời nhắc khi khởi động lúc tệp hệ thống (quy tắc udev, quy tắc sudo, trình trợ giúp) bị thiếu hoặc cũ. Bạn vẫn có thể sửa chúng trong Cập nhật.",
         ["ExtraWindow.checkBWIcon"] = "Dùng biểu tượng khay đen trắng hợp với các thanh đơn sắc.",
         ["ExtraWindow.checkCpuTrayIcon"] = "Thêm biểu tượng khay thứ hai hiện nhiệt độ CPU.",

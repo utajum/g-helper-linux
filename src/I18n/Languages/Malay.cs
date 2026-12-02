@@ -1012,6 +1012,8 @@ public static class Malay
         ["render_mode_hint"] = "Cara tetingkap dilukis. Auto menggunakan EGL pada Wayland dan GLX pada Xorg. Ubah ini hanya jika tetingkap beku atau dipaparkan salah. Berkuat kuasa pada pelancaran seterusnya.",
         ["render_mode_auto"] = "Auto (disyorkan)",
         ["skip_update_prompt_label"] = "Jangan semak kemas kini semasa permulaan",
+        ["beta_channel_label"] = "Saluran beta",
+        ["beta_channel_hint"] = "Dapatkan binaan baharu selepas setiap perubahan, sebelum keluaran. Sesetengah perkara mungkin rosak.",
         ["disable_audio_label"] = "Lumpuhkan mikrofon maya",
         ["sysfiles_all_ok"] = "Semua fail sistem adalah terkini",
         ["sysfiles_applied"] = "Mengemas kini {0} fail",

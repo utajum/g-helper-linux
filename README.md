@@ -298,6 +298,12 @@ chmod +x GHelper-x86_64.AppImage
 ./GHelper-x86_64.AppImage
 ```
 
+### `╠══[ BETA CHANNEL ]══╣`
+
+[![Beta Downloads](https://img.shields.io/github/downloads/utajum/g-helper-linux/ghelper-beta?style=flat-square&color=28c840&label=beta%20downloads)](https://github.com/utajum/g-helper-linux/releases)
+
+Turn on **Extra > General > Startup > Beta channel** to get a new build after every change, before the release. Things may break. Turn it off to go back to the latest release.
+
 ### `╠══[ BUILD FROM SOURCE ]══╣`
 
 ```bash

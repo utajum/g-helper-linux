@@ -228,6 +228,14 @@
                             <CheckBox x:Name="checkSkipUpdatePrompt" Content="Don't check for updates on startup"
                                       Margin="0,4"
                                       IsCheckedChanged="CheckSkipUpdatePrompt_Changed" />
+                            <StackPanel x:Name="rowBetaChannel">
+                                <CheckBox x:Name="checkBetaChannel" Content="Beta channel"
+                                          Margin="0,4"
+                                          IsCheckedChanged="CheckBetaChannel_Changed" />
+                                <TextBlock x:Name="labelBetaChannelHint"
+                                           Classes="hint" Margin="24,0,0,4"
+                                           TextWrapping="Wrap" />
+                            </StackPanel>
                             <CheckBox x:Name="checkSkipSysfilesPopup" Content="Don't check system files on startup"
                                       Margin="0,4"
                                       IsCheckedChanged="CheckSkipSysfilesPopup_Changed" />

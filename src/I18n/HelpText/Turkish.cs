@@ -72,6 +72,7 @@ internal static class Turkish
         ["ExtraWindow.checkHoverHelp"] = "Fare bir öğenin üzerindeyken bu açıklamaları gösterir. Tüm pencerelerde gizlemek için kapat.",
         ["ExtraWindow.checkSilentStart"] = "G-Helper'ı ana pencereyi açmadan tepside başlatır.",
         ["ExtraWindow.checkSkipUpdatePrompt"] = "Başlangıçta yeni G-Helper sürümü aramayı durdurur. Güncellemeler bölümünden yine kontrol edebilirsin.",
+        ["ExtraWindow.checkBetaChannel"] = "G-Helper uygulamasını beta derlemelerine günceller. Her değişiklikten sonra yeni bir beta derlemesi çıkar ve bir sürüm gibi test edilmez, bu yüzden bazı şeyler bozulabilir. En son sürüme dönmek için kapat.",
         ["ExtraWindow.checkSkipSysfilesPopup"] = "Sistem dosyaları (udev kuralları, sudo kuralları, yardımcılar) eksik veya eskiyse başlangıçtaki soruyu durdurur. Güncellemeler bölümünden yine onarabilirsin.",
         ["ExtraWindow.checkBWIcon"] = "Tek renkli panellere uyan siyah beyaz bir tepsi simgesi kullanır.",
         ["ExtraWindow.checkCpuTrayIcon"] = "CPU sıcaklığını gösteren ikinci bir tepsi simgesi ekler.",

@@ -951,6 +951,8 @@ public static class Romanian
         ["render_mode_hint"] = "Cum este desenată fereastra. Auto folosește EGL pe Wayland și GLX pe Xorg. Modificați aceasta doar dacă fereastra se blochează sau se afișează greșit. Intră în vigoare la următoarea pornire.",
         ["render_mode_auto"] = "Auto (recomandat)",
         ["skip_update_prompt_label"] = "Nu verifica actualizări la pornire",
+        ["beta_channel_label"] = "Canal beta",
+        ["beta_channel_hint"] = "Primești o versiune nouă după fiecare modificare, înainte de lansare. Unele lucruri se pot strica.",
         ["disable_audio_label"] = "Dezactivează microfonul virtual",
         ["sysfiles_recheck"] = "Verifică din nou",
         ["sysfiles_popup_title"] = "Fișierele de sistem necesită atenție",

@@ -954,6 +954,8 @@ public static class Indonesian
         ["render_mode_hint"] = "Cara jendela digambar. Auto menggunakan EGL di Wayland dan GLX di Xorg. Ubah ini hanya jika jendela membeku atau tampil salah. Berlaku pada peluncuran berikutnya.",
         ["render_mode_auto"] = "Auto (disarankan)",
         ["skip_update_prompt_label"] = "Jangan periksa pembaruan saat startup",
+        ["beta_channel_label"] = "Kanal beta",
+        ["beta_channel_hint"] = "Dapatkan build baru setelah setiap perubahan, sebelum rilis. Beberapa hal bisa rusak.",
         ["disable_audio_label"] = "Nonaktifkan mikrofon virtual",
         ["sysfiles_recheck"] = "Periksa ulang",
         ["sysfiles_popup_title"] = "Berkas sistem perlu perhatian",

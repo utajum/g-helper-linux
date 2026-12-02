@@ -72,6 +72,7 @@ internal static class Japanese
         ["ExtraWindow.checkHoverHelp"] = "マウスがコントロールの上にあるとき、この説明を表示します。オフにすると、すべてのウィンドウで非表示になります。",
         ["ExtraWindow.checkSilentStart"] = "メインウィンドウを開かずに、G-Helper をトレイで起動します。",
         ["ExtraWindow.checkSkipUpdatePrompt"] = "起動時の新しい G-Helper バージョンの確認を止めます。更新でいつでも確認できます。",
+        ["ExtraWindow.checkBetaChannel"] = "G-Helper をベータビルドに更新します。新しいベータビルドは変更のたびに作られ、リリースのようにはテストされていないため、不具合が起きる場合があります。オフにすると最新のリリースに戻ります。",
         ["ExtraWindow.checkSkipSysfilesPopup"] = "システムファイル (udev ルール、sudo ルール、ヘルパー) が見つからないか古いときの起動時の確認を止めます。更新でいつでも修復できます。",
         ["ExtraWindow.checkBWIcon"] = "モノクロのパネルに合う白黒のトレイアイコンを使います。",
         ["ExtraWindow.checkCpuTrayIcon"] = "CPU 温度を表示する 2 つ目のトレイアイコンを追加します。",

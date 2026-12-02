@@ -1012,6 +1012,8 @@ public static class Slovenian
         ["render_mode_hint"] = "Kako se okno izriše. Samodejno uporablja EGL v Waylandu in GLX v Xorgu. Spremenite to samo, če okno zamrzne ali se napačno izriše. Začne veljati ob naslednjem zagonu.",
         ["render_mode_auto"] = "Samodejno (priporočeno)",
         ["skip_update_prompt_label"] = "Ne preverjaj posodobitev ob zagonu",
+        ["beta_channel_label"] = "Kanal beta",
+        ["beta_channel_hint"] = "Prejmite novo gradnjo po vsaki spremembi, še pred izdajo. Kaj lahko preneha delovati.",
         ["disable_audio_label"] = "Onemogoči navidezni mikrofon",
         ["sysfiles_all_ok"] = "Vse sistemske datoteke so posodobljene",
         ["sysfiles_applied"] = "Posodobljenih {0} datotek",

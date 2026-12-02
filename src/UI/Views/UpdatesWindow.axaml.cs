@@ -626,32 +626,12 @@ public partial class UpdatesWindow : Window
             http.DefaultRequestHeaders.Add("User-Agent", "G-Helper-Linux/" + Helpers.AppConfig.AppVersion);
             http.Timeout = TimeSpan.FromSeconds(10);
 
-            // GitHub API: get latest release
-            var json = await http.GetStringAsync($"https://api.github.com/repos/{GitHubRepo}/releases/latest");
-            using var doc = JsonDocument.Parse(json);
-            var root = doc.RootElement;
-
-            var tagName = root.GetProperty("tag_name").GetString() ?? "";
-            var latestVersion = tagName.TrimStart('v');
-            var releaseUrl = root.GetProperty("html_url").GetString() ?? $"https://github.com/{GitHubRepo}/releases/latest";
-
-            // Pick the right asset: AppImage when running as AppImage, bare binary otherwise
-            string targetAsset = IsAppImage ? "GHelper-x86_64.AppImage" : "ghelper";
-            var downloadUrl = $"https://github.com/{GitHubRepo}/releases/latest/download/{targetAsset}";
-            if (root.TryGetProperty("assets", out var assets))
-            {
-                for (int i = 0; i < assets.GetArrayLength(); i++)
-                {
-                    var name = assets[i].GetProperty("name").GetString() ?? "";
-                    if (name == targetAsset)
-                    {
-                        downloadUrl = assets[i].GetProperty("browser_download_url").GetString() ?? downloadUrl;
-                        break;
-                    }
-                }
-            }
-
-            var isNewer = CompareVersions(latestVersion, Helpers.AppConfig.AppVersion) > 0;
+            // GitHub API: newest release of the update channel
+            var (latest, isNewer) = await Helpers.AppUpdate.CheckAsync(
+                http.GetStringAsync, Helpers.AppConfig.AppVersion, Helpers.AppUpdate.BetaChannel, IsAppImage);
+            var latestVersion = latest.Version;
+            var releaseUrl = latest.PageUrl;
+            var downloadUrl = latest.DownloadUrl;
             _newerVersion = isNewer ? latestVersion : null;
 
             Dispatcher.UIThread.Post(() =>
@@ -920,25 +900,6 @@ public partial class UpdatesWindow : Window
                 btn.IsEnabled = true;
             });
         }
-    }
-
-    /// <summary>
-    /// Compare two semver strings. Returns >0 if a > b, 0 if equal, &lt;0 if a &lt; b.
-    /// </summary>
-    private static int CompareVersions(string a, string b)
-    {
-        var partsA = a.Split('.');
-        var partsB = b.Split('.');
-        var len = Math.Max(partsA.Length, partsB.Length);
-
-        for (int i = 0; i < len; i++)
-        {
-            int numA = i < partsA.Length && int.TryParse(partsA[i], out var na) ? na : 0;
-            int numB = i < partsB.Length && int.TryParse(partsB[i], out var nb) ? nb : 0;
-            if (numA != numB)
-                return numA - numB;
-        }
-        return 0;
     }
 
     private struct DriverInfo
@@ -1447,34 +1408,15 @@ public partial class UpdatesWindow : Window
                 http.DefaultRequestHeaders.Add("User-Agent", "G-Helper-Linux/" + Helpers.AppConfig.AppVersion);
                 http.Timeout = TimeSpan.FromSeconds(10);
 
-                var json = await http.GetStringAsync($"https://api.github.com/repos/{GitHubRepo}/releases/latest");
-                using var doc = JsonDocument.Parse(json);
-                var root = doc.RootElement;
-
-                var tagName = root.GetProperty("tag_name").GetString() ?? "";
-                var latestVersion = tagName.TrimStart('v');
-
-                if (CompareVersions(latestVersion, Helpers.AppConfig.AppVersion) <= 0)
+                var (latest, isNewer) = await Helpers.AppUpdate.CheckAsync(
+                    http.GetStringAsync, Helpers.AppConfig.AppVersion, Helpers.AppUpdate.BetaChannel, IsAppImage);
+                if (!isNewer)
                     return;
 
-                string targetAsset = IsAppImage ? "GHelper-x86_64.AppImage" : "ghelper";
-                var downloadUrl = $"https://github.com/{GitHubRepo}/releases/latest/download/{targetAsset}";
-                if (root.TryGetProperty("assets", out var assets))
-                {
-                    for (int i = 0; i < assets.GetArrayLength(); i++)
-                    {
-                        var name = assets[i].GetProperty("name").GetString() ?? "";
-                        if (name == targetAsset)
-                        {
-                            downloadUrl = assets[i].GetProperty("browser_download_url").GetString() ?? downloadUrl;
-                            break;
-                        }
-                    }
-                }
-
+                var latestVersion = latest.Version;
                 Helpers.Logger.WriteLine($"Startup update check: v{latestVersion} available (current v{Helpers.AppConfig.AppVersion})");
 
-                var dlUrl = downloadUrl;
+                var dlUrl = latest.DownloadUrl;
                 Dispatcher.UIThread.Post(() =>
                 {
                     try

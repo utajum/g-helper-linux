@@ -72,6 +72,7 @@ internal static class ChineseTraditional
         ["ExtraWindow.checkHoverHelp"] = "滑鼠停留在控制項上時顯示這些說明。關閉後所有視窗都會隱藏說明。",
         ["ExtraWindow.checkSilentStart"] = "在系統匣中啟動 G-Helper，不開啟主視窗。",
         ["ExtraWindow.checkSkipUpdatePrompt"] = "停止在啟動時檢查新的 G-Helper 版本。你仍然可以在更新中檢查。",
+        ["ExtraWindow.checkBetaChannel"] = "將 G-Helper 更新到測試版組建。每次變更後都會產生新的測試版組建，它沒有像正式版那樣經過測試，因此可能會出現問題。關閉後可回到最新正式版。",
         ["ExtraWindow.checkSkipSysfilesPopup"] = "當系統檔案（udev 規則、sudo 規則、輔助程式）遺失或過舊時，停止在啟動時提示。你仍然可以在更新中修復。",
         ["ExtraWindow.checkBWIcon"] = "使用黑白系統匣圖示，適合單色面板。",
         ["ExtraWindow.checkCpuTrayIcon"] = "新增第二個顯示 CPU 溫度的系統匣圖示。",

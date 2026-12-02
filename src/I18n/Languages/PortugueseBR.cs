@@ -951,6 +951,8 @@ public static class PortugueseBR
         ["render_mode_hint"] = "Como a janela é desenhada. Automático usa EGL no Wayland e GLX no Xorg. Altere isto apenas se a janela travar ou for exibida incorretamente. Entra em vigor na próxima inicialização.",
         ["render_mode_auto"] = "Automático (recomendado)",
         ["skip_update_prompt_label"] = "Não verificar atualizações ao iniciar",
+        ["beta_channel_label"] = "Canal beta",
+        ["beta_channel_hint"] = "Receba uma nova build após cada alteração, antes do lançamento. Algo pode quebrar.",
         ["disable_audio_label"] = "Desativar microfone virtual",
         ["sysfiles_recheck"] = "Verificar novamente",
         ["sysfiles_popup_title"] = "Arquivos do sistema precisam de atenção",

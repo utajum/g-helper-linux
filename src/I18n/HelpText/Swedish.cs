@@ -72,6 +72,7 @@ internal static class Swedish
         ["ExtraWindow.checkHoverHelp"] = "Visar de här förklaringarna när musen är över ett element. Stäng av för att dölja dem i alla fönster.",
         ["ExtraWindow.checkSilentStart"] = "Startar G-Helper i systemfältet utan att öppna huvudfönstret.",
         ["ExtraWindow.checkSkipUpdatePrompt"] = "Stoppar sökningen efter en ny G-Helper-version vid start. Du kan fortfarande kontrollera under Uppdateringar.",
+        ["ExtraWindow.checkBetaChannel"] = "Uppdaterar G-Helper till betabyggen. Ett nytt betabygge kommer efter varje ändring och är inte testat som en utgåva, så saker kan gå sönder. Stäng av för att gå tillbaka till den senaste utgåvan.",
         ["ExtraWindow.checkSkipSysfilesPopup"] = "Stoppar frågan vid start när systemfiler (udev-regler, sudo-regler, hjälpare) saknas eller är gamla. Du kan fortfarande reparera dem under Uppdateringar.",
         ["ExtraWindow.checkBWIcon"] = "Använder en svartvit ikon i systemfältet som passar enfärgade paneler.",
         ["ExtraWindow.checkCpuTrayIcon"] = "Lägger till en andra ikon i systemfältet som visar CPU-temperaturen.",

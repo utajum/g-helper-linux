@@ -72,6 +72,7 @@ internal static class Lithuanian
         ["ExtraWindow.checkHoverHelp"] = "Rodo šiuos paaiškinimus, kai pelė yra virš valdiklio. Išjunkite, kad paslėptumėte juos visuose languose.",
         ["ExtraWindow.checkSilentStart"] = "Paleidžia G-Helper dėkle neatidarant pagrindinio lango.",
         ["ExtraWindow.checkSkipUpdatePrompt"] = "Sustabdo naujos G-Helper versijos patikrą paleidžiant. Vis tiek galite patikrinti skiltyje Atnaujinimai.",
+        ["ExtraWindow.checkBetaChannel"] = "Atnaujina G-Helper į beta versijas. Nauja beta versija pasirodo po kiekvieno pakeitimo ir nėra testuojama kaip išleista versija, todėl kai kas gali sugesti. Išjunkite, kad grįžtumėte prie naujausios išleistos versijos.",
         ["ExtraWindow.checkSkipSysfilesPopup"] = "Sustabdo paleidimo klausimą, kai sistemos failų (udev taisyklės, sudo taisyklės, pagalbinės programos) trūksta arba jie seni. Vis tiek galite juos pataisyti skiltyje Atnaujinimai.",
         ["ExtraWindow.checkBWIcon"] = "Naudoja nespalvotą dėklo piktogramą, tinkančią vienspalviams skydeliams.",
         ["ExtraWindow.checkCpuTrayIcon"] = "Prideda antrą dėklo piktogramą, rodančią CPU temperatūrą.",

@@ -951,6 +951,8 @@ public static class Dutch
         ["render_mode_hint"] = "Hoe het venster wordt getekend. Auto gebruikt EGL op Wayland en GLX op Xorg. Wijzig dit alleen als het venster vastloopt of verkeerd wordt weergegeven. Wordt van kracht bij de volgende start.",
         ["render_mode_auto"] = "Auto (aanbevolen)",
         ["skip_update_prompt_label"] = "Niet controleren op updates bij opstarten",
+        ["beta_channel_label"] = "Bètakanaal",
+        ["beta_channel_hint"] = "Krijg een nieuwe build na elke wijziging, vóór de release. Er kan iets kapotgaan.",
         ["disable_audio_label"] = "Virtuele microfoon uitschakelen",
         ["sysfiles_recheck"] = "Opnieuw controleren",
         ["sysfiles_popup_title"] = "Systeembestanden vereisen aandacht",

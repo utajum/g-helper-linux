@@ -951,6 +951,8 @@ public static class Czech
         ["render_mode_hint"] = "Jak se okno vykresluje. Automaticky používá EGL na Waylandu a GLX na Xorgu. Měňte pouze pokud okno zamrzá nebo se zobrazuje špatně. Projeví se při příštím spuštění.",
         ["render_mode_auto"] = "Automaticky (doporučeno)",
         ["skip_update_prompt_label"] = "Nekontrolovat aktualizace při spuštění",
+        ["beta_channel_label"] = "Beta kanál",
+        ["beta_channel_hint"] = "Získejte nové sestavení po každé změně, ještě před vydáním. Něco se může rozbít.",
         ["disable_audio_label"] = "Zakázat virtuální mikrofon",
         ["sysfiles_recheck"] = "Zkontrolovat znovu",
         ["sysfiles_popup_title"] = "Systémové soubory vyžadují pozornost",

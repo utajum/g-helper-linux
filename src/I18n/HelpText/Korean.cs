@@ -72,6 +72,7 @@ internal static class Korean
         ["ExtraWindow.checkHoverHelp"] = "마우스가 컨트롤 위에 있을 때 이 설명을 표시합니다. 끄면 모든 창에서 숨겨집니다.",
         ["ExtraWindow.checkSilentStart"] = "메인 창을 열지 않고 G-Helper를 트레이에서 시작합니다.",
         ["ExtraWindow.checkSkipUpdatePrompt"] = "시작할 때 새 G-Helper 버전 확인을 멈춥니다. 업데이트에서 언제든 확인할 수 있습니다.",
+        ["ExtraWindow.checkBetaChannel"] = "G-Helper 앱을 베타 빌드로 업데이트합니다. 새 베타 빌드는 변경이 있을 때마다 만들어지며 릴리스처럼 테스트되지 않으므로 문제가 생길 수 있습니다. 끄면 최신 릴리스로 돌아갑니다.",
         ["ExtraWindow.checkSkipSysfilesPopup"] = "시스템 파일(udev 규칙, sudo 규칙, 도우미)이 없거나 오래되었을 때 나오는 시작 확인 창을 멈춥니다. 업데이트에서 언제든 고칠 수 있습니다.",
         ["ExtraWindow.checkBWIcon"] = "단색 패널에 어울리는 흑백 트레이 아이콘을 사용합니다.",
         ["ExtraWindow.checkCpuTrayIcon"] = "CPU 온도를 표시하는 두 번째 트레이 아이콘을 추가합니다.",
