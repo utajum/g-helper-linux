@@ -352,6 +352,7 @@ public static class Indonesian
         ["window_topmost"] = "Jendela Selalu di Atas",
         ["bw_tray_icon"] = "Ikon Tray Hitam-Putih",
         ["clamshell_mode"] = "Mode Clamshell (nonaktifkan tidur saat penutup ditutup)",
+        ["tablet_mode_switch"] = "Mode tablet saat keyboard dilepas",
         ["start_minimized"] = "Mulai diminimalkan ke tray",
         ["disable_osd_label"] = "Nonaktifkan notifikasi",
         ["keep_backlight_on"] = "Selalu nyalakan lampu latar keyboard",

@@ -451,6 +451,7 @@ public static class English
         ["window_topmost"] = "Window Always on Top",
         ["bw_tray_icon"] = "B&W Tray Icon",
         ["clamshell_mode"] = "Clamshell Mode (disable sleep on lid close)",
+        ["tablet_mode_switch"] = "Tablet mode when the keyboard is detached",
         ["start_minimized"] = "Start minimized to tray",
         ["disable_osd_label"] = "Disable notifications",
         ["keep_backlight_on"] = "Keep keyboard backlight always on",

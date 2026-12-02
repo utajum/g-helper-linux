@@ -183,6 +183,7 @@ internal static class Turkish
         ["ExtraWindow.comboKeyFnF4"] = "Fn+F4 (Aura tuşu) için işlem. Tuşu G-Helper okur, bu yüzden sadece uygulama çalışırken işe yarar.",
         ["ExtraWindow.comboKeyFnF5"] = "Fn+F5 / M4 tuşu için işlem. Tuşu G-Helper okur, bu yüzden sadece uygulama çalışırken işe yarar.",
         ["ExtraWindow.checkLenovoFnLock"] = "Donanım yazılımı Fn kilidi: F1-F12, Fn olmadan işlev tuşu gibi çalışır.",
+        ["ExtraWindow.checkTabletMode"] = "Klavye çıkarıldığında G-Helper masaüstüne tablet modunu bildirir. Masaüstü ekranı döndürebilir ve ekran klavyesini gösterebilir.",
         ["ExtraWindow.buttonFnLockDetails"] = "İşlev tuşu eşlemesini açar: kısayol tuşu, yakalanan cihazlar ve her F tuşunun ne gönderdiği.",
         ["ExtraWindow.comboMKeyM1"] = "M1 tuşunun donanım işlevi. Klavye denetleyicisine yazılır, bu yüzden her masaüstünde ve G-Helper kapalıyken de çalışır.",
         ["ExtraWindow.comboMKeyM2"] = "M2 tuşunun donanım işlevi. Klavye denetleyicisine yazılır, bu yüzden her masaüstünde ve G-Helper kapalıyken de çalışır.",

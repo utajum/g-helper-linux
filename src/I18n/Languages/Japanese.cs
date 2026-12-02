@@ -352,6 +352,7 @@ public static class Japanese
         ["window_topmost"] = "ウィンドウを常に最前面に表示",
         ["bw_tray_icon"] = "白黒トレイアイコン",
         ["clamshell_mode"] = "クラムシェルモード（蓋を閉じてもスリープしない）",
+        ["tablet_mode_switch"] = "キーボードを外したときにタブレットモード",
         ["start_minimized"] = "トレイに最小化して起動",
         ["disable_osd_label"] = "通知を無効にする",
         ["keep_backlight_on"] = "キーボードバックライトを常にオンにする",

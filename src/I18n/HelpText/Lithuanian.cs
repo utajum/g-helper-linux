@@ -183,6 +183,7 @@ internal static class Lithuanian
         ["ExtraWindow.comboKeyFnF4"] = "Veiksmas klavišams Fn+F4 (Aura klavišas). G-Helper nuskaito klavišą, todėl jis veikia tik kol programa veikia.",
         ["ExtraWindow.comboKeyFnF5"] = "Veiksmas klavišams Fn+F5 / M4. G-Helper nuskaito klavišą, todėl jis veikia tik kol programa veikia.",
         ["ExtraWindow.checkLenovoFnLock"] = "Programinės aparatinės įrangos Fn užraktas: F1-F12 veikia kaip funkciniai klavišai be Fn.",
+        ["ExtraWindow.checkTabletMode"] = "Kai klaviatūra atjungta, G-Helper praneša darbalaukiui apie planšetės režimą. Darbalaukis gali pasukti ekraną ir parodyti ekrano klaviatūrą.",
         ["ExtraWindow.buttonFnLockDetails"] = "Atidaro funkcinių klavišų perskyrimą: spartusis klavišas, perimami įrenginiai ir ką siunčia kiekvienas F klavišas.",
         ["ExtraWindow.comboMKeyM1"] = "Klavišo M1 aparatinė funkcija. Įrašoma į klaviatūros valdiklį, todėl veikia bet kuriame darbalaukyje ir kai G-Helper uždarytas.",
         ["ExtraWindow.comboMKeyM2"] = "Klavišo M2 aparatinė funkcija. Įrašoma į klaviatūros valdiklį, todėl veikia bet kuriame darbalaukyje ir kai G-Helper uždarytas.",

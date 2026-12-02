@@ -352,6 +352,7 @@ public static class Swedish
         ["window_topmost"] = "Fönster alltid överst",
         ["bw_tray_icon"] = "Svartvit systemfältsikon",
         ["clamshell_mode"] = "Clamshell-läge (inaktivera viloläge vid stängning av lock)",
+        ["tablet_mode_switch"] = "Surfplatteläge när tangentbordet är borttaget",
         ["start_minimized"] = "Starta minimerad till systemfältet",
         ["disable_osd_label"] = "Inaktivera aviseringar",
         ["keep_backlight_on"] = "Håll tangentbordsbelysningen alltid på",

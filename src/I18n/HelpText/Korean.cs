@@ -183,6 +183,7 @@ internal static class Korean
         ["ExtraWindow.comboKeyFnF4"] = "Fn+F4(Aura 키)의 동작. G-Helper가 키를 읽으므로 앱이 실행 중일 때만 동작합니다.",
         ["ExtraWindow.comboKeyFnF5"] = "Fn+F5 / M4 키의 동작. G-Helper가 키를 읽으므로 앱이 실행 중일 때만 동작합니다.",
         ["ExtraWindow.checkLenovoFnLock"] = "펌웨어 Fn 잠금: F1-F12가 Fn 없이 기능 키로 동작합니다.",
+        ["ExtraWindow.checkTabletMode"] = "키보드를 분리한 동안 G-Helper가 데스크톱에 태블릿 모드를 알립니다. 데스크톱은 화면을 회전하고 화상 키보드를 표시할 수 있습니다.",
         ["ExtraWindow.buttonFnLockDetails"] = "기능 키 재매핑을 엽니다: 단축키, 캡처할 장치, 각 F 키가 보내는 내용.",
         ["ExtraWindow.comboMKeyM1"] = "M1 키의 하드웨어 기능. 키보드 컨트롤러에 기록되므로 어떤 데스크톱에서든, G-Helper를 닫아도 동작합니다.",
         ["ExtraWindow.comboMKeyM2"] = "M2 키의 하드웨어 기능. 키보드 컨트롤러에 기록되므로 어떤 데스크톱에서든, G-Helper를 닫아도 동작합니다.",

@@ -349,6 +349,7 @@ public static class Spanish
         ["window_topmost"] = "Ventana siempre encima",
         ["bw_tray_icon"] = "Icono de bandeja en B&N",
         ["clamshell_mode"] = "Modo clamshell (no suspender al cerrar la tapa)",
+        ["tablet_mode_switch"] = "Modo tableta al quitar el teclado",
         ["start_minimized"] = "Iniciar minimizado en la bandeja",
         ["disable_osd_label"] = "Desactivar notificaciones",
         ["keep_backlight_on"] = "Mantener la retroiluminación del teclado siempre encendida",

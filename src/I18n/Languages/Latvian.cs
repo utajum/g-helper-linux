@@ -448,6 +448,7 @@ public static class Latvian
         ["window_topmost"] = "Logs vienmēr virspusē",
         ["bw_tray_icon"] = "Melnbalta paplātes ikona",
         ["clamshell_mode"] = "Clamshell režīms (atspējot miegu, aizverot vāku)",
+        ["tablet_mode_switch"] = "Planšetdatora režīms, kad tastatūra ir atvienota",
         ["start_minimized"] = "Startēt minimizētu paplātē",
         ["disable_osd_label"] = "Atspējot paziņojumus",
         ["keep_backlight_on"] = "Saglabāt tastatūras pretgaismu vienmēr ieslēgtu",

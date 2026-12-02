@@ -183,6 +183,7 @@ internal static class Italian
         ["ExtraWindow.comboKeyFnF4"] = "Azione di Fn+F4 (tasto Aura). G-Helper legge il tasto, quindi funziona solo mentre l'app è in esecuzione.",
         ["ExtraWindow.comboKeyFnF5"] = "Azione di Fn+F5 / tasto M4. G-Helper legge il tasto, quindi funziona solo mentre l'app è in esecuzione.",
         ["ExtraWindow.checkLenovoFnLock"] = "Blocco Fn del firmware: F1-F12 funzionano come tasti funzione senza Fn.",
+        ["ExtraWindow.checkTabletMode"] = "Con la tastiera staccata, G-Helper segnala la modalità tablet al desktop. Il desktop può ruotare lo schermo e mostrare la tastiera su schermo.",
         ["ExtraWindow.buttonFnLockDetails"] = "Apre la rimappatura dei tasti funzione: scorciatoia, dispositivi catturati e cosa invia ogni tasto F.",
         ["ExtraWindow.comboMKeyM1"] = "Funzione hardware del tasto M1. Scritta nel controller della tastiera, quindi funziona su ogni desktop e anche con G-Helper chiuso.",
         ["ExtraWindow.comboMKeyM2"] = "Funzione hardware del tasto M2. Scritta nel controller della tastiera, quindi funziona su ogni desktop e anche con G-Helper chiuso.",

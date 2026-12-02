@@ -183,6 +183,7 @@ internal static class Swedish
         ["ExtraWindow.comboKeyFnF4"] = "Åtgärd för Fn+F4 (Aura-tangenten). G-Helper läser tangenten, så det fungerar bara medan appen körs.",
         ["ExtraWindow.comboKeyFnF5"] = "Åtgärd för Fn+F5 / M4-tangenten. G-Helper läser tangenten, så det fungerar bara medan appen körs.",
         ["ExtraWindow.checkLenovoFnLock"] = "Firmwarens Fn-lås: F1-F12 fungerar som funktionstangenter utan Fn.",
+        ["ExtraWindow.checkTabletMode"] = "När tangentbordet är borttaget rapporterar G-Helper surfplatteläge till skrivbordet. Skrivbordet kan rotera skärmen och visa skärmtangentbordet.",
         ["ExtraWindow.buttonFnLockDetails"] = "Öppnar ommappningen av funktionstangenterna: snabbtangent, fångade enheter och vad varje F-tangent skickar.",
         ["ExtraWindow.comboMKeyM1"] = "Hårdvarufunktion för M1-tangenten. Skrivs till tangentbordets styrenhet, så den fungerar på alla skrivbord och när G-Helper är stängt.",
         ["ExtraWindow.comboMKeyM2"] = "Hårdvarufunktion för M2-tangenten. Skrivs till tangentbordets styrenhet, så den fungerar på alla skrivbord och när G-Helper är stängt.",

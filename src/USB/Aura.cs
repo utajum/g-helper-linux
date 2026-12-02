@@ -705,6 +705,18 @@ public static class Aura
         ApplyBrightness(Math.Clamp(level, 0, 3), log);
     }
 
+    /// <summary>Send the handshake and all saved lighting again, for devices that lost it.</summary>
+    public static void Reapply(string reason)
+    {
+        if (!IsAvailable())
+            return;
+        Logger.WriteLine($"Aura: reapply ({reason})");
+        Init();
+        ApplyPower();
+        ApplyConfiguredBrightness(reason);
+        ApplyAura();
+    }
+
     /// <summary>
     /// Set keyboard backlight brightness via HID.
     /// Level: 0=off, 1=low, 2=medium, 3=high

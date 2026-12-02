@@ -183,6 +183,7 @@ internal static class Czech
         ["ExtraWindow.comboKeyFnF4"] = "Akce pro Fn+F4 (klávesa Aura). G-Helper klávesu čte, takže funguje jen, když aplikace běží.",
         ["ExtraWindow.comboKeyFnF5"] = "Akce pro Fn+F5 / klávesu M4. G-Helper klávesu čte, takže funguje jen, když aplikace běží.",
         ["ExtraWindow.checkLenovoFnLock"] = "Zámek Fn ve firmwaru: F1-F12 fungují jako funkční klávesy bez Fn.",
+        ["ExtraWindow.checkTabletMode"] = "Když je klávesnice odpojená, G-Helper hlásí prostředí režim tabletu. Prostředí může otočit obrazovku a zobrazit klávesnici na obrazovce.",
         ["ExtraWindow.buttonFnLockDetails"] = "Otevře přemapování funkčních kláves: klávesovou zkratku, zachycená zařízení a co každá klávesa F posílá.",
         ["ExtraWindow.comboMKeyM1"] = "Hardwarová funkce klávesy M1. Zapisuje se do řadiče klávesnice, takže funguje v každém prostředí i při zavřeném G-Helper.",
         ["ExtraWindow.comboMKeyM2"] = "Hardwarová funkce klávesy M2. Zapisuje se do řadiče klávesnice, takže funguje v každém prostředí i při zavřeném G-Helper.",

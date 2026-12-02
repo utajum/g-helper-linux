@@ -33,6 +33,7 @@ internal static class EvdevInterop
     public const ushort EV_KEY = 0x01;
     public const ushort EV_ABS = 0x03;
     public const ushort EV_MSC = 0x04;
+    public const ushort EV_SW = 0x05;
     public const ushort EV_LED = 0x11;
     public const ushort EV_REP = 0x14;
 
@@ -74,6 +75,9 @@ internal static class EvdevInterop
     public const ushort ABS_MT_POSITION_Y = 0x36;
     public const ushort ABS_MT_TRACKING_ID = 0x39;
     public const ushort LED_NUML = 0x00;
+
+    // SW_* switch codes (used inside EV_SW events).
+    public const ushort SW_TABLET_MODE = 0x01;
 
     // MSC_* misc-event subcodes (used inside EV_MSC events).
     public const ushort MSC_SCAN = 0x04;
@@ -201,6 +205,7 @@ internal static class EvdevInterop
     public static readonly uint UI_SET_KEYBIT = IOW('U', 101, sizeof(int));
     public static readonly uint UI_SET_ABSBIT = IOW('U', 103, sizeof(int));
     public static readonly uint UI_SET_LEDBIT = IOW('U', 105, sizeof(int));
+    public static readonly uint UI_SET_SWBIT = IOW('U', 109, sizeof(int));
     public static readonly uint UI_SET_PROPBIT = IOW('U', 110, sizeof(int));
     public static readonly uint UI_DEV_CREATE = IO('U', 1);
     public static readonly uint UI_DEV_DESTROY = IO('U', 2);

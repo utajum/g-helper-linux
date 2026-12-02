@@ -448,6 +448,7 @@ public static class Nepali
         ["window_topmost"] = "विन्डो सधैं माथि",
         ["bw_tray_icon"] = "श्वेतश्याम ट्रे आइकन",
         ["clamshell_mode"] = "Clamshell मोड (ढक्कन बन्द हुँदा निद्रा अक्षम)",
+        ["tablet_mode_switch"] = "किबोर्ड हटाउँदा ट्याब्लेट मोड",
         ["start_minimized"] = "ट्रेमा मिनिमाइज भएर सुरु गर्नुहोस्",
         ["disable_osd_label"] = "सूचनाहरू अक्षम गर्नुहोस्",
         ["keep_backlight_on"] = "किबोर्ड ब्याकलाइट सधैं चालु राख्नुहोस्",

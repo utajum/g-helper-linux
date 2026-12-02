@@ -448,6 +448,7 @@ public static class Malay
         ["window_topmost"] = "Tetingkap sentiasa di atas",
         ["bw_tray_icon"] = "Ikon dulang H&P",
         ["clamshell_mode"] = "Mod clamshell (lumpuhkan tidur apabila penutup ditutup)",
+        ["tablet_mode_switch"] = "Mod tablet apabila papan kekunci ditanggalkan",
         ["start_minimized"] = "Mula diminimumkan ke dulang",
         ["disable_osd_label"] = "Lumpuhkan pemberitahuan",
         ["keep_backlight_on"] = "Kekalkan lampu latar papan kekunci sentiasa hidup",

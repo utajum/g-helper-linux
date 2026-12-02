@@ -349,6 +349,7 @@ public static class PortugueseBR
         ["window_topmost"] = "Janela sempre no topo",
         ["bw_tray_icon"] = "Ícone da bandeja em P&B",
         ["clamshell_mode"] = "Modo clamshell (não suspender ao fechar a tampa)",
+        ["tablet_mode_switch"] = "Modo tablet quando o teclado for removido",
         ["start_minimized"] = "Iniciar minimizado na bandeja",
         ["disable_osd_label"] = "Desativar notificações",
         ["keep_backlight_on"] = "Manter a luz do teclado sempre acesa",

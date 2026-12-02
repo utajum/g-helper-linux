@@ -352,6 +352,7 @@ public static class Finnish
         ["window_topmost"] = "Ikkuna aina päällimmäisenä",
         ["bw_tray_icon"] = "Mustavalkoinen ilmaisinalueen kuvake",
         ["clamshell_mode"] = "Simpukkatila (estä lepotila kannen sulkiessa)",
+        ["tablet_mode_switch"] = "Tablettitila, kun näppäimistö on irrotettu",
         ["start_minimized"] = "Käynnistä pienennettynä ilmaisinalueelle",
         ["disable_osd_label"] = "Poista ilmoitukset käytöstä",
         ["keep_backlight_on"] = "Pidä näppäimistön taustavalo aina päällä",

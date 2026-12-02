@@ -349,6 +349,7 @@ public static class Polish
         ["window_topmost"] = "Okno zawsze na wierzchu",
         ["bw_tray_icon"] = "Czarno-biała ikona w zasobniku",
         ["clamshell_mode"] = "Tryb zamkniętej klapy (wyłącz uśpienie po zamknięciu)",
+        ["tablet_mode_switch"] = "Tryb tabletu po odłączeniu klawiatury",
         ["start_minimized"] = "Uruchom zminimalizowany do zasobnika",
         ["disable_osd_label"] = "Wyłącz powiadomienia",
         ["keep_backlight_on"] = "Zawsze włączone podświetlenie klawiatury",

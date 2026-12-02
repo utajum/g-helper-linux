@@ -349,6 +349,7 @@ public static class Italian
         ["window_topmost"] = "Finestra sempre in primo piano",
         ["bw_tray_icon"] = "Icona vassoio B&N",
         ["clamshell_mode"] = "Modalità clamshell (non sospendere alla chiusura del coperchio)",
+        ["tablet_mode_switch"] = "Modalità tablet quando la tastiera è staccata",
         ["start_minimized"] = "Avvia minimizzato nel vassoio",
         ["disable_osd_label"] = "Disattiva notifiche",
         ["keep_backlight_on"] = "Mantieni sempre accesa la retroilluminazione della tastiera",

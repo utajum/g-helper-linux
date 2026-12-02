@@ -183,6 +183,7 @@ internal static class Danish
         ["ExtraWindow.comboKeyFnF4"] = "Handling for Fn+F4 (Aura-tasten). G-Helper læser tasten, så det virker kun, mens appen kører.",
         ["ExtraWindow.comboKeyFnF5"] = "Handling for Fn+F5 / M4-tasten. G-Helper læser tasten, så det virker kun, mens appen kører.",
         ["ExtraWindow.checkLenovoFnLock"] = "Firmwarens Fn-lås: F1-F12 virker som funktionstaster uden Fn.",
+        ["ExtraWindow.checkTabletMode"] = "Når tastaturet er taget af, melder G-Helper tablettilstand til skrivebordet. Skrivebordet kan rotere skærmen og vise skærmtastaturet.",
         ["ExtraWindow.buttonFnLockDetails"] = "Åbner omdefineringen af funktionstasterne: genvejstast, opfangede enheder og hvad hver F-tast sender.",
         ["ExtraWindow.comboMKeyM1"] = "Hardwarefunktion for M1-tasten. Skrives til tastaturcontrolleren, så den virker på ethvert skrivebord og når G-Helper er lukket.",
         ["ExtraWindow.comboMKeyM2"] = "Hardwarefunktion for M2-tasten. Skrives til tastaturcontrolleren, så den virker på ethvert skrivebord og når G-Helper er lukket.",

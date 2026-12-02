@@ -183,6 +183,7 @@ internal static class Latvian
         ["ExtraWindow.comboKeyFnF4"] = "Darbība taustiņiem Fn+F4 (Aura taustiņš). G-Helper nolasa taustiņu, tāpēc tas darbojas tikai, kamēr lietotne darbojas.",
         ["ExtraWindow.comboKeyFnF5"] = "Darbība taustiņiem Fn+F5 / M4. G-Helper nolasa taustiņu, tāpēc tas darbojas tikai, kamēr lietotne darbojas.",
         ["ExtraWindow.checkLenovoFnLock"] = "Aparātprogrammatūras Fn bloķēšana: F1-F12 darbojas kā funkciju taustiņi bez Fn.",
+        ["ExtraWindow.checkTabletMode"] = "Kamēr tastatūra ir atvienota, G-Helper ziņo darbvirsmai par planšetdatora režīmu. Darbvirsma var pagriezt ekrānu un parādīt ekrāna tastatūru.",
         ["ExtraWindow.buttonFnLockDetails"] = "Atver funkciju taustiņu pārkartēšanu: īsinājumtaustiņš, pārtvertās ierīces un ko sūta katrs F taustiņš.",
         ["ExtraWindow.comboMKeyM1"] = "Taustiņa M1 aparatūras funkcija. Ierakstīta tastatūras kontrolierī, tāpēc darbojas jebkurā darbvirsmā un arī tad, kad G-Helper ir aizvērts.",
         ["ExtraWindow.comboMKeyM2"] = "Taustiņa M2 aparatūras funkcija. Ierakstīta tastatūras kontrolierī, tāpēc darbojas jebkurā darbvirsmā un arī tad, kad G-Helper ir aizvērts.",

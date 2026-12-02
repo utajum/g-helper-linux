@@ -183,6 +183,7 @@ internal static class German
         ["ExtraWindow.comboKeyFnF4"] = "Aktion für Fn+F4 (Aura-Taste). G-Helper liest die Taste, daher geht es nur, während die App läuft.",
         ["ExtraWindow.comboKeyFnF5"] = "Aktion für Fn+F5 / M4-Taste. G-Helper liest die Taste, daher geht es nur, während die App läuft.",
         ["ExtraWindow.checkLenovoFnLock"] = "Fn-Sperre der Firmware: F1-F12 arbeiten ohne Fn als Funktionstasten.",
+        ["ExtraWindow.checkTabletMode"] = "Bei abgenommener Tastatur meldet G-Helper dem Desktop den Tablet-Modus. Der Desktop kann den Bildschirm drehen und die Bildschirmtastatur zeigen.",
         ["ExtraWindow.buttonFnLockDetails"] = "Öffnet die Umbelegung der Funktionstasten: Hotkey, erfasste Geräte und was jede F-Taste sendet.",
         ["ExtraWindow.comboMKeyM1"] = "Hardware-Funktion der M1-Taste. Wird in den Tastatur-Controller geschrieben, daher geht sie auf jedem Desktop und auch, wenn G-Helper geschlossen ist.",
         ["ExtraWindow.comboMKeyM2"] = "Hardware-Funktion der M2-Taste. Wird in den Tastatur-Controller geschrieben, daher geht sie auf jedem Desktop und auch, wenn G-Helper geschlossen ist.",

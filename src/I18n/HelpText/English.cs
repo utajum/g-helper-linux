@@ -184,6 +184,7 @@ internal static class English
         ["ExtraWindow.comboKeyFnF4"] = "Action for Fn+F4 (Aura key). G-Helper reads the key, so it works only while the app runs.",
         ["ExtraWindow.comboKeyFnF5"] = "Action for Fn+F5 / M4 key. G-Helper reads the key, so it works only while the app runs.",
         ["ExtraWindow.checkLenovoFnLock"] = "Firmware Fn lock: F1-F12 act as function keys without Fn.",
+        ["ExtraWindow.checkTabletMode"] = "While the keyboard is detached, G-Helper reports tablet mode to the desktop. The desktop can rotate the screen and show the on-screen keyboard.",
         ["ExtraWindow.buttonFnLockDetails"] = "Opens the function key remap: hotkey, captured devices and what each F-key sends.",
         ["ExtraWindow.comboMKeyM1"] = "Hardware function of the M1 key. Written to the keyboard controller, so it works on any desktop and when G-Helper is closed.",
         ["ExtraWindow.comboMKeyM2"] = "Hardware function of the M2 key. Written to the keyboard controller, so it works on any desktop and when G-Helper is closed.",

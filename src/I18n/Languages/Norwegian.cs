@@ -352,6 +352,7 @@ public static class Norwegian
         ["window_topmost"] = "Vindu alltid øverst",
         ["bw_tray_icon"] = "Svart-hvitt systemstatusikon",
         ["clamshell_mode"] = "Skallmodus (deaktiver hvilemodus ved lukking av lokk)",
+        ["tablet_mode_switch"] = "Nettbrettmodus når tastaturet er tatt av",
         ["start_minimized"] = "Start minimert til systemstatusfeltet",
         ["disable_osd_label"] = "Deaktiver varsler",
         ["keep_backlight_on"] = "Hold tastaturbelysningen alltid på",
