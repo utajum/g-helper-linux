@@ -53,6 +53,7 @@ done
 cp "$W/gpu-helper" "$R/usr/local/lib/ghelper/gpu-helper"
 cc -static -O2 -o "$R/bin/probe" "$VM/probe.c"
 cp "$R/bin/probe" "$R/bin/launcher"
+cp "$R/bin/probe" "$R/bin/ghelper-beta"
 cc -O2 -o "$R/bin/dbgload" "$VM/dbgload.c" -ldl
 cp "$W/f.o" "$R/f.o"
 libbpf=$(ldconfig -p | awk '/libbpf\.so\.1 /{p = $NF} END {print p}')
