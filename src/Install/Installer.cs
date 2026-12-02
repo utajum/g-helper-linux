@@ -1172,9 +1172,10 @@ public static partial class Installer
             if (f.Id == "desktop" && !string.IsNullOrEmpty(desktopExec))
                 data = SubstituteExec(data, desktopExec);
 
+            bool unchanged = MatchesOnDisk(f, data);
             if (WriteRoot(f, data, out string err))
             {
-                Console.WriteLine($"applied {id} -> {f.Dest}");
+                Console.WriteLine($"{(unchanged ? "unchanged" : "applied")} {id} -> {f.Dest}");
                 if (LegacyHelperPaths.TryGetValue(id, out var legacy))
                     // TODO needs to be removed at some point
                     TryDelete(legacy);
@@ -1291,6 +1292,21 @@ public static partial class Installer
         RestoreVulkanIcd();
         RunRemovePostActions(post);
         return failures == 0 ? 0 : 2;
+    }
+
+    // Bytes, mode and owner on disk already match, so a write changes nothing.
+    private static bool MatchesOnDisk(ManagedFile f, byte[] data)
+    {
+        try
+        {
+            return File.Exists(f.Dest) && File.ReadAllBytes(f.Dest).AsSpan().SequenceEqual(data)
+                && ((int)File.GetUnixFileMode(f.Dest) & PermMask) == ((int)f.Mode & PermMask)
+                && (!f.RootOwned || IsRootOwned(f.Dest));
+        }
+        catch
+        {
+            return false;
+        }
     }
 
     private static bool WriteRoot(ManagedFile f, byte[] data, out string err)

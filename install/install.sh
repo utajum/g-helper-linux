@@ -611,7 +611,9 @@ if [[ "$MODE" == "install" ]]; then
     apply_rc=0
     HOME="$WORK_DIR" "$WORK_DIR/ghelper" --apply-system-files "$IDS" --desktop-exec "$INSTALL_DIR/ghelper" \
         > "$WORK_DIR/apply.out" 2> "$WORK_DIR/apply.err" || apply_rc=$?
-    while read -r line; do _inject "$line"; done < "$WORK_DIR/apply.out"
+    while read -r line; do
+        case "$line" in unchanged*) _skip "$line" ;; *) _inject "$line" ;; esac
+    done < "$WORK_DIR/apply.out"
     if [[ $apply_rc -ne 0 ]]; then
         # stderr lines that start with "[" are the app log, not errors.
         while read -r line; do [[ "$line" == \[* ]] || _warn "$line"; done < "$WORK_DIR/apply.err"
