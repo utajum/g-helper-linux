@@ -349,6 +349,7 @@ public static class Dutch
         ["window_topmost"] = "Venster altijd bovenaan",
         ["bw_tray_icon"] = "Z/W-systeemvakpictogram",
         ["clamshell_mode"] = "Clamshell-modus (niet in slaapstand bij sluiten deksel)",
+        ["tablet_mode_switch"] = "Tabletmodus als het toetsenbord is losgekoppeld",
         ["start_minimized"] = "Geminimaliseerd starten in systeemvak",
         ["disable_osd_label"] = "Meldingen uitschakelen",
         ["keep_backlight_on"] = "Toetsenbordverlichting altijd aan laten",

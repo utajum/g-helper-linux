@@ -183,6 +183,7 @@ internal static class Slovenian
         ["ExtraWindow.comboKeyFnF4"] = "Dejanje za Fn+F4 (tipka Aura). G-Helper bere tipko, zato deluje le, ko aplikacija teče.",
         ["ExtraWindow.comboKeyFnF5"] = "Dejanje za Fn+F5 / tipko M4. G-Helper bere tipko, zato deluje le, ko aplikacija teče.",
         ["ExtraWindow.checkLenovoFnLock"] = "Zaklep Fn v strojni programski opremi: F1-F12 delujejo kot funkcijske tipke brez Fn.",
+        ["ExtraWindow.checkTabletMode"] = "Ko je tipkovnica odstranjena, G-Helper namizju sporoči način tablice. Namizje lahko zavrti zaslon in prikaže zaslonsko tipkovnico.",
         ["ExtraWindow.buttonFnLockDetails"] = "Odpre preslikavo funkcijskih tipk: bližnjico, zajete naprave in kaj pošlje vsaka tipka F.",
         ["ExtraWindow.comboMKeyM1"] = "Strojna funkcija tipke M1. Zapiše se v krmilnik tipkovnice, zato deluje v vsakem namizju in tudi pri zaprtem G-Helper.",
         ["ExtraWindow.comboMKeyM2"] = "Strojna funkcija tipke M2. Zapiše se v krmilnik tipkovnice, zato deluje v vsakem namizju in tudi pri zaprtem G-Helper.",

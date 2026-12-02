@@ -448,6 +448,7 @@ public static class Slovak
         ["window_topmost"] = "Okno vždy navrchu",
         ["bw_tray_icon"] = "Čiernobiela ikona v paneli",
         ["clamshell_mode"] = "Režim clamshell (zakázať spánok pri zatvorení veka)",
+        ["tablet_mode_switch"] = "Režim tabletu pri odpojenej klávesnici",
         ["start_minimized"] = "Spustiť minimalizované do panela",
         ["disable_osd_label"] = "Zakázať upozornenia",
         ["keep_backlight_on"] = "Ponechať podsvietenie klávesnice vždy zapnuté",

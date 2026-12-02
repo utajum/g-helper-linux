@@ -352,6 +352,7 @@ public static class Korean
         ["window_topmost"] = "창 항상 맨 위에 표시",
         ["bw_tray_icon"] = "흑백 트레이 아이콘",
         ["clamshell_mode"] = "클램셸 모드 (덮개 닫아도 절전 안 함)",
+        ["tablet_mode_switch"] = "키보드를 분리하면 태블릿 모드",
         ["start_minimized"] = "트레이에 최소화하여 시작",
         ["disable_osd_label"] = "알림 사용 안 함",
         ["keep_backlight_on"] = "키보드 백라이트 항상 켜두기",

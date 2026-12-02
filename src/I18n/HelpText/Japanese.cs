@@ -183,6 +183,7 @@ internal static class Japanese
         ["ExtraWindow.comboKeyFnF4"] = "Fn+F4 (Aura キー) の動作。G-Helper がキーを読み取るので、アプリの実行中だけ動作します。",
         ["ExtraWindow.comboKeyFnF5"] = "Fn+F5 / M4 キーの動作。G-Helper がキーを読み取るので、アプリの実行中だけ動作します。",
         ["ExtraWindow.checkLenovoFnLock"] = "ファームウェアの Fn ロック: F1-F12 が Fn なしでファンクションキーとして動作します。",
+        ["ExtraWindow.checkTabletMode"] = "キーボードを外している間、G-Helper はデスクトップにタブレットモードを通知します。デスクトップは画面を回転し、画面キーボードを表示できます。",
         ["ExtraWindow.buttonFnLockDetails"] = "ファンクションキーの割り当て変更を開きます: ホットキー、取り込むデバイス、各 F キーが送る内容。",
         ["ExtraWindow.comboMKeyM1"] = "M1 キーのハードウェア機能。キーボードコントローラーに書き込まれるので、どのデスクトップでも、G-Helper を閉じていても動作します。",
         ["ExtraWindow.comboMKeyM2"] = "M2 キーのハードウェア機能。キーボードコントローラーに書き込まれるので、どのデスクトップでも、G-Helper を閉じていても動作します。",

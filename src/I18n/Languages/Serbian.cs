@@ -352,6 +352,7 @@ public static class Serbian
         ["window_topmost"] = "Прозор увек на врху",
         ["bw_tray_icon"] = "Црно-бела икона у траци",
         ["clamshell_mode"] = "Режим шкољке (онемогући спавање при затварању поклопца)",
+        ["tablet_mode_switch"] = "Режим таблета када је тастатура одвојена",
         ["start_minimized"] = "Покрени минимизовано у траци",
         ["disable_osd_label"] = "Онемогући обавештења",
         ["keep_backlight_on"] = "Увек укључено осветљење тастатуре",

@@ -448,6 +448,7 @@ public static class Slovenian
         ["window_topmost"] = "Okno vedno na vrhu",
         ["bw_tray_icon"] = "Črno-bela ikona v vrstici",
         ["clamshell_mode"] = "Način clamshell (onemogoči spanje ob zaprtju pokrova)",
+        ["tablet_mode_switch"] = "Način tablice, ko je tipkovnica odstranjena",
         ["start_minimized"] = "Zaženi pomanjšano v vrstico",
         ["disable_osd_label"] = "Onemogoči obvestila",
         ["keep_backlight_on"] = "Ohrani osvetlitev tipkovnice vedno vklopljeno",

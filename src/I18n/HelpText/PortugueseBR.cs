@@ -183,6 +183,7 @@ internal static class PortugueseBR
         ["ExtraWindow.comboKeyFnF4"] = "Ação de Fn+F4 (tecla Aura). O G-Helper lê a tecla, então só funciona enquanto o app roda.",
         ["ExtraWindow.comboKeyFnF5"] = "Ação de Fn+F5 / tecla M4. O G-Helper lê a tecla, então só funciona enquanto o app roda.",
         ["ExtraWindow.checkLenovoFnLock"] = "Trava Fn do firmware: F1-F12 funcionam como teclas de função sem Fn.",
+        ["ExtraWindow.checkTabletMode"] = "Com o teclado removido, o G-Helper informa o modo tablet ao desktop. O desktop pode girar a tela e mostrar o teclado virtual.",
         ["ExtraWindow.buttonFnLockDetails"] = "Abre o remapeamento das teclas de função: atalho, dispositivos capturados e o que cada tecla F envia.",
         ["ExtraWindow.comboMKeyM1"] = "Função de hardware da tecla M1. Gravada no controlador do teclado, então funciona em qualquer desktop e com o G-Helper fechado.",
         ["ExtraWindow.comboMKeyM2"] = "Função de hardware da tecla M2. Gravada no controlador do teclado, então funciona em qualquer desktop e com o G-Helper fechado.",

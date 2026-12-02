@@ -349,6 +349,7 @@ public static class German
         ["window_topmost"] = "Fenster immer im Vordergrund",
         ["bw_tray_icon"] = "S/W-Tray-Symbol",
         ["clamshell_mode"] = "Clamshell-Modus (kein Schlaf bei geschlossenem Deckel)",
+        ["tablet_mode_switch"] = "Tablet-Modus bei abgenommener Tastatur",
         ["start_minimized"] = "Minimiert im Tray starten",
         ["disable_osd_label"] = "Benachrichtigungen deaktivieren",
         ["keep_backlight_on"] = "Tastaturbeleuchtung immer eingeschaltet lassen",

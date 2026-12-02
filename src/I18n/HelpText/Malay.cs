@@ -183,6 +183,7 @@ internal static class Malay
         ["ExtraWindow.comboKeyFnF4"] = "Tindakan untuk Fn+F4 (kekunci Aura). G-Helper membaca kekunci, jadi ia berfungsi hanya semasa aplikasi berjalan.",
         ["ExtraWindow.comboKeyFnF5"] = "Tindakan untuk kekunci Fn+F5 / M4. G-Helper membaca kekunci, jadi ia berfungsi hanya semasa aplikasi berjalan.",
         ["ExtraWindow.checkLenovoFnLock"] = "Kunci Fn perisian tegar: F1-F12 berfungsi sebagai kekunci fungsi tanpa Fn.",
+        ["ExtraWindow.checkTabletMode"] = "Semasa papan kekunci ditanggalkan, G-Helper melaporkan mod tablet kepada desktop. Desktop boleh memutar skrin dan menunjukkan papan kekunci pada skrin.",
         ["ExtraWindow.buttonFnLockDetails"] = "Membuka pemetaan semula kekunci fungsi: kekunci pintas, peranti yang ditangkap dan apa yang dihantar setiap kekunci F.",
         ["ExtraWindow.comboMKeyM1"] = "Fungsi perkakasan kekunci M1. Ditulis ke pengawal papan kekunci, jadi ia berfungsi pada mana-mana desktop dan apabila G-Helper ditutup.",
         ["ExtraWindow.comboMKeyM2"] = "Fungsi perkakasan kekunci M2. Ditulis ke pengawal papan kekunci, jadi ia berfungsi pada mana-mana desktop dan apabila G-Helper ditutup.",

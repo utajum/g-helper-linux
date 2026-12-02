@@ -349,6 +349,7 @@ public static class Turkish
         ["window_topmost"] = "Pencere Her Zaman Üstte",
         ["bw_tray_icon"] = "Siyah-Beyaz Tepsi Simgesi",
         ["clamshell_mode"] = "Kapaklı Mod (kapak kapatıldığında uykuyu devre dışı bırak)",
+        ["tablet_mode_switch"] = "Klavye çıkarıldığında tablet modu",
         ["start_minimized"] = "Tepsiye küçültülmüş başlat",
         ["disable_osd_label"] = "Bildirimleri kapat",
         ["keep_backlight_on"] = "Klavye arka ışığını her zaman açık tut",

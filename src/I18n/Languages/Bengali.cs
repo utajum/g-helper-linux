@@ -448,6 +448,7 @@ public static class Bengali
         ["window_topmost"] = "উইন্ডো সর্বদা উপরে",
         ["bw_tray_icon"] = "সাদা-কালো ট্রে আইকন",
         ["clamshell_mode"] = "Clamshell মোড (ঢাকনা বন্ধে স্লিপ নিষ্ক্রিয় করুন)",
+        ["tablet_mode_switch"] = "কিবোর্ড খুলে ফেললে ট্যাবলেট মোড",
         ["start_minimized"] = "ট্রেতে মিনিমাইজ অবস্থায় শুরু করুন",
         ["disable_osd_label"] = "বিজ্ঞপ্তি নিষ্ক্রিয় করুন",
         ["keep_backlight_on"] = "কীবোর্ড ব্যাকলাইট সর্বদা চালু রাখুন",

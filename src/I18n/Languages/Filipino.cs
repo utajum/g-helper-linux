@@ -448,6 +448,7 @@ public static class Filipino
         ["window_topmost"] = "Laging nasa itaas ang window",
         ["bw_tray_icon"] = "B&W na Tray Icon",
         ["clamshell_mode"] = "Clamshell Mode (i-disable ang sleep kapag isinara ang lid)",
+        ["tablet_mode_switch"] = "Tablet mode kapag tinanggal ang keyboard",
         ["start_minimized"] = "Magsimulang naka-minimize sa tray",
         ["disable_osd_label"] = "I-disable ang mga notification",
         ["keep_backlight_on"] = "Panatilihing laging naka-on ang backlight ng keyboard",

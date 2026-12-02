@@ -183,6 +183,7 @@ internal static class Indonesian
         ["ExtraWindow.comboKeyFnF4"] = "Aksi untuk Fn+F4 (tombol Aura). G-Helper membaca tombol ini, jadi hanya bekerja saat aplikasi berjalan.",
         ["ExtraWindow.comboKeyFnF5"] = "Aksi untuk tombol Fn+F5 / M4. G-Helper membaca tombol ini, jadi hanya bekerja saat aplikasi berjalan.",
         ["ExtraWindow.checkLenovoFnLock"] = "Kunci Fn firmware: F1-F12 berfungsi sebagai tombol fungsi tanpa Fn.",
+        ["ExtraWindow.checkTabletMode"] = "Saat keyboard dilepas, G-Helper melaporkan mode tablet ke desktop. Desktop dapat memutar layar dan menampilkan keyboard layar.",
         ["ExtraWindow.buttonFnLockDetails"] = "Membuka pemetaan ulang tombol fungsi: hotkey, perangkat yang ditangkap, dan apa yang dikirim setiap tombol F.",
         ["ExtraWindow.comboMKeyM1"] = "Fungsi perangkat keras tombol M1. Ditulis ke pengontrol keyboard, jadi bekerja di desktop mana pun dan saat G-Helper ditutup.",
         ["ExtraWindow.comboMKeyM2"] = "Fungsi perangkat keras tombol M2. Ditulis ke pengontrol keyboard, jadi bekerja di desktop mana pun dan saat G-Helper ditutup.",

@@ -42,3 +42,11 @@ public static class CustomRgb
 
     public static void ApplyGpuColor() => Calls++;
 }
+
+/// <summary>Stub for the AURA lighting. Counts the full reapplies the Z13 keyboard asks for.</summary>
+public static class Aura
+{
+    public static int Reapplied;
+
+    public static void Reapply(string reason) => Reapplied++;
+}

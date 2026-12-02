@@ -352,6 +352,7 @@ public static class Danish
         ["window_topmost"] = "Vindue altid øverst",
         ["bw_tray_icon"] = "Sort-hvid statusikon",
         ["clamshell_mode"] = "Skaltilstand (deaktiver dvale ved lukning af låg)",
+        ["tablet_mode_switch"] = "Tablettilstand, når tastaturet er taget af",
         ["start_minimized"] = "Start minimeret til statusområdet",
         ["disable_osd_label"] = "Deaktivér notifikationer",
         ["keep_backlight_on"] = "Hold altid tastaturbelysningen tændt",

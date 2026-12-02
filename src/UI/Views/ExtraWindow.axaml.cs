@@ -861,6 +861,9 @@ public partial class ExtraWindow : Window
         {
             PopulateKeyBindingCombo(combo, bindingName);
         }
+
+        checkTabletMode.IsVisible = Helpers.AppConfig.IsZ13();
+        checkTabletMode.IsChecked = Helpers.AppConfig.Is(Input.Z13Keyboard.ConfigKey);
     }
 
     private void PopulateKeyBindingCombo(ComboBox combo, string bindingName)
@@ -882,6 +885,14 @@ public partial class ExtraWindow : Window
         }
 
         combo.SelectedIndex = selectedIdx;
+    }
+
+    private void CheckTabletMode_Changed(object? sender, RoutedEventArgs e)
+    {
+        if (_suppressEvents)
+            return;
+        Helpers.AppConfig.Set(Input.Z13Keyboard.ConfigKey, checkTabletMode.IsChecked == true ? 1 : 0);
+        Input.Z13Keyboard.SyncTabletSwitch();
     }
 
     private void ComboKeyBinding_Changed(object? sender, SelectionChangedEventArgs e)

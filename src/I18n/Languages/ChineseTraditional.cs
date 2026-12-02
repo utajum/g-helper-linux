@@ -352,6 +352,7 @@ public static class ChineseTraditional
         ["window_topmost"] = "視窗始終置頂",
         ["bw_tray_icon"] = "黑白系統匣圖示",
         ["clamshell_mode"] = "合蓋模式（合蓋時不休眠）",
+        ["tablet_mode_switch"] = "拆下鍵盤時進入平板模式",
         ["start_minimized"] = "啟動時最小化至系統匣",
         ["disable_osd_label"] = "停用通知",
         ["keep_backlight_on"] = "始終保持鍵盤背光開啟",

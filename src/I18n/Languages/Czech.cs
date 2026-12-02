@@ -349,6 +349,7 @@ public static class Czech
         ["window_topmost"] = "Okno vždy nahoře",
         ["bw_tray_icon"] = "Černobílá ikona v panelu",
         ["clamshell_mode"] = "Režim zavřeného víka (zakázat spánek při zavření)",
+        ["tablet_mode_switch"] = "Režim tabletu při odpojené klávesnici",
         ["start_minimized"] = "Spustit minimalizovaně do panelu",
         ["disable_osd_label"] = "Vypnout oznámení",
         ["keep_backlight_on"] = "Vždy zapnuté podsvícení klávesnice",

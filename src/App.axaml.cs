@@ -210,6 +210,9 @@ public class App : Application
             // Controller-driven focus navigation (game mode / handhelds).
             GHelper.Linux.Input.GamepadNav.Start();
 
+            // Z13: keyboard attach, lid open and the optional tablet-mode switch.
+            GHelper.Linux.Input.Z13Keyboard.Start();
+
             // One-time "add to Steam library?" offer. Not in game mode: the
             // app was just launched from Steam there.
             if (!gameMode)
@@ -1310,6 +1313,10 @@ public class App : Application
             try
             { USB.Aura.ApplyConfiguredBrightness("Resume"); }
             catch { }
+
+            // Z13: send all of the keyboard and lightbar lighting again.
+            if (AppConfig.IsZ13())
+                USB.Aura.Reapply("Resume");
 
             // Firmware may drop M-key EC bindings across suspend.
             try

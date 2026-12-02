@@ -448,6 +448,7 @@ public static class Hindi
         ["window_topmost"] = "विंडो हमेशा शीर्ष पर",
         ["bw_tray_icon"] = "श्वेत-श्याम ट्रे आइकन",
         ["clamshell_mode"] = "Clamshell मोड (ढक्कन बंद होने पर स्लीप अक्षम करें)",
+        ["tablet_mode_switch"] = "कीबोर्ड हटाने पर टैबलेट मोड",
         ["start_minimized"] = "ट्रे में मिनिमाइज़ होकर प्रारंभ करें",
         ["disable_osd_label"] = "सूचनाएँ अक्षम करें",
         ["keep_backlight_on"] = "कीबोर्ड बैकलाइट हमेशा चालू रखें",

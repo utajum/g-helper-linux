@@ -1083,6 +1083,10 @@
                                       Margin="0,4" IsVisible="False"
                                       IsCheckedChanged="CheckLenovoFnLock_Changed" />
 
+                            <CheckBox x:Name="checkTabletMode" Content="{i18n:Label tablet_mode_switch}"
+                                      Margin="0,4" IsVisible="False"
+                                      IsCheckedChanged="CheckTabletMode_Changed" />
+
                             <!-- Function Key Remap (software fn-lock) -->
                             <Grid ColumnDefinitions="*,Auto" Margin="0,8,0,0">
                                 <StackPanel Grid.Column="0">

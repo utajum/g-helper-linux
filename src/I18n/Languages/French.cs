@@ -349,6 +349,7 @@ public static class French
         ["window_topmost"] = "Fenêtre toujours au premier plan",
         ["bw_tray_icon"] = "Icône de barre des tâches N&B",
         ["clamshell_mode"] = "Mode coquille (pas de veille à la fermeture du couvercle)",
+        ["tablet_mode_switch"] = "Mode tablette quand le clavier est détaché",
         ["start_minimized"] = "Démarrer minimisé dans la barre",
         ["disable_osd_label"] = "Désactiver les notifications",
         ["keep_backlight_on"] = "Garder le rétroéclairage du clavier toujours allumé",

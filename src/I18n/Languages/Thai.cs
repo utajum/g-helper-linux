@@ -352,6 +352,7 @@ public static class Thai
         ["window_topmost"] = "หน้าต่างอยู่บนสุดเสมอ",
         ["bw_tray_icon"] = "ไอคอนถาดขาวดำ",
         ["clamshell_mode"] = "โหมดปิดฝา (ปิดการพักเครื่องเมื่อปิดฝา)",
+        ["tablet_mode_switch"] = "โหมดแท็บเล็ตเมื่อถอดคีย์บอร์ด",
         ["start_minimized"] = "เริ่มโดยย่อเล็กไว้ที่ถาด",
         ["disable_osd_label"] = "ปิดการแจ้งเตือน",
         ["keep_backlight_on"] = "เปิดไฟแบ็คไลท์คีย์บอร์ดไว้เสมอ",

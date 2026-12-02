@@ -183,6 +183,7 @@ internal static class Vietnamese
         ["ExtraWindow.comboKeyFnF4"] = "Thao tác cho Fn+F4 (phím Aura). G-Helper đọc phím, nên chỉ hoạt động khi ứng dụng đang chạy.",
         ["ExtraWindow.comboKeyFnF5"] = "Thao tác cho phím Fn+F5 / M4. G-Helper đọc phím, nên chỉ hoạt động khi ứng dụng đang chạy.",
         ["ExtraWindow.checkLenovoFnLock"] = "Khóa Fn của firmware: F1-F12 hoạt động như phím chức năng mà không cần Fn.",
+        ["ExtraWindow.checkTabletMode"] = "Khi tháo bàn phím, G-Helper báo chế độ máy tính bảng cho màn hình nền. Màn hình nền có thể xoay màn hình và hiện bàn phím ảo.",
         ["ExtraWindow.buttonFnLockDetails"] = "Mở gán lại phím chức năng: phím tắt, thiết bị được bắt và nội dung mỗi phím F gửi đi.",
         ["ExtraWindow.comboMKeyM1"] = "Chức năng phần cứng của phím M1. Được ghi vào bộ điều khiển bàn phím, nên hoạt động trên mọi màn hình nền và cả khi G-Helper đã đóng.",
         ["ExtraWindow.comboMKeyM2"] = "Chức năng phần cứng của phím M2. Được ghi vào bộ điều khiển bàn phím, nên hoạt động trên mọi màn hình nền và cả khi G-Helper đã đóng.",

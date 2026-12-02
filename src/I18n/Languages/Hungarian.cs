@@ -349,6 +349,7 @@ public static class Hungarian
         ["window_topmost"] = "Ablak mindig felül",
         ["bw_tray_icon"] = "Fekete-fehér tálca ikon",
         ["clamshell_mode"] = "Zárt fedél mód (alvás letiltása fedél bezárásakor)",
+        ["tablet_mode_switch"] = "Táblagép mód, ha a billentyűzet le van választva",
         ["start_minimized"] = "Indítás tálcára minimalizálva",
         ["disable_osd_label"] = "Értesítések kikapcsolása",
         ["keep_backlight_on"] = "Billentyűzet-háttérvilágítás mindig bekapcsolva",

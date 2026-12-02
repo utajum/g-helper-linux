@@ -183,6 +183,7 @@ internal static class Finnish
         ["ExtraWindow.comboKeyFnF4"] = "Fn+F4:n (Aura-näppäin) toiminto. G-Helper lukee näppäintä, joten se toimii vain sovelluksen ollessa käynnissä.",
         ["ExtraWindow.comboKeyFnF5"] = "Fn+F5- / M4-näppäimen toiminto. G-Helper lukee näppäintä, joten se toimii vain sovelluksen ollessa käynnissä.",
         ["ExtraWindow.checkLenovoFnLock"] = "Laiteohjelmiston Fn-lukko: F1-F12 toimivat toimintonäppäiminä ilman Fn-näppäintä.",
+        ["ExtraWindow.checkTabletMode"] = "Kun näppäimistö on irrotettu, G-Helper ilmoittaa työpöydälle tablettitilan. Työpöytä voi kääntää näytön ja näyttää näyttönäppäimistön.",
         ["ExtraWindow.buttonFnLockDetails"] = "Avaa toimintonäppäinten uudelleenmäärityksen: pikanäppäin, kaapatut laitteet ja mitä kukin F-näppäin lähettää.",
         ["ExtraWindow.comboMKeyM1"] = "M1-näppäimen laitteistotoiminto. Kirjoitetaan näppäimistön ohjaimeen, joten se toimii kaikilla työpöydillä ja myös G-Helperin ollessa suljettuna.",
         ["ExtraWindow.comboMKeyM2"] = "M2-näppäimen laitteistotoiminto. Kirjoitetaan näppäimistön ohjaimeen, joten se toimii kaikilla työpöydillä ja myös G-Helperin ollessa suljettuna.",

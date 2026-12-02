@@ -183,6 +183,7 @@ internal static class Dutch
         ["ExtraWindow.comboKeyFnF4"] = "Actie voor Fn+F4 (Aura-toets). G-Helper leest de toets, dus het werkt alleen terwijl de app draait.",
         ["ExtraWindow.comboKeyFnF5"] = "Actie voor Fn+F5 / M4-toets. G-Helper leest de toets, dus het werkt alleen terwijl de app draait.",
         ["ExtraWindow.checkLenovoFnLock"] = "Fn-vergrendeling van de firmware: F1-F12 werken zonder Fn als functietoetsen.",
+        ["ExtraWindow.checkTabletMode"] = "Als het toetsenbord is losgekoppeld, meldt G-Helper tabletmodus aan het bureaublad. Het bureaublad kan het scherm draaien en het schermtoetsenbord tonen.",
         ["ExtraWindow.buttonFnLockDetails"] = "Opent de herindeling van de functietoetsen: sneltoets, vastgelegde apparaten en wat elke F-toets stuurt.",
         ["ExtraWindow.comboMKeyM1"] = "Hardwarefunctie van de M1-toets. Wordt in de toetsenbordcontroller geschreven, dus hij werkt op elk bureaublad en ook als G-Helper gesloten is.",
         ["ExtraWindow.comboMKeyM2"] = "Hardwarefunctie van de M2-toets. Wordt in de toetsenbordcontroller geschreven, dus hij werkt op elk bureaublad en ook als G-Helper gesloten is.",

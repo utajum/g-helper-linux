@@ -448,6 +448,7 @@ public static class Lithuanian
         ["window_topmost"] = "Langas visada viršuje",
         ["bw_tray_icon"] = "Nespalvota dėklo piktograma",
         ["clamshell_mode"] = "Clamshell režimas (išjungti miegą uždarius dangtį)",
+        ["tablet_mode_switch"] = "Planšetės režimas, kai klaviatūra atjungta",
         ["start_minimized"] = "Paleisti suskleistą į dėklą",
         ["disable_osd_label"] = "Išjungti pranešimus",
         ["keep_backlight_on"] = "Palaikyti klaviatūros foninį apšvietimą visada įjungtą",

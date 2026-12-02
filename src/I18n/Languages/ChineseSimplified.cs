@@ -352,6 +352,7 @@ public static class ChineseSimplified
         ["window_topmost"] = "窗口始终置顶",
         ["bw_tray_icon"] = "黑白托盘图标",
         ["clamshell_mode"] = "合盖模式（合盖时不休眠）",
+        ["tablet_mode_switch"] = "拆下键盘时进入平板模式",
         ["start_minimized"] = "启动时最小化到托盘",
         ["disable_osd_label"] = "禁用通知",
         ["keep_backlight_on"] = "始终保持键盘背光开启",

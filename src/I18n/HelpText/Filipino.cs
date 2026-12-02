@@ -183,6 +183,7 @@ internal static class Filipino
         ["ExtraWindow.comboKeyFnF4"] = "Aksyon para sa Fn+F4 (Aura key). Binabasa ng G-Helper ang key, kaya gumagana lang ito habang tumatakbo ang app.",
         ["ExtraWindow.comboKeyFnF5"] = "Aksyon para sa Fn+F5 / M4 key. Binabasa ng G-Helper ang key, kaya gumagana lang ito habang tumatakbo ang app.",
         ["ExtraWindow.checkLenovoFnLock"] = "Fn lock ng firmware: gumagana ang F1-F12 bilang function key kahit walang Fn.",
+        ["ExtraWindow.checkTabletMode"] = "Habang tinanggal ang keyboard, iniuulat ng G-Helper ang tablet mode sa desktop. Kaya ng desktop na i-rotate ang screen at ipakita ang on-screen keyboard.",
         ["ExtraWindow.buttonFnLockDetails"] = "Binubuksan ang function key remap: hotkey, mga nakuhang device at kung ano ang ipinapadala ng bawat F-key.",
         ["ExtraWindow.comboMKeyM1"] = "Hardware function ng M1 key. Isinusulat sa keyboard controller, kaya gumagana ito sa kahit anong desktop at kahit nakasara ang G-Helper.",
         ["ExtraWindow.comboMKeyM2"] = "Hardware function ng M2 key. Isinusulat sa keyboard controller, kaya gumagana ito sa kahit anong desktop at kahit nakasara ang G-Helper.",

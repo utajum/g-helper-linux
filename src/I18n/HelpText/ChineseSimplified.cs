@@ -183,6 +183,7 @@ internal static class ChineseSimplified
         ["ExtraWindow.comboKeyFnF4"] = "Fn+F4（Aura 键）的操作。按键由 G-Helper 读取，所以只在应用运行时有效。",
         ["ExtraWindow.comboKeyFnF5"] = "Fn+F5 / M4 键的操作。按键由 G-Helper 读取，所以只在应用运行时有效。",
         ["ExtraWindow.checkLenovoFnLock"] = "固件 Fn 锁定：F1-F12 无需按 Fn 即作为功能键使用。",
+        ["ExtraWindow.checkTabletMode"] = "键盘拆下时，G-Helper 向桌面报告平板模式。桌面可以旋转屏幕并显示屏幕键盘。",
         ["ExtraWindow.buttonFnLockDetails"] = "打开功能键重映射：热键、捕获的设备以及每个 F 键发送的内容。",
         ["ExtraWindow.comboMKeyM1"] = "M1 键的硬件功能。写入键盘控制器，所以在任何桌面上、关闭 G-Helper 后都有效。",
         ["ExtraWindow.comboMKeyM2"] = "M2 键的硬件功能。写入键盘控制器，所以在任何桌面上、关闭 G-Helper 后都有效。",

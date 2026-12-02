@@ -349,6 +349,7 @@ public static class Vietnamese
         ["window_topmost"] = "Cửa sổ luôn ở trên",
         ["bw_tray_icon"] = "Biểu tượng khay đen trắng",
         ["clamshell_mode"] = "Chế độ gập máy (tắt ngủ khi gập nắp)",
+        ["tablet_mode_switch"] = "Chế độ máy tính bảng khi tháo bàn phím",
         ["start_minimized"] = "Khởi động thu nhỏ xuống khay",
         ["disable_osd_label"] = "Tắt thông báo",
         ["keep_backlight_on"] = "Luôn bật đèn nền bàn phím",

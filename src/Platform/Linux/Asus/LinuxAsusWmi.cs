@@ -1424,6 +1424,47 @@ public class LinuxAsusWmi : IHardwareControl
             if (_eventListening)
                 Helpers.Logger.WriteLine($"Reader error on {fs.Name}: {ex.Message}");
         }
+        finally
+        {
+            // A removed device frees its node name for the next rescan.
+            lock (_eventStreams)
+                _eventStreams.Remove(fs);
+            fs.Dispose();
+        }
+    }
+
+    /// <summary>Read the ASUS input devices that appeared after startup, for example a reattached Z13 keyboard.</summary>
+    public void RescanEventDevices()
+    {
+        if (!_eventListening)
+            return;
+
+        foreach (var dev in FindAsusInputDevices())
+        {
+            FileStream fs;
+            lock (_eventStreams)
+            {
+                if (_eventStreams.Any(s => s.Name == dev))
+                    continue;
+                try
+                {
+                    fs = new FileStream(dev, FileMode.Open, FileAccess.Read, FileShare.Read);
+                }
+                catch (Exception ex)
+                {
+                    Helpers.Logger.WriteLine($"Could not open {dev}: {ex.Message}");
+                    continue;
+                }
+                _eventStreams.Add(fs);
+            }
+
+            Helpers.Logger.WriteLine($"Listening for ASUS events on {dev}");
+            new Thread(() => ReadEventsFromStream(fs))
+            {
+                Name = $"AsusWmi-Reader-{Path.GetFileName(dev)}",
+                IsBackground = true
+            }.Start();
+        }
     }
 
     /// <summary>Find all ASUS input devices in /dev/input/.</summary>

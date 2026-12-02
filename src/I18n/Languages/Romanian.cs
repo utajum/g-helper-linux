@@ -349,6 +349,7 @@ public static class Romanian
         ["window_topmost"] = "Fereastră mereu deasupra",
         ["bw_tray_icon"] = "Pictogramă alb-negru în tray",
         ["clamshell_mode"] = "Mod capac închis (dezactivează repausul la închiderea capacului)",
+        ["tablet_mode_switch"] = "Mod tabletă când tastatura este detașată",
         ["start_minimized"] = "Pornește minimizat în tray",
         ["disable_osd_label"] = "Dezactivează notificările",
         ["keep_backlight_on"] = "Menține iluminarea tastaturii mereu aprinsă",
