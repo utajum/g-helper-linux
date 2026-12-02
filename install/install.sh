@@ -114,7 +114,8 @@ _step() {
 _install_file() {
     local src="$1" dest="$2" mode="$3" label="$4"
     if [[ -f "$dest" ]]; then
-        if cmp -s "$src" "$dest"; then
+        if { command -v cmp >/dev/null && cmp -s "$src" "$dest"; } \
+            || [[ "$(sha256sum < "$src")" == "$(sha256sum < "$dest")" ]]; then
             _skip "$label → already deployed at $dest"
             return 0
         else
