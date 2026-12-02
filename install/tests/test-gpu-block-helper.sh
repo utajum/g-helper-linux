@@ -613,6 +613,12 @@ test_contract_work_dir_ignores_tmpdir() {
         || fail "install.sh makes a work dir that follows \$TMPDIR: $(cat "$SB/out")"
 }
 
+test_contract_root_runs_only_root_owned_helper() {
+    # GpuHelperPath can resolve to the legacy user-owned /opt/ghelper copy.
+    ! grep -n 'Run(SysfsHelper.GpuHelperPath' "$REPO_DIR/src/Install/Installer.cs" > "$SB/out" \
+        || fail "Installer root half runs SysfsHelper.GpuHelperPath: $(cat "$SB/out")"
+}
+
 test_contract_uninstall_reverts_ebpf() {
     local f="$INSTALL_DIR/install.sh" nix
     nix=$(sed -n '/NixOS DETECTED/,/exit 0/p' "$f")
@@ -686,6 +692,7 @@ for name in \
     contract_sudoers_grant_both_helpers \
     contract_root_never_runs_user_owned_binary \
     contract_work_dir_ignores_tmpdir \
+    contract_root_runs_only_root_owned_helper \
     contract_uninstall_reverts_ebpf \
     contract_helper_syntax \
 ; do

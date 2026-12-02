@@ -1171,8 +1171,9 @@ public static partial class Installer
 
             if (f.HelperApply != null)
             {
-                // 5: done, takes effect after a reboot.
-                int rc = Run(SysfsHelper.GpuHelperPath, f.HelperApply);
+                // 5: done, takes effect after a reboot. Root runs only the root-owned
+                // helper, never a legacy copy in the user-owned /opt/ghelper.
+                int rc = Run(byId["gpu_helper"].Dest, f.HelperApply);
                 if (rc is 0 or 5)
                     Console.WriteLine($"applied {id}");
                 else
@@ -1280,7 +1281,7 @@ public static partial class Installer
             if (f.HelperRemove != null)
             {
                 // No record: nothing to undo. 5: reverted, reboot; 6: no longer in the boot config.
-                int rc = File.Exists(f.Dest) ? Run(SysfsHelper.GpuHelperPath, f.HelperRemove) : 0;
+                int rc = File.Exists(f.Dest) ? Run(byId["gpu_helper"].Dest, f.HelperRemove) : 0;
                 if (rc is 0 or 5 or 6)
                     Console.WriteLine($"removed {id}");
                 else
