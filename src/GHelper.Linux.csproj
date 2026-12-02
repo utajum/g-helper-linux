@@ -63,8 +63,8 @@
     <AvaloniaResource Include="UI\Styles\**" />
     <EmbeddedResource Include="..\CHANGELOG.md" LogicalName="GHelper.Linux.CHANGELOG.md" Condition="Exists('..\CHANGELOG.md')" />
 
-    <!-- Installer assets: the static files install-local.sh copies onto the
-         system. Embedded here so the running binary can self-provision/repair
+    <!-- Installer assets: the static files install.sh and the app write onto
+         the system. Embedded here so the running binary can self-provision/repair
          them (see src/Install/Installer.cs). gpu-helper is embedded separately
          in the EmbedNativeLibraries target since it is a build artifact. -->
     <EmbeddedResource Include="../install/90-ghelper.rules" LogicalName="90-ghelper.rules" Condition="Exists('../install/90-ghelper.rules')" />

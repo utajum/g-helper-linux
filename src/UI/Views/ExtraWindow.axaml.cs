@@ -1287,8 +1287,7 @@ public partial class ExtraWindow : Window
         checkSkipSysfilesPopup.IsChecked = Helpers.AppConfig.Is("sysfiles_skip_startup");
 
         // Opt-in per-machine udev rules (filter by vendor / hardware, tighten
-        // uinput+i2c to uaccess+0660). Off by default keeps the historical
-        // full-template output that install-local.sh writes.
+        // uinput+i2c to uaccess+0660). Off by default writes the full template.
         checkUdevPerMachine.IsChecked = Helpers.AppConfig.Is("udev_per_machine");
 
         checkSkipUpdatePrompt.IsChecked = Helpers.AppConfig.Is("skip_update_prompt");
