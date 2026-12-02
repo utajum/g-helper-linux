@@ -32,7 +32,6 @@ public class LinuxAsusWmi : IHardwareControl
     private string? _asusBaseHwmonDir;     // Base ASUS hwmon (temps, etc.)
     private string? _cpuTempHwmonDir;      // CPU temperature hwmon (coretemp/k10temp)
     private string? _batteryDir;
-    private Thread? _eventThread;
     private volatile bool _eventListening;
     private readonly List<FileStream> _eventStreams = new();  // Track open evdev streams for Dispose()
 
@@ -1266,96 +1265,15 @@ public class LinuxAsusWmi : IHardwareControl
     public void SubscribeEvents()
     {
         _eventListening = true;
-        _eventThread = new Thread(EventLoop)
+        // Newer kernels send hotkeys from the USB N-KEY keyboard, older ones from
+        // "Asus WMI hotkeys", so every ASUS input device gets a reader.
+        Task.Run(() =>
         {
-            Name = "AsusWmi-EventLoop",
-            IsBackground = true
-        };
-        _eventThread.Start();
-    }
-
-    private void EventLoop()
-    {
-        // Find all ASUS input devices.
-        // On newer kernels with the 'asus' HID driver, hotkey events come from the
-        // USB N-KEY Device ("Asus Keyboard" = event8), NOT from "Asus WMI hotkeys" (event9).
-        // We listen on ALL discovered ASUS input devices simultaneously using poll().
-        var devices = FindAsusInputDevices();
-        if (devices.Count == 0)
-        {
-            Helpers.Logger.WriteLine("WARNING: Could not find any ASUS input device for hotkey events");
-            return;
-        }
-
-        foreach (var dev in devices)
-            Helpers.Logger.WriteLine($"Listening for ASUS events on {dev}");
-
-        var streams = new List<FileStream>();
-        try
-        {
-            foreach (var dev in devices)
-            {
-                try
-                {
-                    streams.Add(new FileStream(dev, FileMode.Open, FileAccess.Read, FileShare.Read));
-                }
-                catch (Exception ex)
-                {
-                    Helpers.Logger.WriteLine($"Could not open {dev}: {ex.Message}");
-                }
-            }
-
-            if (streams.Count == 0)
-            {
-                Helpers.Logger.WriteLine("WARNING: Could not open any ASUS input devices");
-                return;
-            }
-
-            // Store references so Dispose() can close them to unblock reads
+            RescanEventDevices();
             lock (_eventStreams)
-            {
-                _eventStreams.AddRange(streams);
-            }
-
-            // If only one device, use simple blocking read
-            if (streams.Count == 1)
-            {
-                ReadEventsFromStream(streams[0]);
-            }
-            else
-            {
-                // Multiple devices: read each in its own thread
-                var threads = new List<Thread>();
-                foreach (var stream in streams)
-                {
-                    var s = stream; // capture for closure
-                    var t = new Thread(() => ReadEventsFromStream(s))
-                    {
-                        Name = $"AsusWmi-Reader-{Path.GetFileName(s.Name)}",
-                        IsBackground = true
-                    };
-                    t.Start();
-                    threads.Add(t);
-                }
-                // Wait for all reader threads (they'll exit when _eventListening = false)
-                foreach (var t in threads)
-                    t.Join();
-            }
-        }
-        catch (Exception ex)
-        {
-            if (_eventListening)
-                Helpers.Logger.WriteLine("Event loop error", ex);
-        }
-        finally
-        {
-            foreach (var fs in streams)
-            {
-                try
-                { fs.Dispose(); }
-                catch { }
-            }
-        }
+                if (_eventStreams.Count == 0)
+                    Helpers.Logger.WriteLine("WARNING: Could not find any ASUS input device for hotkey events");
+        });
     }
 
     private void ReadEventsFromStream(FileStream fs)
@@ -1433,7 +1351,8 @@ public class LinuxAsusWmi : IHardwareControl
         }
     }
 
-    /// <summary>Read the ASUS input devices that appeared after startup, for example a reattached Z13 keyboard.</summary>
+    /// <summary>Start a reader for each ASUS input device without one: all of them at startup,
+    /// the new ones after a Z13 keyboard is attached.</summary>
     public void RescanEventDevices()
     {
         if (!_eventListening)
@@ -1671,7 +1590,6 @@ public class LinuxAsusWmi : IHardwareControl
             _eventStreams.Clear();
         }
 
-        _eventThread?.Join(500);
         _fwAttrWatchThread?.Join(500);
     }
 }

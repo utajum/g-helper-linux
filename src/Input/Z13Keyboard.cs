@@ -14,13 +14,13 @@ namespace GHelper.Linux.Input;
 internal static class Z13Keyboard
 {
     // ROG_Z13_FOLIO in the kernel hid-ids.h, the same on the 2023 and 2025 models.
-    private const string KeyboardDevices = "0003:0B05:1A30.*";
-    internal const string ConfigKey = "tablet_mode_switch";
+    private const string KeyboardPattern = "0003:0B05:1A30.*";
+    private const string ConfigKey = "tablet_mode_switch";
     private const int PollMs = 2000;
 
     private static readonly object _lock = new();
-    private static string? _seen;      // last reading
-    private static string? _keyboard;  // confirmed HID device names, "" when detached
+    private static string? _lastReading;
+    private static string? _keyboardDevices;  // confirmed HID device names, "" when detached
     private static bool? _lidOpen;
     private static int _switchFd = -1;
     private static bool? _switchTablet;
@@ -46,21 +46,21 @@ internal static class Z13Keyboard
     /// <summary>One reading of the keyboard and the lid. Internal for tests.</summary>
     internal static void Tick()
     {
-        string keyboard = ReadKeyboard();
+        string keyboard = ReadKeyboardDevices();
         bool? lidOpen = ReadLidOpen();
         bool attached = false;
         bool lidOpened;
         lock (_lock)
         {
-            // A change counts after two equal readings: udev has set the node
-            // permissions by then, and a short drop during resume is ignored.
-            if (keyboard == _seen && keyboard != _keyboard)
+            // A change counts after two equal readings. This gives udev time to set
+            // the node permissions, and a short drop during resume is ignored.
+            if (keyboard == _lastReading && keyboard != _keyboardDevices)
             {
-                attached = _keyboard != null && keyboard.Length > 0;
-                _keyboard = keyboard;
+                attached = _keyboardDevices != null && keyboard.Length > 0;
+                _keyboardDevices = keyboard;
                 Logger.WriteLine(keyboard.Length > 0 ? $"Z13 keyboard attached: {keyboard}" : "Z13 keyboard detached");
             }
-            _seen = keyboard;
+            _lastReading = keyboard;
             SyncTabletSwitchLocked();
             lidOpened = _lidOpen == false && lidOpen == true;
             _lidOpen = lidOpen;
@@ -78,12 +78,12 @@ internal static class Z13Keyboard
     }
 
     // Sorted HID device names of the keyboard. A reattached keyboard gets new names.
-    private static string ReadKeyboard()
+    private static string ReadKeyboardDevices()
     {
         string dir = SysfsHelper.HostPath("/sys/bus/hid/devices");
         if (!Directory.Exists(dir))
             return "";
-        return string.Join(",", Directory.EnumerateFileSystemEntries(dir, KeyboardDevices)
+        return string.Join(",", Directory.EnumerateFileSystemEntries(dir, KeyboardPattern)
             .Select(p => Path.GetFileName(p))
             .Order(StringComparer.Ordinal));
     }
@@ -103,16 +103,21 @@ internal static class Z13Keyboard
         return null;
     }
 
-    /// <summary>Create, update or remove the tablet-mode switch to match the setting.</summary>
-    public static void SyncTabletSwitch()
+    /// <summary>Saved setting. Setting it creates or removes the tablet-mode switch at once.</summary>
+    public static bool TabletSwitchEnabled
     {
-        lock (_lock)
-            SyncTabletSwitchLocked();
+        get => AppConfig.Is(ConfigKey);
+        set
+        {
+            AppConfig.Set(ConfigKey, value ? 1 : 0);
+            lock (_lock)
+                SyncTabletSwitchLocked();
+        }
     }
 
     private static void SyncTabletSwitchLocked()
     {
-        if (!AppConfig.Is(ConfigKey) || _keyboard == null)
+        if (!TabletSwitchEnabled || _keyboardDevices == null)
         {
             CloseSwitch();
             return;
@@ -120,7 +125,7 @@ internal static class Z13Keyboard
         if (_switchFd < 0 && !OpenSwitch())
             return;
 
-        bool tablet = _keyboard.Length == 0;
+        bool tablet = _keyboardDevices.Length == 0;
         if (_switchTablet == tablet)
             return;
         Emit(EvdevInterop.EV_SW, EvdevInterop.SW_TABLET_MODE, tablet ? 1 : 0);
