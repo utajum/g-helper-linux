@@ -1377,12 +1377,15 @@ public static partial class Installer
             // "input" group on setups without logind seats. pkexec exports
             // the caller's uid; resolve it to a name and add the membership
             // (takes effect on next login; uaccess covers the current one).
+            // Fedora Atomic keeps the group in /usr/lib/group; usermod only edits /etc/group.
             string? uidRaw = Environment.GetEnvironmentVariable("PKEXEC_UID")
                 ?? Environment.GetEnvironmentVariable("SUDO_UID");
             if (int.TryParse(uidRaw, out int uid) && uid > 0)
                 Run("sh", "-c",
                     $"u=$(getent passwd {uid} | cut -d: -f1); " +
-                    "[ -n \"$u\" ] && getent group input >/dev/null && usermod -aG input \"$u\" || true");
+                    "[ -n \"$u\" ] && getent group input >/dev/null && " +
+                    "{ grep -q '^input:' /etc/group || grep '^input:' /usr/lib/group >> /etc/group; " +
+                    "usermod -aG input \"$u\"; } || true");
         }
 
         // Clean up legacy modules-load.d file superseded by ghelper.conf
