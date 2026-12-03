@@ -38,6 +38,7 @@ public static class Program
             MouseModelTests.RunAll();
             Z13KeyboardTests.RunAll();
             ModeSlotTests.RunAll();
+            HidIdleCloseTests.RunAll();
         }
         finally
         {
