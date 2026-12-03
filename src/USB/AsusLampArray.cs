@@ -186,6 +186,7 @@ public static class AsusLampArray
                 resp[0] = RidResponse;
                 lock (AsusHid.HidLock)
                 {
+                    _idle.Touch();
                     _stream!.SetFeature(req);
                     _stream.GetFeature(resp);
                 }
