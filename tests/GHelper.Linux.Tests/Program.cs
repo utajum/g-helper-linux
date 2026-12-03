@@ -37,6 +37,7 @@ public static class Program
             HoverHelpTests.RunAll();
             MouseModelTests.RunAll();
             Z13KeyboardTests.RunAll();
+            ModeSlotTests.RunAll();
         }
         finally
         {

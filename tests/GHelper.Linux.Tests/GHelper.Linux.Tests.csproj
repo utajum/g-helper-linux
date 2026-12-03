@@ -101,6 +101,7 @@
     <Compile Include="../../src/Fan/ManualFanPolicy.cs" />
     <Compile Include="../../src/Fan/EcFanChannel.cs" />
     <Compile Include="../../src/Mode/AppProfiles.Match.cs" />
+    <Compile Include="../../src/Mode/ModeSlot.cs" />
     <Compile Include="../../src/Peripherals/Logitech/HidPP/HidPPDecode.cs" />
     <Compile Include="../../src/Input/NumberPadLayouts.cs" />
     <Compile Include="../../src/Input/NumberPadGesture.cs" />

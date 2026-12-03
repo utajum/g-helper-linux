@@ -34,6 +34,8 @@ namespace GHelper.Linux
     {
         public static IHardwareControl? Wmi => null;
 
+        public static IPowerManager? Power => null;
+
         // LinuxNvidiaGpuControl uses App.System?.ShowNotification(); null = no-op.
         public static ISystemIntegration? System => null;
 

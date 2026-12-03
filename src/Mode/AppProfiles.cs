@@ -119,8 +119,9 @@ public static partial class AppProfiles
                     Apply(mode, persist: false);
                 break;
             case Act.Restore:
-                bool onAc = App.Power?.IsOnAcPower() ?? true;
-                int back = AppConfig.Get($"performance_{(onAc ? 1 : 0)}", AppConfig.Get(RestoreKey, 0));
+                int back = ModeSlot.Read();
+                if (back < 0)
+                    back = AppConfig.Get(RestoreKey, 0);
                 Logger.WriteLine($"AppProfiles: no match left, back to {Modes.GetName(back)}");
                 if (back != current)
                     Apply(back, persist: true);
