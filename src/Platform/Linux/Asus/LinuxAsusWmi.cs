@@ -1538,10 +1538,10 @@ public class LinuxAsusWmi : IHardwareControl
     {
         return linuxKeyCode switch
         {
-            // KEY_KBDILLUMUP (229) → Fn+F3 (196)
-            229 => 196,
-            // KEY_KBDILLUMDOWN (230) → Fn+F2 (197)
-            230 => 197,
+            // KEY_KBDILLUMDOWN (229) → Fn+F2 (197)
+            229 => 197,
+            // KEY_KBDILLUMUP (230) → Fn+F3 (196)
+            230 => 196,
             // KEY_TOUCHPAD_TOGGLE (0x212 = 530) → Fn+F10 (107)
             530 => 107,
             // KEY_SLEEP (142) → Fn+F11 (108)
