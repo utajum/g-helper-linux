@@ -118,12 +118,30 @@ public class LinuxNvidiaGpuControl : IGpuControl
         return null;
     }
 
+    // one nvidia-smi spawn per monitor tick, shared by load, power and VRAM
+    private const int SmiStatsCacheMs = 500;
+    private long _smiStatsAt = -SmiStatsCacheMs;
+    private string[] _smiStats = [];
+
+    /// <summary>utilization.gpu, power.draw, memory.used, memory.total; empty when nvidia-smi fails.</summary>
+    private string[] SmiStats()
+    {
+        long now = Environment.TickCount64;
+        if (now - _smiStatsAt >= SmiStatsCacheMs)
+        {
+            _smiStatsAt = now;
+            _smiStats = RunNvidiaSmi("--query-gpu=utilization.gpu,power.draw,memory.used,memory.total",
+                "--format=csv,noheader,nounits")?.Split(',', StringSplitOptions.TrimEntries) ?? [];
+        }
+        return _smiStats;
+    }
+
     // Utilization
 
     public int? GetGpuUse()
     {
-        var output = RunNvidiaSmi("--query-gpu=utilization.gpu", "--format=csv,noheader,nounits");
-        if (output != null && int.TryParse(output.Trim(), out int usage))
+        var p = SmiStats();
+        if (p.Length == 4 && int.TryParse(p[0], out int usage))
             return usage;
 
         return null;
@@ -131,9 +149,9 @@ public class LinuxNvidiaGpuControl : IGpuControl
 
     public int? GetVramUse()
     {
-        var p = RunNvidiaSmi("--query-gpu=memory.used,memory.total", "--format=csv,noheader,nounits")?.Split(',');
-        if (p?.Length == 2 && int.TryParse(p[0].Trim(), out int used)
-            && int.TryParse(p[1].Trim(), out int total) && total > 0)
+        var p = SmiStats();
+        if (p.Length == 4 && int.TryParse(p[2], out int used)
+            && int.TryParse(p[3], out int total) && total > 0)
             return (int)Math.Round(used * 100.0 / total);
 
         return null;
@@ -163,8 +181,8 @@ public class LinuxNvidiaGpuControl : IGpuControl
 
     public int? GetCurrentPower()
     {
-        var output = RunNvidiaSmi("--query-gpu=power.draw", "--format=csv,noheader,nounits");
-        if (output != null && double.TryParse(output.Trim(), CultureInfo.InvariantCulture, out double watts))
+        var p = SmiStats();
+        if (p.Length == 4 && double.TryParse(p[1], CultureInfo.InvariantCulture, out double watts))
             return (int)Math.Round(watts);
 
         return null;
