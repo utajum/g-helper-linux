@@ -70,7 +70,7 @@ internal sealed class EcFanChannel : IDisposable
             ("sudo", $"-n {bin} ec-fanctl", 5000),
         };
         if (interactive)
-            attempts.Add(("pkexec", $"{bin} ec-fanctl", 90000));
+            attempts.Add((SysfsHelper.PkexecPath, $"{bin} ec-fanctl", 90000));
 
         bool spawned = false;
         foreach (var (file, args, timeoutMs) in attempts)

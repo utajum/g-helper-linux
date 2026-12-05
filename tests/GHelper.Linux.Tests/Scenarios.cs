@@ -295,6 +295,8 @@ public static class Scenarios
         LedTrigger_ListedActive();
         LedTrigger_ListedInactive();
         LedTrigger_NotListed();
+        Pkexec_FallsBackToRun0();
+        Pkexec_Run0RefusalIsExit127();
     }
 
     // 
@@ -2464,6 +2466,31 @@ public static class Scenarios
             Assert(!t.Listed, "not listed");
             Assert(!t.Active, "not active");
             Assert(!SysfsHelper.ParseLedTrigger(null, "ideapad-auto").Listed, "no file");
+        });
+
+    // openSUSE Tumbleweed: pkexec is an optional package, run0 is installed.
+
+    static void Pkexec_FallsBackToRun0()
+        => Scenario(nameof(Pkexec_FallsBackToRun0), sb =>
+        {
+            string both = Path.Combine(sb.TempRoot, "both"), run0Only = Path.Combine(sb.TempRoot, "run0-only");
+            Directory.CreateDirectory(both);
+            Directory.CreateDirectory(run0Only);
+            File.WriteAllText(Path.Combine(both, "pkexec"), "");
+            File.WriteAllText(Path.Combine(both, "run0"), "");
+            File.WriteAllText(Path.Combine(run0Only, "run0"), "");
+
+            AssertEqual(Path.Combine(both, "pkexec"), SysfsHelper.ResolvePkexecPath(run0Only + ":" + both), "pkexec first");
+            AssertEqual(Path.Combine(run0Only, "run0"), SysfsHelper.ResolvePkexecPath(run0Only), "run0 without pkexec");
+            AssertEqual("pkexec", SysfsHelper.ResolvePkexecPath(Path.Combine(sb.TempRoot, "none")), "neither");
+        });
+
+    static void Pkexec_Run0RefusalIsExit127()
+        => Scenario(nameof(Pkexec_Run0RefusalIsExit127), _ =>
+        {
+            AssertEqual(127, SysfsHelper.PkexecExitCode(1, "Failed to start transient service unit: Access denied"), "run0 refused");
+            AssertEqual(1, SysfsHelper.PkexecExitCode(1, "udev_rules: write failed"), "command failed");
+            AssertEqual(126, SysfsHelper.PkexecExitCode(126, ""), "pkexec dismissed");
         });
 
     // ── Power limit bounds ───────────────────────────────────────────────
