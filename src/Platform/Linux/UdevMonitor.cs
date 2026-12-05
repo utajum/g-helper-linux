@@ -158,7 +158,7 @@ public sealed class UdevMonitor : IDisposable
         Process proc;
         try
         {
-            // sh starts without udevadm too; without it, use the reconcile timer as before.
+            // sh would start without udevadm too; without udevadm the reconcile timer is used.
             string udevadm = FindUdevadm() ?? throw new FileNotFoundException("udevadm is not on PATH");
             var started = Process.Start(StartInfo(udevadm, _subsystems));
             if (started == null)
