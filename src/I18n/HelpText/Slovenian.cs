@@ -413,6 +413,11 @@ internal static class Slovenian
         ["MonitorWindow.chartTemperature"] = "Temperatura CPU in GPU v zadnjih minutah.",
         ["MonitorWindow.chartFanSpeed"] = "Hitrosti ventilatorjev v zadnjih minutah.",
         ["MonitorWindow.chartPower"] = "Poraba v zadnjih minutah.",
+        ["MonitorWindow.chartMemory"] = "Poraba RAM in VRAM v zadnjih minutah.",
+        ["MonitorWindow.checkTemperature"] = "Prikaži ali skrij ta graf.",
+        ["MonitorWindow.checkFanSpeed"] = "Prikaži ali skrij ta graf.",
+        ["MonitorWindow.checkPower"] = "Prikaži ali skrij ta graf.",
+        ["MonitorWindow.checkMemory"] = "Prikaži ali skrij ta graf.",
 
         // Mouse window
         ["MouseWindow.comboDpiProfile"] = "Dejavni profil DPI miške. Vsak profil ima svoj DPI.",

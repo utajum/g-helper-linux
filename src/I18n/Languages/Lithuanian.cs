@@ -759,6 +759,7 @@ public static class Lithuanian
         ["monitor_gpu_load"] = "GPU apkrova %",
         ["monitor_gpu_power"] = "GPU galia W",
         ["monitor_battery_power"] = "Baterija W",
+        ["monitor_memory"] = "Atminties naudojimas (%)",
 
         // AURA MODES
         ["aura_static"] = "Statinis",

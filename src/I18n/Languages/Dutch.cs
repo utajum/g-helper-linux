@@ -614,6 +614,7 @@ public static class Dutch
         ["monitor_gpu_load"] = "GPU-belasting %",
         ["monitor_gpu_power"] = "GPU-vermogen W",
         ["monitor_battery_power"] = "Accu W",
+        ["monitor_memory"] = "Geheugengebruik (%)",
 
         // AURA MODES
         ["aura_static"] = "Statisch",

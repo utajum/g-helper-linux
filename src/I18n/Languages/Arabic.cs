@@ -617,6 +617,7 @@ public static class Arabic
         ["monitor_gpu_load"] = "حمل GPU %",
         ["monitor_gpu_power"] = "طاقة GPU W",
         ["monitor_battery_power"] = "البطارية W",
+        ["monitor_memory"] = "استخدام الذاكرة (%)",
 
         // AURA MODES
         ["aura_static"] = "ثابت",

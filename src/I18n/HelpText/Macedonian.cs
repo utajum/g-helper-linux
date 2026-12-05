@@ -413,6 +413,11 @@ internal static class Macedonian
         ["MonitorWindow.chartTemperature"] = "Температура на CPU и GPU во последните минути.",
         ["MonitorWindow.chartFanSpeed"] = "Брзини на вентилаторите во последните минути.",
         ["MonitorWindow.chartPower"] = "Потрошувачка во последните минути.",
+        ["MonitorWindow.chartMemory"] = "Користење на RAM и VRAM во последните минути.",
+        ["MonitorWindow.checkTemperature"] = "Прикажи го или скриј го овој графикон.",
+        ["MonitorWindow.checkFanSpeed"] = "Прикажи го или скриј го овој графикон.",
+        ["MonitorWindow.checkPower"] = "Прикажи го или скриј го овој графикон.",
+        ["MonitorWindow.checkMemory"] = "Прикажи го или скриј го овој графикон.",
 
         // Mouse window
         ["MouseWindow.comboDpiProfile"] = "Активен DPI профил на глувчето. Секој профил има свој DPI.",

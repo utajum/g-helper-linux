@@ -413,6 +413,11 @@ internal static class Greek
         ["MonitorWindow.chartTemperature"] = "Θερμοκρασία CPU και GPU των τελευταίων λεπτών.",
         ["MonitorWindow.chartFanSpeed"] = "Ταχύτητες ανεμιστήρων των τελευταίων λεπτών.",
         ["MonitorWindow.chartPower"] = "Κατανάλωση ισχύος των τελευταίων λεπτών.",
+        ["MonitorWindow.chartMemory"] = "Χρήση RAM και VRAM των τελευταίων λεπτών.",
+        ["MonitorWindow.checkTemperature"] = "Εμφάνιση ή απόκρυψη αυτού του γραφήματος.",
+        ["MonitorWindow.checkFanSpeed"] = "Εμφάνιση ή απόκρυψη αυτού του γραφήματος.",
+        ["MonitorWindow.checkPower"] = "Εμφάνιση ή απόκρυψη αυτού του γραφήματος.",
+        ["MonitorWindow.checkMemory"] = "Εμφάνιση ή απόκρυψη αυτού του γραφήματος.",
 
         // Mouse window
         ["MouseWindow.comboDpiProfile"] = "Ενεργό προφίλ DPI του ποντικιού. Κάθε προφίλ έχει το δικό του DPI.",

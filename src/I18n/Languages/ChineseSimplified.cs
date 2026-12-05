@@ -617,6 +617,7 @@ public static class ChineseSimplified
         ["monitor_gpu_load"] = "GPU 负载 %",
         ["monitor_gpu_power"] = "GPU 功率 W",
         ["monitor_battery_power"] = "电池 W",
+        ["monitor_memory"] = "内存占用 (%)",
 
         // AURA MODES
         ["aura_static"] = "静态",

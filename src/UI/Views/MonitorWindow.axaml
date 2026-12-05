@@ -12,7 +12,7 @@
         Background="#1C1C1C"
         Icon="avares://ghelper/UI/Assets/standard.ico">
 
-    <Grid RowDefinitions="Auto,*,*,*" Margin="10">
+    <Grid RowDefinitions="Auto,*" Margin="10">
 
         <!-- HEADER -->
         <StackPanel Grid.Row="0" Margin="4,0,0,6">
@@ -20,22 +20,32 @@
                        FontSize="14" Margin="0,0,0,2" TextWrapping="Wrap" />
             <TextBlock x:Name="labelLiveStats" Classes="label-dim"
                        Text="" Margin="0,0,0,2" TextWrapping="Wrap" />
+            <WrapPanel>
+                <CheckBox x:Name="checkTemperature" Content="{i18n:Label monitor_temperature}" Margin="0,0,16,0" />
+                <CheckBox x:Name="checkFanSpeed" Content="{i18n:Label monitor_fan_speed}" Margin="0,0,16,0" />
+                <CheckBox x:Name="checkPower" Content="{i18n:Label monitor_power_load}" Margin="0,0,16,0" />
+                <CheckBox x:Name="checkMemory" Content="{i18n:Label monitor_memory}" />
+            </WrapPanel>
         </StackPanel>
 
-        <!-- TEMPERATURE CHART -->
-        <Border Grid.Row="1" Classes="panel" Margin="0,0,0,4" Padding="6,6,6,2">
-            <lvc:CartesianChart x:Name="chartTemperature" />
-        </Border>
-
-        <!-- FAN SPEED CHART -->
-        <Border Grid.Row="2" Classes="panel" Margin="0,0,0,4" Padding="6,6,6,2">
-            <lvc:CartesianChart x:Name="chartFanSpeed" />
-        </Border>
-
-        <!-- POWER & LOAD CHART -->
-        <Border Grid.Row="3" Classes="panel" Margin="0,0,0,0" Padding="6,6,6,2">
-            <lvc:CartesianChart x:Name="chartPower" />
-        </Border>
+        <!-- CHARTS: rows and splitters are placed in code -->
+        <Grid Grid.Row="1" x:Name="gridCharts">
+            <Border x:Name="borderTemperature" Classes="panel" Margin="0" Padding="6,6,6,2">
+                <lvc:CartesianChart x:Name="chartTemperature" />
+            </Border>
+            <Border x:Name="borderFanSpeed" Classes="panel" Margin="0" Padding="6,6,6,2">
+                <lvc:CartesianChart x:Name="chartFanSpeed" />
+            </Border>
+            <Border x:Name="borderPower" Classes="panel" Margin="0" Padding="6,6,6,2">
+                <lvc:CartesianChart x:Name="chartPower" />
+            </Border>
+            <Border x:Name="borderMemory" Classes="panel" Margin="0" Padding="6,6,6,2">
+                <lvc:CartesianChart x:Name="chartMemory" />
+            </Border>
+            <GridSplitter x:Name="splitter1" ResizeDirection="Rows" Background="Transparent" />
+            <GridSplitter x:Name="splitter2" ResizeDirection="Rows" Background="Transparent" />
+            <GridSplitter x:Name="splitter3" ResizeDirection="Rows" Background="Transparent" />
+        </Grid>
 
     </Grid>
 

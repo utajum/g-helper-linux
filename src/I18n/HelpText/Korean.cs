@@ -413,6 +413,11 @@ internal static class Korean
         ["MonitorWindow.chartTemperature"] = "최근 몇 분 동안의 CPU 및 GPU 온도.",
         ["MonitorWindow.chartFanSpeed"] = "최근 몇 분 동안의 팬 속도.",
         ["MonitorWindow.chartPower"] = "최근 몇 분 동안의 전력 사용량.",
+        ["MonitorWindow.chartMemory"] = "최근 몇 분 동안의 RAM 및 VRAM 사용률.",
+        ["MonitorWindow.checkTemperature"] = "이 그래프를 표시하거나 숨깁니다.",
+        ["MonitorWindow.checkFanSpeed"] = "이 그래프를 표시하거나 숨깁니다.",
+        ["MonitorWindow.checkPower"] = "이 그래프를 표시하거나 숨깁니다.",
+        ["MonitorWindow.checkMemory"] = "이 그래프를 표시하거나 숨깁니다.",
 
         // Mouse window
         ["MouseWindow.comboDpiProfile"] = "마우스의 활성 DPI 프로필. 프로필마다 각자의 DPI가 있습니다.",

@@ -413,6 +413,11 @@ internal static class Hungarian
         ["MonitorWindow.chartTemperature"] = "CPU és GPU hőmérséklet az elmúlt percekben.",
         ["MonitorWindow.chartFanSpeed"] = "Ventilátorsebességek az elmúlt percekben.",
         ["MonitorWindow.chartPower"] = "Fogyasztás az elmúlt percekben.",
+        ["MonitorWindow.chartMemory"] = "RAM- és VRAM-használat az elmúlt percekben.",
+        ["MonitorWindow.checkTemperature"] = "Ennek a diagramnak a megjelenítése vagy elrejtése.",
+        ["MonitorWindow.checkFanSpeed"] = "Ennek a diagramnak a megjelenítése vagy elrejtése.",
+        ["MonitorWindow.checkPower"] = "Ennek a diagramnak a megjelenítése vagy elrejtése.",
+        ["MonitorWindow.checkMemory"] = "Ennek a diagramnak a megjelenítése vagy elrejtése.",
 
         // Mouse window
         ["MouseWindow.comboDpiProfile"] = "Az egér aktív DPI profilja. Minden profilnak saját DPI-je van.",

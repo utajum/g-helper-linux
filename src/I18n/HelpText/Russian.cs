@@ -413,6 +413,11 @@ internal static class Russian
         ["MonitorWindow.chartTemperature"] = "Температура CPU и GPU за последние минуты.",
         ["MonitorWindow.chartFanSpeed"] = "Скорости вентиляторов за последние минуты.",
         ["MonitorWindow.chartPower"] = "Потребление энергии за последние минуты.",
+        ["MonitorWindow.chartMemory"] = "Использование RAM и VRAM за последние минуты.",
+        ["MonitorWindow.checkTemperature"] = "Показать или скрыть этот график.",
+        ["MonitorWindow.checkFanSpeed"] = "Показать или скрыть этот график.",
+        ["MonitorWindow.checkPower"] = "Показать или скрыть этот график.",
+        ["MonitorWindow.checkMemory"] = "Показать или скрыть этот график.",
 
         // Mouse window
         ["MouseWindow.comboDpiProfile"] = "Активный профиль DPI мыши. У каждого профиля свой DPI.",

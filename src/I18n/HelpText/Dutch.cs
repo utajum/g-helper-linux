@@ -413,6 +413,11 @@ internal static class Dutch
         ["MonitorWindow.chartTemperature"] = "CPU- en GPU-temperatuur van de laatste minuten.",
         ["MonitorWindow.chartFanSpeed"] = "Ventilatorsnelheden van de laatste minuten.",
         ["MonitorWindow.chartPower"] = "Verbruik van de laatste minuten.",
+        ["MonitorWindow.chartMemory"] = "RAM- en VRAM-gebruik van de laatste minuten.",
+        ["MonitorWindow.checkTemperature"] = "Toon of verberg deze grafiek.",
+        ["MonitorWindow.checkFanSpeed"] = "Toon of verberg deze grafiek.",
+        ["MonitorWindow.checkPower"] = "Toon of verberg deze grafiek.",
+        ["MonitorWindow.checkMemory"] = "Toon of verberg deze grafiek.",
 
         // Mouse window
         ["MouseWindow.comboDpiProfile"] = "Actief DPI-profiel van de muis. Elk profiel heeft zijn eigen DPI.",

@@ -617,6 +617,7 @@ public static class Thai
         ["monitor_gpu_load"] = "โหลด GPU %",
         ["monitor_gpu_power"] = "พลังงาน GPU W",
         ["monitor_battery_power"] = "แบตเตอรี่ W",
+        ["monitor_memory"] = "การใช้หน่วยความจำ (%)",
 
         // AURA MODES
         ["aura_static"] = "คงที่",

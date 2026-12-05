@@ -413,6 +413,11 @@ internal static class Turkish
         ["MonitorWindow.chartTemperature"] = "Son dakikalardaki CPU ve GPU sıcaklığı.",
         ["MonitorWindow.chartFanSpeed"] = "Son dakikalardaki fan hızları.",
         ["MonitorWindow.chartPower"] = "Son dakikalardaki güç kullanımı.",
+        ["MonitorWindow.chartMemory"] = "Son dakikalardaki RAM ve VRAM kullanımı.",
+        ["MonitorWindow.checkTemperature"] = "Bu grafiği göster veya gizle.",
+        ["MonitorWindow.checkFanSpeed"] = "Bu grafiği göster veya gizle.",
+        ["MonitorWindow.checkPower"] = "Bu grafiği göster veya gizle.",
+        ["MonitorWindow.checkMemory"] = "Bu grafiği göster veya gizle.",
 
         // Mouse window
         ["MouseWindow.comboDpiProfile"] = "Farenin etkin DPI profili. Her profilin kendi DPI'si vardır.",

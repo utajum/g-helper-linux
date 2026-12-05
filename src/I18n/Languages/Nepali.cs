@@ -759,6 +759,7 @@ public static class Nepali
         ["monitor_gpu_load"] = "GPU लोड %",
         ["monitor_gpu_power"] = "GPU पावर W",
         ["monitor_battery_power"] = "ब्याट्री W",
+        ["monitor_memory"] = "मेमोरी प्रयोग (%)",
 
         // AURA MODES
         ["aura_static"] = "स्थिर",

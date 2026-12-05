@@ -413,6 +413,11 @@ internal static class Ukrainian
         ["MonitorWindow.chartTemperature"] = "Температура CPU і GPU за останні хвилини.",
         ["MonitorWindow.chartFanSpeed"] = "Швидкості вентиляторів за останні хвилини.",
         ["MonitorWindow.chartPower"] = "Споживання енергії за останні хвилини.",
+        ["MonitorWindow.chartMemory"] = "Використання RAM і VRAM за останні хвилини.",
+        ["MonitorWindow.checkTemperature"] = "Показати або сховати цей графік.",
+        ["MonitorWindow.checkFanSpeed"] = "Показати або сховати цей графік.",
+        ["MonitorWindow.checkPower"] = "Показати або сховати цей графік.",
+        ["MonitorWindow.checkMemory"] = "Показати або сховати цей графік.",
 
         // Mouse window
         ["MouseWindow.comboDpiProfile"] = "Активний профіль DPI миші. Кожен профіль має свій DPI.",

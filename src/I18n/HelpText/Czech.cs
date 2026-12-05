@@ -413,6 +413,11 @@ internal static class Czech
         ["MonitorWindow.chartTemperature"] = "Teplota CPU a GPU za poslední minuty.",
         ["MonitorWindow.chartFanSpeed"] = "Otáčky ventilátorů za poslední minuty.",
         ["MonitorWindow.chartPower"] = "Spotřeba za poslední minuty.",
+        ["MonitorWindow.chartMemory"] = "Využití RAM a VRAM za poslední minuty.",
+        ["MonitorWindow.checkTemperature"] = "Zobrazit nebo skrýt tento graf.",
+        ["MonitorWindow.checkFanSpeed"] = "Zobrazit nebo skrýt tento graf.",
+        ["MonitorWindow.checkPower"] = "Zobrazit nebo skrýt tento graf.",
+        ["MonitorWindow.checkMemory"] = "Zobrazit nebo skrýt tento graf.",
 
         // Mouse window
         ["MouseWindow.comboDpiProfile"] = "Aktivní profil DPI myši. Každý profil má své DPI.",

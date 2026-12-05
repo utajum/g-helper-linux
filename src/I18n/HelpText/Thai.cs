@@ -413,6 +413,11 @@ internal static class Thai
         ["MonitorWindow.chartTemperature"] = "อุณหภูมิ CPU และ GPU ในช่วงไม่กี่นาทีที่ผ่านมา",
         ["MonitorWindow.chartFanSpeed"] = "ความเร็วพัดลมในช่วงไม่กี่นาทีที่ผ่านมา",
         ["MonitorWindow.chartPower"] = "การใช้พลังงานในช่วงไม่กี่นาทีที่ผ่านมา",
+        ["MonitorWindow.chartMemory"] = "การใช้ RAM และ VRAM ในช่วงไม่กี่นาทีที่ผ่านมา",
+        ["MonitorWindow.checkTemperature"] = "แสดงหรือซ่อนกราฟนี้",
+        ["MonitorWindow.checkFanSpeed"] = "แสดงหรือซ่อนกราฟนี้",
+        ["MonitorWindow.checkPower"] = "แสดงหรือซ่อนกราฟนี้",
+        ["MonitorWindow.checkMemory"] = "แสดงหรือซ่อนกราฟนี้",
 
         // Mouse window
         ["MouseWindow.comboDpiProfile"] = "โปรไฟล์ DPI ที่ใช้งานอยู่ของเมาส์ แต่ละโปรไฟล์มี DPI ของตัวเอง",

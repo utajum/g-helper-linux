@@ -617,6 +617,7 @@ public static class Serbian
         ["monitor_gpu_load"] = "Оптерећење GPU %",
         ["monitor_gpu_power"] = "Снага GPU W",
         ["monitor_battery_power"] = "Батерија W",
+        ["monitor_memory"] = "Коришћење меморије (%)",
 
         // AURA MODES
         ["aura_static"] = "Статичан",

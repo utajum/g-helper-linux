@@ -413,6 +413,11 @@ internal static class Japanese
         ["MonitorWindow.chartTemperature"] = "直近数分間の CPU と GPU の温度。",
         ["MonitorWindow.chartFanSpeed"] = "直近数分間のファン速度。",
         ["MonitorWindow.chartPower"] = "直近数分間の消費電力。",
+        ["MonitorWindow.chartMemory"] = "直近数分間の RAM と VRAM の使用率。",
+        ["MonitorWindow.checkTemperature"] = "このグラフを表示または非表示にします。",
+        ["MonitorWindow.checkFanSpeed"] = "このグラフを表示または非表示にします。",
+        ["MonitorWindow.checkPower"] = "このグラフを表示または非表示にします。",
+        ["MonitorWindow.checkMemory"] = "このグラフを表示または非表示にします。",
 
         // Mouse window
         ["MouseWindow.comboDpiProfile"] = "マウスの有効な DPI プロファイル。プロファイルごとに DPI があります。",

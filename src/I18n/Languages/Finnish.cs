@@ -617,6 +617,7 @@ public static class Finnish
         ["monitor_gpu_load"] = "GPU-kuorma %",
         ["monitor_gpu_power"] = "GPU-teho W",
         ["monitor_battery_power"] = "Akku W",
+        ["monitor_memory"] = "Muistin käyttö (%)",
 
         // AURA MODES
         ["aura_static"] = "Staattinen",

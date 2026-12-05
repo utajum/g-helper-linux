@@ -129,6 +129,16 @@ public class LinuxNvidiaGpuControl : IGpuControl
         return null;
     }
 
+    public int? GetVramUse()
+    {
+        var p = RunNvidiaSmi("--query-gpu=memory.used,memory.total", "--format=csv,noheader,nounits")?.Split(',');
+        if (p?.Length == 2 && int.TryParse(p[0].Trim(), out int used)
+            && int.TryParse(p[1].Trim(), out int total) && total > 0)
+            return (int)Math.Round(used * 100.0 / total);
+
+        return null;
+    }
+
     // Clocks
 
     public int? GetCurrentClock()

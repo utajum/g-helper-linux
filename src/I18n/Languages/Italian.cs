@@ -614,6 +614,7 @@ public static class Italian
         ["monitor_gpu_load"] = "Carico GPU %",
         ["monitor_gpu_power"] = "Potenza GPU W",
         ["monitor_battery_power"] = "Batteria W",
+        ["monitor_memory"] = "Uso memoria (%)",
 
         // AURA MODES
         ["aura_static"] = "Statico",

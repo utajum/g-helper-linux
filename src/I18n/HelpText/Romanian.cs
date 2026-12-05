@@ -413,6 +413,11 @@ internal static class Romanian
         ["MonitorWindow.chartTemperature"] = "Temperatura CPU și GPU din ultimele minute.",
         ["MonitorWindow.chartFanSpeed"] = "Vitezele ventilatoarelor din ultimele minute.",
         ["MonitorWindow.chartPower"] = "Consumul din ultimele minute.",
+        ["MonitorWindow.chartMemory"] = "Utilizarea RAM și VRAM din ultimele minute.",
+        ["MonitorWindow.checkTemperature"] = "Afișează sau ascunde acest grafic.",
+        ["MonitorWindow.checkFanSpeed"] = "Afișează sau ascunde acest grafic.",
+        ["MonitorWindow.checkPower"] = "Afișează sau ascunde acest grafic.",
+        ["MonitorWindow.checkMemory"] = "Afișează sau ascunde acest grafic.",
 
         // Mouse window
         ["MouseWindow.comboDpiProfile"] = "Profilul DPI activ al mouse-ului. Fiecare profil are DPI-ul lui.",

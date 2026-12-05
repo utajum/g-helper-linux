@@ -614,6 +614,7 @@ public static class Hungarian
         ["monitor_gpu_load"] = "GPU terhelés %",
         ["monitor_gpu_power"] = "GPU teljesítmény W",
         ["monitor_battery_power"] = "Akkumulátor W",
+        ["monitor_memory"] = "Memóriahasználat (%)",
 
         // AURA MODES
         ["aura_static"] = "Statikus",

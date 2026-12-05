@@ -413,6 +413,11 @@ internal static class Norwegian
         ["MonitorWindow.chartTemperature"] = "CPU- og GPU-temperatur de siste minuttene.",
         ["MonitorWindow.chartFanSpeed"] = "Viftehastigheter de siste minuttene.",
         ["MonitorWindow.chartPower"] = "Strømforbruk de siste minuttene.",
+        ["MonitorWindow.chartMemory"] = "RAM- og VRAM-bruk de siste minuttene.",
+        ["MonitorWindow.checkTemperature"] = "Vis eller skjul denne grafen.",
+        ["MonitorWindow.checkFanSpeed"] = "Vis eller skjul denne grafen.",
+        ["MonitorWindow.checkPower"] = "Vis eller skjul denne grafen.",
+        ["MonitorWindow.checkMemory"] = "Vis eller skjul denne grafen.",
 
         // Mouse window
         ["MouseWindow.comboDpiProfile"] = "Musens aktive DPI-profil. Hver profil har sin egen DPI.",

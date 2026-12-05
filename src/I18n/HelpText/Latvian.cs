@@ -413,6 +413,11 @@ internal static class Latvian
         ["MonitorWindow.chartTemperature"] = "CPU un GPU temperatūra pēdējās minūtēs.",
         ["MonitorWindow.chartFanSpeed"] = "Ventilatoru ātrumi pēdējās minūtēs.",
         ["MonitorWindow.chartPower"] = "Jaudas patēriņš pēdējās minūtēs.",
+        ["MonitorWindow.chartMemory"] = "RAM un VRAM lietojums pēdējās minūtēs.",
+        ["MonitorWindow.checkTemperature"] = "Rādīt vai paslēpt šo grafiku.",
+        ["MonitorWindow.checkFanSpeed"] = "Rādīt vai paslēpt šo grafiku.",
+        ["MonitorWindow.checkPower"] = "Rādīt vai paslēpt šo grafiku.",
+        ["MonitorWindow.checkMemory"] = "Rādīt vai paslēpt šo grafiku.",
 
         // Mouse window
         ["MouseWindow.comboDpiProfile"] = "Peles aktīvais DPI profils. Katram profilam ir savs DPI.",

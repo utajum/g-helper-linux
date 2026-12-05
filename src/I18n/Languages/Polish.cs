@@ -614,6 +614,7 @@ public static class Polish
         ["monitor_gpu_load"] = "Obciążenie GPU %",
         ["monitor_gpu_power"] = "Moc GPU W",
         ["monitor_battery_power"] = "Bateria W",
+        ["monitor_memory"] = "Użycie pamięci (%)",
 
         // AURA MODES
         ["aura_static"] = "Statyczny",

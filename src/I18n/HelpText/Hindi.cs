@@ -413,6 +413,11 @@ internal static class Hindi
         ["MonitorWindow.chartTemperature"] = "पिछले कुछ मिनटों का CPU और GPU तापमान।",
         ["MonitorWindow.chartFanSpeed"] = "पिछले कुछ मिनटों की पंखे की गति।",
         ["MonitorWindow.chartPower"] = "पिछले कुछ मिनटों की बिजली खपत।",
+        ["MonitorWindow.chartMemory"] = "पिछले कुछ मिनटों का RAM और VRAM उपयोग।",
+        ["MonitorWindow.checkTemperature"] = "यह चार्ट दिखाएँ या छिपाएँ।",
+        ["MonitorWindow.checkFanSpeed"] = "यह चार्ट दिखाएँ या छिपाएँ।",
+        ["MonitorWindow.checkPower"] = "यह चार्ट दिखाएँ या छिपाएँ।",
+        ["MonitorWindow.checkMemory"] = "यह चार्ट दिखाएँ या छिपाएँ।",
 
         // Mouse window
         ["MouseWindow.comboDpiProfile"] = "माउस की सक्रिय DPI प्रोफ़ाइल। हर प्रोफ़ाइल का अपना DPI है।",

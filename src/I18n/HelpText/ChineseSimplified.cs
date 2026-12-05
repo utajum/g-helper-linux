@@ -413,6 +413,11 @@ internal static class ChineseSimplified
         ["MonitorWindow.chartTemperature"] = "最近几分钟的 CPU 和 GPU 温度。",
         ["MonitorWindow.chartFanSpeed"] = "最近几分钟的风扇转速。",
         ["MonitorWindow.chartPower"] = "最近几分钟的功耗。",
+        ["MonitorWindow.chartMemory"] = "最近几分钟的 RAM 和 VRAM 占用。",
+        ["MonitorWindow.checkTemperature"] = "显示或隐藏此图表。",
+        ["MonitorWindow.checkFanSpeed"] = "显示或隐藏此图表。",
+        ["MonitorWindow.checkPower"] = "显示或隐藏此图表。",
+        ["MonitorWindow.checkMemory"] = "显示或隐藏此图表。",
 
         // Mouse window
         ["MouseWindow.comboDpiProfile"] = "鼠标当前的 DPI 配置。每个配置有自己的 DPI。",

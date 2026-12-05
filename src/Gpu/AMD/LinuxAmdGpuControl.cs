@@ -92,6 +92,20 @@ public class LinuxAmdGpuControl : IGpuControl
         return usage >= 0 ? usage : null;
     }
 
+    public int? GetVramUse()
+    {
+        if (_deviceDir == null)
+            return null;
+
+        // mem_info_vram_used / mem_info_vram_total: bytes
+        if (long.TryParse(SysfsHelper.ReadAttribute(Path.Combine(_deviceDir, "mem_info_vram_used")), out long used)
+            && long.TryParse(SysfsHelper.ReadAttribute(Path.Combine(_deviceDir, "mem_info_vram_total")), out long total)
+            && total > 0)
+            return (int)Math.Round(used * 100.0 / total);
+
+        return null;
+    }
+
     // Clocks
 
     public int? GetCurrentClock()

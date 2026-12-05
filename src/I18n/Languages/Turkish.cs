@@ -614,6 +614,7 @@ public static class Turkish
         ["monitor_gpu_load"] = "GPU Yükü %",
         ["monitor_gpu_power"] = "GPU Gücü W",
         ["monitor_battery_power"] = "Pil W",
+        ["monitor_memory"] = "Bellek Kullanımı (%)",
 
         // AURA MODES
         ["aura_static"] = "Statik",

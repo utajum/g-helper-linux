@@ -413,6 +413,11 @@ internal static class PortugueseBR
         ["MonitorWindow.chartTemperature"] = "Temperatura da CPU e da GPU nos últimos minutos.",
         ["MonitorWindow.chartFanSpeed"] = "Velocidade das ventoinhas nos últimos minutos.",
         ["MonitorWindow.chartPower"] = "Consumo de energia nos últimos minutos.",
+        ["MonitorWindow.chartMemory"] = "Uso de RAM e VRAM nos últimos minutos.",
+        ["MonitorWindow.checkTemperature"] = "Mostrar ou ocultar este gráfico.",
+        ["MonitorWindow.checkFanSpeed"] = "Mostrar ou ocultar este gráfico.",
+        ["MonitorWindow.checkPower"] = "Mostrar ou ocultar este gráfico.",
+        ["MonitorWindow.checkMemory"] = "Mostrar ou ocultar este gráfico.",
 
         // Mouse window
         ["MouseWindow.comboDpiProfile"] = "Perfil de DPI ativo do mouse. Cada perfil tem seu próprio DPI.",

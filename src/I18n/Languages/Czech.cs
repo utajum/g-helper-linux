@@ -614,6 +614,7 @@ public static class Czech
         ["monitor_gpu_load"] = "Zátěž GPU %",
         ["monitor_gpu_power"] = "Výkon GPU W",
         ["monitor_battery_power"] = "Baterie W",
+        ["monitor_memory"] = "Využití paměti (%)",
 
         // AURA MODES
         ["aura_static"] = "Statický",

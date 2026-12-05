@@ -413,6 +413,11 @@ internal static class Malay
         ["MonitorWindow.chartTemperature"] = "Suhu CPU dan GPU dalam beberapa minit terakhir.",
         ["MonitorWindow.chartFanSpeed"] = "Kelajuan kipas dalam beberapa minit terakhir.",
         ["MonitorWindow.chartPower"] = "Penggunaan kuasa dalam beberapa minit terakhir.",
+        ["MonitorWindow.chartMemory"] = "Penggunaan RAM dan VRAM dalam beberapa minit terakhir.",
+        ["MonitorWindow.checkTemperature"] = "Tunjuk atau sembunyikan carta ini.",
+        ["MonitorWindow.checkFanSpeed"] = "Tunjuk atau sembunyikan carta ini.",
+        ["MonitorWindow.checkPower"] = "Tunjuk atau sembunyikan carta ini.",
+        ["MonitorWindow.checkMemory"] = "Tunjuk atau sembunyikan carta ini.",
 
         // Mouse window
         ["MouseWindow.comboDpiProfile"] = "Profil DPI aktif tetikus. Setiap profil mempunyai DPI sendiri.",
