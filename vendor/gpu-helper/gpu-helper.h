@@ -61,6 +61,7 @@ int do_pci_remove(int argc, char **argv);
 int do_amd_pmc(int argc, char **argv);
 int do_slot_power(int argc, char **argv);
 int do_pci_power(int argc, char **argv);
+int do_camera(int argc, char **argv);
 
 /* wmi_ops.c */
 int do_wmi_dsts(int argc, char **argv);

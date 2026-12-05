@@ -2088,11 +2088,17 @@ public partial class ExtraWindow : Window
             return;
         bool enabled = checkCamera.IsChecked ?? true;
         // Lenovo: prefer the EC-level ideapad camera_power attr (true hardware
-        // power gate) over the generic uvcvideo modprobe approach.
-        if (Helpers.AppConfig.IsLenovoDevice() && Platform.Linux.Lenovo.LenovoDetection.HasCameraPower())
-            Platform.Linux.Lenovo.LenovoFeatures.SetCameraPower(enabled);
-        else
-            LinuxSystemIntegration.SetCameraEnabled(enabled);
+        // power gate) over the generic USB port power-off.
+        bool ok = Helpers.AppConfig.IsLenovoDevice() && Platform.Linux.Lenovo.LenovoDetection.HasCameraPower()
+            ? Platform.Linux.Lenovo.LenovoFeatures.SetCameraPower(enabled)
+            : LinuxSystemIntegration.SetCameraEnabled(enabled);
+        if (!ok)
+        {
+            _suppressEvents = true;
+            checkCamera.IsChecked = !enabled;
+            _suppressEvents = false;
+            return;
+        }
         App.System?.ShowNotification(Labels.Get("camera"),
             enabled ? Labels.Get("enabled") : Labels.Get("disabled"),
             enabled ? "camera-on" : "camera-off");

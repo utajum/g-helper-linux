@@ -55,6 +55,13 @@
  *       device's runtime power management (auto = allow autosuspend). Applied to
  *       the dGPU after Standard re-enable. bdf validated; value auto|on only.
  *
+ *   camera <off|on>
+ *       Power off the USB port of each camera (video class interface) by
+ *       writing 1 to the port's "disable" file, as if it were unplugged. Works
+ *       while an app uses the camera. Ports with a user connector
+ *       (connect_type hotplug) are skipped. "off" lists the ports in
+ *       /run/ghelper/camera-off; "on" writes 0 to them and removes the file.
+ *
  *   vulkan-icd <hide|show>
  *       Rename the NVIDIA Vulkan ICD manifest aside (hide, on Eco) or back
  *       (show, on Standard) so Vulkan falls back cleanly to the iGPU while the
@@ -235,6 +242,8 @@ int main(int argc, char **argv)
             return do_slot_power(argc, argv);
         if (strcmp(argv[1], "pci-power") == 0)
             return do_pci_power(argc, argv);
+        if (strcmp(argv[1], "camera") == 0)
+            return do_camera(argc, argv);
         if (strcmp(argv[1], "vulkan-icd") == 0)
             return do_vulkan_icd(argc, argv);
         if (strcmp(argv[1], "egl-vendor") == 0)
