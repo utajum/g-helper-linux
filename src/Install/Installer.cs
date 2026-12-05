@@ -1012,10 +1012,14 @@ public static partial class Installer
             p.WaitForExit(180000);
             Logger.WriteLine($"Installer: pkexec apply exit={p.ExitCode}; out={outp.Trim()}; err={errp.Trim()}");
             int exit = SysfsHelper.PkexecExitCode(p.ExitCode, errp);
-            // pkexec: "Not authorized"; run0: "... requires interactive authentication ..."
-            if (exit == 127 && !PolkitAgentPresent()
-                && (errp.Contains("Not authorized", StringComparison.OrdinalIgnoreCase)
-                    || errp.Contains("interactive authentication", StringComparison.OrdinalIgnoreCase)))
+            // pkexec: "Not authorized"; run0: "... requires interactive authentication ...".
+            // No agent serves this session (one may run for another): pkexec without a tty
+            // fails with "Error creating textual authentication agent".
+            if (exit == 127
+                && (errp.Contains("textual authentication agent", StringComparison.Ordinal)
+                    || !PolkitAgentPresent()
+                        && (errp.Contains("Not authorized", StringComparison.OrdinalIgnoreCase)
+                            || errp.Contains("interactive authentication", StringComparison.OrdinalIgnoreCase))))
             {
                 _lastAuthHint = "no polkit agent; run: sudo "
                     + (Environment.ProcessPath ?? "ghelper")
