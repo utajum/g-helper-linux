@@ -38,6 +38,12 @@
  *       from the bus (AMD dGPU Eco release: unbind then remove each function).
  *       bdf is validated.
  *
+ *   amd-pmc <unbind|bind>
+ *       Unbind the AMD PMC device (ACPI ids AMDI0005..AMDI000C, AMD0004/5) from
+ *       amd_pmc, or bind each unbound one back. Without amd_pmc, s2idle skips
+ *       the deep S0i3 hand-off; the 2021 Flow X13 freezes on resume with an
+ *       active XG Mobile otherwise.
+ *
  *   slot-power <slot> <0|1>
  *       Write <0|1> to /sys/bus/pci/slots/<slot>/power to power a PCIe hotplug
  *       slot off/on. Used to re-power the dGPU's slot on Eco->Standard (a bus
@@ -218,6 +224,8 @@ int main(int argc, char **argv)
             return do_pci("bind", argc, argv);
         if (strcmp(argv[1], "pci-remove") == 0)
             return do_pci_remove(argc, argv);
+        if (strcmp(argv[1], "amd-pmc") == 0)
+            return do_amd_pmc(argc, argv);
         if (strcmp(argv[1], "slot-power") == 0)
             return do_slot_power(argc, argv);
         if (strcmp(argv[1], "pci-power") == 0)

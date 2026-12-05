@@ -850,6 +850,7 @@ public static class Vietnamese
         ["xgm_tooltip_eco"] = "Hãy thoát chế độ Eco trước",
         ["xgm_disable_title"] = "Đang tắt XG Mobile",
         ["xgm_disable_message"] = "Bạn đã đóng tất cả các ứng dụng đang chạy trên XG Mobile chưa?",
+        ["xgm_enable_message"] = "Các ứng dụng đang dùng dGPU sẽ bị đóng. Tiếp tục?",
         ["xgm_toggled_immediate"] = "XG Mobile đã chuyển đổi - kích hoạt trong ~15 giây",
         ["xgm_toggled_reboot"] = "XG Mobile đã chuyển đổi - khởi động lại để áp dụng",
         ["xgm_extra_header"] = "Dock XG Mobile",

@@ -853,6 +853,7 @@ public static class Thai
         ["xgm_tooltip_eco"] = "ออกจากโหมด Eco ก่อน",
         ["xgm_disable_title"] = "กำลังปิดใช้งาน XG Mobile",
         ["xgm_disable_message"] = "คุณปิดแอปพลิเคชันทั้งหมดที่ทำงานบน XG Mobile แล้วหรือยัง?",
+        ["xgm_enable_message"] = "แอปที่ใช้ dGPU จะถูกปิด ดำเนินการต่อหรือไม่?",
         ["xgm_toggled_immediate"] = "สลับ XG Mobile แล้ว - ใช้งานได้ใน ~15 วินาที",
         ["xgm_toggled_reboot"] = "สลับ XG Mobile แล้ว - รีบูตเพื่อนำไปใช้",
         ["xgm_extra_header"] = "ด็อก XG Mobile",

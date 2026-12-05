@@ -850,6 +850,7 @@ public static class Czech
         ["xgm_tooltip_eco"] = "Nejprve opusťte režim Eco",
         ["xgm_disable_title"] = "Zakazování XG Mobile",
         ["xgm_disable_message"] = "Zavřeli jste všechny aplikace běžící na XG Mobile?",
+        ["xgm_enable_message"] = "Aplikace používající dGPU budou ukončeny. Pokračovat?",
         ["xgm_toggled_immediate"] = "XG Mobile přepnuto - aktivní za ~15 sekund",
         ["xgm_toggled_reboot"] = "XG Mobile přepnuto - restartujte pro aplikování",
         ["xgm_extra_header"] = "Dok XG Mobile",

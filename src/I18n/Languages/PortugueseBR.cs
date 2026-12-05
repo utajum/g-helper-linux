@@ -850,6 +850,7 @@ public static class PortugueseBR
         ["xgm_tooltip_eco"] = "Saia do modo Eco primeiro",
         ["xgm_disable_title"] = "Desativando XG Mobile",
         ["xgm_disable_message"] = "Você fechou todos os aplicativos em execução no XG Mobile?",
+        ["xgm_enable_message"] = "Os aplicativos que usam a dGPU serão fechados. Continuar?",
         ["xgm_toggled_immediate"] = "XG Mobile alternado - ativo em ~15 segundos",
         ["xgm_toggled_reboot"] = "XG Mobile alternado - reinicie para aplicar",
         ["xgm_extra_header"] = "Dock XG Mobile",

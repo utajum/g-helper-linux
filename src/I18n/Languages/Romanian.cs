@@ -850,6 +850,7 @@ public static class Romanian
         ["xgm_tooltip_eco"] = "Ieșiți mai întâi din modul Eco",
         ["xgm_disable_title"] = "Dezactivare XG Mobile",
         ["xgm_disable_message"] = "Ați închis toate aplicațiile care rulează pe XG Mobile?",
+        ["xgm_enable_message"] = "Aplicațiile care folosesc dGPU vor fi închise. Continuați?",
         ["xgm_toggled_immediate"] = "XG Mobile comutat - activ în ~15 secunde",
         ["xgm_toggled_reboot"] = "XG Mobile comutat - reporniți pentru a aplica",
         ["xgm_extra_header"] = "Stație de andocare XG Mobile",

@@ -58,6 +58,7 @@ int do_nvml_procs(void);
 /* pci_ops.c */
 int do_pci(const char *action, int argc, char **argv);
 int do_pci_remove(int argc, char **argv);
+int do_amd_pmc(int argc, char **argv);
 int do_slot_power(int argc, char **argv);
 int do_pci_power(int argc, char **argv);
 

@@ -850,6 +850,7 @@ public static class Hungarian
         ["xgm_tooltip_eco"] = "Lépjen ki előbb az Eco módból",
         ["xgm_disable_title"] = "XG Mobile letiltása",
         ["xgm_disable_message"] = "Bezárta az összes XG Mobile-on futó alkalmazást?",
+        ["xgm_enable_message"] = "A dGPU-t használó alkalmazások bezáródnak. Folytatja?",
         ["xgm_toggled_immediate"] = "XG Mobile átkapcsolva - kb. 15 másodperc múlva aktív",
         ["xgm_toggled_reboot"] = "XG Mobile átkapcsolva - indítsa újra az alkalmazáshoz",
         ["xgm_extra_header"] = "XG Mobile dokkoló",

@@ -202,10 +202,7 @@ public static class SysfsHelper
 
     /// <summary>
     /// Same as <see cref="WriteToAllBackends"/> but reports which backend
-    /// actually accepted the write. Used by the XG Mobile toggle to pick
-    /// between an "active in ~15 s" notification (legacy succeeded - ACPI
-    /// applies immediately) and a "reboot required" notification (only
-    /// fw-attr succeeded - asus-armoury stages until next boot).
+    /// actually accepted the write.
     /// </summary>
     public static BackendWriteResult WriteToAllBackendsDetailed(AttrDef attr, string value, params string[] legacyBases)
     {

@@ -1,4 +1,4 @@
-/* PCI bind/unbind/remove, slot power, runtime PM for gpu-helper. */
+/* PCI bind/unbind/remove, amd_pmc bind/unbind, slot power, runtime PM for gpu-helper. */
 #include "gpu-helper.h"
 
 /* ---------- pci unbind / bind ---------- */
@@ -98,6 +98,80 @@ int do_pci_remove(int argc, char **argv)
     }
     glog(LOG_INFO, "pci-remove %s", bdf);
     return 0;
+}
+
+/* ---------- amd_pmc unbind / bind ---------- */
+
+/* The test build (-DGH_PMC_TEST=dir) keeps /sys under dir. */
+#ifdef GH_PMC_TEST
+#define PMC_ROOT GH_PMC_TEST
+#else
+#define PMC_ROOT ""
+#endif
+#define PMC_DRIVER PMC_ROOT "/sys/bus/platform/drivers/amd_pmc"
+#define PMC_DEVICES PMC_ROOT "/sys/bus/platform/devices"
+
+/* Device name with an amd_pmc ACPI id, e.g. AMDI0005:00. */
+static int is_pmc_device(const char *name)
+{
+    static const char *const ids[] = {"AMDI0005", "AMDI0006", "AMDI0007", "AMDI0008", "AMDI0009",
+                                      "AMDI000A", "AMDI000B", "AMDI000C", "AMD0004", "AMD0005"};
+    for (size_t i = 0; i < sizeof(ids) / sizeof(ids[0]); i++)
+    {
+        size_t n = strlen(ids[i]);
+        if (strncmp(name, ids[i], n) == 0 && name[n] == ':' && strlen(name + n) <= 4)
+            return 1;
+    }
+    return 0;
+}
+
+int do_amd_pmc(int argc, char **argv)
+{
+    if (argc != 3 || (strcmp(argv[2], "unbind") != 0 && strcmp(argv[2], "bind") != 0))
+    {
+        fprintf(stderr, "usage: amd-pmc <unbind|bind>\n");
+        return 1;
+    }
+    int unbind = strcmp(argv[2], "unbind") == 0;
+    /* unbind: devices bound to amd_pmc. bind: amd_pmc devices without a driver. */
+    DIR *d = opendir(unbind ? PMC_DRIVER : PMC_DEVICES);
+    if (!d)
+        return 0;
+    char names[8][NAME_MAX + 1];
+    int count = 0;
+    struct dirent *e;
+    while ((e = readdir(d)) != NULL && count < 8)
+    {
+        if (!is_pmc_device(e->d_name))
+            continue;
+        char link[PATH_BUF_SIZE];
+        snprintf(link, sizeof(link), "%s/%s/driver", PMC_DEVICES, e->d_name);
+        if (!unbind && access(link, F_OK) == 0)
+            continue;
+        snprintf(names[count++], sizeof(names[0]), "%s", e->d_name);
+    }
+    closedir(d);
+
+    int rc = 0;
+    char path[PATH_BUF_SIZE];
+    snprintf(path, sizeof(path), "%s/%s", PMC_DRIVER, argv[2]);
+    for (int i = 0; i < count; i++)
+    {
+        int fd = open(path, O_WRONLY);
+        ssize_t n = fd < 0 ? -1 : write(fd, names[i], strlen(names[i]));
+        int werr = errno;
+        if (fd >= 0)
+            close(fd);
+        if (n < 0)
+        {
+            glog(LOG_ERR, "amd-pmc %s %s: %s", argv[2], names[i], strerror(werr));
+            fprintf(stderr, "amd-pmc: %s %s: %s\n", argv[2], names[i], strerror(werr));
+            rc = 3;
+            continue;
+        }
+        glog(LOG_INFO, "amd-pmc %s %s", argv[2], names[i]);
+    }
+    return rc;
 }
 
 /* ---------- pcie slot power (hotplug) ---------- */

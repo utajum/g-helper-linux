@@ -982,6 +982,7 @@ public static class Latvian
         ["xgm_tooltip_eco"] = "Vispirms izejiet no Eco režīma",
         ["xgm_disable_title"] = "Notiek XG Mobile atspējošana",
         ["xgm_disable_message"] = "Vai aizvērāt visas lietotnes, kas darbojas XG Mobile?",
+        ["xgm_enable_message"] = "Lietotnes, kas izmanto dGPU, tiks aizvērtas. Turpināt?",
         ["xgm_toggled_immediate"] = "XG Mobile pārslēgts - aktīvs pēc ~15 sekundēm",
         ["xgm_toggled_reboot"] = "XG Mobile pārslēgts - restartējiet, lai lietotu",
         ["xgm_extra_header"] = "XG Mobile doks",

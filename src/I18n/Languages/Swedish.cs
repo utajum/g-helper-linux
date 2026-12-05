@@ -853,6 +853,7 @@ public static class Swedish
         ["xgm_tooltip_eco"] = "Lämna Eco-läget först",
         ["xgm_disable_title"] = "Inaktiverar XG Mobile",
         ["xgm_disable_message"] = "Stängde du alla program som körs på XG Mobile?",
+        ["xgm_enable_message"] = "Appar som använder dGPU:n stängs. Fortsätta?",
         ["xgm_toggled_immediate"] = "XG Mobile växlat - aktivt om ~15 sekunder",
         ["xgm_toggled_reboot"] = "XG Mobile växlat - starta om för att tillämpa",
         ["xgm_extra_header"] = "XG Mobile-docka",

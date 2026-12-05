@@ -850,6 +850,7 @@ public static class Turkish
         ["xgm_tooltip_eco"] = "Önce Eco modundan çıkın",
         ["xgm_disable_title"] = "XG Mobile devre dışı bırakılıyor",
         ["xgm_disable_message"] = "XG Mobile üzerinde çalışan tüm uygulamaları kapattınız mı?",
+        ["xgm_enable_message"] = "dGPU kullanan uygulamalar kapatılacak. Devam edilsin mi?",
         ["xgm_toggled_immediate"] = "XG Mobile değiştirildi - yaklaşık 15 saniye içinde aktif",
         ["xgm_toggled_reboot"] = "XG Mobile değiştirildi - uygulamak için yeniden başlatın",
         ["xgm_extra_header"] = "XG Mobile Dok",

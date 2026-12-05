@@ -115,8 +115,11 @@ public static class AsusAttributes
         description: "GPU MUX switch",
         preferFwAttr: true, behavior: AttrBehavior.Gpu);
 
+    // asus-armoury takes a partial switch (firmware result 2) as success and
+    // flags pending_reboot; the asus-nb-wmi attr returns EIO for it.
     public static readonly AttrDef EgpuEnable = new("egpu_enable",
-        description: "eGPU enable", behavior: AttrBehavior.Gpu);
+        description: "eGPU enable",
+        preferFwAttr: true, behavior: AttrBehavior.Gpu);
 
     public static readonly AttrDef EgpuConnected = new("egpu_connected",
         description: "eGPU dock connected (read-only)", behavior: AttrBehavior.ReadOnly);

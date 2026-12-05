@@ -1314,6 +1314,10 @@ public class App : Application
             { USB.Aura.ApplyConfiguredBrightness("Resume"); }
             catch { }
 
+            // The XG Mobile dock expects the handshake again after sleep.
+            if (AppConfig.IsAsusDevice())
+                Task.Run(() => USB.XGM.Init());
+
             // Z13: send all of the keyboard and lightbar lighting again.
             if (AppConfig.IsZ13())
                 USB.Aura.Reapply("Resume");
@@ -1344,9 +1348,13 @@ public class App : Application
     /// <summary>
     /// When the monitor turns off (DPMS Off), the DE typically kills the
     /// keyboard backlight. If "keep backlight on" is enabled, re-light it.
+    /// Also send the XG Mobile dock its sleep notice.
     /// </summary>
     private void OnMonitorSlept()
     {
+        if (AppConfig.IsAsusDevice())
+            Task.Run(() => USB.XGM.NotifyShutdown());
+
         if (!Helpers.AppConfig.Is("kb_keep_on"))
             return;
         try
@@ -1366,12 +1374,16 @@ public class App : Application
     /// Re-apply mouse Hi-Res Scroll state when the display returns from DPMS Off.
     /// The HID++ flags survive normal idle, but firmware on some Logitech
     /// receivers drops the bits when the host stops polling for several minutes.
+    /// Also send the XG Mobile dock its handshake again.
     /// </summary>
     private void OnMonitorWoke()
     {
         try
         { ReapplyMousePeripheralState(); }
         catch (Exception ex) { Logger.WriteLine("Mouse re-apply on monitor wake failed", ex); }
+
+        if (AppConfig.IsAsusDevice())
+            Task.Run(() => USB.XGM.Init());
 
         // Re-light keyboard on wake too, in case the DE didn't restore it.
         if (Helpers.AppConfig.Is("kb_keep_on"))

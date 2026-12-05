@@ -2285,8 +2285,8 @@ public partial class MainWindow : Window
     /// the dock is physically attached and we expose a button that toggles
     /// <c>egpu_enable</c>. Visibility is NOT gated on the model - any ROG
     /// laptop with the XG Mobile receptacle (Flow X13/X16/Z13, Strix XG,
-    /// ROG Ally) is supported. Whether a reboot is required depends on
-    /// which backend handles the toggle write - see <see cref="ButtonXGM_Click"/>.
+    /// ROG Ally) is supported. A reboot is advised only after a partial
+    /// switch - see <see cref="ButtonXGM_Click"/>.
     /// </summary>
     private void RefreshXgMobile()
     {
@@ -2490,6 +2490,16 @@ public partial class MainWindow : Window
             { USB.XGM.Reset(); }
             catch (Exception ex) { Helpers.Logger.WriteLine($"XGM.Reset (pre-disable): {ex.Message}"); }
         }
+        else if (Gpu.DgpuPci.Find() != null && await Task.Run(() => Gpu.DgpuDriver.IsActive()))
+        {
+            // The internal dGPU driver unloads before the switch.
+            bool yes = await Dialogs.ConfirmDialog.ShowAsync(
+                this,
+                Labels.Get("xgm_label"),
+                Labels.Get("xgm_enable_message"));
+            if (!yes)
+                return;
+        }
 
         _xgmToggling = true;
         RefreshXgMobile();
@@ -2497,14 +2507,27 @@ public partial class MainWindow : Window
         bool enabling = targetValue == "1";
         await Task.Run(async () =>
         {
-            var result = SysfsHelper.WriteToAllBackendsDetailed(
-                Platform.Linux.AsusAttributes.EgpuEnable, targetValue);
+            if (!Gpu.XgMobileGpu.Release())
+            {
+                Avalonia.Threading.Dispatcher.UIThread.Post(() =>
+                    App.System?.ShowNotification(Labels.Get("xgm_label"),
+                        Labels.Get("gpu_switch_failed"), "dialog-warning"));
+                return;
+            }
 
-            // Optional 6850M raw_wmi fallback: if the user has the special
-            // RX 6850M dock and only the fw-attr path took the write, also
-            // try the ACPI 0x101 magic value via raw debugfs. See
-            // Phase 9 in the plan.
-            if (Helpers.AppConfig.Is("xgm_special") && enabling && !result.Legacy)
+            // One write: writing every backend would call the firmware twice.
+            // asus-armoury takes 2 for 0x101, the value of the RX 6850M dock.
+            bool fwAttr = enablePath.StartsWith(SysfsHelper.FirmwareAttributes, StringComparison.Ordinal);
+            bool special = enabling && Helpers.AppConfig.Is("xgm_special");
+            string pendingPath = Path.Combine(SysfsHelper.FirmwareAttributes, "pending_reboot");
+            bool pendingBefore = SysfsHelper.ReadAttribute(pendingPath)?.Trim() == "1";
+            bool written = SysfsHelper.WriteAttribute(enablePath, special && fwAttr ? "2" : targetValue);
+            // asus-armoury flags a partial switch (firmware result 2) with pending_reboot.
+            bool partial = !pendingBefore && SysfsHelper.ReadAttribute(pendingPath)?.Trim() == "1";
+
+            // Optional 6850M raw_wmi fallback: if the sysfs write failed,
+            // try the ACPI 0x101 magic value via raw debugfs.
+            if (special && !written)
             {
                 try
                 {
@@ -2519,9 +2542,10 @@ public partial class MainWindow : Window
             }
 
             Helpers.Logger.WriteLine(
-                $"XGMobile: egpu_enable {raw} -> {targetValue} (legacy={result.Legacy} fwAttr={result.FwAttr})");
+                $"XGMobile: egpu_enable {raw} -> {targetValue} (ok={written} fwAttr={fwAttr} partial={partial})");
 
-            if (enabling && result.Any)
+            // Sent even when the firmware call reports an error, as on Windows.
+            if (enabling)
             {
                 try
                 { USB.XGM.Init(); }
@@ -2529,17 +2553,17 @@ public partial class MainWindow : Window
             }
 
             // Smart user message:
-            //   legacy succeeded -> ACPI applies immediately, ~15 s settle
-            //   only fw-attr     -> asus-armoury stages until next reboot
+            //   written          -> ACPI applies immediately, ~15 s settle
+            //   partial switch   -> firmware advises a reboot
             //   nothing wrote    -> hard error, surface "unavailable"
             string body;
             string icon;
-            if (!result.Any)
+            if (!written)
             {
                 body = Labels.Get("xgm_unavailable");
                 icon = "dialog-warning";
             }
-            else if (result.Legacy)
+            else if (!partial)
             {
                 body = Labels.Get("xgm_toggled_immediate");
                 icon = "preferences-system";
@@ -2560,6 +2584,14 @@ public partial class MainWindow : Window
             // handled the write.
             await Task.Delay(TimeSpan.FromSeconds(15));
 
+            if (!Gpu.XgMobileGpu.Attach())
+            {
+                Avalonia.Threading.Dispatcher.UIThread.Post(() =>
+                    App.System?.ShowNotification(Labels.Get("xgm_label"),
+                        Labels.Get("gpu_reenable_failed"), "dialog-warning"));
+            }
+            Gpu.XgMobileGpu.SyncSleepFix();
+
             // Post-enable steps that must run after the dock GPU has had
             // time to enumerate on PCIe (mirrors Windows g-helper
             // GPUModeControl.cs:320-323):
@@ -2569,7 +2601,7 @@ public partial class MainWindow : Window
             //      next mode switch even if the user has a custom curve.
             //   2. Probe for the RX 6850M and persist xgm_special so the
             //      next enable cycle uses the ACPI 0x101 path automatically.
-            if (enabling && result.Any)
+            if (enabling && written)
             {
                 try
                 {

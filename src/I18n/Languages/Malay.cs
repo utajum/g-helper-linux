@@ -982,6 +982,7 @@ public static class Malay
         ["xgm_tooltip_eco"] = "Keluar dari mod Eco dahulu",
         ["xgm_disable_title"] = "Melumpuhkan XG Mobile",
         ["xgm_disable_message"] = "Adakah anda menutup semua aplikasi yang berjalan pada XG Mobile?",
+        ["xgm_enable_message"] = "Aplikasi yang menggunakan dGPU akan ditutup. Teruskan?",
         ["xgm_toggled_immediate"] = "XG Mobile ditogol - aktif dalam ~15 saat",
         ["xgm_toggled_reboot"] = "XG Mobile ditogol - but semula untuk digunakan",
         ["xgm_extra_header"] = "Dok XG Mobile",

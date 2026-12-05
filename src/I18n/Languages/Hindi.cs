@@ -982,6 +982,7 @@ public static class Hindi
         ["xgm_tooltip_eco"] = "पहले Eco मोड से बाहर निकलें",
         ["xgm_disable_title"] = "XG Mobile अक्षम हो रहा है",
         ["xgm_disable_message"] = "क्या आपने XG Mobile पर चल रहे सभी अनुप्रयोग बंद कर दिए?",
+        ["xgm_enable_message"] = "dGPU का उपयोग करने वाले ऐप बंद कर दिए जाएंगे। जारी रखें?",
         ["xgm_toggled_immediate"] = "XG Mobile टॉगल किया गया - ~15 सेकंड में सक्रिय",
         ["xgm_toggled_reboot"] = "XG Mobile टॉगल किया गया - लागू करने के लिए रीबूट करें",
         ["xgm_extra_header"] = "XG Mobile डॉक",

@@ -853,6 +853,7 @@ public static class Korean
         ["xgm_tooltip_eco"] = "먼저 Eco 모드에서 나가세요",
         ["xgm_disable_title"] = "XG Mobile 비활성화",
         ["xgm_disable_message"] = "XG Mobile에서 실행 중인 모든 응용 프로그램을 닫았습니까?",
+        ["xgm_enable_message"] = "dGPU를 사용하는 앱이 종료됩니다. 계속하시겠습니까?",
         ["xgm_toggled_immediate"] = "XG Mobile 전환됨 - 약 15초 후 활성화",
         ["xgm_toggled_reboot"] = "XG Mobile 전환됨 - 적용하려면 재부팅하세요",
         ["xgm_extra_header"] = "XG Mobile 도크",
