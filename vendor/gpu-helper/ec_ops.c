@@ -7,8 +7,9 @@
  *   lpc  private port pair 0x25C data / 0x25D command+status (AsusSAIO.sys,
  *        and on 2026+ x64 models the ASUS EC driver the AsusEC DLL loads)
  *   hid  feature report 7 of HID 0B05:4543, usage page 0xFF32 (AsusEC DLL)
- * Detection is the MyASUS rule: table version (0xBB 0x50) >= 2, and below
- * version 5 the vendor bit (0xBB 0x51 bit 7) must say ASUS, not ODM. */
+ * Detection: table version (0xBB 0x50) >= 2. The MyASUS app also skips ODM
+ * ECs (0xBB 0x51 bit 7 = 0) below version 5, but AsusWinIo64.dll does not,
+ * and older TUF ECs report ODM. */
 #include "gpu-helper.h"
 #include <linux/hidraw.h>
 #include <poll.h>
@@ -42,7 +43,6 @@
 #define EC_CMD_INFO 0xBB  /* payload id, replies one byte */
 #define EC_CMD_TABLE 0xDD /* payload dir, reg, value */
 #define EC_INFO_VERSION 0x50
-#define EC_INFO_VENDOR 0x51 /* bit 7: 1 = ASUS, 0 = ODM */
 #define EC_READ 0x02
 #define EC_WRITE 0x82
 
@@ -286,16 +286,14 @@ static int ht_rpm(int fan, int *rpm)
     return 0;
 }
 
-/* MyASUS fan test rule. NULL when the EC qualifies, else the reason. */
+/* MyASUS fan test rule without its ODM check. NULL when the EC qualifies, else the reason. */
 static const char *ht_detect(int *version, int *fans)
 {
-    unsigned char ver, vendor, count;
+    unsigned char ver, count;
     if (ht_info(EC_INFO_VERSION, &ver) != 0 || ver == 0xFF)
         return "silent";
     if (ver < 2)
         return "version";
-    if (ver < 5 && (ht_info(EC_INFO_VENDOR, &vendor) != 0 || !(vendor & 0x80)))
-        return "odm";
     if (ht_read(EC_REG_FAN_COUNT, &count) != 0 || count < 1 || count > EC_MAX_FANS)
         return "fans";
     *version = ver;

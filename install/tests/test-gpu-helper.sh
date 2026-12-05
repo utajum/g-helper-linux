@@ -532,7 +532,7 @@ test_ec_detect_myasus_rule() {
 1 1 2 0|probe no version
 0 1 2 0|probe no version
 255 1 2 0|probe no silent
-4 0 2 0|probe no odm
+4 0 2 0|probe ok lpc 4 2 1000 1000
 4 1 2 0|probe ok lpc 4 2 1000 1000
 5 0 2 0|probe ok lpc 5 2 1000 1000
 18 1 0 0|probe no fans
