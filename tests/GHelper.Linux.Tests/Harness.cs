@@ -62,7 +62,8 @@ public static class Harness
             string procKernel = Path.Combine(TempRoot, "proc", "sys", "kernel");
             string sysPlatform = Path.Combine(TempRoot, "sys", "devices", "platform");
             string sysKernel = Path.Combine(TempRoot, "sys", "kernel");
-            foreach (var d in new[] { sysBusPci, sysBusPciSlots, sysModule, libModules, procKernel, sysPlatform, sysKernel })
+            string sysFwAttr = Path.Combine(TempRoot, "sys", "class", "firmware-attributes");
+            foreach (var d in new[] { sysBusPci, sysBusPciSlots, sysModule, libModules, procKernel, sysPlatform, sysKernel, sysFwAttr })
             {
                 if (Directory.Exists(d))
                     Directory.Delete(d, recursive: true);
@@ -239,6 +240,16 @@ public static class Harness
         /// <summary>asus-nb-wmi platform device: the laptop counts as ASUS.</summary>
         public void WriteFakeAsusPlatform()
             => Directory.CreateDirectory(Path.Combine(TempRoot, "sys", "devices", "platform", "asus-nb-wmi"));
+
+        /// <summary>ASUS attribute in asus-armoury firmware-attributes, or in asus-nb-wmi when legacy.</summary>
+        public void WriteFakeAsusAttr(string name, bool legacy = false)
+        {
+            string path = legacy
+                ? Path.Combine(TempRoot, "sys", "devices", "platform", "asus-nb-wmi", name)
+                : Path.Combine(TempRoot, "sys", "class", "firmware-attributes", "asus-armoury", "attributes", name, "current_value");
+            Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+            File.WriteAllText(path, "1\n");
+        }
 
         /// <summary>Intel iGPU: boot display at 00:02.0, vendor 0x8086.</summary>
         public void WriteFakeIntelIgpuDevice()

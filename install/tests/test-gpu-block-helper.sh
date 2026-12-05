@@ -631,6 +631,53 @@ test_contract_helper_syntax() {
     bash -n "$BOOT_SCRIPT" > "$SB/out" 2>&1 || fail "bash -n ghelper-gpu-boot.sh"
 }
 
+# -- install.sh dGPU detection ----------------------------------------------------
+# Runs install.sh's has_discrete_gpu with /sys moved into the sandbox. Exit code in RC.
+has_dgpu() {
+    local fn
+    fn=$(sed -n '/^has_discrete_gpu() {$/,/^}$/p' "$INSTALL_DIR/install.sh")
+    [[ -n "$fn" ]] || { echo "has_discrete_gpu not found in install.sh" > "$SB/out"; RC=2; return; }
+    (eval "${fn//\/sys\//$SB/sys/}" && has_discrete_gpu) > "$SB/out" 2>&1
+    RC=$?
+}
+
+# pci_dev <bdf> <vendor> <class> [boot_vga]
+pci_dev() {
+    local d="$SB/sys/bus/pci/devices/$1"
+    mkdir -p "$d"
+    echo "$2" > "$d/vendor"
+    echo "$3" > "$d/class"
+    [[ -z "${4:-}" ]] || echo "$4" > "$d/boot_vga"
+}
+
+test_install_dgpu_nvidia_on_bus() {
+    pci_dev 0000:00:02.0 0x8086 0x030000 1
+    pci_dev 0000:01:00.0 0x10de 0x030200
+    has_dgpu
+    expect_rc 0
+}
+
+test_install_dgpu_igpu_only() {
+    pci_dev 0000:00:02.0 0x8086 0x030000 1
+    has_dgpu
+    expect_rc 1
+}
+
+test_install_dgpu_asus_eco_armoury() {
+    # Issue #337: in Eco the dGPU is off the bus; asus-armoury still has dgpu_disable.
+    pci_dev 0000:00:02.0 0x8086 0x030000 1
+    put /sys/class/firmware-attributes/asus-armoury/attributes/dgpu_disable/current_value 1
+    has_dgpu
+    expect_rc 0
+}
+
+test_install_dgpu_asus_eco_legacy() {
+    pci_dev 0000:00:02.0 0x8086 0x030000 1
+    put /sys/bus/platform/devices/asus-nb-wmi/gpu_mux_mode 1
+    has_dgpu
+    expect_rc 0
+}
+
 # -- Run ------------------------------------------------------------------------
 echo "="
 echo " gpu-block-helper.sh tests"
@@ -695,6 +742,10 @@ for name in \
     contract_root_runs_only_root_owned_helper \
     contract_uninstall_reverts_ebpf \
     contract_helper_syntax \
+    install_dgpu_nvidia_on_bus \
+    install_dgpu_igpu_only \
+    install_dgpu_asus_eco_armoury \
+    install_dgpu_asus_eco_legacy \
 ; do
     scenario "$name"
 done
