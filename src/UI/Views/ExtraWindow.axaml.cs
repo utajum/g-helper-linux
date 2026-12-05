@@ -1312,11 +1312,8 @@ public partial class ExtraWindow : Window
         // Keep keyboard/lightbar lit (override system/idle dimming)
         checkKeepBacklight.IsChecked = Helpers.AppConfig.Is("kb_keep_on");
 
-        // Camera (Lenovo: read the EC power gate when present)
-        if (Helpers.AppConfig.IsLenovoDevice() && Platform.Linux.Lenovo.LenovoDetection.HasCameraPower())
-            checkCamera.IsChecked = Platform.Linux.Lenovo.LenovoFeatures.GetCameraPower();
-        else
-            checkCamera.IsChecked = LinuxSystemIntegration.IsCameraEnabled();
+        // Camera (Lenovo EC power gate when present, else the camera USB port)
+        checkCamera.IsChecked = LinuxSystemIntegration.IsCameraEnabled();
 
         // Touchpad (hide if not found; Lenovo EC gate preferred when registered)
         if (Helpers.AppConfig.IsLenovoDevice() && Platform.Linux.Lenovo.LenovoDetection.HasTouchpadCtl())
@@ -2087,12 +2084,7 @@ public partial class ExtraWindow : Window
         if (_suppressEvents)
             return;
         bool enabled = checkCamera.IsChecked ?? true;
-        // Lenovo: prefer the EC-level ideapad camera_power attr (true hardware
-        // power gate) over turning off the camera's USB port.
-        bool ok = Helpers.AppConfig.IsLenovoDevice() && Platform.Linux.Lenovo.LenovoDetection.HasCameraPower()
-            ? Platform.Linux.Lenovo.LenovoFeatures.SetCameraPower(enabled)
-            : LinuxSystemIntegration.SetCameraEnabled(enabled);
-        if (!ok)
+        if (!LinuxSystemIntegration.SetCameraEnabled(enabled))
         {
             _suppressEvents = true;
             checkCamera.IsChecked = !enabled;
