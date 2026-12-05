@@ -328,19 +328,6 @@ public static class XGM
     }
 
     /// <summary>
-    /// Tell the dock the host sleeps (display off), so it can stop its fan.
-    /// <see cref="Init"/> wakes it again. Mirrors Windows g-helper
-    /// <c>USB/XGM.cs:NotifyShutdown</c>.
-    /// </summary>
-    public static bool NotifyShutdown()
-    {
-        if (!IsConnected())
-            return false;
-
-        return Write(new byte[] { 0xE4, 0x01 }, "XGM:Sleep");
-    }
-
-    /// <summary>
     /// Restore the dock fan curve to the firmware default. Sent before
     /// disabling the dock so the dock doesn't try to spin up a fan against a
     /// powered-down GPU. Mirrors Windows g-helper <c>USB/XGM.cs:Reset</c>.

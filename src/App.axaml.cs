@@ -1348,13 +1348,9 @@ public class App : Application
     /// <summary>
     /// When the monitor turns off (DPMS Off), the DE typically kills the
     /// keyboard backlight. If "keep backlight on" is enabled, re-light it.
-    /// Also send the XG Mobile dock its sleep notice.
     /// </summary>
     private void OnMonitorSlept()
     {
-        if (AppConfig.IsAsusDevice())
-            Task.Run(() => USB.XGM.NotifyShutdown());
-
         if (!Helpers.AppConfig.Is("kb_keep_on"))
             return;
         try
