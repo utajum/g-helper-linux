@@ -642,6 +642,7 @@ public static class Bengali
         // UNDERVOLTING
         ["undervolt_header"] = "আন্ডারভোল্টিং (পরীক্ষামূলক)",
         ["undervolt_desc"] = "Curve Optimizer অফসেট। বেশি ঋণাত্মক = কম ভোল্টেজ। খুব কম মান অস্থিরতা বা ডেটা নষ্ট করতে পারে। ছোট থেকে শুরু করুন। রিবুটে রিসেট হয়।",
+        ["undervolt_locked"] = "এই ল্যাপটপে BIOS আন্ডারভোল্টিং লক করে রেখেছে।",
         ["undervolt_cpu"] = "CPU",
         ["undervolt_auto_apply"] = "মোড পরিবর্তনে স্বয়ংক্রিয়ভাবে প্রয়োগ করুন",
 

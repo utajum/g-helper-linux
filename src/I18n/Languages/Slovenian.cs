@@ -642,6 +642,7 @@ public static class Slovenian
         // UNDERVOLTING
         ["undervolt_header"] = "Znižanje napetosti (eksperimentalno)",
         ["undervolt_desc"] = "Odmik Curve Optimizer. Bolj negativno = nižja napetost. Prenizke vrednosti lahko povzročijo nestabilnost ali poškodbo podatkov. Začnite v majhnem. Ob vnovičnem zagonu se ponastavi.",
+        ["undervolt_locked"] = "Znižanje napetosti je na tem prenosniku zaklenjeno v BIOS-u.",
         ["undervolt_cpu"] = "CPU",
         ["undervolt_auto_apply"] = "Samodejno uporabi ob spremembi načina",
 

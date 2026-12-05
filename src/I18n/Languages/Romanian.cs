@@ -497,6 +497,7 @@ public static class Romanian
         // UNDERVOLTING
         ["undervolt_header"] = "Undervolting (experimental)",
         ["undervolt_desc"] = "Offset Curve Optimizer. Mai negativ = tensiune mai mică. Valorile prea mici pot cauza instabilitate sau coruperea datelor. Începe cu valori mici. Se resetează la repornire.",
+        ["undervolt_locked"] = "Undervolting-ul este blocat de BIOS pe acest laptop.",
         ["undervolt_cpu"] = "CPU",
         ["undervolt_auto_apply"] = "Aplică automat la schimbarea modului",
 

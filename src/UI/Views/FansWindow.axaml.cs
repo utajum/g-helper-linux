@@ -1797,7 +1797,7 @@ public partial class FansWindow : Window
     private void LoadUV()
     {
         bool amd = App.Smu?.IsAvailable == true;
-        bool intel = App.IntelUv?.IsAvailable == true && !App.IntelUv.IsLocked;
+        bool intel = App.IntelUv?.IsAvailable == true;
         if (!amd && !intel)
         {
             panelUV.IsVisible = false;
@@ -1805,6 +1805,11 @@ public partial class FansWindow : Window
         }
 
         panelUV.IsVisible = true;
+
+        // The BIOS refuses an Intel undervolt: show why and turn the controls off.
+        bool locked = intel && App.IntelUv!.IsLocked;
+        labelUndervoltLocked.IsVisible = locked;
+        sliderCpuUV.IsEnabled = buttonApplyUV.IsEnabled = buttonResetUV.IsEnabled = checkApplyUV.IsEnabled = !locked;
 
         _updatingUV = true;
         try

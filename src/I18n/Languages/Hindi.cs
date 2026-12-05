@@ -642,6 +642,7 @@ public static class Hindi
         // UNDERVOLTING
         ["undervolt_header"] = "अंडरवोल्टिंग (प्रायोगिक)",
         ["undervolt_desc"] = "Curve Optimizer ऑफसेट। अधिक ऋणात्मक = कम वोल्टेज। बहुत कम मान अस्थिरता या डेटा करप्शन ला सकते हैं। छोटे से शुरू करें। रीबूट पर रीसेट होता है।",
+        ["undervolt_locked"] = "इस लैपटॉप पर BIOS ने अंडरवोल्टिंग लॉक की है।",
         ["undervolt_cpu"] = "CPU",
         ["undervolt_auto_apply"] = "मोड परिवर्तन पर स्वतः लागू करें",
 

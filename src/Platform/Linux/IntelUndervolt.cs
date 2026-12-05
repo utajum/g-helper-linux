@@ -27,25 +27,34 @@ public sealed class IntelUndervolt
     public string UnavailableReason { get; } = "";
     public int LastReadbackMv { get; private set; }
 
-    private bool? _locked;
+    private string? _lockBits;
 
     /// <summary>
     /// True when the firmware refuses an undervolt from the OS: Overclocking
     /// Lock (MSR 0x194 bit 20) or UnderVolt Protection (MSR 0x195 bit 1) is
-    /// set. Read once, without an auth prompt; false when it cannot be read.
+    /// set. False when the bits cannot be read.
     /// </summary>
-    public bool IsLocked => _locked ??= ReadLocked();
+    public bool IsLocked => IsLockOutput(LockBits);
 
-    private static bool ReadLocked()
+    /// <summary>
+    /// The helper output "oc_lock=.. uvp=..", read once without an auth
+    /// prompt; empty when it cannot be read.
+    /// </summary>
+    public string LockBits => _lockBits ??= ReadLockBits();
+
+    private static bool IsLockOutput(string output) =>
+        ParseReadback(output, "oc_lock") == 1 || ParseReadback(output, "uvp") == 1;
+
+    private static string ReadLockBits()
     {
         var (stdout, _, exit) = SysfsHelper.RunSudoOrPkexecEx(
             SysfsHelper.GpuHelperPath, new[] { "msr-uv", "lock" }, allowPkexec: false);
         if (exit != 0 || stdout == null)
-            return false;
-        bool locked = ParseReadback(stdout, "oc_lock") == 1 || ParseReadback(stdout, "uvp") == 1;
-        if (locked)
-            Helpers.Logger.WriteLine($"Intel CPU undervolt: locked by the firmware ({stdout.Trim()})");
-        return locked;
+            return "";
+        string bits = stdout.Trim();
+        if (IsLockOutput(bits))
+            Helpers.Logger.WriteLine($"Intel CPU undervolt: locked by the firmware ({bits})");
+        return bits;
     }
 
     public IntelUndervolt()

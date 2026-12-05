@@ -497,6 +497,7 @@ public static class German
         // UNDERVOLTING
         ["undervolt_header"] = "Undervolting (Experimentell)",
         ["undervolt_desc"] = "Curve-Optimizer-Offset. Negativer = niedrigere Spannung. Zu niedrige Werte können Instabilität oder Datenverlust verursachen. Klein anfangen. Setzt sich beim Neustart zurück.",
+        ["undervolt_locked"] = "Undervolting ist auf diesem Laptop im BIOS gesperrt.",
         ["undervolt_cpu"] = "CPU",
         ["undervolt_auto_apply"] = "Bei Moduswechsel automatisch anwenden",
 

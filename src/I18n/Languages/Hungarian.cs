@@ -497,6 +497,7 @@ public static class Hungarian
         // UNDERVOLTING
         ["undervolt_header"] = "Alulfeszültség (kísérleti)",
         ["undervolt_desc"] = "Curve Optimizer eltolás. Negatívabb = alacsonyabb feszültség. Túl alacsony értékek instabilitást vagy adatsérülést okozhatnak. Kis értékkel kezdje. Újraindításkor visszaáll.",
+        ["undervolt_locked"] = "Ezen a laptopon a BIOS zárolja az alulfeszültséget.",
         ["undervolt_cpu"] = "CPU",
         ["undervolt_auto_apply"] = "Automatikus alkalmazás módváltáskor",
 

@@ -500,6 +500,7 @@ public static class Finnish
         // UNDERVOLTING
         ["undervolt_header"] = "Alijännite (kokeellinen)",
         ["undervolt_desc"] = "Curve Optimizer -siirtymä. Negatiivisempi = matalampi jännite. Liian matalat arvot voivat aiheuttaa epävakautta tai tietojen vioittumista. Aloita pienestä. Palautuu uudelleenkäynnistyksessä.",
+        ["undervolt_locked"] = "BIOS on lukinnut alijännitteen tässä kannettavassa.",
         ["undervolt_cpu"] = "CPU",
         ["undervolt_auto_apply"] = "Käytä automaattisesti tilan vaihtuessa",
 

@@ -642,6 +642,7 @@ public static class Nepali
         // UNDERVOLTING
         ["undervolt_header"] = "अन्डरभोल्टिङ (प्रयोगात्मक)",
         ["undervolt_desc"] = "Curve Optimizer अफसेट। बढी ऋणात्मक = कम भोल्टेज। धेरै कम मानले अस्थिरता वा डेटा बिग्रन सक्छ। सानोबाट सुरु गर्नुहोस्। रिबुटमा रिसेट हुन्छ।",
+        ["undervolt_locked"] = "यो ल्यापटपमा BIOS ले अन्डरभोल्टिङ लक गरेको छ।",
         ["undervolt_cpu"] = "CPU",
         ["undervolt_auto_apply"] = "मोड परिवर्तनमा स्वतः लागू गर्नुहोस्",
 

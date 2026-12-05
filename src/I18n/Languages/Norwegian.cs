@@ -500,6 +500,7 @@ public static class Norwegian
         // UNDERVOLTING
         ["undervolt_header"] = "Undervolting (eksperimentelt)",
         ["undervolt_desc"] = "Curve Optimizer-forskyvning. Mer negativt = lavere spenning. For lave verdier kan forårsake ustabilitet eller datakorrupsjon. Start lite. Tilbakestilles ved omstart.",
+        ["undervolt_locked"] = "Undervolting er låst av BIOS på denne bærbare.",
         ["undervolt_cpu"] = "CPU",
         ["undervolt_auto_apply"] = "Bruk automatisk ved modusendring",
 

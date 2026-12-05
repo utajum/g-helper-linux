@@ -1908,6 +1908,11 @@ public static class Diagnostics
                 sb.AppendLine($"  Temp: {milliC / 1000} °C ({Path.GetFileName(cpuTempHwmon)}/temp1)");
         }
 
+        var uv = App.IntelUv;
+        if (uv?.IsAvailable == true)
+            sb.AppendLine(uv.LockBits.Length == 0 ? "  Undervolt: lock bits not readable"
+                : $"  Undervolt: {(uv.IsLocked ? "locked by BIOS" : "not locked")} ({uv.LockBits})");
+
         sb.AppendLine();
     }
 

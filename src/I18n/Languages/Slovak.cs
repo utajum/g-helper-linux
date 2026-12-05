@@ -642,6 +642,7 @@ public static class Slovak
         // UNDERVOLTING
         ["undervolt_header"] = "Podpätie (experimentálne)",
         ["undervolt_desc"] = "Posun Curve Optimizer. Zápornejšie = nižšie napätie. Príliš nízke hodnoty môžu spôsobiť nestabilitu alebo poškodenie údajov. Začnite v malom. Po reštarte sa obnoví.",
+        ["undervolt_locked"] = "Podpätie je na tomto notebooku zamknuté v BIOSe.",
         ["undervolt_cpu"] = "CPU",
         ["undervolt_auto_apply"] = "Automaticky použiť pri zmene režimu",
 

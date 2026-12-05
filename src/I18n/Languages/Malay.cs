@@ -642,6 +642,7 @@ public static class Malay
         // UNDERVOLTING
         ["undervolt_header"] = "Pengurangan voltan (eksperimen)",
         ["undervolt_desc"] = "Ofset Curve Optimizer. Lebih negatif = voltan lebih rendah. Nilai terlalu rendah boleh menyebabkan ketidakstabilan atau kerosakan data. Mula kecil. Tetap semula apabila but semula.",
+        ["undervolt_locked"] = "Pengurangan voltan dikunci oleh BIOS pada komputer riba ini.",
         ["undervolt_cpu"] = "CPU",
         ["undervolt_auto_apply"] = "Auto guna semasa perubahan mod",
 

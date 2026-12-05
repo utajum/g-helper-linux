@@ -497,6 +497,7 @@ public static class Italian
         // UNDERVOLTING
         ["undervolt_header"] = "Undervolting (Sperimentale)",
         ["undervolt_desc"] = "Offset Curve Optimizer. Più negativo = voltaggio più basso. Valori troppo bassi possono causare instabilità o corruzione dei dati. Inizia con valori piccoli. Si azzera al riavvio.",
+        ["undervolt_locked"] = "L'undervolting è bloccato dal BIOS su questo portatile.",
         ["undervolt_cpu"] = "CPU",
         ["undervolt_auto_apply"] = "Applica automaticamente al cambio modalità",
 

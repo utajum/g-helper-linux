@@ -500,6 +500,7 @@ public static class Thai
         // UNDERVOLTING
         ["undervolt_header"] = "Undervolting (ทดลอง)",
         ["undervolt_desc"] = "ออฟเซ็ต Curve Optimizer ค่ายิ่งลบ = แรงดันยิ่งต่ำ ค่าที่ต่ำเกินไปอาจทำให้ระบบไม่เสถียรหรือข้อมูลเสียหาย เริ่มจากค่าน้อยก่อน รีเซ็ตเมื่อรีบูต",
+        ["undervolt_locked"] = "BIOS ของแล็ปท็อปนี้ล็อก Undervolting ไว้",
         ["undervolt_cpu"] = "CPU",
         ["undervolt_auto_apply"] = "ใช้อัตโนมัติเมื่อเปลี่ยนโหมด",
 

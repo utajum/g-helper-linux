@@ -500,6 +500,7 @@ public static class Swedish
         // UNDERVOLTING
         ["undervolt_header"] = "Undervolting (experimentellt)",
         ["undervolt_desc"] = "Curve Optimizer-förskjutning. Mer negativ = lägre spänning. För låga värden kan orsaka instabilitet eller datakorruption. Börja smått. Återställs vid omstart.",
+        ["undervolt_locked"] = "Undervolting är låst av BIOS på den här bärbara datorn.",
         ["undervolt_cpu"] = "CPU",
         ["undervolt_auto_apply"] = "Tillämpa automatiskt vid lägesändring",
 

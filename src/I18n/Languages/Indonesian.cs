@@ -500,6 +500,7 @@ public static class Indonesian
         // UNDERVOLTING
         ["undervolt_header"] = "Undervolting (Eksperimental)",
         ["undervolt_desc"] = "Offset Curve Optimizer. Lebih negatif = voltase lebih rendah. Nilai terlalu rendah bisa menyebabkan ketidakstabilan atau kerusakan data. Mulai dari kecil. Direset saat reboot.",
+        ["undervolt_locked"] = "Undervolting dikunci oleh BIOS di laptop ini.",
         ["undervolt_cpu"] = "CPU",
         ["undervolt_auto_apply"] = "Terapkan otomatis saat ganti mode",
 

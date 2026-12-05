@@ -500,6 +500,7 @@ public static class Danish
         // UNDERVOLTING
         ["undervolt_header"] = "Undervolting (eksperimentel)",
         ["undervolt_desc"] = "Curve Optimizer-offset. Mere negativ = lavere spænding. For lave værdier kan forårsage ustabilitet eller datakorruption. Start småt. Nulstilles ved genstart.",
+        ["undervolt_locked"] = "Undervolting er låst af BIOS på denne bærbare.",
         ["undervolt_cpu"] = "CPU",
         ["undervolt_auto_apply"] = "Anvend automatisk ved tilstandsændring",
 

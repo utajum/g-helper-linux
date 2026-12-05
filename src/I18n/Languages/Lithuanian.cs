@@ -642,6 +642,7 @@ public static class Lithuanian
         // UNDERVOLTING
         ["undervolt_header"] = "Įtampos mažinimas (eksperimentinis)",
         ["undervolt_desc"] = "Curve Optimizer poslinkis. Labiau neigiamas = žemesnė įtampa. Per žemos reikšmės gali sukelti nestabilumą arba duomenų sugadinimą. Pradėkite nuo mažo. Atstatoma paleidžiant iš naujo.",
+        ["undervolt_locked"] = "Šiame nešiojamajame kompiuteryje BIOS užrakino įtampos mažinimą.",
         ["undervolt_cpu"] = "CPU",
         ["undervolt_auto_apply"] = "Automatiškai taikyti pakeitus režimą",
 
