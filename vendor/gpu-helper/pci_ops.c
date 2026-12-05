@@ -1,5 +1,6 @@
-/* PCI bind/unbind/remove, amd_pmc bind/unbind, slot power, runtime PM for gpu-helper. */
+/* PCI bind/unbind/remove, amd_pmc bind/unbind, slot power, runtime PM, camera USB port off/on for gpu-helper. */
 #include "gpu-helper.h"
+#include <sys/stat.h>
 
 /* ---------- pci unbind / bind ---------- */
 
@@ -273,4 +274,143 @@ int do_pci_power(int argc, char **argv)
     }
     glog(LOG_INFO, "pci-power %s %s", bdf, val);
     return 0;
+}
+
+/* ---------- camera usb port off/on ---------- */
+
+/* The test build (-DGH_CAM_TEST=dir) keeps /sys and /run under dir. */
+#ifdef GH_CAM_TEST
+#define CAM_ROOT GH_CAM_TEST
+#else
+#define CAM_ROOT ""
+#endif
+#define USB_DEVICES CAM_ROOT "/sys/bus/usb/devices"
+#define CAM_PORT_PREFIX CAM_ROOT "/sys/devices/"
+#define CAM_STATE_DIR CAM_ROOT "/run/ghelper"
+#define CAM_STATE CAM_STATE_DIR "/camera-off"
+#define CAM_PORTS_MAX 8
+
+static int cam_read(const char *path, char *buf, size_t len)
+{
+    FILE *f = fopen(path, "r");
+    if (!f)
+        return 0;
+    int ok = fgets(buf, (int)len, f) != NULL;
+    fclose(f);
+    if (ok)
+        buf[strcspn(buf, "\n")] = '\0';
+    return ok;
+}
+
+static int cam_write(const char *port, const char *val)
+{
+    char path[PATH_BUF_SIZE];
+    snprintf(path, sizeof(path), "%s/disable", port);
+    int fd = open(path, O_WRONLY);
+    ssize_t n = fd < 0 ? -1 : write(fd, val, strlen(val));
+    int werr = errno;
+    if (fd >= 0)
+        close(fd);
+    if (n < 0)
+    {
+        glog(LOG_ERR, "camera: write %s: %s", path, strerror(werr));
+        fprintf(stderr, "camera: write %s: %s\n", path, strerror(werr));
+        return 3;
+    }
+    glog(LOG_INFO, "camera: %s disable=%s", port, val);
+    return 0;
+}
+
+/* Ports of devices with a video class interface (0e). Ports with a user connector are skipped. */
+static int camera_ports(char ports[][PATH_MAX])
+{
+    int n = 0;
+    DIR *d = opendir(USB_DEVICES);
+    if (!d)
+        return 0;
+    struct dirent *e;
+    while ((e = readdir(d)) != NULL && n < CAM_PORTS_MAX)
+    {
+        char path[PATH_MAX + 16], val[16], port[PATH_MAX];
+        const char *colon = strchr(e->d_name, ':');
+        if (!colon)
+            continue;
+        snprintf(path, sizeof(path), USB_DEVICES "/%s/bInterfaceClass", e->d_name);
+        if (!cam_read(path, val, sizeof(val)) || strcmp(val, "0e") != 0)
+            continue;
+        snprintf(path, sizeof(path), USB_DEVICES "/%.*s/port", (int)(colon - e->d_name), e->d_name);
+        if (!realpath(path, port))
+            continue;
+        snprintf(path, sizeof(path), "%s/connect_type", port);
+        if (cam_read(path, val, sizeof(val)) && strcmp(val, "hotplug") == 0)
+            continue;
+        int seen = 0;
+        for (int i = 0; i < n; i++)
+            seen |= strcmp(ports[i], port) == 0;
+        if (!seen)
+            memcpy(ports[n++], port, sizeof(port));
+    }
+    closedir(d);
+    return n;
+}
+
+static int camera_off(void)
+{
+    char ports[CAM_PORTS_MAX][PATH_MAX];
+    int n = camera_ports(ports);
+    if (n == 0)
+    {
+        if (access(CAM_STATE, F_OK) == 0)
+            return 0;
+        fprintf(stderr, "camera: no USB camera found\n");
+        return 4;
+    }
+    mkdir(CAM_STATE_DIR, 0755);
+    FILE *state = fopen(CAM_STATE, "a");
+    if (!state)
+    {
+        fprintf(stderr, "camera: open %s: %s\n", CAM_STATE, strerror(errno));
+        return 3;
+    }
+    int rc = 0;
+    for (int i = 0; i < n; i++)
+    {
+        if (cam_write(ports[i], "1") != 0)
+            rc = 3;
+        else
+            fprintf(state, "%s\n", ports[i]);
+    }
+    fclose(state);
+    return rc;
+}
+
+static int camera_on(void)
+{
+    FILE *state = fopen(CAM_STATE, "r");
+    if (!state)
+        return 0;
+    char port[PATH_MAX];
+    int rc = 0;
+    while (fgets(port, sizeof(port), state))
+    {
+        port[strcspn(port, "\n")] = '\0';
+        if (strncmp(port, CAM_PORT_PREFIX, strlen(CAM_PORT_PREFIX)) != 0 || strstr(port, "..") || access(port, F_OK) != 0)
+            continue;
+        if (cam_write(port, "0") != 0)
+            rc = 3;
+    }
+    fclose(state);
+    if (rc == 0)
+        unlink(CAM_STATE);
+    return rc;
+}
+
+int do_camera(int argc, char **argv)
+{
+    if (argc != 3 || (strcmp(argv[2], "off") != 0 && strcmp(argv[2], "on") != 0))
+    {
+        fprintf(stderr, "usage: camera <off|on>\n");
+        return 1;
+    }
+    return strcmp(argv[2], "off") == 0 ? camera_off() : camera_on();
 }

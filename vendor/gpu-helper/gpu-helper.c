@@ -55,6 +55,14 @@
  *       device's runtime power management (auto = allow autosuspend). Applied to
  *       the dGPU after Standard re-enable. bdf validated; value auto|on only.
  *
+ *   camera <off|on>
+ *       Turn off the USB port of each camera (video class interface) by
+ *       writing 1 to the port's "disable" file: the camera disconnects as if
+ *       unplugged, and the port loses power where the hub supports port power
+ *       switching. Works while an app uses the camera. Ports with a user connector
+ *       (connect_type hotplug) are skipped. "off" lists the ports in
+ *       /run/ghelper/camera-off; "on" writes 0 to them and removes the file.
+ *
  *   vulkan-icd <hide|show>
  *       Rename the NVIDIA Vulkan ICD manifest aside (hide, on Eco) or back
  *       (show, on Standard) so Vulkan falls back cleanly to the iGPU while the
@@ -64,8 +72,8 @@
  *   smi <flag> [value]
  *       nvidia-smi with a whitelisted write flag (-pl | -lgc | -rgc | -lmc | -rmc).
  *
- *   modprobe uvcvideo | modprobe -r uvcvideo | modprobe nvidia-wmi-ec-backlight
- *       Load/unload the whitelisted modules only.
+ *   modprobe nvidia-wmi-ec-backlight | modprobe amdgpu | modprobe nvidia
+ *       Load the whitelisted modules only.
  *
  *   nvml-temp
  *       Read GPU temperature, utilization, clocks, VRAM, and P-state via NVML
@@ -235,6 +243,8 @@ int main(int argc, char **argv)
             return do_slot_power(argc, argv);
         if (strcmp(argv[1], "pci-power") == 0)
             return do_pci_power(argc, argv);
+        if (strcmp(argv[1], "camera") == 0)
+            return do_camera(argc, argv);
         if (strcmp(argv[1], "vulkan-icd") == 0)
             return do_vulkan_icd(argc, argv);
         if (strcmp(argv[1], "egl-vendor") == 0)

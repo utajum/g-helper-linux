@@ -62,6 +62,15 @@ mkdir -p "$PMC_DIR"
         process_ops.c nvidia_ops.c pci_ops.c wmi_ops.c ec_ops.c msr_ops.c lenovo_ops.c bpf_ops.c lsm_ops.c -ldl
 ) || { echo "FATAL: gpu-helper amd-pmc test build failed" >&2; exit 2; }
 
+# camera test build: /sys and /run in $CAM_DIR (no symlinks in the path, the helper stores real paths).
+CAM_DIR="$(cd "$WORK" && pwd -P)/cam"
+CAM_BIN="$WORK/gpu-helper-cam"
+(
+    cd "$SRC_DIR" || exit 1
+    cc -O2 -Wall -Wno-unused-result -DNDEBUG -DGH_CAM_TEST="\"$CAM_DIR\"" -o "$CAM_BIN" gpu-helper.c \
+        process_ops.c nvidia_ops.c pci_ops.c wmi_ops.c ec_ops.c msr_ops.c lenovo_ops.c bpf_ops.c lsm_ops.c -ldl
+) || { echo "FATAL: gpu-helper camera test build failed" >&2; exit 2; }
+
 # A BDF and a slot that exist on no machine, so accepted writes fail with ENOENT.
 NO_BDF="0000:fe:1f.7"
 NO_SLOT="ghelper-test-none"
@@ -340,6 +349,98 @@ test_rmmod_module_whitelist() {
     done
 }
 
+# -- camera ---------------------------------------------------------------------
+cam_run() { OUT="$("$CAM_BIN" "$@" 2>&1)"; RC=$?; }
+
+CAM_HUB="sys/devices/pci0000:00/0000:00:14.0/usb1"
+CAM_STATE="run/ghelper/camera-off"
+
+# usb_dev <name> <port> <connect_type> <interface class...>: a device on a root hub port.
+usb_dev() {
+    local name="$1" port="$2" type="$3" cls i=0
+    shift 3
+    mkdir -p "$CAM_DIR/$CAM_HUB/1-0:1.0/$port" "$CAM_DIR/$CAM_HUB/$name" "$CAM_DIR/sys/bus/usb/devices"
+    echo 0 > "$CAM_DIR/$CAM_HUB/1-0:1.0/$port/disable"
+    echo "$type" > "$CAM_DIR/$CAM_HUB/1-0:1.0/$port/connect_type"
+    ln -s "../1-0:1.0/$port" "$CAM_DIR/$CAM_HUB/$name/port"
+    ln -s "../../../devices/pci0000:00/0000:00:14.0/usb1/$name" "$CAM_DIR/sys/bus/usb/devices/$name"
+    for cls in "$@"; do
+        mkdir -p "$CAM_DIR/$CAM_HUB/$name/$name:1.$i"
+        echo "$cls" > "$CAM_DIR/$CAM_HUB/$name/$name:1.$i/bInterfaceClass"
+        ln -s "../../../devices/pci0000:00/0000:00:14.0/usb1/$name/$name:1.$i" "$CAM_DIR/sys/bus/usb/devices/$name:1.$i"
+        i=$((i + 1))
+    done
+}
+
+# Fresh fake system with a keyboard (interface class 03) on port 3.
+cam_setup() {
+    rm -rf "$CAM_DIR" && mkdir -p "$CAM_DIR/run"
+    usb_dev 1-3 usb1-port3 hardwired 03 03
+}
+
+port_val() { cat "$CAM_DIR/$CAM_HUB/1-0:1.0/$1/disable"; }
+
+test_camera_usage() {
+    expect 1 "usage: camera" -- camera || return 1
+    expect 1 "usage: camera" -- camera foo || return 1
+    expect 1 "usage: camera" -- camera ON || return 1
+    expect 1 "usage: camera" -- camera off extra
+}
+
+test_camera_off_then_on() {
+    cam_setup
+    usb_dev 1-8 usb1-port8 hardwired 0e 0e
+    cam_run camera on
+    [[ $RC -eq 0 && "$(port_val usb1-port8)" == 0 ]] || { fail "on before off: rc=$RC"; return 1; }
+    cam_run camera off
+    [[ $RC -eq 0 ]] || { fail "off rc=$RC"; return 1; }
+    [[ "$(port_val usb1-port8)" == 1 && "$(port_val usb1-port3)" == 0 ]] \
+        || { fail "off: port8=$(port_val usb1-port8) port3=$(port_val usb1-port3)"; return 1; }
+    [[ "$(cat "$CAM_DIR/$CAM_STATE")" == "$CAM_DIR/$CAM_HUB/1-0:1.0/usb1-port8" ]] \
+        || { fail "state: $(cat "$CAM_DIR/$CAM_STATE")"; return 1; }
+    cam_run camera on
+    [[ $RC -eq 0 && "$(port_val usb1-port8)" == 0 ]] || { fail "on: rc=$RC port8=$(port_val usb1-port8)"; return 1; }
+    [[ ! -e "$CAM_DIR/$CAM_STATE" ]] || fail "state file left after on"
+}
+
+test_camera_off_when_already_off() {
+    cam_setup
+    usb_dev 1-8 usb1-port8 hardwired 0e 0e
+    cam_run camera off
+    [[ "$(port_val usb1-port8)" == 1 ]] || { fail "first off: port8=$(port_val usb1-port8)"; return 1; }
+    # The camera on the turned-off port leaves the bus.
+    rm -rf "$CAM_DIR/$CAM_HUB/1-8" "$CAM_DIR"/sys/bus/usb/devices/1-8*
+    cam_run camera off
+    [[ $RC -eq 0 ]] || fail "rc=$RC"
+}
+
+test_camera_off_without_camera() {
+    cam_setup
+    cam_run camera off
+    [[ $RC -eq 4 && "$OUT" == *"no USB camera"* && ! -e "$CAM_DIR/$CAM_STATE" ]] || fail "rc=$RC"
+}
+
+test_camera_skips_user_port() {
+    cam_setup
+    usb_dev 1-8 usb1-port8 hardwired 0e 0e
+    usb_dev 1-1 usb1-port1 hotplug 0e 0e
+    cam_run camera off
+    [[ $RC -eq 0 && "$(port_val usb1-port8)" == 1 && "$(port_val usb1-port1)" == 0 ]] \
+        || fail "rc=$RC port8=$(port_val usb1-port8) port1=$(port_val usb1-port1)"
+}
+
+test_camera_on_only_writes_sys_devices() {
+    cam_setup
+    mkdir -p "$CAM_DIR/run/ghelper" "$CAM_DIR/etc"
+    echo x > "$CAM_DIR/etc/disable"
+    echo 1 > "$CAM_DIR/$CAM_HUB/1-0:1.0/usb1-port3/disable"
+    printf '%s\n' "$CAM_DIR/etc" "$CAM_DIR/$CAM_HUB/1-0:1.0/../../../../../../etc" \
+        "$CAM_DIR/$CAM_HUB/1-0:1.0/usb1-port3" > "$CAM_DIR/$CAM_STATE"
+    cam_run camera on
+    [[ $RC -eq 0 && "$(cat "$CAM_DIR/etc/disable")" == x && "$(port_val usb1-port3)" == 0 ]] \
+        || fail "rc=$RC etc=$(cat "$CAM_DIR/etc/disable") port3=$(port_val usb1-port3)"
+}
+
 # -- modprobe -------------------------------------------------------------------
 test_modprobe_whitelist() {
     expect 1 "arguments not permitted" -- modprobe || return 1
@@ -351,7 +452,9 @@ test_modprobe_whitelist() {
     expect 1 "arguments not permitted" -- modprobe -r amdgpu || return 1
     expect 1 "arguments not permitted" -- modprobe nvidia NVreg_x=1 || return 1
     expect 1 "arguments not permitted" -- modprobe amdgpu runpm=0 || return 1
-    expect 1 "arguments not permitted" -- modprobe -r uvcvideo extra
+    # Camera off turns off the USB port; the helper no longer loads or unloads uvcvideo.
+    expect 1 "arguments not permitted" -- modprobe uvcvideo || return 1
+    expect 1 "arguments not permitted" -- modprobe -r uvcvideo
 }
 
 # -- smi ------------------------------------------------------------------------
@@ -759,6 +862,12 @@ for name in \
     pci_power_bad_bdf \
     pci_power_bad_value \
     pci_power_valid_passes_validation \
+    camera_usage \
+    camera_off_then_on \
+    camera_off_when_already_off \
+    camera_off_without_camera \
+    camera_skips_user_port \
+    camera_on_only_writes_sys_devices \
     vulkan_icd_args \
     egl_vendor_args \
     drm_notify_remove_args \

@@ -299,32 +299,39 @@ public class LinuxSystemIntegration : ISystemIntegration
 
     // Camera Toggle
 
-    /// <summary>Check if the camera (uvcvideo) module is currently loaded.</summary>
+    // Ports that "gpu-helper camera off" turned off, one sysfs port path per line.
+    private const string CameraOffState = "/run/ghelper/camera-off";
+
+    // Lenovo: the EC-level ideapad camera_power attr (true hardware power gate) wins over the USB port.
+    private static bool LenovoCameraGate =>
+        Helpers.AppConfig.IsLenovoDevice() && Lenovo.LenovoDetection.HasCameraPower();
+
+    /// <summary>False while the Lenovo camera gate is off, or while a camera USB port
+    /// that G-Helper turned off has no device on it.</summary>
     public static bool IsCameraEnabled()
     {
-        var modules = SysfsHelper.RunCommand("lsmod", "");
-        return modules != null && modules.Contains("uvcvideo");
+        if (LenovoCameraGate)
+            return Lenovo.LenovoFeatures.GetCameraPower();
+        try
+        {
+            foreach (var port in File.ReadAllLines(CameraOffState))
+                if (Directory.Exists(port) && !Directory.Exists(Path.Combine(port, "device")))
+                    return false;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
+        return true;
     }
 
-    /// <summary>Toggle camera by loading/unloading the uvcvideo kernel module.
-    /// Requires root - tries modprobe directly, then pkexec (graphical prompt).</summary>
-    public static void SetCameraEnabled(bool enabled)
+    /// <summary>Turn the Lenovo camera gate, else the camera USB port through the root helper, off or on.
+    /// Works while an app uses the camera. False when the camera did not change.</summary>
+    public static bool SetCameraEnabled(bool enabled)
     {
-        // Try modprobe directly (works if running as root or via polkit rule)
-        string[] args = enabled ? new[] { "uvcvideo" } : new[] { "-r", "uvcvideo" };
-        var result = SysfsHelper.RunCommand("modprobe", string.Join(' ', args));
-        if (result != null || IsCameraEnabled() == enabled)
-        {
-            Helpers.Logger.WriteLine($"Camera {(enabled ? "enabled" : "disabled")} via modprobe");
-            return;
-        }
-
-        // Root helper (whitelisted modprobe of uvcvideo). pkexec GUI fallback.
-        var helperArgs = new string[args.Length + 1];
-        helperArgs[0] = "modprobe";
-        Array.Copy(args, 0, helperArgs, 1, args.Length);
-        result = SysfsHelper.RunSudoOrPkexec(SysfsHelper.GpuHelperPath, helperArgs);
-        Helpers.Logger.WriteLine($"Camera {(enabled ? "enabled" : "disabled")}: {(result != null ? "OK (sudo or pkexec)" : "failed (needs root)")}");
+        if (LenovoCameraGate)
+            return Lenovo.LenovoFeatures.SetCameraPower(enabled);
+        var result = SysfsHelper.RunSudoOrPkexec(SysfsHelper.GpuHelperPath, new[] { "camera", enabled ? "on" : "off" });
+        bool ok = result != null && IsCameraEnabled() == enabled;
+        Helpers.Logger.WriteLine($"Camera {(enabled ? "on" : "off")}: {(ok ? "OK" : "failed")}");
+        return ok;
     }
 
     // Touchpad toggle. X11: xinput. Wayland: compositor D-Bus/config.
