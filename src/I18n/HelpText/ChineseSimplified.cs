@@ -183,9 +183,9 @@ internal static class ChineseSimplified
         ["ExtraWindow.checkSlashLidClosed"] = "合上屏幕时让 Slash 灯光保持开启。",
 
         // Extra window: Input
-        ["ExtraWindow.comboKeyM4"] = "ROG / M5 键的操作，例如切换模式或打开 G-Helper。按键由 G-Helper 读取，所以只在应用运行时有效。",
-        ["ExtraWindow.comboKeyFnF4"] = "Fn+F4（Aura 键）的操作。按键由 G-Helper 读取，所以只在应用运行时有效。",
-        ["ExtraWindow.comboKeyFnF5"] = "Fn+F5 / M4 键的操作。按键由 G-Helper 读取，所以只在应用运行时有效。",
+        ["ExtraWindow.comboKeyM4"] = "此行按键的操作，例如切换模式或打开 G-Helper。按键由 G-Helper 读取，所以只在应用运行时有效。",
+        ["ExtraWindow.comboKeyFnF4"] = "此行按键的操作，例如切换模式或打开 G-Helper。按键由 G-Helper 读取，所以只在应用运行时有效。",
+        ["ExtraWindow.comboKeyFnF5"] = "此行按键的操作，例如切换模式或打开 G-Helper。按键由 G-Helper 读取，所以只在应用运行时有效。",
         ["ExtraWindow.checkLenovoFnLock"] = "固件 Fn 锁定：F1-F12 无需按 Fn 即作为功能键使用。",
         ["ExtraWindow.checkTabletMode"] = "键盘拆下时，G-Helper 向桌面报告平板模式。桌面可以旋转屏幕并显示屏幕键盘。",
         ["ExtraWindow.buttonFnLockDetails"] = "打开功能键重映射：热键、捕获的设备以及每个 F 键发送的内容。",

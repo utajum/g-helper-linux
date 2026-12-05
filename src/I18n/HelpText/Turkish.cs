@@ -183,9 +183,9 @@ internal static class Turkish
         ["ExtraWindow.checkSlashLidClosed"] = "Kapak kapalıyken Slash ışıklarını açık tutar.",
 
         // Extra window: Input
-        ["ExtraWindow.comboKeyM4"] = "ROG / M5 tuşunun işlemi, örneğin mod değiştirmek veya G-Helper'ı açmak. Tuşu G-Helper okur, bu yüzden sadece uygulama çalışırken işe yarar.",
-        ["ExtraWindow.comboKeyFnF4"] = "Fn+F4 (Aura tuşu) için işlem. Tuşu G-Helper okur, bu yüzden sadece uygulama çalışırken işe yarar.",
-        ["ExtraWindow.comboKeyFnF5"] = "Fn+F5 / M4 tuşu için işlem. Tuşu G-Helper okur, bu yüzden sadece uygulama çalışırken işe yarar.",
+        ["ExtraWindow.comboKeyM4"] = "Bu satırdaki tuşun işlemi, örneğin mod değiştirmek veya G-Helper'ı açmak. Tuşu G-Helper okur, bu yüzden sadece uygulama çalışırken işe yarar.",
+        ["ExtraWindow.comboKeyFnF4"] = "Bu satırdaki tuşun işlemi, örneğin mod değiştirmek veya G-Helper'ı açmak. Tuşu G-Helper okur, bu yüzden sadece uygulama çalışırken işe yarar.",
+        ["ExtraWindow.comboKeyFnF5"] = "Bu satırdaki tuşun işlemi, örneğin mod değiştirmek veya G-Helper'ı açmak. Tuşu G-Helper okur, bu yüzden sadece uygulama çalışırken işe yarar.",
         ["ExtraWindow.checkLenovoFnLock"] = "Donanım yazılımı Fn kilidi: F1-F12, Fn olmadan işlev tuşu gibi çalışır.",
         ["ExtraWindow.checkTabletMode"] = "Klavye çıkarıldığında G-Helper masaüstüne tablet modunu bildirir. Masaüstü ekranı döndürebilir ve ekran klavyesini gösterebilir.",
         ["ExtraWindow.buttonFnLockDetails"] = "İşlev tuşu eşlemesini açar: kısayol tuşu, yakalanan cihazlar ve her F tuşunun ne gönderdiği.",

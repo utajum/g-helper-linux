@@ -45,7 +45,7 @@ public enum LenovoSpectrumEffect
 
 /// <summary>Spectrum keyboard layout by model: which effects show and which
 /// keys an effect takes.</summary>
-public enum LenovoSpectrumLayout
+internal enum LenovoSpectrumLayout
 {
     PerKey,
     TwentyFourZone,
@@ -623,7 +623,11 @@ public static class LenovoRgb
         Path.Combine(Platform.Linux.SysfsHelper.DmiId, "product_version")) ?? "";
 
     /// <summary>Send [07 op C0 03 args] and read the reply, null on failure.</summary>
-    private static byte[]? SpectrumQuery(byte op, params byte[] args)
+    private static byte[]? SpectrumQuery(byte op, params byte[] args) =>
+        SetFeature(SpectrumRequest(op, args)) ? GetFeature(0x07, SpectrumReportLength) : null;
+
+    /// <summary>Spectrum request [07 op C0 03 args], zero-padded to 960 bytes.</summary>
+    private static byte[] SpectrumRequest(byte op, params byte[] args)
     {
         var request = new byte[SpectrumReportLength];
         request[0] = 0x07;
@@ -631,7 +635,7 @@ public static class LenovoRgb
         request[2] = 0xC0;
         request[3] = 0x03;
         args.CopyTo(request, 4);
-        return SetFeature(request) ? GetFeature(0x07, SpectrumReportLength) : null;
+        return request;
     }
 
     /// <summary>Current Spectrum profile 1-6 (op 0xCA), 1 on failure.</summary>
@@ -672,42 +676,15 @@ public static class LenovoRgb
     }
 
     /// <summary>Spectrum brightness 0-9 (op 0xCE).</summary>
-    public static bool SpectrumSetBrightness(int level)
-    {
-        var report = new byte[960];
-        report[0] = 0x07;
-        report[1] = 0xCE;
-        report[2] = 0xC0;
-        report[3] = 0x03;
-        report[4] = (byte)Math.Clamp(level, 0, 9);
-        return SetFeature(report);
-    }
+    public static bool SpectrumSetBrightness(int level) =>
+        SetFeature(SpectrumRequest(0xCE, (byte)Math.Clamp(level, 0, 9)));
 
     /// <summary>Spectrum brightness 0-9 (op 0xCD), -1 on failure.</summary>
-    public static int SpectrumGetBrightness()
-    {
-        var request = new byte[960];
-        request[0] = 0x07;
-        request[1] = 0xCD;
-        request[2] = 0xC0;
-        request[3] = 0x03;
-        if (!SetFeature(request))
-            return -1;
-        var resp = GetFeature(0x07, 960);
-        return resp != null ? resp[4] : -1;
-    }
+    public static int SpectrumGetBrightness() => SpectrumQuery(0xCD) is { } reply ? reply[4] : -1;
 
     /// <summary>Select a Spectrum hardware profile (1-6, op 0xC8).</summary>
-    public static bool SpectrumSetProfile(int profile)
-    {
-        var report = new byte[960];
-        report[0] = 0x07;
-        report[1] = 0xC8;
-        report[2] = 0xC0;
-        report[3] = 0x03;
-        report[4] = (byte)Math.Clamp(profile, 1, 6);
-        return SetFeature(report);
-    }
+    public static bool SpectrumSetProfile(int profile) =>
+        SetFeature(SpectrumRequest(0xC8, (byte)Math.Clamp(profile, 1, 6)));
 
     /// <summary>Load persisted state and apply on startup.</summary>
     public static void Init()
@@ -719,7 +696,7 @@ public static class LenovoRgb
         Effect = (LenovoSpectrumEffect)Helpers.AppConfig.Get("lenovo_spectrum_effect", (int)LenovoSpectrumEffect.Always);
         if (Kind == LenovoRgbKind.Spectrum && !GetModes().ContainsKey((int)Effect))
             Effect = LenovoSpectrumEffect.Always;
-        Speed = Helpers.AppConfig.Get("lenovo_rgb_speed", 2);
+        Speed = Math.Clamp(Helpers.AppConfig.Get("lenovo_rgb_speed", 2), 1, GetSpeeds().Count);
         Brightness = Helpers.AppConfig.Get("lenovo_rgb_brightness",
             Kind == LenovoRgbKind.Spectrum ? 9 : 2);
         SetColor(Helpers.AppConfig.Get("lenovo_rgb_color", unchecked((int)0xFFFFFFFF)));
