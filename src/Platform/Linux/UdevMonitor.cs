@@ -118,24 +118,45 @@ public sealed class UdevMonitor : IDisposable
         catch { }
     }
 
-    private void Spawn()
+    // sh ends udevadm when our end of its stdin closes. The kernel closes it on every
+    // exit of the app, also a hard kill or a crash, where no exit handler runs.
+    // fd 3 keeps stdin: a background job of sh reads /dev/null in place of stdin.
+    private const string Watchdog =
+        "exec 3<&0; udevadm \"$@\" & p=$!; " +
+        "(read -r line <&3; kill $p 2>/dev/null) & r=$!; " +
+        "wait $p; s=$?; kill $r 2>/dev/null; exit $s";
+
+    internal static ProcessStartInfo StartInfo(IEnumerable<string> subsystems)
     {
         var psi = new ProcessStartInfo
         {
-            FileName = "udevadm",
+            FileName = "/bin/sh",
+            RedirectStandardInput = true,
             RedirectStandardOutput = true,
             RedirectStandardError = true,
             UseShellExecute = false,
         };
+        psi.ArgumentList.Add("-c");
+        psi.ArgumentList.Add(Watchdog);
+        psi.ArgumentList.Add("sh");
         // --udev is the processed stream, which is readable without root.
         psi.ArgumentList.Add("monitor");
         psi.ArgumentList.Add("--udev");
-        foreach (var sub in _subsystems)
+        foreach (var sub in subsystems)
             psi.ArgumentList.Add($"--subsystem-match={sub}");
+        return psi;
+    }
+
+    private void Spawn()
+    {
+        var psi = StartInfo(_subsystems);
 
         Process proc;
         try
         {
+            // sh starts without udevadm too; without it, use the reconcile timer as before.
+            if (!(Environment.GetEnvironmentVariable("PATH") ?? "").Split(':').Any(dir => File.Exists(Path.Combine(dir, "udevadm"))))
+                throw new FileNotFoundException("udevadm is not on PATH");
             var started = Process.Start(psi);
             if (started == null)
                 throw new InvalidOperationException("Process.Start returned null");

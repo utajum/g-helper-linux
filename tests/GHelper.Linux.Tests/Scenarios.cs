@@ -148,6 +148,7 @@ public static class Scenarios
         GpuPolicy_IgnoresCommentsAndJunkInFile();
         UdevMonitor_ParsesRealMonitorLines();
         UdevMonitor_IgnoresBannerAndJunk();
+        UdevMonitor_WatcherEndsWhenTheAppDies();
         DgpuDisplay_InternalPanelsAndVirtualIgnored();
         DgpuDisplay_DetectsMonitorOnDgpuPortOnly();
         DgpuDisplay_ConnectedInternalPanelOnDgpuDoesNotCount();
@@ -3799,6 +3800,51 @@ public static class Scenarios
                 "UDEV - the event which udev sends out after rule processing") == null, "banner line 2");
             Assert(Platform.Linux.UdevMonitor.ParseEvent(
                 "UDEV  [1.0] change   /devices/foo drm") == null, "subsystem must be parenthesised");
+        });
+
+    static void UdevMonitor_WatcherEndsWhenTheAppDies()
+        => Scenario(nameof(UdevMonitor_WatcherEndsWhenTheAppDies), sb =>
+        {
+            // A stand-in udevadm that writes its pid and runs until it is killed.
+            string bin = Path.Combine(sb.TempRoot, "bin");
+            string pidFile = Path.Combine(sb.TempRoot, "udevadm.pid");
+            string udevadm = Path.Combine(bin, "udevadm");
+            Directory.CreateDirectory(bin);
+            File.WriteAllText(udevadm, $"#!/bin/sh\necho $$ > {pidFile}\nexec sleep 600\n");
+            File.SetUnixFileMode(udevadm, UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute);
+
+            string? path = Environment.GetEnvironmentVariable("PATH");
+            Environment.SetEnvironmentVariable("PATH", bin + ":" + path);
+            System.Diagnostics.Process proc;
+            try
+            { proc = System.Diagnostics.Process.Start(UdevMonitor.StartInfo(["drm"]))!; }
+            finally
+            { Environment.SetEnvironmentVariable("PATH", path); }
+            using var _ = proc;
+            int pid = 0;
+            try
+            {
+                for (int i = 0; i < 50 && pid == 0; i++)
+                {
+                    Thread.Sleep(100);
+                    if (File.Exists(pidFile))
+                        int.TryParse(File.ReadAllText(pidFile).Trim(), out pid);
+                }
+                Assert(pid > 0, "udevadm started");
+
+                // A hard kill or crash of the app closes its end of the watcher's stdin.
+                proc.StandardInput.Close();
+                Assert(proc.WaitForExit(5000), "the watcher ends");
+                Assert(!Directory.Exists($"/proc/{pid}"), "udevadm ends with it");
+            }
+            finally
+            {
+                try
+                { proc.Kill(entireProcessTree: true); }
+                catch (InvalidOperationException) { }
+                if (pid > 0 && Directory.Exists($"/proc/{pid}"))
+                    System.Diagnostics.Process.GetProcessById(pid).Kill();
+            }
         });
 
     static void DgpuDisplay_InternalPanelsAndVirtualIgnored()
