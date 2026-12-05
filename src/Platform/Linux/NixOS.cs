@@ -51,7 +51,7 @@ public static class NixOS
 
             var psi = new ProcessStartInfo
             {
-                FileName = "pkexec",
+                FileName = SysfsHelper.PkexecPath,
                 UseShellExecute = false,
                 RedirectStandardOutput = true,
                 RedirectStandardError = true,
