@@ -372,6 +372,9 @@ public static class Hungarian
         ["key_rog_m5"] = "ROG / M5 gomb",
         ["key_fnf4_aura"] = "Fn+F4 (Aura)",
         ["key_fnf5_m4"] = "Fn+F5 / M4",
+        ["key_novo"] = "Novo gomb",
+        ["key_refresh_rate"] = "Frissítési ráta gomb",
+        ["key_star"] = "Csillag gomb",
 
         ["power_mgmt_header"] = "Energiagazdálkodás",
         ["platform_profile_unavailable"] = "A firmware nem teszi elérhetővé",

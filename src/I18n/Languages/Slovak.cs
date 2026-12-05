@@ -543,6 +543,9 @@ public static class Slovak
         ["key_rog_m5"] = "Kláves ROG / M5",
         ["key_fnf4_aura"] = "Fn+F4 (Aura)",
         ["key_fnf5_m4"] = "Fn+F5 / M4",
+        ["key_novo"] = "Tlačidlo Novo",
+        ["key_refresh_rate"] = "Kláves obnovovacej frekvencie",
+        ["key_star"] = "Kláves s hviezdičkou",
 
         ["power_mgmt_header"] = "Správa napájania",
         ["platform_profile_unavailable"] = "Firmvér to nesprístupňuje",

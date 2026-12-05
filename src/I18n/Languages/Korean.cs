@@ -375,6 +375,9 @@ public static class Korean
         ["key_rog_m5"] = "ROG / M5 키",
         ["key_fnf4_aura"] = "Fn+F4 (Aura)",
         ["key_fnf5_m4"] = "Fn+F5 / M4",
+        ["key_novo"] = "Novo 버튼",
+        ["key_refresh_rate"] = "주사율 키",
+        ["key_star"] = "별표 키",
 
         ["power_mgmt_header"] = "전원 관리",
         ["platform_profile_unavailable"] = "펌웨어가 노출하지 않음",

@@ -42,6 +42,7 @@ public static class Program
             HidIdleCloseTests.RunAll();
             PlasmaPanelLayoutTests.RunAll();
             SpeechTests.RunAll();
+            LenovoRgbTests.RunAll();
         }
         finally
         {

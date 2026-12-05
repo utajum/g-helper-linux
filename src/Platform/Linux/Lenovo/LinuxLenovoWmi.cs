@@ -47,8 +47,9 @@ public class LinuxLenovoWmi : IHardwareControl
     public event Action<int>? WmiEvent { add { } remove { } }
 
     /// <summary>Fired for the configurable Lenovo keys: "novo" (Novo button,
-    /// KEY_PROG1/PROG2 on "Ideapad extra buttons") and "refresh_rate"
-    /// (KEY_REFRESH_RATE_TOGGLE from the ideapad WMI hotkeys).</summary>
+    /// KEY_PROG1/PROG2 on "Ideapad extra buttons"), "refresh_rate"
+    /// (KEY_REFRESH_RATE_TOGGLE) and "star" (KEY_FAVORITES, the star key),
+    /// both from the ideapad WMI hotkeys.</summary>
     public event Action<string>? KeyBindingEvent;
 
     public event Action<string>? KeyBindingReleased;
@@ -513,12 +514,13 @@ public class LinuxLenovoWmi : IHardwareControl
         StartInputLoops();
     }
 
-    //  evdev input: Novo button, refresh-rate key, camera lens cover 
+    //  evdev input: Novo button, refresh-rate key, star key, camera lens cover 
 
     private const ushort EvKey = 1;
     private const ushort EvSw = 5;
     private const ushort KeyProg1 = 148;
     private const ushort KeyProg2 = 149;
+    private const ushort KeyFavorites = 364;
     private const ushort KeyRefreshRateToggle = 0x232;
     private const ushort SwCameraLensCover = 0x09;
 
@@ -526,6 +528,7 @@ public class LinuxLenovoWmi : IHardwareControl
     /// events as configurable key bindings:
     ///   "Ideapad extra buttons"     KEY_PROG1/PROG2 (Novo button) -> "novo"
     ///                               KEY_REFRESH_RATE_TOGGLE       -> "refresh_rate"
+    ///                               KEY_FAVORITES (star key)      -> "star"
     ///   "Lenovo WMI Camera Button"  EV_SW SW_CAMERA_LENS_COVER (logged; the
     ///                               kernel input event already reaches the DE)
     /// </summary>
@@ -585,6 +588,10 @@ public class LinuxLenovoWmi : IHardwareControl
                             Helpers.Logger.WriteLine("LinuxLenovoWmi: refresh-rate toggle key");
                             KeyBindingEvent?.Invoke("refresh_rate");
                             break;
+                        case KeyFavorites:
+                            Helpers.Logger.WriteLine("LinuxLenovoWmi: star key");
+                            KeyBindingEvent?.Invoke("star");
+                            break;
                     }
                 }
                 else if (type == EvKey && value == 0)
@@ -593,6 +600,8 @@ public class LinuxLenovoWmi : IHardwareControl
                         KeyBindingReleased?.Invoke("novo");
                     else if (code == KeyRefreshRateToggle)
                         KeyBindingReleased?.Invoke("refresh_rate");
+                    else if (code == KeyFavorites)
+                        KeyBindingReleased?.Invoke("star");
                 }
                 else if (type == EvSw && code == SwCameraLensCover)
                 {

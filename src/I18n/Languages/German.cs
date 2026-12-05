@@ -372,6 +372,9 @@ public static class German
         ["key_rog_m5"] = "ROG / M5 Taste",
         ["key_fnf4_aura"] = "Fn+F4 (Aura)",
         ["key_fnf5_m4"] = "Fn+F5 / M4",
+        ["key_novo"] = "Novo-Taste",
+        ["key_refresh_rate"] = "Bildwiederholraten-Taste",
+        ["key_star"] = "Sterntaste",
 
         ["power_mgmt_header"] = "Energieverwaltung",
         ["platform_profile_unavailable"] = "Von Firmware nicht bereitgestellt",

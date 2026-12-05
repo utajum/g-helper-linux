@@ -372,6 +372,9 @@ public static class Turkish
         ["key_rog_m5"] = "ROG / M5 Tuşu",
         ["key_fnf4_aura"] = "Fn+F4 (Aura)",
         ["key_fnf5_m4"] = "Fn+F5 / M4",
+        ["key_novo"] = "Novo Düğmesi",
+        ["key_refresh_rate"] = "Yenileme Hızı Tuşu",
+        ["key_star"] = "Yıldız Tuşu",
 
         ["power_mgmt_header"] = "Güç Yönetimi",
         ["platform_profile_unavailable"] = "Donanım yazılımı tarafından sunulmuyor",

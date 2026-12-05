@@ -186,9 +186,24 @@ public partial class ExtraWindow : Window
         ToolTip.SetTip(btnGpuTrayText, Labels.Get("tray_text_color"));
 
         // Key Bindings
-        labelKeyM4.Text = Labels.Get("key_rog_m5");
-        labelKeyFnF4.Text = Labels.Get("key_fnf4_aura");
-        labelKeyFnF5.Text = Labels.Get("key_fnf5_m4");
+        if (Helpers.AppConfig.IsLenovoDevice())
+        {
+            labelKeyM4.Text = Labels.Get("key_novo");
+            labelKeyFnF4.Text = Labels.Get("key_refresh_rate");
+            labelKeyFnF5.Text = Labels.Get("key_star");
+        }
+        else if (Helpers.AppConfig.IsAlly())
+        {
+            labelKeyM4.Text = Labels.Get("ally_extra_btn_rog");
+            labelKeyFnF4.Text = Labels.Get("ally_extra_btn_paddle");
+            labelKeyFnF5.Text = Labels.Get("ally_extra_btn_cc");
+        }
+        else
+        {
+            labelKeyM4.Text = Labels.Get("key_rog_m5");
+            labelKeyFnF4.Text = Labels.Get("key_fnf4_aura");
+            labelKeyFnF5.Text = Labels.Get("key_fnf5_m4");
+        }
 
         // Power Management
         ToolTip.SetTip(panelEpp, Labels.Get("epp_tooltip"));
@@ -839,24 +854,12 @@ public partial class ExtraWindow : Window
 
     private void InitKeyBindings()
     {
-        // One row per configurable key of this device (Lenovo has two).
+        // One row per configurable key of this device. Lenovo: Novo button
+        // (KEY_PROG1/2), refresh-rate toggle key and star key (KEY_FAVORITES).
         var keys = Input.InputDispatcher.BindableKeys();
         ComboBox[] combos = [comboKeyM4, comboKeyFnF4, comboKeyFnF5];
         for (int i = 0; i < keys.Length; i++)
             _keyBindingCombos[combos[i]] = keys[i];
-        comboKeyFnF5.IsVisible = labelKeyFnF5.IsVisible = keys.Length > 2;
-
-        if (Helpers.AppConfig.IsLenovoDevice())
-        {
-            labelKeyM4.Text = Input.InputDispatcher.ConfigurableKeyNames["novo"];
-            labelKeyFnF4.Text = Input.InputDispatcher.ConfigurableKeyNames["refresh_rate"];
-        }
-        else if (Helpers.AppConfig.IsAlly())
-        {
-            labelKeyM4.Text = Labels.Get("ally_extra_btn_rog");
-            labelKeyFnF4.Text = Labels.Get("ally_extra_btn_paddle");
-            labelKeyFnF5.Text = Labels.Get("ally_extra_btn_cc");
-        }
 
         foreach (var (combo, bindingName) in _keyBindingCombos)
         {

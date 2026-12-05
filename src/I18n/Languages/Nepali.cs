@@ -543,6 +543,9 @@ public static class Nepali
         ["key_rog_m5"] = "ROG / M5 कुञ्जी",
         ["key_fnf4_aura"] = "Fn+F4 (Aura)",
         ["key_fnf5_m4"] = "Fn+F5 / M4",
+        ["key_novo"] = "Novo बटन",
+        ["key_refresh_rate"] = "रिफ्रेस दर कुञ्जी",
+        ["key_star"] = "स्टार कुञ्जी",
 
         ["power_mgmt_header"] = "पावर व्यवस्थापन",
         ["platform_profile_unavailable"] = "फर्मवेयरमा उपलब्ध छैन",

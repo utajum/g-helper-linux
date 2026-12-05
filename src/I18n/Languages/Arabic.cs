@@ -375,6 +375,9 @@ public static class Arabic
         ["key_rog_m5"] = "مفتاح ROG / M5",
         ["key_fnf4_aura"] = "Fn+F4 (Aura)",
         ["key_fnf5_m4"] = "Fn+F5 / M4",
+        ["key_novo"] = "زر Novo",
+        ["key_refresh_rate"] = "مفتاح معدل التحديث",
+        ["key_star"] = "مفتاح النجمة",
 
         ["power_mgmt_header"] = "إدارة الطاقة",
         ["platform_profile_unavailable"] = "غير متاح من البرامج الثابتة",

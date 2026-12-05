@@ -546,6 +546,9 @@ public static class English
         ["key_rog_m5"] = "ROG / M5 Key",
         ["key_fnf4_aura"] = "Fn+F4 (Aura)",
         ["key_fnf5_m4"] = "Fn+F5 / M4",
+        ["key_novo"] = "Novo Button",
+        ["key_refresh_rate"] = "Refresh Rate Key",
+        ["key_star"] = "Star Key",
 
         ["power_mgmt_header"] = "Power Management",
         ["platform_profile_unavailable"] = "Not exposed by firmware",

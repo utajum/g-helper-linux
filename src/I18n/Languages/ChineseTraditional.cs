@@ -375,6 +375,9 @@ public static class ChineseTraditional
         ["key_rog_m5"] = "ROG / M5 鍵",
         ["key_fnf4_aura"] = "Fn+F4（Aura）",
         ["key_fnf5_m4"] = "Fn+F5 / M4",
+        ["key_novo"] = "Novo 按鈕",
+        ["key_refresh_rate"] = "更新率鍵",
+        ["key_star"] = "星形鍵",
 
         ["power_mgmt_header"] = "電源管理",
         ["platform_profile_unavailable"] = "韌體未公開此項",

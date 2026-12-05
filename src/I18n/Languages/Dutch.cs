@@ -372,6 +372,9 @@ public static class Dutch
         ["key_rog_m5"] = "ROG / M5-toets",
         ["key_fnf4_aura"] = "Fn+F4 (Aura)",
         ["key_fnf5_m4"] = "Fn+F5 / M4",
+        ["key_novo"] = "Novo-knop",
+        ["key_refresh_rate"] = "Verversingssnelheidstoets",
+        ["key_star"] = "Stertoets",
 
         ["power_mgmt_header"] = "Energiebeheer",
         ["platform_profile_unavailable"] = "Niet beschikbaar via firmware",
