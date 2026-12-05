@@ -54,7 +54,7 @@ public static class LenovoRgbTests
         Harness.Scenario("LenovoRgb_SpectrumReport_LengthHeaderAndKeys", _ =>
         {
             var report = LenovoRgb.SpectrumEffectReport(2, LenovoSpectrumEffect.Always, 2,
-                (0x10, 0x20, 0x30), [0x0001, 0x0102], oneZone: false);
+                (0x10, 0x20, 0x30), [0x0001, 0x0102], LenovoSpectrumLayout.PerKey);
             byte[] expected =
             [
                 0x07, 0xCB, 0x1A, 0x00,
@@ -70,50 +70,86 @@ public static class LenovoRgbTests
 
         Harness.Scenario("LenovoRgb_SpectrumReport_EffectFields", _ =>
         {
-            var wave = LenovoRgb.SpectrumEffectReport(1, LenovoSpectrumEffect.RainbowWave, 9, (1, 2, 3), [0x0001], oneZone: false);
+            var wave = LenovoRgb.SpectrumEffectReport(1, LenovoSpectrumEffect.RainbowWave, 9, (1, 2, 3), [0x0001], LenovoSpectrumLayout.PerKey);
             Harness.AssertEqual("0601020203030004040500060000010100",
                 Convert.ToHexString(wave[8..25]), "rainbow wave: speed 3, left to right, no color");
 
-            var spiral = LenovoRgb.SpectrumEffectReport(1, LenovoSpectrumEffect.SpiralRainbow, 1, null, [0x0001], oneZone: false);
+            var spiral = LenovoRgb.SpectrumEffectReport(1, LenovoSpectrumEffect.SpiralRainbow, 1, null, [0x0001], LenovoSpectrumLayout.PerKey);
             Harness.AssertEqual((byte)0x01, spiral[14], "spiral rainbow clockwise");
 
-            var random = LenovoRgb.SpectrumEffectReport(1, LenovoSpectrumEffect.Raining, 2, null, [0x0001], oneZone: false);
+            var random = LenovoRgb.SpectrumEffectReport(1, LenovoSpectrumEffect.Raining, 2, null, [0x0001], LenovoSpectrumLayout.PerKey);
             Harness.AssertEqual((byte)0x01, random[18], "no color = random color mode");
             Harness.AssertEqual((byte)0x00, random[21], "no color list");
 
-            var oneZone = LenovoRgb.SpectrumEffectReport(1, LenovoSpectrumEffect.Always, 2, (1, 2, 3), [], oneZone: true);
+            var oneZone = LenovoRgb.SpectrumEffectReport(1, LenovoSpectrumEffect.Always, 2, (1, 2, 3), [], LenovoSpectrumLayout.OneZone);
             Harness.AssertEqual((byte)0x04, oneZone[16], "1-zone direction left to right");
             Harness.AssertEqual("010100", Convert.ToHexString(oneZone[25..28]), "1-zone takes key 1");
         });
 
-        Harness.Scenario("LenovoRgb_SpectrumEffects_HiddenByKeyboard", _ =>
+        Harness.Scenario("LenovoRgb_SpectrumEffects_HiddenByLayout", _ =>
         {
-            Harness.AssertEqual(13, LenovoRgb.SpectrumEffects(false, false).Count(), "per-key: all effects");
+            Harness.AssertEqual(13, LenovoRgb.SpectrumEffects(LenovoSpectrumLayout.PerKey).Count(), "per-key: all effects");
             Harness.AssertEqual("Always,RainbowWave,ColorPulse,HorseRaceLamp,Breath,Wave",
-                string.Join(",", LenovoRgb.SpectrumEffects(true, false)), "1-zone");
-            var zones24 = LenovoRgb.SpectrumEffects(false, true).ToList();
+                string.Join(",", LenovoRgb.SpectrumEffects(LenovoSpectrumLayout.OneZone)), "1-zone");
+            var zones24 = LenovoRgb.SpectrumEffects(LenovoSpectrumLayout.TwentyFourZone).ToList();
             Harness.AssertEqual(10, zones24.Count, "24-zone count");
             Harness.Assert(!zones24.Contains(LenovoSpectrumEffect.Ripples), "24-zone hides Ripples");
         });
 
-        Harness.Scenario("LenovoRgb_OneZoneByMachineTypeAndGeneration", _ =>
+        Harness.Scenario("LenovoRgb_LayoutByMachineTypeAndGeneration", _ =>
         {
             Harness.AssertEqual(9, LenovoRgb.Generation("LOQ 15AHP9"), "LOQ 15AHP9");
             Harness.AssertEqual(10, LenovoRgb.Generation("Legion Pro 7 16IAX10H"), "Legion Pro 7 16IAX10H");
             Harness.AssertEqual(0, LenovoRgb.Generation(""), "no model");
-            Harness.Assert(!LenovoRgb.IsOneZone("83DX", "LOQ 15AHP9"), "generation 9");
-            Harness.Assert(LenovoRgb.IsOneZone("83XX", "LOQ 15IRX10"), "generation 10");
-            Harness.Assert(!LenovoRgb.IsOneZone("83Q8", "Legion 5 15AHP10"), "24-zone model");
-            Harness.Assert(!LenovoRgb.IsOneZone("83KY", "Legion 9 18IAX10"), "per-key model");
+            Harness.AssertEqual(LenovoSpectrumLayout.PerKey, LenovoRgb.SpectrumLayout("83DX", "LOQ 15AHP9"), "generation 9");
+            Harness.AssertEqual(LenovoSpectrumLayout.OneZone, LenovoRgb.SpectrumLayout("83XX", "LOQ 15IRX10"), "generation 10");
+            Harness.AssertEqual(LenovoSpectrumLayout.TwentyFourZone, LenovoRgb.SpectrumLayout("83Q8", "Legion 5 15AHP10"), "24-zone model");
+            Harness.AssertEqual(LenovoSpectrumLayout.PerKey, LenovoRgb.SpectrumLayout("83KY", "Legion 9 18IAX10"), "per-key model");
         });
 
-        Harness.Scenario("LenovoRgb_KeyCodes_FromKeyPages", _ =>
+        Harness.Scenario("LenovoRgb_ReadKeyMap_RowsThenSecondaryPage", _ =>
         {
-            var page = new byte[960];
-            byte[] items = [0, 0x01, 0x00, 1, 0x00, 0x00, 2, 0x02, 0x01, 3, 0x01, 0x00];
-            items.CopyTo(page, 6);
-            var keys = LenovoRgb.KeyCodes([page, page], 4);
-            Harness.AssertEqual("1,258", string.Join(",", keys.Select(k => (int)k)), "distinct non-zero codes");
+            var requests = new List<string>();
+            var replies = new Dictionary<string, ushort[]>
+            {
+                ["C5 07 00"] = [1, 2, 0],
+                ["C5 07 01"] = [2, 3, 4],
+                ["C5 08 00"] = [5, 0, 0],
+            };
+            var keys = LenovoRgb.ReadKeyMap((op, args) =>
+            {
+                string request = $"{op:X2} {string.Join(" ", args.Select(a => a.ToString("X2")))}";
+                requests.Add(request);
+                var reply = new byte[960];
+                if (op == 0xC4)
+                {
+                    reply[5] = 2; // rows
+                    reply[6] = 3; // keys per row
+                }
+                else
+                {
+                    for (int x = 0; x < replies[request].Length; x++)
+                        BitConverter.GetBytes(replies[request][x]).CopyTo(reply, 7 + 3 * x);
+                }
+                return reply;
+            });
+            Harness.AssertEqual("C4 07|C5 07 00|C5 07 01|C5 08 00", string.Join("|", requests), "request order");
+            Harness.AssertEqual("1,2,3,4,5", string.Join(",", keys.Select(k => (int)k)), "distinct non-zero codes");
+        });
+
+        Harness.Scenario("LenovoRgb_ReadKeyMap_FailedPageGivesNoKeys", _ =>
+        {
+            var keys = LenovoRgb.ReadKeyMap((op, args) =>
+            {
+                if (op == 0xC5 && args[0] == 8)
+                    return null;
+                var reply = new byte[960];
+                reply[5] = 1;
+                reply[6] = 1;
+                reply[7] = 9;
+                return reply;
+            });
+            Harness.AssertEqual(0, keys.Length, "no keys");
         });
     }
 }

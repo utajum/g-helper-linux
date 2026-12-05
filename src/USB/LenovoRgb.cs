@@ -43,6 +43,15 @@ public enum LenovoSpectrumEffect
     Wave = 22,
 }
 
+/// <summary>Spectrum keyboard layout by model: which effects show and which
+/// keys an effect takes.</summary>
+public enum LenovoSpectrumLayout
+{
+    PerKey,
+    TwentyFourZone,
+    OneZone,
+}
+
 /// <summary>
 /// Lenovo Legion/LOQ RGB keyboard driver over raw hidraw (no kernel driver
 /// exists; protocol from LenovoLegionToolkit / L5P-Keyboard-RGB).
@@ -172,11 +181,7 @@ public static class LenovoRgb
     public static Dictionary<int, string> GetModes()
     {
         if (Kind == LenovoRgbKind.Spectrum)
-        {
-            string machineType = MachineType();
-            return SpectrumEffects(IsOneZone(machineType, DmiModel()), TwentyFourZoneTypes.Contains(machineType))
-                .ToDictionary(e => (int)e, e => SpectrumNames[e]);
-        }
+            return SpectrumEffects(Layout()).ToDictionary(e => (int)e, e => SpectrumNames[e]);
         return new Dictionary<int, string>
         {
             { (int)LenovoRgbMode.Static, "Static" },
@@ -493,16 +498,16 @@ public static class LenovoRgb
 
     private static bool ApplySpectrum()
     {
-        bool oneZone = IsOneZone(MachineType(), DmiModel());
-        ushort[] keys = oneZone ? [] : SpectrumKeys();
-        if (!oneZone && keys.Length == 0)
+        var layout = Layout();
+        ushort[] keys = layout == LenovoSpectrumLayout.OneZone ? [] : SpectrumKeys();
+        if (layout != LenovoSpectrumLayout.OneZone && keys.Length == 0)
         {
             Helpers.Logger.WriteLine("LenovoRgb: Spectrum key map read failed");
             return false;
         }
 
         (byte, byte, byte)? color = ColorR == 0 && ColorG == 0 && ColorB == 0 ? null : (ColorR, ColorG, ColorB);
-        var report = SpectrumEffectReport(SpectrumGetProfile(), Effect, Speed, color, keys, oneZone);
+        var report = SpectrumEffectReport(SpectrumGetProfile(), Effect, Speed, color, keys, layout);
 
         bool ok = SetFeature(report);
         if (ok)
@@ -515,8 +520,9 @@ public static class LenovoRgb
     /// (LLT LENOVO_SPECTRUM_EFFECT_DESCRIPTION.ToBytes). A null color picks
     /// random colors; a 1-zone keyboard takes key 1.</summary>
     internal static byte[] SpectrumEffectReport(byte profile, LenovoSpectrumEffect effect, int speed,
-        (byte R, byte G, byte B)? color, ushort[] keys, bool oneZone)
+        (byte R, byte G, byte B)? color, ushort[] keys, LenovoSpectrumLayout layout)
     {
+        bool oneZone = layout == LenovoSpectrumLayout.OneZone;
         byte colorMode = !SpectrumUsesColor(effect) ? (byte)0 : color == null ? (byte)1 : (byte)2; // none, random, list
         var payload = new List<byte>
         {
@@ -554,22 +560,36 @@ public static class LenovoRgb
         (LenovoSpectrumEffect.SpiralRainbow or LenovoSpectrumEffect.RainbowWave or LenovoSpectrumEffect.Wave);
 
     /// <summary>Effects the keyboard shows (LLT GetHiddenEffectTypes), in UI order.</summary>
-    internal static IEnumerable<LenovoSpectrumEffect> SpectrumEffects(bool oneZone, bool twentyFourZone)
+    internal static IEnumerable<LenovoSpectrumEffect> SpectrumEffects(LenovoSpectrumLayout layout)
     {
-        LenovoSpectrumEffect[] hidden = oneZone
-            ? [LenovoSpectrumEffect.ColorChange, LenovoSpectrumEffect.ColorWave, LenovoSpectrumEffect.Raining,
-               LenovoSpectrumEffect.SpiralRainbow, LenovoSpectrumEffect.Ripples, LenovoSpectrumEffect.Smooth,
-               LenovoSpectrumEffect.Lighting]
-            : twentyFourZone
-                ? [LenovoSpectrumEffect.Lighting, LenovoSpectrumEffect.Raining, LenovoSpectrumEffect.Ripples]
-                : [];
+        LenovoSpectrumEffect[] hidden = layout switch
+        {
+            LenovoSpectrumLayout.OneZone =>
+            [
+                LenovoSpectrumEffect.ColorChange, LenovoSpectrumEffect.ColorWave, LenovoSpectrumEffect.Raining,
+                LenovoSpectrumEffect.SpiralRainbow, LenovoSpectrumEffect.Ripples, LenovoSpectrumEffect.Smooth,
+                LenovoSpectrumEffect.Lighting,
+            ],
+            LenovoSpectrumLayout.TwentyFourZone =>
+                [LenovoSpectrumEffect.Lighting, LenovoSpectrumEffect.Raining, LenovoSpectrumEffect.Ripples],
+            _ => [],
+        };
         return SpectrumNames.Keys.Where(e => !hidden.Contains(e));
     }
 
-    /// <summary>1-zone Spectrum keyboard: generation 10 or newer and not a
-    /// 24-zone or per-key model (LLT Is1ZoneKeyboard without the WMI type).</summary>
-    internal static bool IsOneZone(string machineType, string model) =>
-        !TwentyFourZoneTypes.Contains(machineType) && !PerKeyTypes.Contains(machineType) && Generation(model) >= 10;
+    /// <summary>Layout by machine type and model (LLT Is24ZoneKeyboard, and
+    /// Is1ZoneKeyboard without the WMI keyboard type: generation 10 or newer
+    /// and not a 24-zone or per-key model).</summary>
+    internal static LenovoSpectrumLayout SpectrumLayout(string machineType, string model)
+    {
+        if (TwentyFourZoneTypes.Contains(machineType))
+            return LenovoSpectrumLayout.TwentyFourZone;
+        if (!PerKeyTypes.Contains(machineType) && Generation(model) >= 10)
+            return LenovoSpectrumLayout.OneZone;
+        return LenovoSpectrumLayout.PerKey;
+    }
+
+    private static LenovoSpectrumLayout Layout() => SpectrumLayout(MachineType(), DmiModel());
 
     /// <summary>Model generation, for example 10 in "Legion 5 15IRX10" (LLT GetMachineGeneration).</summary>
     internal static int Generation(string model)
@@ -618,37 +638,30 @@ public static class LenovoRgb
     private static byte SpectrumGetProfile() =>
         SpectrumQuery(0xCA) is { } reply && reply[4] is >= 1 and <= 6 ? reply[4] : (byte)1;
 
-    /// <summary>Every key code of the keyboard key map (ops 0xC4/0xC5,
-    /// LLT GetKeyMapAsync); empty when a read fails.</summary>
     private static ushort[] SpectrumKeys()
     {
-        if (_spectrumKeys is { Length: > 0 })
-            return _spectrumKeys;
-
-        var count = SpectrumQuery(0xC4, 7);
-        if (count == null)
-            return [];
-        var pages = new List<byte[]>();
-        for (int y = 0; y <= count[5]; y++)
-        {
-            // Rows 0..height-1, then the secondary page (parameter 8, index 0).
-            var page = y < count[5] ? SpectrumQuery(0xC5, 7, (byte)y) : SpectrumQuery(0xC5, 8, 0);
-            if (page == null)
-                return [];
-            pages.Add(page);
-        }
-        _spectrumKeys = KeyCodes(pages, count[6]);
+        if (_spectrumKeys is not { Length: > 0 })
+            _spectrumKeys = ReadKeyMap(SpectrumQuery);
         return _spectrumKeys;
     }
 
-    /// <summary>Distinct non-zero key codes of key page replies: up to 32
-    /// 3-byte items (index, code LE) from byte 6.</summary>
-    internal static ushort[] KeyCodes(IEnumerable<byte[]> pages, int width)
+    /// <summary>Distinct non-zero key codes of the keyboard key map (LLT
+    /// GetKeyMapAsync): key count (0xC4), one key page per row (0xC5), then
+    /// the secondary page. Empty when a read fails.</summary>
+    internal static ushort[] ReadKeyMap(Func<byte, byte[], byte[]?> query)
     {
+        var count = query(0xC4, [7]);
+        if (count == null)
+            return [];
+        int height = count[5], width = Math.Min((int)count[6], 32);
         var keys = new List<ushort>();
-        foreach (var page in pages)
+        for (int y = 0; y <= height; y++)
         {
-            for (int x = 0; x < Math.Min(width, 32); x++)
+            var page = query(0xC5, y < height ? [7, (byte)y] : [8, 0]);
+            if (page == null)
+                return [];
+            // Items from byte 6: index, key code LE.
+            for (int x = 0; x < width; x++)
             {
                 ushort code = (ushort)(page[7 + 3 * x] | page[8 + 3 * x] << 8);
                 if (code > 0 && !keys.Contains(code))
