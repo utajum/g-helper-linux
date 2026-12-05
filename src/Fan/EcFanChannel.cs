@@ -35,7 +35,7 @@ public readonly record struct EcProbe(bool Ok, string Link, int Version, int Fan
 
 /// <summary>
 /// One root gpu-helper ec-fanctl process. The helper finds the EC link,
-/// checks the EC like the MyASUS fan test, holds the fans while "set" lines
+/// checks the EC table version and fan count, holds the fans while "set" lines
 /// arrive and gives them back to the BIOS on quit, EOF, a signal or 5 s
 /// without a command.
 /// </summary>
