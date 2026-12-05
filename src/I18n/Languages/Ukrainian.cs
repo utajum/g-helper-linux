@@ -371,6 +371,9 @@ public static class Ukrainian
         ["key_rog_m5"] = "Клавіша ROG / M5",
         ["key_fnf4_aura"] = "Fn+F4 (Aura)",
         ["key_fnf5_m4"] = "Fn+F5 / M4",
+        ["key_novo"] = "Кнопка Novo",
+        ["key_refresh_rate"] = "Клавіша частоти оновлення",
+        ["key_star"] = "Клавіша із зірочкою",
 
         ["power_mgmt_header"] = "Керування живленням",
         ["platform_profile_unavailable"] = "Не надається прошивкою",

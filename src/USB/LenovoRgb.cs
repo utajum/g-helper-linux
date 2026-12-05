@@ -1,4 +1,5 @@
 using System.Runtime.InteropServices;
+using System.Text.RegularExpressions;
 
 namespace GHelper.Linux.USB;
 
@@ -23,34 +24,77 @@ public enum LenovoRgbMode
     Smooth = 6,
 }
 
+/// <summary>Spectrum effect types (LLT LENOVO_SPECTRUM_EFFECT_TYPE), without
+/// the audio and screen effects.</summary>
+public enum LenovoSpectrumEffect
+{
+    SpiralRainbow = 1,
+    RainbowWave = 2,
+    ColorChange = 3,
+    ColorPulse = 4,
+    ColorWave = 5,
+    Smooth = 6,
+    Raining = 7,
+    Ripples = 8,
+    Always = 11,
+    Lighting = 12,
+    HorseRaceLamp = 20,
+    Breath = 21,
+    Wave = 22,
+}
+
 /// <summary>
 /// Lenovo Legion/LOQ RGB keyboard driver over raw hidraw (no kernel driver
 /// exists; protocol from LenovoLegionToolkit / L5P-Keyboard-RGB).
 ///
-/// 4-zone (ITE VID 0x048D, PIDs 0xC9xx with 33-byte feature reports):
+/// 4-zone (ITE VID 0x048D, PID 0xC9xx, 33-byte feature report):
 ///   [0xCC, 0x16, effect, speed 1-4, brightness 0-2, zone1 RGB, zone2 RGB,
 ///    zone3 RGB, zone4 RGB, 0, waveLTR, waveRTL, 13 zero bytes]
 ///   effect: 1 static, 3 breath, 4 wave, 6 smooth. All-zero packet = off.
 ///
-/// Spectrum per-key (PIDs 0xC1xx/0xC6xx/0xC9xx with 960-byte feature reports):
-///   report ID 0x07, header [07, op, size, 03]. Implemented subset:
-///   brightness get/set (ops 0xCD/0xCE, 0-9), profile set (0xC8, 1-6),
-///   whole-keyboard static fill (EffectChange 0xCB, effect type 0x0B Always).
+/// Spectrum per-key (ITE VID 0x048D, 960-byte feature report 0x07):
+///   header [07, op, size, 03]. Implemented subset:
+///   brightness get/set (ops 0xCD/0xCE, 0-9), profile get/set (0xCA/0xC8, 1-6),
+///   key map (0xC4/0xC5), and one whole-keyboard effect on the current profile
+///   (EffectChange 0xCB; bytes 2-3 hold the payload length).
 ///   Aurora streaming / per-key editing are not implemented.
 /// </summary>
 public static class LenovoRgb
 {
     private const ushort IteVendorId = 0x048D;
 
-    // Known 4-zone PIDs (2020-2024 Legion/LOQ generations). Other 0xC1/C6/C9xx
-    // PIDs are probed as Spectrum.
-    private static readonly HashSet<ushort> FourZonePids = new()
+    // Feature report lengths with the report ID byte (LLT Devices.cs).
+    private const int FourZoneReportLength = 33;
+    private const int SpectrumReportLength = 960;
+
+    // LLT SpectrumKeyboardBacklightController machine type lists.
+    private static readonly HashSet<string> TwentyFourZoneTypes = new()
     {
-        0xC955,                  // Legion 2020
-        0xC963, 0xC965,          // 2021
-        0xC973, 0xC975,          // 2022
-        0xC983, 0xC984, 0xC985,  // 2023 (LOQ / standard / Pro)
-        0xC993, 0xC994, 0xC995,  // 2024 (LOQ / standard / Pro)
+        "83F2", "83LT", "83F3", "83F0", "83LY", "83M0", "83F1", "83NX", "83N2", "83LU",
+        "83NN", "83JE", "83JF", "83JG", "83JH", "83Q1", "83Q6", "83Q8", "83RW", "83VK",
+    };
+
+    private static readonly HashSet<string> PerKeyTypes = new()
+    {
+        "83KY", "83F5", "83LV", "83F6", "83F4", "83RU", "83RV", "83EY",
+    };
+
+    // Spectrum effects in LLT list order; Always shows as "Static".
+    private static readonly Dictionary<LenovoSpectrumEffect, string> SpectrumNames = new()
+    {
+        { LenovoSpectrumEffect.Always, "Static" },
+        { LenovoSpectrumEffect.SpiralRainbow, "Spiral Rainbow" },
+        { LenovoSpectrumEffect.RainbowWave, "Rainbow Wave" },
+        { LenovoSpectrumEffect.ColorChange, "Color Change" },
+        { LenovoSpectrumEffect.ColorWave, "Color Wave" },
+        { LenovoSpectrumEffect.ColorPulse, "Color Pulse" },
+        { LenovoSpectrumEffect.Smooth, "Smooth" },
+        { LenovoSpectrumEffect.Raining, "Raining" },
+        { LenovoSpectrumEffect.Ripples, "Ripples" },
+        { LenovoSpectrumEffect.Lighting, "Lighting" },
+        { LenovoSpectrumEffect.HorseRaceLamp, "Horse Race Lamp" },
+        { LenovoSpectrumEffect.Breath, "Breath" },
+        { LenovoSpectrumEffect.Wave, "Wave" },
     };
 
     // P/Invoke (raw hidraw feature-report ioctls)
@@ -93,10 +137,12 @@ public static class LenovoRgb
 
     private static bool _applyTested;
     private static bool _applyOk;
+    private static ushort[]? _spectrumKeys;
 
     // User state (persisted by the UI through AppConfig)
 
     public static LenovoRgbMode Mode = LenovoRgbMode.Static;
+    public static LenovoSpectrumEffect Effect = LenovoSpectrumEffect.Always;
     public static int Speed = 2;          // 1-4 (4-zone) / 1-3 (Spectrum)
     public static int Brightness = 2;     // 4-zone: 0-2; Spectrum: 0-9
     public static byte ColorR = 255, ColorG = 255, ColorB = 255;
@@ -121,18 +167,15 @@ public static class LenovoRgb
         return !_applyTested || _applyOk;
     }
 
-    /// <summary>Modes for the UI combo (int id -> label).</summary>
+    /// <summary>Modes for the UI combo (int id -> label): 4-zone modes or
+    /// Spectrum effects.</summary>
     public static Dictionary<int, string> GetModes()
     {
         if (Kind == LenovoRgbKind.Spectrum)
         {
-            return new Dictionary<int, string>
-            {
-                { (int)LenovoRgbMode.Static, "Static" },
-                { (int)LenovoRgbMode.Breath, "Color Pulse" },
-                { (int)LenovoRgbMode.Wave, "Rainbow Wave" },
-                { (int)LenovoRgbMode.Smooth, "Smooth" },
-            };
+            string machineType = MachineType();
+            return SpectrumEffects(IsOneZone(machineType, DmiModel()), TwentyFourZoneTypes.Contains(machineType))
+                .ToDictionary(e => (int)e, e => SpectrumNames[e]);
         }
         return new Dictionary<int, string>
         {
@@ -143,19 +186,49 @@ public static class LenovoRgb
         };
     }
 
-    public static Dictionary<int, string> GetSpeeds() => new()
-    {
-        { 1, "Slow" },
-        { 2, "Normal" },
-        { 3, "Fast" },
-        { 4, "Fastest" },
-    };
+    /// <summary>Id of the current mode in <see cref="GetModes"/>.</summary>
+    public static int ModeId => Kind == LenovoRgbKind.Spectrum ? (int)Effect : (int)Mode;
 
-    public static bool UsesColor() => Mode is LenovoRgbMode.Static or LenovoRgbMode.Breath;
+    /// <summary>Select a mode id from <see cref="GetModes"/> and save it.</summary>
+    public static void SetMode(int id)
+    {
+        if (Kind == LenovoRgbKind.Spectrum)
+        {
+            Effect = (LenovoSpectrumEffect)id;
+            Helpers.AppConfig.Set("lenovo_spectrum_effect", id);
+        }
+        else
+        {
+            Mode = (LenovoRgbMode)id;
+            Helpers.AppConfig.Set("lenovo_rgb_mode", id);
+        }
+    }
+
+    public static Dictionary<int, string> GetSpeeds()
+    {
+        var speeds = new Dictionary<int, string>
+        {
+            { 1, "Slow" },
+            { 2, "Normal" },
+            { 3, "Fast" },
+        };
+        if (Kind != LenovoRgbKind.Spectrum)
+            speeds[4] = "Fastest";
+        return speeds;
+    }
+
+    public static bool UsesColor() => Kind == LenovoRgbKind.Spectrum
+        ? SpectrumUsesColor(Effect)
+        : Mode is LenovoRgbMode.Static or LenovoRgbMode.Breath;
 
     public static bool HasSecondColor() => Kind == LenovoRgbKind.FourZone && UsesColor();
 
-    public static bool UsesSpeed() => Mode != LenovoRgbMode.Static;
+    public static bool UsesSpeed() => Kind == LenovoRgbKind.Spectrum
+        ? Effect != LenovoSpectrumEffect.Always
+        : Mode != LenovoRgbMode.Static;
+
+    /// <summary>True when black picks a random color (Spectrum color effects).</summary>
+    public static bool HasRandomColor() => Kind == LenovoRgbKind.Spectrum && UsesColor();
 
     public static int GetColorArgb() => unchecked((int)0xFF000000 | (ColorR << 16) | (ColorG << 8) | ColorB);
     public static int GetColor2Argb() => unchecked((int)0xFF000000 | (Color2R << 16) | (Color2G << 8) | Color2B);
@@ -198,25 +271,12 @@ public static class LenovoRgb
                         continue;
 
                     ushort pid = (ushort)info.product;
-                    ushort family = (ushort)(pid & 0xFF00);
-                    if (FourZonePids.Contains(pid))
+                    var kind = KindOf(pid, FeatureReportLength(ReadDescriptor(dev)));
+                    if (kind != LenovoRgbKind.None)
                     {
-                        _kind = LenovoRgbKind.FourZone;
+                        _kind = kind;
                         _candidatePaths.Add(dev);
-                        Helpers.Logger.WriteLine($"LenovoRgb: 4-zone ITE keyboard at {dev} (PID 0x{pid:X4})");
-                    }
-                    else if (family is 0xC100 or 0xC600 or 0xC900)
-                    {
-                        // Unknown 0xCxxx PID: probe as Spectrum (960-byte GetFeature
-                        // on report 7 succeeds only on Spectrum endpoints).
-                        var buf = new byte[960];
-                        buf[0] = 0x07;
-                        if (ioctl(fd, Gfeature(buf.Length), buf) >= 0)
-                        {
-                            _kind = LenovoRgbKind.Spectrum;
-                            _candidatePaths.Add(dev);
-                            Helpers.Logger.WriteLine($"LenovoRgb: Spectrum keyboard at {dev} (PID 0x{pid:X4})");
-                        }
+                        Helpers.Logger.WriteLine($"LenovoRgb: {kind} ITE keyboard at {dev} (PID 0x{pid:X4})");
                     }
                 }
                 finally
@@ -229,6 +289,72 @@ public static class LenovoRgb
         {
             Helpers.Logger.WriteLine($"LenovoRgb: scan failed: {ex.Message}");
         }
+    }
+
+    private static byte[] ReadDescriptor(string dev)
+    {
+        try
+        {
+            return File.ReadAllBytes($"/sys/class/hidraw/{Path.GetFileName(dev)}/device/report_descriptor");
+        }
+        catch (Exception)
+        {
+            return [];
+        }
+    }
+
+    /// <summary>Keyboard kind from the PID and the feature report length (LLT rule).</summary>
+    internal static LenovoRgbKind KindOf(ushort pid, int featureReportLength) => featureReportLength switch
+    {
+        SpectrumReportLength => LenovoRgbKind.Spectrum,
+        FourZoneReportLength when (pid & 0xFF00) == 0xC900 => LenovoRgbKind.FourZone,
+        _ => LenovoRgbKind.None,
+    };
+
+    /// <summary>Largest feature report in bytes plus the report ID byte, like
+    /// Windows HIDP_CAPS.FeatureReportByteLength; 0 without feature reports.</summary>
+    internal static int FeatureReportLength(byte[] descriptor)
+    {
+        var bits = new Dictionary<uint, long>();
+        var stack = new Stack<(uint Size, uint Count, uint Id)>();
+        uint size = 0, count = 0, id = 0;
+        int i = 0;
+        while (i < descriptor.Length)
+        {
+            byte prefix = descriptor[i];
+            if (prefix == 0xFE) // long item: data length in the next byte
+            {
+                i += 3 + (i + 1 < descriptor.Length ? descriptor[i + 1] : 0);
+                continue;
+            }
+            int length = (prefix & 3) == 3 ? 4 : prefix & 3;
+            uint data = 0;
+            for (int b = 0; b < length && i + 1 + b < descriptor.Length; b++)
+                data |= (uint)descriptor[i + 1 + b] << (8 * b);
+            switch (prefix & 0xFC)
+            {
+                case 0x74: // Report Size
+                    size = data;
+                    break;
+                case 0x84: // Report ID
+                    id = data;
+                    break;
+                case 0x94: // Report Count
+                    count = data;
+                    break;
+                case 0xA4: // Push
+                    stack.Push((size, count, id));
+                    break;
+                case 0xB4 when stack.Count > 0: // Pop
+                    (size, count, id) = stack.Pop();
+                    break;
+                case 0xB0: // Feature
+                    bits[id] = bits.GetValueOrDefault(id) + (long)size * count;
+                    break;
+            }
+            i += 1 + length;
+        }
+        return bits.Count == 0 ? 0 : (int)Math.Min(int.MaxValue, (bits.Values.Max() + 7) / 8 + 1);
     }
 
     //  transport 
@@ -367,59 +493,169 @@ public static class LenovoRgb
 
     private static bool ApplySpectrum()
     {
-        // Map the 4-zone mode ids onto Spectrum effect types.
-        byte effectType = Mode switch
+        bool oneZone = IsOneZone(MachineType(), DmiModel());
+        ushort[] keys = oneZone ? [] : SpectrumKeys();
+        if (!oneZone && keys.Length == 0)
         {
-            LenovoRgbMode.Static => 0x0B, // Always
-            LenovoRgbMode.Breath => 0x04, // ColorPulse
-            LenovoRgbMode.Wave => 0x02,   // RainbowWave
-            LenovoRgbMode.Smooth => 0x06, // Smooth
-            _ => 0x0B,
-        };
-        byte colorMode = (byte)(UsesColor() ? 2 : 1); // 2 = color list, 1 = random
-        byte speed = (byte)Math.Clamp(Speed, 1, 3);
-
-        // EffectChange (0xCB): header, profile 1, one effect covering the
-        // whole keyboard via the "all keys" group keycode 0x65.
-        var payload = new List<byte>
-        {
-            0x07, 0xCB, 0x00, 0x03,
-            0x01,             // profile
-            0x01, 0x01,       // unknown / count
-            0x01,             // effect number
-            0x06,             // param block tag
-            0x01, effectType,
-            0x02, speed,
-            0x03, 0x00,       // clockwise
-            0x04, 0x01,       // direction LTR
-            0x05, colorMode,
-            0x06, 0x00,
-        };
-        if (colorMode == 2)
-        {
-            payload.Add(0x01);            // one color
-            payload.Add(ColorR);
-            payload.Add(ColorG);
-            payload.Add(ColorB);
+            Helpers.Logger.WriteLine("LenovoRgb: Spectrum key map read failed");
+            return false;
         }
-        else
-        {
-            payload.Add(0x00);            // no color list
-        }
-        // Key list: the 0x65 group code = every key (keyboard-only devices).
-        payload.Add(0x01);
-        payload.Add(0x65);
-        payload.Add(0x00);
 
-        var report = new byte[960];
-        payload.CopyTo(report);
-        report[2] = (byte)(payload.Count % 255); // size byte
+        (byte, byte, byte)? color = ColorR == 0 && ColorG == 0 && ColorB == 0 ? null : (ColorR, ColorG, ColorB);
+        var report = SpectrumEffectReport(SpectrumGetProfile(), Effect, Speed, color, keys, oneZone);
 
         bool ok = SetFeature(report);
         if (ok)
             SpectrumSetBrightness(Math.Clamp(Brightness, 0, 9));
-        Helpers.Logger.WriteLine($"LenovoRgb: Spectrum apply effect=0x{effectType:X2} ({(ok ? "OK" : "FAILED")})");
+        Helpers.Logger.WriteLine($"LenovoRgb: Spectrum apply effect={Effect} ({(ok ? "OK" : "FAILED")})");
         return ok;
+    }
+
+    /// <summary>EffectChange (0xCB) report with one effect on <paramref name="keys"/>
+    /// (LLT LENOVO_SPECTRUM_EFFECT_DESCRIPTION.ToBytes). A null color picks
+    /// random colors; a 1-zone keyboard takes key 1.</summary>
+    internal static byte[] SpectrumEffectReport(byte profile, LenovoSpectrumEffect effect, int speed,
+        (byte R, byte G, byte B)? color, ushort[] keys, bool oneZone)
+    {
+        byte colorMode = !SpectrumUsesColor(effect) ? (byte)0 : color == null ? (byte)1 : (byte)2; // none, random, list
+        var payload = new List<byte>
+        {
+            0x07, 0xCB, 0x00, 0x00,
+            profile, 0x01, 0x01,
+            0x01,             // effect number
+            0x06, 0x01, (byte)effect,
+            0x02, (byte)(effect == LenovoSpectrumEffect.Always ? 0 : Math.Clamp(speed, 1, 3)),
+            0x03, (byte)(effect == LenovoSpectrumEffect.SpiralRainbow ? 1 : 0),   // clockwise
+            0x04, (byte)(oneZone || effect is LenovoSpectrumEffect.RainbowWave or LenovoSpectrumEffect.ColorWave ? 4 : 0), // left to right
+            0x05, colorMode,
+            0x06, 0x00,
+        };
+        if (color is { } c && colorMode == 2)
+            payload.AddRange([0x01, c.R, c.G, c.B]);
+        else
+            payload.Add(0x00);
+
+        ushort[] effectKeys = oneZone ? [1] : keys;
+        payload.Add((byte)effectKeys.Length);
+        foreach (ushort key in effectKeys)
+            payload.AddRange([(byte)key, (byte)(key >> 8)]);
+
+        int length = payload.Count - 4;
+        payload[2] = (byte)length;
+        payload[3] = (byte)(length >> 8);
+
+        var report = new byte[SpectrumReportLength];
+        payload.CopyTo(report);
+        return report;
+    }
+
+    /// <summary>Effects that take a color list (LLT SupportsColorMode).</summary>
+    private static bool SpectrumUsesColor(LenovoSpectrumEffect effect) => effect is not
+        (LenovoSpectrumEffect.SpiralRainbow or LenovoSpectrumEffect.RainbowWave or LenovoSpectrumEffect.Wave);
+
+    /// <summary>Effects the keyboard shows (LLT GetHiddenEffectTypes), in UI order.</summary>
+    internal static IEnumerable<LenovoSpectrumEffect> SpectrumEffects(bool oneZone, bool twentyFourZone)
+    {
+        LenovoSpectrumEffect[] hidden = oneZone
+            ? [LenovoSpectrumEffect.ColorChange, LenovoSpectrumEffect.ColorWave, LenovoSpectrumEffect.Raining,
+               LenovoSpectrumEffect.SpiralRainbow, LenovoSpectrumEffect.Ripples, LenovoSpectrumEffect.Smooth,
+               LenovoSpectrumEffect.Lighting]
+            : twentyFourZone
+                ? [LenovoSpectrumEffect.Lighting, LenovoSpectrumEffect.Raining, LenovoSpectrumEffect.Ripples]
+                : [];
+        return SpectrumNames.Keys.Where(e => !hidden.Contains(e));
+    }
+
+    /// <summary>1-zone Spectrum keyboard: generation 10 or newer and not a
+    /// 24-zone or per-key model (LLT Is1ZoneKeyboard without the WMI type).</summary>
+    internal static bool IsOneZone(string machineType, string model) =>
+        !TwentyFourZoneTypes.Contains(machineType) && !PerKeyTypes.Contains(machineType) && Generation(model) >= 10;
+
+    /// <summary>Model generation, for example 10 in "Legion 5 15IRX10" (LLT GetMachineGeneration).</summary>
+    internal static int Generation(string model)
+    {
+        var platform = Regex.Match(model, @"(?<=[A-Z]{3})(?<gen>\d{1,2})", RegexOptions.IgnoreCase);
+        if (platform.Success)
+            return int.Parse(platform.Groups["gen"].Value);
+
+        var g = Regex.Match(model, @"g(?<gen>\d+)", RegexOptions.IgnoreCase);
+        if (g.Success)
+            return int.Parse(g.Groups["gen"].Value);
+
+        foreach (Match m in Regex.Matches(model, @"(?<!\d)\d{1,2}(?!\d)"))
+        {
+            int value = int.Parse(m.Value);
+            if (value is < 14 or > 18)
+                return value;
+        }
+        return 0;
+    }
+
+    // Machine type: first 4 characters of the DMI product_name ("83DX").
+    private static string MachineType()
+    {
+        string name = Helpers.AppConfig.GetModel();
+        return name.Length > 4 ? name[..4] : name;
+    }
+
+    // Model name: DMI product_version ("LOQ 15AHP9").
+    private static string DmiModel() => Platform.Linux.SysfsHelper.ReadAttribute(
+        Path.Combine(Platform.Linux.SysfsHelper.DmiId, "product_version")) ?? "";
+
+    /// <summary>Send [07 op C0 03 args] and read the reply, null on failure.</summary>
+    private static byte[]? SpectrumQuery(byte op, params byte[] args)
+    {
+        var request = new byte[SpectrumReportLength];
+        request[0] = 0x07;
+        request[1] = op;
+        request[2] = 0xC0;
+        request[3] = 0x03;
+        args.CopyTo(request, 4);
+        return SetFeature(request) ? GetFeature(0x07, SpectrumReportLength) : null;
+    }
+
+    /// <summary>Current Spectrum profile 1-6 (op 0xCA), 1 on failure.</summary>
+    private static byte SpectrumGetProfile() =>
+        SpectrumQuery(0xCA) is { } reply && reply[4] is >= 1 and <= 6 ? reply[4] : (byte)1;
+
+    /// <summary>Every key code of the keyboard key map (ops 0xC4/0xC5,
+    /// LLT GetKeyMapAsync); empty when a read fails.</summary>
+    private static ushort[] SpectrumKeys()
+    {
+        if (_spectrumKeys is { Length: > 0 })
+            return _spectrumKeys;
+
+        var count = SpectrumQuery(0xC4, 7);
+        if (count == null)
+            return [];
+        var pages = new List<byte[]>();
+        for (int y = 0; y <= count[5]; y++)
+        {
+            // Rows 0..height-1, then the secondary page (parameter 8, index 0).
+            var page = y < count[5] ? SpectrumQuery(0xC5, 7, (byte)y) : SpectrumQuery(0xC5, 8, 0);
+            if (page == null)
+                return [];
+            pages.Add(page);
+        }
+        _spectrumKeys = KeyCodes(pages, count[6]);
+        return _spectrumKeys;
+    }
+
+    /// <summary>Distinct non-zero key codes of key page replies: up to 32
+    /// 3-byte items (index, code LE) from byte 6.</summary>
+    internal static ushort[] KeyCodes(IEnumerable<byte[]> pages, int width)
+    {
+        var keys = new List<ushort>();
+        foreach (var page in pages)
+        {
+            for (int x = 0; x < Math.Min(width, 32); x++)
+            {
+                ushort code = (ushort)(page[7 + 3 * x] | page[8 + 3 * x] << 8);
+                if (code > 0 && !keys.Contains(code))
+                    keys.Add(code);
+            }
+        }
+        return keys.ToArray();
     }
 
     /// <summary>Spectrum brightness 0-9 (op 0xCE).</summary>
@@ -467,6 +703,9 @@ public static class LenovoRgb
             return;
 
         Mode = (LenovoRgbMode)Helpers.AppConfig.Get("lenovo_rgb_mode", (int)LenovoRgbMode.Static);
+        Effect = (LenovoSpectrumEffect)Helpers.AppConfig.Get("lenovo_spectrum_effect", (int)LenovoSpectrumEffect.Always);
+        if (Kind == LenovoRgbKind.Spectrum && !GetModes().ContainsKey((int)Effect))
+            Effect = LenovoSpectrumEffect.Always;
         Speed = Helpers.AppConfig.Get("lenovo_rgb_speed", 2);
         Brightness = Helpers.AppConfig.Get("lenovo_rgb_brightness",
             Kind == LenovoRgbKind.Spectrum ? 9 : 2);

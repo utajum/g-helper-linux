@@ -516,6 +516,9 @@ public static class Slovenian
         ["key_rog_m5"] = "Tipka ROG / M5",
         ["key_fnf4_aura"] = "Fn+F4 (Aura)",
         ["key_fnf5_m4"] = "Fn+F5 / M4",
+        ["key_novo"] = "Gumb Novo",
+        ["key_refresh_rate"] = "Tipka za hitrost osveževanja",
+        ["key_star"] = "Tipka z zvezdico",
 
         ["power_mgmt_header"] = "Upravljanje napajanja",
         ["platform_profile_unavailable"] = "Vdelana programska oprema tega ne razkriva",

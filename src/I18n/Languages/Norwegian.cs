@@ -374,6 +374,9 @@ public static class Norwegian
         ["key_rog_m5"] = "ROG / M5-tast",
         ["key_fnf4_aura"] = "Fn+F4 (Aura)",
         ["key_fnf5_m4"] = "Fn+F5 / M4",
+        ["key_novo"] = "Novo-knapp",
+        ["key_refresh_rate"] = "Oppdateringsfrekvenstast",
+        ["key_star"] = "Stjernetast",
 
         ["power_mgmt_header"] = "Strømstyring",
         ["platform_profile_unavailable"] = "Ikke eksponert av fastvaren",

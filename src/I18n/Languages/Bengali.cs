@@ -516,6 +516,9 @@ public static class Bengali
         ["key_rog_m5"] = "ROG / M5 কী",
         ["key_fnf4_aura"] = "Fn+F4 (Aura)",
         ["key_fnf5_m4"] = "Fn+F5 / M4",
+        ["key_novo"] = "Novo বোতাম",
+        ["key_refresh_rate"] = "রিফ্রেশ রেট কী",
+        ["key_star"] = "স্টার কী",
 
         ["power_mgmt_header"] = "পাওয়ার ব্যবস্থাপনা",
         ["platform_profile_unavailable"] = "ফার্মওয়্যারে উপলব্ধ নয়",

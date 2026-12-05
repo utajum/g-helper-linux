@@ -371,6 +371,9 @@ public static class Vietnamese
         ["key_rog_m5"] = "Phím ROG / M5",
         ["key_fnf4_aura"] = "Fn+F4 (Aura)",
         ["key_fnf5_m4"] = "Fn+F5 / M4",
+        ["key_novo"] = "Nút Novo",
+        ["key_refresh_rate"] = "Phím tần số quét",
+        ["key_star"] = "Phím ngôi sao",
 
         ["power_mgmt_header"] = "Quản lý nguồn",
         ["platform_profile_unavailable"] = "Firmware không cung cấp",

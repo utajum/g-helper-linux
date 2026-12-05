@@ -516,6 +516,9 @@ public static class Hindi
         ["key_rog_m5"] = "ROG / M5 कुंजी",
         ["key_fnf4_aura"] = "Fn+F4 (Aura)",
         ["key_fnf5_m4"] = "Fn+F5 / M4",
+        ["key_novo"] = "Novo बटन",
+        ["key_refresh_rate"] = "रिफ्रेश दर कुंजी",
+        ["key_star"] = "स्टार कुंजी",
 
         ["power_mgmt_header"] = "पावर प्रबंधन",
         ["platform_profile_unavailable"] = "फर्मवेयर द्वारा उजागर नहीं",

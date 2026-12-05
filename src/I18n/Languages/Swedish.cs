@@ -374,6 +374,9 @@ public static class Swedish
         ["key_rog_m5"] = "ROG / M5-tangent",
         ["key_fnf4_aura"] = "Fn+F4 (Aura)",
         ["key_fnf5_m4"] = "Fn+F5 / M4",
+        ["key_novo"] = "Novo-knapp",
+        ["key_refresh_rate"] = "Uppdateringsfrekvenstangent",
+        ["key_star"] = "Stjärntangent",
 
         ["power_mgmt_header"] = "Strömhantering",
         ["platform_profile_unavailable"] = "Tillhandahålls inte av firmware",

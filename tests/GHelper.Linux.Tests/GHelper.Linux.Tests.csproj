@@ -111,6 +111,7 @@
     <Compile Include="../../src/Input/EvdevInterop.cs" />
     <Compile Include="../../src/Input/Z13Keyboard.cs" />
     <Compile Include="../../src/USB/HidIdleClose.cs" />
+    <Compile Include="../../src/USB/LenovoRgb.cs" />
     <Compile Include="../../src/Helpers/AppConfig.cs" />
     <!-- ASUS mouse port: MouseModelTests compare every model with the Windows source. -->
     <Compile Include="../../src/Peripherals/Mouse/AsusMouse.cs" />

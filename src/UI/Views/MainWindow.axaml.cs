@@ -1594,7 +1594,7 @@ public partial class MainWindow : Window
         foreach (var kv in USB.LenovoRgb.GetModes())
         {
             comboAuraMode.Items.Add(new ComboBoxItem { Content = kv.Value, Tag = kv.Key });
-            if (kv.Key == (int)USB.LenovoRgb.Mode)
+            if (kv.Key == USB.LenovoRgb.ModeId)
                 selectedIdx = idx;
             idx++;
         }
@@ -1667,9 +1667,8 @@ public partial class MainWindow : Window
         {
             if (IsLenovoRgb)
             {
-                Helpers.Logger.WriteLine($"Lenovo RGB mode changed → {(USB.LenovoRgbMode)modeVal}");
-                Helpers.AppConfig.Set("lenovo_rgb_mode", modeVal);
-                USB.LenovoRgb.Mode = (USB.LenovoRgbMode)modeVal;
+                Helpers.Logger.WriteLine($"Lenovo RGB mode changed -> {item.Content}");
+                USB.LenovoRgb.SetMode(modeVal);
                 UpdateColorButtons();
                 ApplyAuraAsync();
                 return;
@@ -1764,7 +1763,8 @@ public partial class MainWindow : Window
     /// </summary>
     private void ShowColorPicker(string configKey, byte initR, byte initG, byte initB, Action<byte, byte, byte> onColorSet)
     {
-        bool allowRandom = configKey == "aura_color" && Aura.HasRandomColor();
+        bool allowRandom = configKey == "aura_color" && Aura.HasRandomColor()
+            || configKey == "lenovo_rgb_color" && USB.LenovoRgb.HasRandomColor();
         ColorPicker.Show(this, initR, initG, initB, onColorSet, allowRandom);
     }
 

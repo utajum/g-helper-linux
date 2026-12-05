@@ -516,6 +516,9 @@ public static class Malay
         ["key_rog_m5"] = "Kekunci ROG / M5",
         ["key_fnf4_aura"] = "Fn+F4 (Aura)",
         ["key_fnf5_m4"] = "Fn+F5 / M4",
+        ["key_novo"] = "Butang Novo",
+        ["key_refresh_rate"] = "Kekunci Kadar Segar Semula",
+        ["key_star"] = "Kekunci Bintang",
 
         ["power_mgmt_header"] = "Pengurusan kuasa",
         ["platform_profile_unavailable"] = "Tidak didedahkan oleh perisian tegar",

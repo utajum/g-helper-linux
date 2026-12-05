@@ -371,6 +371,9 @@ public static class Polish
         ["key_rog_m5"] = "Klawisz ROG / M5",
         ["key_fnf4_aura"] = "Fn+F4 (Aura)",
         ["key_fnf5_m4"] = "Fn+F5 / M4",
+        ["key_novo"] = "Przycisk Novo",
+        ["key_refresh_rate"] = "Klawisz częstotliwości odświeżania",
+        ["key_star"] = "Klawisz gwiazdki",
 
         ["power_mgmt_header"] = "Zarządzanie zasilaniem",
         ["platform_profile_unavailable"] = "Nieudostępniany przez firmware",
