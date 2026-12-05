@@ -497,6 +497,7 @@ public static class French
         // UNDERVOLTING
         ["undervolt_header"] = "Undervolting (Expérimental)",
         ["undervolt_desc"] = "Décalage Curve Optimizer. Plus négatif = tension plus basse. Des valeurs trop basses peuvent provoquer instabilité ou corruption de données. Commencez petit. Réinitialisé au redémarrage.",
+        ["undervolt_locked"] = "L'undervolting est verrouillé par le BIOS sur ce portable.",
         ["undervolt_cpu"] = "CPU",
         ["undervolt_auto_apply"] = "Appliquer automatiquement au changement de mode",
 

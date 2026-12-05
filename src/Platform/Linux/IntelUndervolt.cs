@@ -12,9 +12,9 @@ namespace GHelper.Linux.Platform.Linux;
 /// shared "auto_uv" flag).
 ///
 /// Availability is CPU-vendor based (the helper loads the msr module on demand).
-/// Whether the firmware actually honours the write - some ASUS BIOSes lock the
-/// mailbox - is only known after an apply: the helper reports the decoded
-/// readback and <see cref="Apply"/> verifies the offset took effect.
+/// <see cref="IsLocked"/> reads the two firmware lock bits, which most ASUS
+/// BIOSes set. Any other refusal is only known after an apply: the helper
+/// reports the decoded readback and <see cref="Apply"/> verifies the offset took effect.
 /// </summary>
 public sealed class IntelUndervolt
 {
@@ -26,6 +26,36 @@ public sealed class IntelUndervolt
     public bool IsAvailable { get; }
     public string UnavailableReason { get; } = "";
     public int LastReadbackMv { get; private set; }
+
+    private string? _lockBits;
+
+    /// <summary>
+    /// True when the firmware refuses an undervolt from the OS: Overclocking
+    /// Lock (MSR 0x194 bit 20) or UnderVolt Protection (MSR 0x195 bit 1) is
+    /// set. False when the bits cannot be read.
+    /// </summary>
+    public bool IsLocked => IsLockOutput(LockBits);
+
+    /// <summary>
+    /// The helper output "oc_lock=.. uvp=..", read once without an auth
+    /// prompt; empty when it cannot be read.
+    /// </summary>
+    public string LockBits => _lockBits ??= ReadLockBits();
+
+    private static bool IsLockOutput(string output) =>
+        ParseReadback(output, "oc_lock") == 1 || ParseReadback(output, "uvp") == 1;
+
+    private static string ReadLockBits()
+    {
+        var (stdout, _, exit) = SysfsHelper.RunSudoOrPkexecEx(
+            SysfsHelper.GpuHelperPath, new[] { "msr-uv", "lock" }, allowPkexec: false);
+        if (exit != 0 || stdout == null)
+            return "";
+        string bits = stdout.Trim();
+        if (IsLockOutput(bits))
+            Helpers.Logger.WriteLine($"Intel CPU undervolt: locked by the firmware ({bits})");
+        return bits;
+    }
 
     public IntelUndervolt()
     {
@@ -58,7 +88,7 @@ public sealed class IntelUndervolt
     /// </summary>
     public bool Apply(int mv)
     {
-        if (!IsAvailable)
+        if (!IsAvailable || IsLocked)
             return false;
 
         mv = Math.Clamp(mv, MinOffsetMv, MaxOffsetMv);

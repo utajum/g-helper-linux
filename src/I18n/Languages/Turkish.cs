@@ -497,6 +497,7 @@ public static class Turkish
         // UNDERVOLTING
         ["undervolt_header"] = "Undervolting (Deneysel)",
         ["undervolt_desc"] = "Curve Optimizer ofseti. Daha negatif = daha düşük voltaj. Çok düşük değerler kararsızlığa veya veri bozulmasına yol açabilir. Küçük başlayın. Yeniden başlatmada sıfırlanır.",
+        ["undervolt_locked"] = "Bu dizüstü bilgisayarda undervolting BIOS tarafından kilitlenmiş.",
         ["undervolt_cpu"] = "CPU",
         ["undervolt_auto_apply"] = "Mod değişiminde otomatik uygula",
 

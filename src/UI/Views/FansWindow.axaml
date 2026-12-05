@@ -256,6 +256,9 @@
                                     <TextBlock x:Name="headerUndervolt" Classes="header" Text="{i18n:Label undervolt_header}" Margin="0,0,0,4" />
                                     <TextBlock x:Name="labelUndervoltDesc" Classes="label-dim" TextWrapping="Wrap" Margin="0,0,0,8"
                                                Text="{i18n:Label undervolt_desc}" />
+                                    <TextBlock x:Name="labelUndervoltLocked" Classes="label-dim" Foreground="#E0884B"
+                                               TextWrapping="Wrap" Margin="0,0,0,8" IsVisible="False"
+                                               Text="{i18n:Label undervolt_locked}" />
 
                                     <Grid ColumnDefinitions="100,*,45" Margin="0,4">
                                         <TextBlock Grid.Column="0" x:Name="labelUndervoltCpu" Text="{i18n:Label undervolt_cpu}"

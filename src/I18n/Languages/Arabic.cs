@@ -500,6 +500,7 @@ public static class Arabic
         // UNDERVOLTING
         ["undervolt_header"] = "خفض الجهد (تجريبي)",
         ["undervolt_desc"] = "إزاحة Curve Optimizer. القيم الأكثر سلبية = جهد أقل. القيم المنخفضة جداً قد تسبب عدم استقرار أو تلف البيانات. ابدأ بقيم صغيرة. يُعاد الضبط عند إعادة التشغيل.",
+        ["undervolt_locked"] = "خفض الجهد مقفل من BIOS في هذا الحاسوب المحمول.",
         ["undervolt_cpu"] = "CPU",
         ["undervolt_auto_apply"] = "تطبيق تلقائي عند تغيير الوضع",
 

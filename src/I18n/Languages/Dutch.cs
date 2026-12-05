@@ -497,6 +497,7 @@ public static class Dutch
         // UNDERVOLTING
         ["undervolt_header"] = "Undervolting (Experimenteel)",
         ["undervolt_desc"] = "Curve Optimizer-offset. Negatiever = lagere spanning. Te lage waarden kunnen instabiliteit of datacorruptie veroorzaken. Begin klein. Wordt gereset bij herstart.",
+        ["undervolt_locked"] = "Undervolting is op deze laptop vergrendeld door het BIOS.",
         ["undervolt_cpu"] = "CPU",
         ["undervolt_auto_apply"] = "Automatisch toepassen bij moduswissel",
 

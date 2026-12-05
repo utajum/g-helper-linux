@@ -9,9 +9,17 @@
  *   payload: round(mv * 1.024) as 11-bit twos complement, shifted to bits[31:21]
  * Offset is restricted to [-150, 0] mV: undervolt only, bounded magnitude.
  * Non-persistent (resets on reboot). Package-scoped, so cpu0 is sufficient.
+ *
+ * "lock" reads the two firmware bits that make the mailbox refuse an undervolt:
+ *   MSR 0x194 (FLEX_RATIO) bit 20: Overclocking Lock.
+ *   MSR 0x195 (IA32_OVERCLOCKING_STATUS) bit 1: Undervolt Protection is active.
+ *     The MSR exists when MSR 0x10A (IA32_ARCH_CAPABILITIES) bit 23 is set.
  */
 
+#define MSR_ARCH_CAPABILITIES 0x10A
 #define MSR_OC_MAILBOX 0x150
+#define MSR_FLEX_RATIO 0x194
+#define MSR_OVERCLOCKING_STATUS 0x195
 #define UV_MIN_MV (-150)
 #define UV_MAX_MV 0
 
@@ -75,13 +83,38 @@ static int uv_read_plane(int fd, int plane)
     return uv_decode((uint32_t)(val & 0xFFFFFFFFULL));
 }
 
+static uint64_t uv_msr_read(int fd, off_t msr)
+{
+    uint64_t val = 0;
+    return (pread(fd, &val, 8, msr) == 8) ? val : 0;
+}
+
+static int uv_lock(void)
+{
+    uv_ensure_msr();
+
+    int fd = open("/dev/cpu/0/msr", O_RDONLY);
+    if (fd < 0)
+    {
+        fprintf(stderr, "msr-uv: open /dev/cpu/0/msr: %s (msr module loaded?)\n", strerror(errno));
+        return 3;
+    }
+    int oc_lock = (uv_msr_read(fd, MSR_FLEX_RATIO) >> 20) & 1;
+    int uvp = ((uv_msr_read(fd, MSR_ARCH_CAPABILITIES) >> 23) & 1) ? (uv_msr_read(fd, MSR_OVERCLOCKING_STATUS) >> 1) & 1 : 0;
+    close(fd);
+    printf("oc_lock=%d uvp=%d\n", oc_lock, uvp);
+    return 0;
+}
+
 int do_msr_uv(int argc, char **argv)
 {
     if (argc != 3)
     {
-        fprintf(stderr, "usage: msr-uv <mv>  (integer in [%d,%d])\n", UV_MIN_MV, UV_MAX_MV);
+        fprintf(stderr, "usage: msr-uv <mv>|lock  (mv: integer in [%d,%d])\n", UV_MIN_MV, UV_MAX_MV);
         return 1;
     }
+    if (strcmp(argv[2], "lock") == 0)
+        return uv_lock();
     char *end = NULL;
     long mv = strtol(argv[2], &end, 10);
     if (end == argv[2] || *end != '\0' || mv > UV_MAX_MV || mv < UV_MIN_MV)

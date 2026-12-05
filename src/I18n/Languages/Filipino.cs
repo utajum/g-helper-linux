@@ -642,6 +642,7 @@ public static class Filipino
         // UNDERVOLTING
         ["undervolt_header"] = "Undervolting (Experimental)",
         ["undervolt_desc"] = "Curve Optimizer offset. Mas negatibo = mas mababang boltahe. Ang masyadong mababang halaga ay maaaring magdulot ng instability o pagkasira ng data. Magsimula nang maliit. Nag-re-reset sa reboot.",
+        ["undervolt_locked"] = "Naka-lock ng BIOS ang undervolting sa laptop na ito.",
         ["undervolt_cpu"] = "CPU",
         ["undervolt_auto_apply"] = "Auto-apply sa pagbabago ng mode",
 

@@ -645,6 +645,7 @@ public static class English
         // UNDERVOLTING
         ["undervolt_header"] = "Undervolting (Experimental)",
         ["undervolt_desc"] = "Curve Optimizer offset. More negative = lower voltage. Too-low values can cause instability or data corruption. Start small. Resets on reboot.",
+        ["undervolt_locked"] = "Undervolting is locked by the BIOS on this laptop.",
         ["undervolt_cpu"] = "CPU",
         ["undervolt_auto_apply"] = "Auto-apply on mode change",
 

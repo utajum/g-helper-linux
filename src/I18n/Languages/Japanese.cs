@@ -500,6 +500,7 @@ public static class Japanese
         // UNDERVOLTING
         ["undervolt_header"] = "アンダーボルト（実験的）",
         ["undervolt_desc"] = "Curve Optimizer オフセット。より負の値 = より低い電圧。値が低すぎると不安定やデータ破損の原因になります。小さな値から始めてください。再起動でリセットされます。",
+        ["undervolt_locked"] = "このノートパソコンでは BIOS がアンダーボルトをロックしています。",
         ["undervolt_cpu"] = "CPU",
         ["undervolt_auto_apply"] = "モード変更時に自動適用",
 

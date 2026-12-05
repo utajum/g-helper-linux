@@ -642,6 +642,7 @@ public static class Latvian
         // UNDERVOLTING
         ["undervolt_header"] = "Sprieguma pazemināšana (eksperimentāla)",
         ["undervolt_desc"] = "Curve Optimizer nobīde. Negatīvāks = zemāks spriegums. Pārāk zemas vērtības var izraisīt nestabilitāti vai datu bojājumus. Sāciet ar mazu. Atiestatās restartējoties.",
+        ["undervolt_locked"] = "Šajā klēpjdatorā BIOS ir bloķējis sprieguma pazemināšanu.",
         ["undervolt_cpu"] = "CPU",
         ["undervolt_auto_apply"] = "Automātiski lietot pēc režīma maiņas",
 

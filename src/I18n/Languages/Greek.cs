@@ -500,6 +500,7 @@ public static class Greek
         // UNDERVOLTING
         ["undervolt_header"] = "Undervolting (Πειραματικό)",
         ["undervolt_desc"] = "Αντιστάθμιση Curve Optimizer. Πιο αρνητικό = χαμηλότερη τάση. Πολύ χαμηλές τιμές μπορεί να προκαλέσουν αστάθεια ή καταστροφή δεδομένων. Ξεκινήστε με μικρές τιμές. Επαναφέρεται στην επανεκκίνηση.",
+        ["undervolt_locked"] = "Το undervolting είναι κλειδωμένο από το BIOS σε αυτόν τον φορητό.",
         ["undervolt_cpu"] = "CPU",
         ["undervolt_auto_apply"] = "Αυτόματη εφαρμογή στην αλλαγή λειτουργίας",
 

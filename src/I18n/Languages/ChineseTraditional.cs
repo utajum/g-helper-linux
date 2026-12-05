@@ -500,6 +500,7 @@ public static class ChineseTraditional
         // UNDERVOLTING
         ["undervolt_header"] = "降壓（實驗性）",
         ["undervolt_desc"] = "Curve Optimizer 偏移。值越負 = 電壓越低。值過低可能導致不穩定或資料損毀。從小值開始。重啟後重置。",
+        ["undervolt_locked"] = "此筆電的 BIOS 已鎖定降壓。",
         ["undervolt_cpu"] = "CPU",
         ["undervolt_auto_apply"] = "模式切換時自動套用",
 

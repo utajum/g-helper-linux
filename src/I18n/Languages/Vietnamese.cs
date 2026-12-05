@@ -497,6 +497,7 @@ public static class Vietnamese
         // UNDERVOLTING
         ["undervolt_header"] = "Undervolting (thử nghiệm)",
         ["undervolt_desc"] = "Offset Curve Optimizer. Càng âm = điện áp càng thấp. Giá trị quá thấp có thể gây mất ổn định hoặc hỏng dữ liệu. Bắt đầu từ nhỏ. Đặt lại khi khởi động lại.",
+        ["undervolt_locked"] = "Undervolting bị BIOS khóa trên laptop này.",
         ["undervolt_cpu"] = "CPU",
         ["undervolt_auto_apply"] = "Tự động áp dụng khi đổi chế độ",
 

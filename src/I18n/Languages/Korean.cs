@@ -500,6 +500,7 @@ public static class Korean
         // UNDERVOLTING
         ["undervolt_header"] = "언더볼팅 (실험적)",
         ["undervolt_desc"] = "Curve Optimizer 오프셋. 더 음수 = 더 낮은 전압. 너무 낮은 값은 불안정 또는 데이터 손상을 일으킬 수 있습니다. 작은 값부터 시작하세요. 재부팅 시 초기화됩니다.",
+        ["undervolt_locked"] = "이 노트북은 BIOS가 언더볼팅을 잠갔습니다.",
         ["undervolt_cpu"] = "CPU",
         ["undervolt_auto_apply"] = "모드 변경 시 자동 적용",
 
