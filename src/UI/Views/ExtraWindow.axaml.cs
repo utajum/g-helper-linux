@@ -2086,8 +2086,9 @@ public partial class ExtraWindow : Window
         bool enabled = checkCamera.IsChecked ?? true;
         if (!LinuxSystemIntegration.SetCameraEnabled(enabled))
         {
+            // Show the real state: a partial "off" can leave some camera ports off.
             _suppressEvents = true;
-            checkCamera.IsChecked = !enabled;
+            checkCamera.IsChecked = LinuxSystemIntegration.IsCameraEnabled();
             _suppressEvents = false;
             return;
         }
