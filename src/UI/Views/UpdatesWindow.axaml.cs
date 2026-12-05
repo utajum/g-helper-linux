@@ -57,6 +57,7 @@ public partial class UpdatesWindow : Window
     private string? _model;
     private string? _biosVersion;
     private int _updatesCount;
+    private bool _fetchFailed;
     private bool _sysFilesExpanded;
     private bool _focusEbpf;
     // Rows the user tried to repair; a kernel row Repair cannot fix shows the manual step.
@@ -554,6 +555,7 @@ public partial class UpdatesWindow : Window
         labelAppVersion.Text = Labels.Format("app_version_format", Helpers.AppConfig.AppVersion, modelName);
 
         _updatesCount = 0;
+        _fetchFailed = false;
         labelUpdates.Text = Labels.Get("checking");
         labelUpdates.Foreground = ColorGreen;
 
@@ -1042,7 +1044,7 @@ public partial class UpdatesWindow : Window
                 }
 
                 // Update header if no updates found
-                if (_updatesCount == 0)
+                if (_updatesCount == 0 && !_fetchFailed)
                 {
                     labelUpdates.Text = Labels.Get("no_new_updates");
                     labelUpdates.Foreground = ColorGreen;
@@ -1055,13 +1057,14 @@ public partial class UpdatesWindow : Window
         }
         catch (Exception ex)
         {
-            Helpers.Logger.WriteLine($"Updates fetch error: {ex.Message}");
+            Helpers.Logger.WriteLine($"Updates fetch error: {FetchError(ex)}");
             Dispatcher.UIThread.Post(() =>
             {
+                SetFetchFailed();
                 panel.Children.Clear();
                 panel.Children.Add(new TextBlock
                 {
-                    Text = Labels.Format("fetch_failed", ex.Message),
+                    Text = Labels.Format("fetch_failed", FetchError(ex)),
                     Foreground = ColorRed,
                     FontSize = 12,
                     TextWrapping = TextWrapping.Wrap,
@@ -1096,11 +1099,12 @@ public partial class UpdatesWindow : Window
             httpClient.DefaultRequestHeaders.AcceptEncoding.ParseAdd("gzip, deflate, br");
             httpClient.Timeout = TimeSpan.FromSeconds(20);
 
-            var json = await httpClient.GetStringAsync(url);
-            using var doc = JsonDocument.Parse(json);
+            using var doc = await ReadLenovoSupportAsync(httpClient, url);
 
             var biosEntries = new List<DriverInfo>();
             var driverEntries = new List<DriverInfo>();
+            void Add(DriverInfo d) =>
+                (d.Category.Contains("BIOS", StringComparison.OrdinalIgnoreCase) ? biosEntries : driverEntries).Add(d);
 
             if (doc.RootElement.TryGetProperty("body", out var body)
                 && body.TryGetProperty("DownloadItems", out var items))
@@ -1108,13 +1112,18 @@ public partial class UpdatesWindow : Window
                 for (int i = 0; i < items.GetArrayLength(); i++)
                 {
                     var entry = ParseLenovoDownloadItem(items[i]);
-                    if (entry == null)
-                        continue;
-                    if (entry.Value.Category.Contains("BIOS", StringComparison.OrdinalIgnoreCase))
-                        biosEntries.Add(entry.Value);
-                    else
-                        driverEntries.Add(entry.Value);
+                    if (entry != null)
+                        Add(entry.Value);
                 }
+            }
+
+            // The support site refuses some clients; Lenovo System Update's catalog has the same updates.
+            if (biosEntries.Count + driverEntries.Count == 0)
+            {
+                Helpers.Logger.WriteLine("Updates: reading the Lenovo update catalog");
+                using var catalogClient = new HttpClient { Timeout = TimeSpan.FromSeconds(20) };
+                foreach (var e in await Helpers.LenovoCatalog.FetchAsync(catalogClient.GetStringAsync, _model ?? ""))
+                    Add(new DriverInfo { Category = e.Category, Title = e.Title, Version = e.Version, DownloadUrl = e.DownloadUrl, Date = e.Date });
             }
 
             int localUpdates = 0;
@@ -1171,15 +1180,16 @@ public partial class UpdatesWindow : Window
         }
         catch (Exception ex)
         {
-            Helpers.Logger.WriteLine($"Updates fetch error (Lenovo): {ex.Message}");
+            Helpers.Logger.WriteLine($"Updates fetch error (Lenovo): {FetchError(ex)}");
             Dispatcher.UIThread.Post(() =>
             {
+                SetFetchFailed();
                 foreach (var panel in new[] { panelBios, panelDrivers })
                 {
                     panel.Children.Clear();
                     panel.Children.Add(new TextBlock
                     {
-                        Text = Labels.Format("fetch_failed", ex.Message),
+                        Text = Labels.Format("fetch_failed", FetchError(ex)),
                         Foreground = ColorRed,
                         FontSize = 12,
                         TextWrapping = TextWrapping.Wrap,
@@ -1187,6 +1197,34 @@ public partial class UpdatesWindow : Window
                 }
             });
         }
+    }
+
+    /// The support site's catalog, or an empty object when the request fails.
+    private static async Task<JsonDocument> ReadLenovoSupportAsync(HttpClient httpClient, string url)
+    {
+        try
+        {
+            return JsonDocument.Parse(await httpClient.GetStringAsync(url));
+        }
+        catch (Exception ex)
+        {
+            Helpers.Logger.WriteLine($"Updates fetch error (Lenovo support site): {FetchError(ex)}");
+            return JsonDocument.Parse("{}");
+        }
+    }
+
+    /// Release builds have no .NET error texts (UseSystemResourceKeys): show the HTTP status.
+    private static string FetchError(Exception ex) =>
+        ex is HttpRequestException { StatusCode: { } code } ? $"HTTP {(int)code}" : ex.Message;
+
+    /// UI thread. A failed fetch shows "Can't check" instead of "No new updates".
+    private void SetFetchFailed()
+    {
+        _fetchFailed = true;
+        if (_updatesCount > 0)
+            return;
+        labelUpdates.Text = Labels.Get("cant_check");
+        labelUpdates.Foreground = ColorDim;
     }
 
     /// One catalog DownloadItem -> DriverInfo. Prefers the EXE file, then ZIP,

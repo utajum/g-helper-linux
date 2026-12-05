@@ -34,6 +34,7 @@ public static class Program
             NumberPadLayoutTests.RunAll();
             BugReportTests.RunAll();
             AppUpdateTests.RunAll();
+            LenovoCatalogTests.RunAll();
             HoverHelpTests.RunAll();
             MouseModelTests.RunAll();
             Z13KeyboardTests.RunAll();
