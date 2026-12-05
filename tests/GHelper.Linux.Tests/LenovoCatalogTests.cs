@@ -95,6 +95,10 @@ public static class LenovoCatalogTests
             {
                 Harness.AssertEqual(System.Net.HttpStatusCode.NotFound, ex.StatusCode, "the catalog error");
             }
+        });
+
+        Harness.Scenario("LenovoCatalog_ThinkPadMachineType", _ =>
+        {
             var (entries, urls) = Fetch("20U9CTO1WW", new()
             {
                 [Base + "20U9_Win10.xml"] = Catalog(("nzcn42ww_2_.xml", "BIOS UEFI")),

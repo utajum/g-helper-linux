@@ -1057,14 +1057,14 @@ public partial class UpdatesWindow : Window
         }
         catch (Exception ex)
         {
-            Helpers.Logger.WriteLine($"Updates fetch error: {FetchError(ex)}");
+            Helpers.Logger.WriteLine($"Updates fetch error: {FetchErrorText(ex)}");
             Dispatcher.UIThread.Post(() =>
             {
                 SetFetchFailed();
                 panel.Children.Clear();
                 panel.Children.Add(new TextBlock
                 {
-                    Text = Labels.Format("fetch_failed", FetchError(ex)),
+                    Text = Labels.Format("fetch_failed", FetchErrorText(ex)),
                     Foreground = ColorRed,
                     FontSize = 12,
                     TextWrapping = TextWrapping.Wrap,
@@ -1103,7 +1103,7 @@ public partial class UpdatesWindow : Window
 
             var biosEntries = new List<DriverInfo>();
             var driverEntries = new List<DriverInfo>();
-            void Add(DriverInfo d) =>
+            void AddEntry(DriverInfo d) =>
                 (d.Category.Contains("BIOS", StringComparison.OrdinalIgnoreCase) ? biosEntries : driverEntries).Add(d);
 
             if (doc.RootElement.TryGetProperty("body", out var body)
@@ -1113,17 +1113,17 @@ public partial class UpdatesWindow : Window
                 {
                     var entry = ParseLenovoDownloadItem(items[i]);
                     if (entry != null)
-                        Add(entry.Value);
+                        AddEntry(entry.Value);
                 }
             }
 
-            // The support site refuses some clients; Lenovo System Update's catalog has the same updates.
+            // The support site refuses some clients; Lenovo System Update's catalog also lists the updates.
             if (biosEntries.Count + driverEntries.Count == 0)
             {
                 Helpers.Logger.WriteLine("Updates: reading the Lenovo update catalog");
                 using var catalogClient = new HttpClient { Timeout = TimeSpan.FromSeconds(20) };
                 foreach (var e in await Helpers.LenovoCatalog.FetchAsync(catalogClient.GetStringAsync, _model ?? ""))
-                    Add(new DriverInfo { Category = e.Category, Title = e.Title, Version = e.Version, DownloadUrl = e.DownloadUrl, Date = e.Date });
+                    AddEntry(new DriverInfo { Category = e.Category, Title = e.Title, Version = e.Version, DownloadUrl = e.DownloadUrl, Date = e.Date });
             }
 
             int localUpdates = 0;
@@ -1180,7 +1180,7 @@ public partial class UpdatesWindow : Window
         }
         catch (Exception ex)
         {
-            Helpers.Logger.WriteLine($"Updates fetch error (Lenovo): {FetchError(ex)}");
+            Helpers.Logger.WriteLine($"Updates fetch error (Lenovo): {FetchErrorText(ex)}");
             Dispatcher.UIThread.Post(() =>
             {
                 SetFetchFailed();
@@ -1189,7 +1189,7 @@ public partial class UpdatesWindow : Window
                     panel.Children.Clear();
                     panel.Children.Add(new TextBlock
                     {
-                        Text = Labels.Format("fetch_failed", FetchError(ex)),
+                        Text = Labels.Format("fetch_failed", FetchErrorText(ex)),
                         Foreground = ColorRed,
                         FontSize = 12,
                         TextWrapping = TextWrapping.Wrap,
@@ -1208,13 +1208,13 @@ public partial class UpdatesWindow : Window
         }
         catch (Exception ex)
         {
-            Helpers.Logger.WriteLine($"Updates fetch error (Lenovo support site): {FetchError(ex)}");
+            Helpers.Logger.WriteLine($"Updates fetch error (Lenovo support site): {FetchErrorText(ex)}");
             return JsonDocument.Parse("{}");
         }
     }
 
     /// Release builds have no .NET error texts (UseSystemResourceKeys): show the HTTP status.
-    private static string FetchError(Exception ex) =>
+    private static string FetchErrorText(Exception ex) =>
         ex is HttpRequestException { StatusCode: { } code } ? $"HTTP {(int)code}" : ex.Message;
 
     /// UI thread. A failed fetch shows "Can't check" instead of "No new updates".
