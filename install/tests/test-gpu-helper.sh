@@ -408,7 +408,7 @@ test_camera_off_when_already_off() {
     usb_dev 1-8 usb1-port8 hardwired 0e 0e
     cam_run camera off
     [[ "$(port_val usb1-port8)" == 1 ]] || { fail "first off: port8=$(port_val usb1-port8)"; return 1; }
-    # The powered-off camera leaves the bus.
+    # The camera on the turned-off port leaves the bus.
     rm -rf "$CAM_DIR/$CAM_HUB/1-8" "$CAM_DIR"/sys/bus/usb/devices/1-8*
     cam_run camera off
     [[ $RC -eq 0 ]] || fail "rc=$RC"
@@ -452,7 +452,9 @@ test_modprobe_whitelist() {
     expect 1 "arguments not permitted" -- modprobe -r amdgpu || return 1
     expect 1 "arguments not permitted" -- modprobe nvidia NVreg_x=1 || return 1
     expect 1 "arguments not permitted" -- modprobe amdgpu runpm=0 || return 1
-    expect 1 "arguments not permitted" -- modprobe -r uvcvideo extra
+    # Camera off turns off the USB port; the helper no longer loads or unloads uvcvideo.
+    expect 1 "arguments not permitted" -- modprobe uvcvideo || return 1
+    expect 1 "arguments not permitted" -- modprobe -r uvcvideo
 }
 
 # -- smi ------------------------------------------------------------------------

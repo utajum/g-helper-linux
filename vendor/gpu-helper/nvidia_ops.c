@@ -483,17 +483,13 @@ int do_smi(int argc, char **argv)
 
 int do_modprobe(int argc, char **argv)
 {
-    /* Permitted exactly: uvcvideo | -r uvcvideo | nvidia-wmi-ec-backlight | amdgpu | nvidia */
+    /* Permitted exactly: nvidia-wmi-ec-backlight | amdgpu | nvidia */
     int ok = 0;
-    if (argc == 3 && strcmp(argv[2], "uvcvideo") == 0)
-        ok = 1;
-    else if (argc == 3 && strcmp(argv[2], "nvidia-wmi-ec-backlight") == 0)
+    if (argc == 3 && strcmp(argv[2], "nvidia-wmi-ec-backlight") == 0)
         ok = 1;
     else if (argc == 3 && strcmp(argv[2], "amdgpu") == 0)
         ok = 1;
     else if (argc == 3 && strcmp(argv[2], "nvidia") == 0)
-        ok = 1;
-    else if (argc == 4 && strcmp(argv[2], "-r") == 0 && strcmp(argv[3], "uvcvideo") == 0)
         ok = 1;
     if (!ok)
     {
@@ -501,14 +497,8 @@ int do_modprobe(int argc, char **argv)
         fprintf(stderr, "modprobe: arguments not permitted\n");
         return 1;
     }
-    glog(LOG_INFO, "modprobe %s%s%s", argv[2], argc == 4 ? " " : "", argc == 4 ? argv[3] : "");
-    char *a[4];
-    int j = 0;
-    a[j++] = "modprobe";
-    a[j++] = argv[2];
-    if (argc == 4)
-        a[j++] = argv[3];
-    a[j] = NULL;
+    glog(LOG_INFO, "modprobe %s", argv[2]);
+    char *a[] = {"modprobe", argv[2], NULL};
     return exec_tool("modprobe", a);
 }
 

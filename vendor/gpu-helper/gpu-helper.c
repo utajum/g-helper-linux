@@ -56,9 +56,10 @@
  *       the dGPU after Standard re-enable. bdf validated; value auto|on only.
  *
  *   camera <off|on>
- *       Power off the USB port of each camera (video class interface) by
- *       writing 1 to the port's "disable" file, as if it were unplugged. Works
- *       while an app uses the camera. Ports with a user connector
+ *       Turn off the USB port of each camera (video class interface) by
+ *       writing 1 to the port's "disable" file: the camera disconnects as if
+ *       unplugged, and the port loses power where the hub supports port power
+ *       switching. Works while an app uses the camera. Ports with a user connector
  *       (connect_type hotplug) are skipped. "off" lists the ports in
  *       /run/ghelper/camera-off; "on" writes 0 to them and removes the file.
  *
@@ -71,7 +72,7 @@
  *   smi <flag> [value]
  *       nvidia-smi with a whitelisted write flag (-pl | -lgc | -rgc | -lmc | -rmc).
  *
- *   modprobe uvcvideo | modprobe -r uvcvideo | modprobe nvidia-wmi-ec-backlight
+ *   modprobe nvidia-wmi-ec-backlight | modprobe amdgpu | modprobe nvidia
  *       Load/unload the whitelisted modules only.
  *
  *   nvml-temp

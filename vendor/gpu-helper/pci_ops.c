@@ -1,4 +1,4 @@
-/* PCI bind/unbind/remove, amd_pmc bind/unbind, slot power, runtime PM, camera port power for gpu-helper. */
+/* PCI bind/unbind/remove, amd_pmc bind/unbind, slot power, runtime PM, camera USB port off/on for gpu-helper. */
 #include "gpu-helper.h"
 #include <sys/stat.h>
 
@@ -276,7 +276,7 @@ int do_pci_power(int argc, char **argv)
     return 0;
 }
 
-/* ---------- camera usb port power ---------- */
+/* ---------- camera usb port off/on ---------- */
 
 /* The test build (-DGH_CAM_TEST=dir) keeps /sys and /run under dir. */
 #ifdef GH_CAM_TEST

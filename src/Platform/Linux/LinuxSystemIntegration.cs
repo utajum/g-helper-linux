@@ -299,10 +299,10 @@ public class LinuxSystemIntegration : ISystemIntegration
 
     // Camera Toggle
 
-    // Ports that "gpu-helper camera off" powered off, one sysfs port path per line.
+    // Ports that "gpu-helper camera off" turned off, one sysfs port path per line.
     private const string CameraOffState = "/run/ghelper/camera-off";
 
-    /// <summary>False while a camera USB port that G-Helper powered off has no device on it.</summary>
+    /// <summary>False while a camera USB port that G-Helper turned off has no device on it.</summary>
     public static bool IsCameraEnabled()
     {
         try
@@ -315,7 +315,7 @@ public class LinuxSystemIntegration : ISystemIntegration
         return true;
     }
 
-    /// <summary>Power the camera USB port off or on through the root helper.
+    /// <summary>Turn the camera USB port off or on through the root helper.
     /// Works while an app uses the camera. False when the camera did not change.</summary>
     public static bool SetCameraEnabled(bool enabled)
     {
