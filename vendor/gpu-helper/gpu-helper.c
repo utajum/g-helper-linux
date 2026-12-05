@@ -73,7 +73,7 @@
  *       nvidia-smi with a whitelisted write flag (-pl | -lgc | -rgc | -lmc | -rmc).
  *
  *   modprobe nvidia-wmi-ec-backlight | modprobe amdgpu | modprobe nvidia
- *       Load/unload the whitelisted modules only.
+ *       Load the whitelisted modules only.
  *
  *   nvml-temp
  *       Read GPU temperature, utilization, clocks, VRAM, and P-state via NVML
