@@ -37,6 +37,13 @@ public static class AsusLampArray
     static volatile bool _probing;
     static bool _failLogged;
     static bool _controlled;
+    static readonly HidIdleClose _idle = new(AsusHid.HidLock, AsusHid.IdleCloseMs, CloseStream);
+
+    static void CloseStream()
+    {
+        _stream?.Dispose();
+        _stream = null;
+    }
 
     static Lamp[] _lamps = Array.Empty<Lamp>();
 
@@ -97,6 +104,13 @@ public static class AsusLampArray
 
     static bool Reopen()
     {
+        lock (AsusHid.HidLock)
+            return ReopenLocked();
+    }
+
+    static bool ReopenLocked()
+    {
+        _idle.Touch();
         if (_stream != null)
             return true;
         try
@@ -172,6 +186,7 @@ public static class AsusLampArray
                 resp[0] = RidResponse;
                 lock (AsusHid.HidLock)
                 {
+                    _idle.Touch();
                     _stream!.SetFeature(req);
                     _stream.GetFeature(resp);
                 }

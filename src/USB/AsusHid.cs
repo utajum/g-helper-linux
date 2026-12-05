@@ -53,24 +53,48 @@ public static class AsusHid
     public static readonly object HidLock = new();
 
     private static HidStream? _auraStream;
+    private static HidDevice? _auraDevice;  // kept over an idle close, so a reopen needs no device scan
     private static int _auraFeatLen;
     private static byte[]? _auraScratch;
+
+    /// <summary>Time with no write after which an open stream is closed.</summary>
+    internal const int IdleCloseMs = 3000;
+    private static readonly HidIdleClose _auraIdle = new(HidLock, IdleCloseMs, CloseAuraStream);
+
+    private static void CloseAuraStream()
+    {
+        try
+        { _auraStream?.Dispose(); }
+        catch { }
+        _auraStream = null;
+    }
 
     // Track whether we're using I2C-HID fallback (for logging / behavior)
     private static bool? _usingI2cFallback;
 
     /// <summary>
-    /// Lazily open / cache the persistent AURA stream and its feature-report
-    /// scratch buffer. Caller is responsible for null-checking
-    /// <see cref="_auraStream"/> after.
+    /// Lazily open the AURA stream and its feature-report scratch buffer.
+    /// The stream closes again after <see cref="IdleCloseMs"/> with no write.
+    /// Caller is responsible for null-checking <see cref="_auraStream"/> after.
     /// </summary>
     private static void EnsureAuraStream()
     {
         if (_auraStream != null)
             return;
+        if (_auraDevice != null)
+        {
+            try
+            {
+                _auraStream = _auraDevice.Open();
+                return;
+            }
+            catch
+            { _auraDevice = null; }
+        }
         _auraStream = FindHidStream(AURA_ID, MAIN_AURA_PIDS);
         if (_auraStream == null)
             return;
+        _auraDevice = _auraStream.Device;
         try
         {
             _auraFeatLen = _auraStream.Device.GetMaxFeatureReportLength();
@@ -83,15 +107,13 @@ public static class AsusHid
     }
 
     /// <summary>
-    /// Tear down the persistent AURA stream + scratch buffer (e.g. after I/O
-    /// error, so the next write re-opens).
+    /// Tear down the AURA stream, device and scratch buffer (e.g. after I/O
+    /// error, so the next write does a new device scan).
     /// </summary>
     private static void DisposeAuraStream()
     {
-        try
-        { _auraStream?.Dispose(); }
-        catch { }
-        _auraStream = null;
+        CloseAuraStream();
+        _auraDevice = null;
         _auraFeatLen = 0;
         _auraScratch = null;
     }
@@ -362,6 +384,7 @@ public static class AsusHid
             Helpers.Logger.WriteLine("Aura stream not found (SetFeature)");
             return;
         }
+        _auraIdle.Touch();
 
         try
         {
