@@ -614,6 +614,7 @@ public static class Romanian
         ["monitor_gpu_load"] = "Sarcină GPU %",
         ["monitor_gpu_power"] = "Putere GPU W",
         ["monitor_battery_power"] = "Baterie W",
+        ["monitor_memory"] = "Utilizare memorie (%)",
 
         // AURA MODES
         ["aura_static"] = "Static",

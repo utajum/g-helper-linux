@@ -413,6 +413,11 @@ internal static class Finnish
         ["MonitorWindow.chartTemperature"] = "CPU:n ja GPU:n lämpötila viime minuuteilta.",
         ["MonitorWindow.chartFanSpeed"] = "Tuulettimien nopeudet viime minuuteilta.",
         ["MonitorWindow.chartPower"] = "Tehonkulutus viime minuuteilta.",
+        ["MonitorWindow.chartMemory"] = "RAM- ja VRAM-muistin käyttö viime minuuteilta.",
+        ["MonitorWindow.checkTemperature"] = "Näytä tai piilota tämä kaavio.",
+        ["MonitorWindow.checkFanSpeed"] = "Näytä tai piilota tämä kaavio.",
+        ["MonitorWindow.checkPower"] = "Näytä tai piilota tämä kaavio.",
+        ["MonitorWindow.checkMemory"] = "Näytä tai piilota tämä kaavio.",
 
         // Mouse window
         ["MouseWindow.comboDpiProfile"] = "Hiiren aktiivinen DPI-profiili. Jokaisella profiililla on oma DPI.",

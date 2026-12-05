@@ -413,6 +413,11 @@ internal static class Vietnamese
         ["MonitorWindow.chartTemperature"] = "Nhiệt độ CPU và GPU trong vài phút gần đây.",
         ["MonitorWindow.chartFanSpeed"] = "Tốc độ quạt trong vài phút gần đây.",
         ["MonitorWindow.chartPower"] = "Mức dùng điện trong vài phút gần đây.",
+        ["MonitorWindow.chartMemory"] = "Mức dùng RAM và VRAM trong vài phút gần đây.",
+        ["MonitorWindow.checkTemperature"] = "Hiện hoặc ẩn biểu đồ này.",
+        ["MonitorWindow.checkFanSpeed"] = "Hiện hoặc ẩn biểu đồ này.",
+        ["MonitorWindow.checkPower"] = "Hiện hoặc ẩn biểu đồ này.",
+        ["MonitorWindow.checkMemory"] = "Hiện hoặc ẩn biểu đồ này.",
 
         // Mouse window
         ["MouseWindow.comboDpiProfile"] = "Hồ sơ DPI đang dùng của chuột. Mỗi hồ sơ có DPI riêng.",

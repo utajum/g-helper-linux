@@ -614,6 +614,7 @@ public static class Russian
         ["monitor_gpu_load"] = "Нагрузка GPU %",
         ["monitor_gpu_power"] = "Мощность GPU Вт",
         ["monitor_battery_power"] = "Батарея Вт",
+        ["monitor_memory"] = "Использование памяти (%)",
 
         // AURA MODES
         ["aura_static"] = "Статичный",

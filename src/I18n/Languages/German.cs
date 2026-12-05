@@ -614,6 +614,7 @@ public static class German
         ["monitor_gpu_load"] = "GPU-Last %",
         ["monitor_gpu_power"] = "GPU-Leistung W",
         ["monitor_battery_power"] = "Akku W",
+        ["monitor_memory"] = "Speicherauslastung (%)",
 
         // AURA MODES
         ["aura_static"] = "Statisch",

@@ -413,6 +413,11 @@ internal static class Swedish
         ["MonitorWindow.chartTemperature"] = "CPU- och GPU-temperatur de senaste minuterna.",
         ["MonitorWindow.chartFanSpeed"] = "Fläkthastigheter de senaste minuterna.",
         ["MonitorWindow.chartPower"] = "Strömförbrukning de senaste minuterna.",
+        ["MonitorWindow.chartMemory"] = "RAM- och VRAM-användning de senaste minuterna.",
+        ["MonitorWindow.checkTemperature"] = "Visa eller dölj det här diagrammet.",
+        ["MonitorWindow.checkFanSpeed"] = "Visa eller dölj det här diagrammet.",
+        ["MonitorWindow.checkPower"] = "Visa eller dölj det här diagrammet.",
+        ["MonitorWindow.checkMemory"] = "Visa eller dölj det här diagrammet.",
 
         // Mouse window
         ["MouseWindow.comboDpiProfile"] = "Musens aktiva DPI-profil. Varje profil har sin egen DPI.",

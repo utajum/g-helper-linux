@@ -413,6 +413,11 @@ internal static class Lithuanian
         ["MonitorWindow.chartTemperature"] = "CPU ir GPU temperatūra per paskutines minutes.",
         ["MonitorWindow.chartFanSpeed"] = "Ventiliatorių greičiai per paskutines minutes.",
         ["MonitorWindow.chartPower"] = "Galios naudojimas per paskutines minutes.",
+        ["MonitorWindow.chartMemory"] = "RAM ir VRAM naudojimas per paskutines minutes.",
+        ["MonitorWindow.checkTemperature"] = "Rodyti arba slėpti šį grafiką.",
+        ["MonitorWindow.checkFanSpeed"] = "Rodyti arba slėpti šį grafiką.",
+        ["MonitorWindow.checkPower"] = "Rodyti arba slėpti šį grafiką.",
+        ["MonitorWindow.checkMemory"] = "Rodyti arba slėpti šį grafiką.",
 
         // Mouse window
         ["MouseWindow.comboDpiProfile"] = "Aktyvus pelės DPI profilis. Kiekvienas profilis turi savo DPI.",

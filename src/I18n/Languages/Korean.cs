@@ -617,6 +617,7 @@ public static class Korean
         ["monitor_gpu_load"] = "GPU 부하 %",
         ["monitor_gpu_power"] = "GPU 전력 W",
         ["monitor_battery_power"] = "배터리 W",
+        ["monitor_memory"] = "메모리 사용률 (%)",
 
         // AURA MODES
         ["aura_static"] = "정적",

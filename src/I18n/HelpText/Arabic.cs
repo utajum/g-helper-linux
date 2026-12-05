@@ -413,6 +413,11 @@ internal static class Arabic
         ["MonitorWindow.chartTemperature"] = "حرارة CPU و GPU خلال الدقائق الأخيرة.",
         ["MonitorWindow.chartFanSpeed"] = "سرعات المراوح خلال الدقائق الأخيرة.",
         ["MonitorWindow.chartPower"] = "استهلاك الطاقة خلال الدقائق الأخيرة.",
+        ["MonitorWindow.chartMemory"] = "استخدام RAM و VRAM خلال الدقائق الأخيرة.",
+        ["MonitorWindow.checkTemperature"] = "إظهار هذا المخطط أو إخفاؤه.",
+        ["MonitorWindow.checkFanSpeed"] = "إظهار هذا المخطط أو إخفاؤه.",
+        ["MonitorWindow.checkPower"] = "إظهار هذا المخطط أو إخفاؤه.",
+        ["MonitorWindow.checkMemory"] = "إظهار هذا المخطط أو إخفاؤه.",
 
         // Mouse window
         ["MouseWindow.comboDpiProfile"] = "ملف DPI النشط للماوس. لكل ملف قيمة DPI خاصة به.",

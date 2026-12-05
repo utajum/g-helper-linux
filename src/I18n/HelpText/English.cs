@@ -414,6 +414,11 @@ internal static class English
         ["MonitorWindow.chartTemperature"] = "CPU and GPU temperature over the last minutes.",
         ["MonitorWindow.chartFanSpeed"] = "Fan speeds over the last minutes.",
         ["MonitorWindow.chartPower"] = "Power use over the last minutes.",
+        ["MonitorWindow.chartMemory"] = "RAM and VRAM use over the last minutes.",
+        ["MonitorWindow.checkTemperature"] = "Show or hide this chart.",
+        ["MonitorWindow.checkFanSpeed"] = "Show or hide this chart.",
+        ["MonitorWindow.checkPower"] = "Show or hide this chart.",
+        ["MonitorWindow.checkMemory"] = "Show or hide this chart.",
 
         // Mouse window
         ["MouseWindow.comboDpiProfile"] = "Active DPI profile of the mouse. Each profile has its own DPI.",

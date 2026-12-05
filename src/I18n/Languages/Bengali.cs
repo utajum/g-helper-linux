@@ -759,6 +759,7 @@ public static class Bengali
         ["monitor_gpu_load"] = "GPU লোড %",
         ["monitor_gpu_power"] = "GPU পাওয়ার W",
         ["monitor_battery_power"] = "ব্যাটারি W",
+        ["monitor_memory"] = "মেমরি ব্যবহার (%)",
 
         // AURA MODES
         ["aura_static"] = "স্থির",

@@ -617,6 +617,7 @@ public static class Japanese
         ["monitor_gpu_load"] = "GPU負荷 %",
         ["monitor_gpu_power"] = "GPU電力 W",
         ["monitor_battery_power"] = "バッテリー W",
+        ["monitor_memory"] = "メモリ使用率 (%)",
 
         // AURA MODES
         ["aura_static"] = "スタティック",

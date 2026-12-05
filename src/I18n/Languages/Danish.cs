@@ -617,6 +617,7 @@ public static class Danish
         ["monitor_gpu_load"] = "GPU-belastning %",
         ["monitor_gpu_power"] = "GPU-effekt W",
         ["monitor_battery_power"] = "Batteri W",
+        ["monitor_memory"] = "Hukommelsesforbrug (%)",
 
         // AURA MODES
         ["aura_static"] = "Statisk",

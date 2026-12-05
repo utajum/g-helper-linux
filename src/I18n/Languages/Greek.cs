@@ -617,6 +617,7 @@ public static class Greek
         ["monitor_gpu_load"] = "Φορτίο GPU %",
         ["monitor_gpu_power"] = "Ισχύς GPU W",
         ["monitor_battery_power"] = "Μπαταρία W",
+        ["monitor_memory"] = "Χρήση μνήμης (%)",
 
         // AURA MODES
         ["aura_static"] = "Στατικό",

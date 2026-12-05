@@ -617,6 +617,7 @@ public static class Indonesian
         ["monitor_gpu_load"] = "Beban GPU %",
         ["monitor_gpu_power"] = "Daya GPU W",
         ["monitor_battery_power"] = "Baterai W",
+        ["monitor_memory"] = "Penggunaan Memori (%)",
 
         // AURA MODES
         ["aura_static"] = "Statis",

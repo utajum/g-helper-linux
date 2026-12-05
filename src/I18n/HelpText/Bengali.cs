@@ -413,6 +413,11 @@ internal static class Bengali
         ["MonitorWindow.chartTemperature"] = "গত কয়েক মিনিটের CPU ও GPU তাপমাত্রা।",
         ["MonitorWindow.chartFanSpeed"] = "গত কয়েক মিনিটের ফ্যানের গতি।",
         ["MonitorWindow.chartPower"] = "গত কয়েক মিনিটের বিদ্যুৎ ব্যবহার।",
+        ["MonitorWindow.chartMemory"] = "গত কয়েক মিনিটের RAM ও VRAM ব্যবহার।",
+        ["MonitorWindow.checkTemperature"] = "এই চার্টটি দেখান বা লুকান।",
+        ["MonitorWindow.checkFanSpeed"] = "এই চার্টটি দেখান বা লুকান।",
+        ["MonitorWindow.checkPower"] = "এই চার্টটি দেখান বা লুকান।",
+        ["MonitorWindow.checkMemory"] = "এই চার্টটি দেখান বা লুকান।",
 
         // Mouse window
         ["MouseWindow.comboDpiProfile"] = "মাউসের সক্রিয় DPI প্রোফাইল। প্রতিটি প্রোফাইলের নিজস্ব DPI আছে।",

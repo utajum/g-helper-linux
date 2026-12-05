@@ -759,6 +759,7 @@ public static class Slovak
         ["monitor_gpu_load"] = "Záťaž GPU %",
         ["monitor_gpu_power"] = "Napájanie GPU W",
         ["monitor_battery_power"] = "Batéria W",
+        ["monitor_memory"] = "Využitie pamäte (%)",
 
         // AURA MODES
         ["aura_static"] = "Statický",

@@ -759,6 +759,7 @@ public static class Filipino
         ["monitor_gpu_load"] = "GPU Load %",
         ["monitor_gpu_power"] = "GPU Power W",
         ["monitor_battery_power"] = "Baterya W",
+        ["monitor_memory"] = "Paggamit ng Memory (%)",
 
         // AURA MODES
         ["aura_static"] = "Static",

@@ -1,4 +1,5 @@
 using System.Collections.ObjectModel;
+using System.Globalization;
 using Avalonia.Controls;
 using Avalonia.Threading;
 using GHelper.Linux.Helpers;
@@ -17,7 +18,7 @@ namespace GHelper.Linux.UI.Views;
 
 /// <summary>
 /// Real-time hardware monitoring window with LiveCharts2 graphs.
-/// Shows temperature, fan speed, and power/load over a rolling 5-minute window.
+/// Shows temperature, fan speed, power/load and memory over a rolling 5-minute window.
 /// </summary>
 public partial class MonitorWindow : Window
 {
@@ -38,6 +39,20 @@ public partial class MonitorWindow : Window
     private readonly ObservableCollection<ObservableValue> _gpuLoadValues = [];
     private readonly ObservableCollection<ObservableValue> _gpuPowerValues = [];
     private readonly ObservableCollection<ObservableValue> _batteryPowerValues = [];
+
+    // Memory usage series data
+    private readonly ObservableCollection<ObservableValue> _ramValues = [];
+    private readonly ObservableCollection<ObservableValue> _vramValues = [];
+
+    // Chart layout: panels in display order, their checkboxes and config keys
+    private const string HeightsKey = "monitor_heights";
+    private const double SplitterHeight = 6;
+    private const double MinChartHeight = 80;
+    private static readonly string[] ShowKeys =
+        ["monitor_show_temperature", "monitor_show_fan_speed", "monitor_show_power", "monitor_show_memory"];
+    private readonly Border[] _panels;
+    private readonly CheckBox[] _checks;
+    private readonly GridSplitter[] _splitters;
 
     // Series references for relabeling on language change
     private LineSeries<ObservableValue> _cpuTempSeries = null!;
@@ -74,6 +89,18 @@ public partial class MonitorWindow : Window
     {
         InitializeComponent();
 
+        _panels = [borderTemperature, borderFanSpeed, borderPower, borderMemory];
+        _checks = [checkTemperature, checkFanSpeed, checkPower, checkMemory];
+        _splitters = [splitter1, splitter2, splitter3];
+        for (int i = 0; i < _checks.Length; i++)
+        {
+            _checks[i].IsChecked = AppConfig.IsNotFalse(ShowKeys[i]);
+            _checks[i].IsCheckedChanged += CheckChart_Changed;
+        }
+        foreach (var splitter in _splitters)
+            splitter.DragCompleted += Splitter_DragCompleted;
+        LayoutCharts();
+
         SetupCharts();
         ApplyLabels();
 
@@ -106,6 +133,7 @@ public partial class MonitorWindow : Window
         SetChartTitle(chartTemperature, Labels.Get("monitor_temperature"));
         SetChartTitle(chartFanSpeed, Labels.Get("monitor_fan_speed"));
         SetChartTitle(chartPower, Labels.Get("monitor_power_load"));
+        SetChartTitle(chartMemory, Labels.Get("monitor_memory"));
 
         // Series legend names
         _cpuTempSeries.Name = "CPU";
@@ -158,6 +186,83 @@ public partial class MonitorWindow : Window
         chartPower.YAxes = [CreateYAxis(0, null)];
         chartPower.XAxes = [CreateTimeAxis()];
         ApplyChartTheme(chartPower);
+
+        // --- Memory Chart ---
+        chartMemory.Series = new ISeries[]
+        {
+            CreateLineSeries(_ramValues, "RAM", BlueCpu),
+            CreateLineSeries(_vramValues, "VRAM", RedGpu),
+        };
+        chartMemory.YAxes = [CreateYAxis(0, 100)];
+        chartMemory.XAxes = [CreateTimeAxis()];
+        ApplyChartTheme(chartMemory);
+    }
+
+    /// <summary>
+    /// Put the checked charts in star rows with their saved heights, and a
+    /// splitter between each two.
+    /// </summary>
+    private void LayoutCharts()
+    {
+        double[] heights = LoadHeights();
+        var rows = gridCharts.RowDefinitions;
+        rows.Clear();
+        int s = 0;
+        for (int i = 0; i < _panels.Length; i++)
+        {
+            _panels[i].IsVisible = _checks[i].IsChecked == true;
+            if (!_panels[i].IsVisible)
+                continue;
+            if (rows.Count > 0)
+            {
+                Grid.SetRow(_splitters[s], rows.Count);
+                _splitters[s++].IsVisible = true;
+                rows.Add(new RowDefinition(SplitterHeight, GridUnitType.Pixel));
+            }
+            Grid.SetRow(_panels[i], rows.Count);
+            rows.Add(new RowDefinition(heights[i], GridUnitType.Star) { MinHeight = MinChartHeight });
+        }
+        for (; s < _splitters.Length; s++)
+            _splitters[s].IsVisible = false;
+    }
+
+    private void CheckChart_Changed(object? sender, Avalonia.Interactivity.RoutedEventArgs e)
+    {
+        int i = Array.IndexOf(_checks, sender);
+        AppConfig.Set(ShowKeys[i], _checks[i].IsChecked == true ? 1 : 0);
+        LayoutCharts();
+    }
+
+    // Save the new heights. Scale them to the old sum of the shown charts, so
+    // a hidden chart keeps its share when it shows again.
+    private void Splitter_DragCompleted(object? sender, Avalonia.Input.VectorEventArgs e)
+    {
+        double[] heights = LoadHeights();
+        double oldSum = 0, newSum = 0;
+        for (int i = 0; i < _panels.Length; i++)
+        {
+            if (!_panels[i].IsVisible)
+                continue;
+            oldSum += heights[i];
+            newSum += _panels[i].Bounds.Height;
+        }
+        if (newSum <= 0)
+            return;
+        for (int i = 0; i < _panels.Length; i++)
+            if (_panels[i].IsVisible)
+                heights[i] = Math.Round(_panels[i].Bounds.Height * oldSum / newSum, 3);
+        AppConfig.Set(HeightsKey, string.Join(",", heights.Select(h => h.ToString(CultureInfo.InvariantCulture))));
+        LayoutCharts();
+    }
+
+    private double[] LoadHeights()
+    {
+        double[] heights = Enumerable.Repeat(1.0, _panels.Length).ToArray();
+        string[] saved = (AppConfig.GetString(HeightsKey) ?? "").Split(',');
+        for (int i = 0; i < heights.Length && i < saved.Length; i++)
+            if (double.TryParse(saved[i], CultureInfo.InvariantCulture, out double h) && h > 0)
+                heights[i] = h;
+        return heights;
     }
 
     private static void ApplyChartTheme(LiveChartsCore.SkiaSharpView.Avalonia.CartesianChart chart)
@@ -241,9 +346,10 @@ public partial class MonitorWindow : Window
             AddValue(_gpuFanValues, gpuFan > 0 ? gpuFan : (gpuFan <= -2 ? -(gpuFan + 2) : 0));
             AddValue(_midFanValues, midFan > 0 ? midFan : null);
 
-            // GPU load & power (only when dGPU is active)
+            // GPU load, power & VRAM (only when dGPU is active)
             int? gpuLoad = null;
             int? gpuPower = null;
+            int? vramUsage = null;
             bool isEcoMode = wmi.GetGpuEco();
             if (!isEcoMode && App.GpuControl?.IsAvailable() == true)
             {
@@ -251,11 +357,13 @@ public partial class MonitorWindow : Window
                 {
                     gpuLoad = App.GpuControl.GetGpuUse();
                     gpuPower = App.GpuControl.GetCurrentPower();
+                    vramUsage = App.GpuControl.GetVramUse();
                 }
                 catch { }
             }
             AddValue(_gpuLoadValues, gpuLoad.HasValue && gpuLoad.Value >= 0 ? gpuLoad.Value : 0);
             AddValue(_gpuPowerValues, gpuPower.HasValue && gpuPower.Value >= 0 ? gpuPower.Value : 0);
+            AddValue(_vramValues, vramUsage ?? 0);
 
             // Battery power (show 0 when idle so line stays visible)
             double batteryW = 0;
@@ -271,6 +379,7 @@ public partial class MonitorWindow : Window
             int cpuUsage = Helpers.SystemTelemetry.GetCpuUsagePercent();
             int cpuMhz = Helpers.SystemTelemetry.GetCpuFrequencyMhz();
             int ramUsage = Helpers.SystemTelemetry.GetRamUsagePercent();
+            AddValue(_ramValues, ramUsage >= 0 ? ramUsage : null);
 
             // Update header with live summary
             string stats = $"CPU: {(cpuTemp > 0 ? Helpers.TempHelper.FormatTemp(cpuTemp) : "--")}  " +
@@ -282,6 +391,8 @@ public partial class MonitorWindow : Window
                 stats += $"  Clock: {cpuMhz} MHz";
             if (ramUsage >= 0)
                 stats += $"  RAM: {ramUsage}%";
+            if (vramUsage.HasValue)
+                stats += $"  VRAM: {vramUsage.Value}%";
             if (gpuLoad.HasValue && gpuLoad.Value >= 0)
                 stats += $"  Load: {gpuLoad.Value}%";
             if (batteryW > 0)

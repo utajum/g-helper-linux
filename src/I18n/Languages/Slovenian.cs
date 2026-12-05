@@ -759,6 +759,7 @@ public static class Slovenian
         ["monitor_gpu_load"] = "Obremenitev GPU %",
         ["monitor_gpu_power"] = "Napajanje GPU W",
         ["monitor_battery_power"] = "Baterija W",
+        ["monitor_memory"] = "Poraba pomnilnika (%)",
 
         // AURA MODES
         ["aura_static"] = "Statično",

@@ -413,6 +413,11 @@ internal static class Nepali
         ["MonitorWindow.chartTemperature"] = "पछिल्ला केही मिनेटको CPU र GPU तापक्रम।",
         ["MonitorWindow.chartFanSpeed"] = "पछिल्ला केही मिनेटको पङ्खाको गति।",
         ["MonitorWindow.chartPower"] = "पछिल्ला केही मिनेटको बिजुली प्रयोग।",
+        ["MonitorWindow.chartMemory"] = "पछिल्ला केही मिनेटको RAM र VRAM प्रयोग।",
+        ["MonitorWindow.checkTemperature"] = "यो चार्ट देखाउनुहोस् वा लुकाउनुहोस्।",
+        ["MonitorWindow.checkFanSpeed"] = "यो चार्ट देखाउनुहोस् वा लुकाउनुहोस्।",
+        ["MonitorWindow.checkPower"] = "यो चार्ट देखाउनुहोस् वा लुकाउनुहोस्।",
+        ["MonitorWindow.checkMemory"] = "यो चार्ट देखाउनुहोस् वा लुकाउनुहोस्।",
 
         // Mouse window
         ["MouseWindow.comboDpiProfile"] = "माउसको सक्रिय DPI प्रोफाइल। हरेक प्रोफाइलको आफ्नै DPI हुन्छ।",

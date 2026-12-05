@@ -759,6 +759,7 @@ public static class Malay
         ["monitor_gpu_load"] = "Beban GPU %",
         ["monitor_gpu_power"] = "Kuasa GPU W",
         ["monitor_battery_power"] = "Bateri W",
+        ["monitor_memory"] = "Penggunaan Memori (%)",
 
         // AURA MODES
         ["aura_static"] = "Statik",

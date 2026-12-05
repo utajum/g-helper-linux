@@ -614,6 +614,7 @@ public static class Ukrainian
         ["monitor_gpu_load"] = "Навантаження GPU %",
         ["monitor_gpu_power"] = "Потужність GPU Вт",
         ["monitor_battery_power"] = "Батарея Вт",
+        ["monitor_memory"] = "Використання пам'яті (%)",
 
         // AURA MODES
         ["aura_static"] = "Статичний",

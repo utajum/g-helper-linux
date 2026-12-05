@@ -413,6 +413,11 @@ internal static class Filipino
         ["MonitorWindow.chartTemperature"] = "Temperatura ng CPU at GPU sa nakaraang ilang minuto.",
         ["MonitorWindow.chartFanSpeed"] = "Bilis ng mga fan sa nakaraang ilang minuto.",
         ["MonitorWindow.chartPower"] = "Paggamit ng power sa nakaraang ilang minuto.",
+        ["MonitorWindow.chartMemory"] = "Paggamit ng RAM at VRAM sa nakaraang ilang minuto.",
+        ["MonitorWindow.checkTemperature"] = "Ipakita o itago ang chart na ito.",
+        ["MonitorWindow.checkFanSpeed"] = "Ipakita o itago ang chart na ito.",
+        ["MonitorWindow.checkPower"] = "Ipakita o itago ang chart na ito.",
+        ["MonitorWindow.checkMemory"] = "Ipakita o itago ang chart na ito.",
 
         // Mouse window
         ["MouseWindow.comboDpiProfile"] = "Aktibong DPI profile ng mouse. May sariling DPI ang bawat profile.",

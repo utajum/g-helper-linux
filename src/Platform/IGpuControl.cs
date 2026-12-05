@@ -19,6 +19,9 @@ public interface IGpuControl
     /// <summary>Get GPU utilization percentage. null if unavailable.</summary>
     int? GetGpuUse();
 
+    /// <summary>Get VRAM usage percentage. null if unavailable.</summary>
+    int? GetVramUse();
+
     /// <summary>Get GPU clock in MHz. null if unavailable.</summary>
     int? GetCurrentClock();
 

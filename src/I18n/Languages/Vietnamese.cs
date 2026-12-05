@@ -614,6 +614,7 @@ public static class Vietnamese
         ["monitor_gpu_load"] = "Tải GPU %",
         ["monitor_gpu_power"] = "Công suất GPU W",
         ["monitor_battery_power"] = "Pin W",
+        ["monitor_memory"] = "Mức dùng bộ nhớ (%)",
 
         // AURA MODES
         ["aura_static"] = "Tĩnh",
