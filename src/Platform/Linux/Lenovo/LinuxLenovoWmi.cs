@@ -512,7 +512,7 @@ public class LinuxLenovoWmi : IHardwareControl
         StartInputLoops();
     }
 
-    //  evdev input: Novo button, refresh-rate key, star key, camera lens cover 
+    //  evdev input: Novo button, refresh-rate key, star key, camera lens cover
 
     private const ushort EvKey = 1;
     private const ushort EvSw = 5;
