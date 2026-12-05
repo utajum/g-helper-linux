@@ -1799,6 +1799,8 @@ public static class Diagnostics
         sb.AppendLine("--- CPU ---");
 
         var cpu = Platform.Linux.SystemInfoCollector.ReadCpuInfo();
+        if (cpu.Error.Length > 0)
+            sb.AppendLine($"  (/proc/cpuinfo read failed: {cpu.Error})");
         if (cpu.ModelName.Length > 0)
         {
             var parts = new List<string>();

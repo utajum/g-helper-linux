@@ -119,7 +119,7 @@ public static class SystemInfoCollector
         var entries = new List<InfoEntry>();
 
         // Parse /proc/cpuinfo
-        var (modelName, physicalCores, threads, _, _, _, _) = ReadCpuInfo();
+        var (modelName, physicalCores, threads, _, _, _, _, _) = ReadCpuInfo();
 
         if (!string.IsNullOrEmpty(modelName))
             entries.Add(new("sysinfo_cpu_model", modelName));
@@ -538,13 +538,14 @@ public static class SystemInfoCollector
 
     // ---- Parsing helpers ----
 
-    /// <summary>CPU identity from /proc/cpuinfo. Empty fields when absent (ARM, VMs).</summary>
+    /// <summary>CPU identity from /proc/cpuinfo. Empty fields when absent (ARM, VMs);
+    /// Error is the read error, empty when the read worked.</summary>
     internal record CpuInfo(string ModelName, int PhysicalCores, int Threads,
-        string Family, string Model, string Stepping, string Microcode);
+        string Family, string Model, string Stepping, string Microcode, string Error);
 
     internal static CpuInfo ReadCpuInfo()
     {
-        string? modelName = null, family = null, model = null, stepping = null, microcode = null;
+        string? modelName = null, family = null, model = null, stepping = null, microcode = null, error = null;
         var coreIds = new HashSet<string>();
         int threads = 0;
 
@@ -582,10 +583,13 @@ public static class SystemInfoCollector
                 }
             }
         }
-        catch { }
+        catch (Exception ex)
+        {
+            error = ex.Message;
+        }
 
         return new(modelName ?? "", coreIds.Count > 0 ? coreIds.Count : threads, threads,
-            family ?? "", model ?? "", stepping ?? "", microcode ?? "");
+            family ?? "", model ?? "", stepping ?? "", microcode ?? "", error ?? "");
     }
 
     private record MeminfoData(long TotalKB, long UsedKB, long AvailableKB, long SwapTotalKB, long SwapUsedKB);

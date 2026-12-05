@@ -13,7 +13,8 @@ public static class ModeSlot
     private const string Ac = "performance_1";
     private const string UsbC = "performance_2";
 
-    // asus-armoury charge_mode: 0 = battery, 1 = AC adapter, 2 = USB-C charger.
+    // asus-armoury charge_mode: 0 = battery, 1 = AC adapter, 2 = USB-C charger,
+    // 3 = both, the AC adapter charges (AC slot).
     private const int ChargeModeUsbC = 2;
 
     /// <summary>Config key for the present power source.</summary>
