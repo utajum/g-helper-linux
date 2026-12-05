@@ -147,6 +147,7 @@ public static class LenovoRgb
     private static bool _applyTested;
     private static bool _applyOk;
     private static ushort[]? _spectrumKeys;
+    private static readonly object _applyLock = new();
 
     // User state (persisted by the UI through AppConfig)
 
@@ -279,6 +280,11 @@ public static class LenovoRgb
                     var kind = FeatureReportLengths(ReadDescriptor(dev))
                         .Select(length => KindOf(pid, length))
                         .FirstOrDefault(k => k != LenovoRgbKind.None);
+                    if (kind == LenovoRgbKind.Spectrum && !SpectrumCompatible(fd))
+                    {
+                        Helpers.Logger.WriteLine($"LenovoRgb: Spectrum keyboard at {dev} is not compatible");
+                        kind = LenovoRgbKind.None;
+                    }
                     if (kind != LenovoRgbKind.None)
                     {
                         _kind = kind;
@@ -296,6 +302,18 @@ public static class LenovoRgb
         {
             Helpers.Logger.WriteLine($"LenovoRgb: scan failed: {ex.Message}");
         }
+    }
+
+    /// <summary>The compatibility query (op 0xD1) replies 0 in byte 4 (LLT
+    /// SpectrumDeviceFactory).</summary>
+    private static bool SpectrumCompatible(int fd)
+    {
+        var request = SpectrumRequest(0xD1);
+        if (ioctl(fd, Sfeature(request.Length), request) < 0)
+            return false;
+        var reply = new byte[SpectrumReportLength];
+        reply[0] = 0x07;
+        return ioctl(fd, Gfeature(reply.Length), reply) >= 0 && reply[4] == 0;
     }
 
     private static byte[] ReadDescriptor(string dev)
@@ -443,15 +461,19 @@ public static class LenovoRgb
     /// <summary>Apply the current Mode/Speed/Brightness/colors to the keyboard.</summary>
     public static bool Apply()
     {
-        bool ok = Kind switch
+        // One apply at a time: a Spectrum apply is several request/reply pairs.
+        lock (_applyLock)
         {
-            LenovoRgbKind.FourZone => ApplyFourZone(),
-            LenovoRgbKind.Spectrum => ApplySpectrum(),
-            _ => false,
-        };
-        _applyTested = true;
-        _applyOk = ok;
-        return ok;
+            bool ok = Kind switch
+            {
+                LenovoRgbKind.FourZone => ApplyFourZone(),
+                LenovoRgbKind.Spectrum => ApplySpectrum(),
+                _ => false,
+            };
+            _applyTested = true;
+            _applyOk = ok;
+            return ok;
+        }
     }
 
     /// <summary>Turn the backlight off (all-zero 4-zone packet / brightness 0).</summary>
