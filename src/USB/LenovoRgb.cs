@@ -153,7 +153,7 @@ public static class LenovoRgb
     public static LenovoRgbMode Mode = LenovoRgbMode.Static;
     public static LenovoSpectrumEffect Effect = LenovoSpectrumEffect.Always;
     public static int Speed = 2;          // 1-4 (4-zone) / 1-3 (Spectrum)
-    public static int Brightness = 2;     // 4-zone: 0-2; Spectrum: 0-9
+    public static int Brightness = 2;     // 4-zone: 0-2
     public static byte ColorR = 255, ColorG = 255, ColorB = 255;
     public static byte Color2R, Color2G, Color2B;
 
@@ -276,7 +276,9 @@ public static class LenovoRgb
                         continue;
 
                     ushort pid = (ushort)info.product;
-                    var kind = KindOf(pid, FeatureReportLength(ReadDescriptor(dev)));
+                    var kind = FeatureReportLengths(ReadDescriptor(dev))
+                        .Select(length => KindOf(pid, length))
+                        .FirstOrDefault(k => k != LenovoRgbKind.None);
                     if (kind != LenovoRgbKind.None)
                     {
                         _kind = kind;
@@ -316,13 +318,16 @@ public static class LenovoRgb
         _ => LenovoRgbKind.None,
     };
 
-    /// <summary>Largest feature report in bytes plus the report ID byte, like
-    /// Windows HIDP_CAPS.FeatureReportByteLength; 0 without feature reports.</summary>
-    internal static int FeatureReportLength(byte[] descriptor)
+    /// <summary>Feature report length of each top-level collection with feature
+    /// reports: the largest one in bytes plus the report ID byte, like Windows
+    /// HIDP_CAPS.FeatureReportByteLength of that collection.</summary>
+    internal static List<int> FeatureReportLengths(byte[] descriptor)
     {
+        var lengths = new List<int>();
         var bits = new Dictionary<uint, long>();
         var stack = new Stack<(uint Size, uint Count, uint Id)>();
         uint size = 0, count = 0, id = 0;
+        int depth = 0;
         int i = 0;
         while (i < descriptor.Length)
         {
@@ -356,10 +361,25 @@ public static class LenovoRgb
                 case 0xB0: // Feature
                     bits[id] = bits.GetValueOrDefault(id) + (long)size * count;
                     break;
+                case 0xA0: // Collection
+                    depth++;
+                    break;
+                case 0xC0 when depth > 0: // End Collection
+                    if (--depth == 0)
+                        AddLength();
+                    break;
             }
             i += 1 + length;
         }
-        return bits.Count == 0 ? 0 : (int)Math.Min(int.MaxValue, (bits.Values.Max() + 7) / 8 + 1);
+        AddLength();
+        return lengths;
+
+        void AddLength()
+        {
+            if (bits.Count > 0)
+                lengths.Add((int)Math.Min(int.MaxValue, (bits.Values.Max() + 7) / 8 + 1));
+            bits.Clear();
+        }
     }
 
     //  transport 
@@ -509,9 +529,8 @@ public static class LenovoRgb
         (byte, byte, byte)? color = ColorR == 0 && ColorG == 0 && ColorB == 0 ? null : (ColorR, ColorG, ColorB);
         var report = SpectrumEffectReport(SpectrumGetProfile(), Effect, Speed, color, keys, layout);
 
+        // The effect leaves the brightness as it is, as in LLT.
         bool ok = SetFeature(report);
-        if (ok)
-            SpectrumSetBrightness(Math.Clamp(Brightness, 0, 9));
         Helpers.Logger.WriteLine($"LenovoRgb: Spectrum apply effect={Effect} ({(ok ? "OK" : "FAILED")})");
         return ok;
     }
@@ -532,7 +551,8 @@ public static class LenovoRgb
             0x06, 0x01, (byte)effect,
             0x02, (byte)(effect == LenovoSpectrumEffect.Always ? 0 : Math.Clamp(speed, 1, 3)),
             0x03, (byte)(effect == LenovoSpectrumEffect.SpiralRainbow ? 1 : 0),   // clockwise
-            0x04, (byte)(oneZone || effect is LenovoSpectrumEffect.RainbowWave or LenovoSpectrumEffect.ColorWave ? 4 : 0), // left to right
+            // Direction: 1-zone left to right (4); waves bottom to top (1), the LLT default.
+            0x04, (byte)(oneZone ? 4 : effect is LenovoSpectrumEffect.RainbowWave or LenovoSpectrumEffect.ColorWave ? 1 : 0),
             0x05, colorMode,
             0x06, 0x00,
         };
@@ -697,8 +717,7 @@ public static class LenovoRgb
         if (Kind == LenovoRgbKind.Spectrum && !GetModes().ContainsKey((int)Effect))
             Effect = LenovoSpectrumEffect.Always;
         Speed = Math.Clamp(Helpers.AppConfig.Get("lenovo_rgb_speed", 2), 1, GetSpeeds().Count);
-        Brightness = Helpers.AppConfig.Get("lenovo_rgb_brightness",
-            Kind == LenovoRgbKind.Spectrum ? 9 : 2);
+        Brightness = Helpers.AppConfig.Get("lenovo_rgb_brightness", 2);
         SetColor(Helpers.AppConfig.Get("lenovo_rgb_color", unchecked((int)0xFFFFFFFF)));
         SetColor2(Helpers.AppConfig.Get("lenovo_rgb_color2", 0));
 

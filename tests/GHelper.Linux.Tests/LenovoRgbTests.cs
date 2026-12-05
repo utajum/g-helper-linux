@@ -27,28 +27,32 @@ public static class LenovoRgbTests
 
         Harness.Scenario("LenovoRgb_KeyboardWithoutRgb_IsNotSpectrum", _ =>
         {
-            int length = LenovoRgb.FeatureReportLength(Convert.FromHexString(Loq15Ahp9Descriptor));
-            Harness.AssertEqual(17, length, "feature report length");
-            Harness.AssertEqual(LenovoRgbKind.None, LenovoRgb.KindOf(0xC999, length), "kind");
+            var lengths = LenovoRgb.FeatureReportLengths(Convert.FromHexString(Loq15Ahp9Descriptor));
+            Harness.AssertEqual("17", string.Join(",", lengths), "feature report lengths");
+            Harness.AssertEqual(LenovoRgbKind.None, LenovoRgb.KindOf(0xC999, lengths[0]), "kind");
         });
 
         Harness.Scenario("LenovoRgb_KindByFeatureReportLength", _ =>
         {
-            int spectrum = LenovoRgb.FeatureReportLength(Convert.FromHexString(SpectrumDescriptor));
-            int fourZone = LenovoRgb.FeatureReportLength(Convert.FromHexString(FourZoneDescriptor));
+            int spectrum = LenovoRgb.FeatureReportLengths(Convert.FromHexString(SpectrumDescriptor)).Single();
+            int fourZone = LenovoRgb.FeatureReportLengths(Convert.FromHexString(FourZoneDescriptor)).Single();
             Harness.AssertEqual(960, spectrum, "Spectrum length");
             Harness.AssertEqual(33, fourZone, "4-zone length");
             Harness.AssertEqual(LenovoRgbKind.Spectrum, LenovoRgb.KindOf(0xC197, spectrum), "Spectrum on any PID");
             Harness.AssertEqual(LenovoRgbKind.FourZone, LenovoRgb.KindOf(0xC9A5, fourZone), "4-zone on PID 0xC9xx");
             Harness.AssertEqual(LenovoRgbKind.None, LenovoRgb.KindOf(0xC195, fourZone), "33 bytes off PID 0xC9xx");
-            Harness.AssertEqual(0, LenovoRgb.FeatureReportLength([]), "empty descriptor");
+            Harness.AssertEqual(0, LenovoRgb.FeatureReportLengths([]).Count, "empty descriptor");
         });
 
-        Harness.Scenario("LenovoRgb_FeatureReportLength_LargestReportAndPop", _ =>
+        Harness.Scenario("LenovoRgb_FeatureReportLengths_PerCollection", _ =>
         {
+            // Collection 1: report 0xCC, 32 bytes; collection 2: report 0xDD, 64 bytes.
+            var collections = Convert.FromHexString("a10185cc75089520b102c0a10185dd9540b102c0");
+            Harness.AssertEqual("33,65", string.Join(",", LenovoRgb.FeatureReportLengths(collections)), "one length per collection");
+
             // Report 1: 4 bytes; Push, report 2: 10 bytes, Pop; report 1 again: +2 bytes.
-            var descriptor = Convert.FromHexString("850175089504b102a48502950ab102b49502b102");
-            Harness.AssertEqual(11, LenovoRgb.FeatureReportLength(descriptor), "10 bytes + report ID");
+            var pushPop = Convert.FromHexString("850175089504b102a48502950ab102b49502b102");
+            Harness.AssertEqual("11", string.Join(",", LenovoRgb.FeatureReportLengths(pushPop)), "10 bytes + report ID");
         });
 
         Harness.Scenario("LenovoRgb_SpectrumReport_LengthHeaderAndKeys", _ =>
@@ -71,8 +75,8 @@ public static class LenovoRgbTests
         Harness.Scenario("LenovoRgb_SpectrumReport_EffectFields", _ =>
         {
             var wave = LenovoRgb.SpectrumEffectReport(1, LenovoSpectrumEffect.RainbowWave, 9, (1, 2, 3), [0x0001], LenovoSpectrumLayout.PerKey);
-            Harness.AssertEqual("0601020203030004040500060000010100",
-                Convert.ToHexString(wave[8..25]), "rainbow wave: speed 3, left to right, no color");
+            Harness.AssertEqual("0601020203030004010500060000010100",
+                Convert.ToHexString(wave[8..25]), "rainbow wave: speed 3, bottom to top, no color");
 
             var spiral = LenovoRgb.SpectrumEffectReport(1, LenovoSpectrumEffect.SpiralRainbow, 1, null, [0x0001], LenovoSpectrumLayout.PerKey);
             Harness.AssertEqual((byte)0x01, spiral[14], "spiral rainbow clockwise");
