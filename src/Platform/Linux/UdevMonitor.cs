@@ -64,7 +64,7 @@ public sealed class UdevMonitor : IDisposable
         _subsystems = subsystems;
         _debounce = debounce;
         _onBatch = onBatch;
-        // Runs on every exit (Quit, in-app restart), so udevadm does not outlive the app.
+        // Runs on a normal exit (Quit, in-app restart); the watchdog in StartInfo covers a hard kill or crash.
         AppDomain.CurrentDomain.ProcessExit += (_, _) => Stop();
     }
 
