@@ -291,7 +291,8 @@ public static class InputDispatcher
 
             case "camera":
                 bool camOn = LinuxSystemIntegration.IsCameraEnabled();
-                LinuxSystemIntegration.SetCameraEnabled(!camOn);
+                if (!LinuxSystemIntegration.SetCameraEnabled(!camOn))
+                    break;
                 App.System?.ShowNotification(Labels.Get("camera"),
                     !camOn ? Labels.Get("enabled") : Labels.Get("disabled"),
                     !camOn ? "camera-on" : "camera-off");
