@@ -13,7 +13,6 @@ public static class SystemInfoCollector
     public record InfoEntry(string LabelKey, string Value);
     public record InfoSection(string HeaderKey, List<InfoEntry> Entries);
 
-    private const string DmiPath = "/sys/class/dmi/id";
     private const string CpuSysfsPath = "/sys/devices/system/cpu";
     private const string NetSysfsPath = "/sys/class/net";
     private const string BlockSysfsPath = "/sys/block";
@@ -120,7 +119,7 @@ public static class SystemInfoCollector
         var entries = new List<InfoEntry>();
 
         // Parse /proc/cpuinfo
-        var (modelName, physicalCores, threads, cpuFamily, model, stepping) = ParseProcCpuinfo();
+        var (modelName, physicalCores, threads, _, _, _, _) = ReadCpuInfo();
 
         if (!string.IsNullOrEmpty(modelName))
             entries.Add(new("sysinfo_cpu_model", modelName));
@@ -539,45 +538,54 @@ public static class SystemInfoCollector
 
     // ---- Parsing helpers ----
 
-    private static (string ModelName, int PhysicalCores, int Threads, string Family, string Model, string Stepping)
-        ParseProcCpuinfo()
+    /// <summary>CPU identity from /proc/cpuinfo. Empty fields when absent (ARM, VMs).</summary>
+    internal record CpuInfo(string ModelName, int PhysicalCores, int Threads,
+        string Family, string Model, string Stepping, string Microcode);
+
+    internal static CpuInfo ReadCpuInfo()
     {
-        string modelName = "";
+        string? modelName = null, family = null, model = null, stepping = null, microcode = null;
         var coreIds = new HashSet<string>();
         int threads = 0;
-        string family = "", model = "", stepping = "";
 
         try
         {
-            if (!File.Exists("/proc/cpuinfo"))
-                return default;
-
             foreach (string line in File.ReadLines("/proc/cpuinfo"))
             {
-                if (line.StartsWith("model name") && string.IsNullOrEmpty(modelName))
-                    modelName = ExtractCpuinfoValue(line);
-                else if (line.StartsWith("cpu family") && string.IsNullOrEmpty(family))
-                    family = ExtractCpuinfoValue(line);
-                else if (line.StartsWith("model\t") && string.IsNullOrEmpty(model))
-                    model = ExtractCpuinfoValue(line);
-                else if (line.StartsWith("stepping") && string.IsNullOrEmpty(stepping))
-                    stepping = ExtractCpuinfoValue(line);
-                else if (line.StartsWith("processor"))
-                    threads++;
-                else if (line.StartsWith("core id"))
-                    coreIds.Add(ExtractCpuinfoValue(line));
+                int colon = line.IndexOf(':');
+                if (colon < 0)
+                    continue;
+                string val = line[(colon + 1)..].Trim();
+                switch (line[..colon].Trim())
+                {
+                    case "model name" or "Model": // "Model" on ARM
+                        modelName ??= val;
+                        break;
+                    case "cpu family" or "CPU implementer":
+                        family ??= val;
+                        break;
+                    case "model":
+                        model ??= val;
+                        break;
+                    case "stepping":
+                        stepping ??= val;
+                        break;
+                    case "microcode":
+                        microcode ??= val;
+                        break;
+                    case "processor":
+                        threads++;
+                        break;
+                    case "core id":
+                        coreIds.Add(val);
+                        break;
+                }
             }
         }
         catch { }
 
-        int physicalCores = coreIds.Count > 0 ? coreIds.Count : threads;
-        return (modelName, physicalCores, threads, family, model, stepping);
-    }
-
-    private static string ExtractCpuinfoValue(string line)
-    {
-        int idx = line.IndexOf(':');
-        return idx >= 0 ? line[(idx + 1)..].Trim() : "";
+        return new(modelName ?? "", coreIds.Count > 0 ? coreIds.Count : threads, threads,
+            family ?? "", model ?? "", stepping ?? "", microcode ?? "");
     }
 
     private record MeminfoData(long TotalKB, long UsedKB, long AvailableKB, long SwapTotalKB, long SwapUsedKB);
@@ -824,20 +832,11 @@ public static class SystemInfoCollector
 
     private static string ReadDmi(string attr)
     {
-        return ReadFileOneLine(Path.Combine(DmiPath, attr)) ?? "";
+        return ReadFileOneLine(Path.Combine(SysfsHelper.DmiId, attr)) ?? "";
     }
 
     private static string? ReadFileOneLine(string path)
-    {
-        try
-        {
-            if (!File.Exists(path))
-                return null;
-            string content = File.ReadAllText(path).Trim();
-            return string.IsNullOrEmpty(content) ? null : content;
-        }
-        catch { return null; }
-    }
+        => SysfsHelper.ReadAttributeSilent(path) is { Length: > 0 } content ? content : null;
 
     private static int ReadIntFromFile(string path)
     {
@@ -845,7 +844,7 @@ public static class SystemInfoCollector
         return val != null && int.TryParse(val, out int result) ? result : -1;
     }
 
-    private static string GetOsName()
+    internal static string GetOsName()
     {
         try
         {

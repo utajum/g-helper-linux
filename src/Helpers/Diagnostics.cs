@@ -123,22 +123,9 @@ public static class Diagnostics
         AppendSecureBootState(sb);
 
         // OS release
-        try
-        {
-            if (File.Exists("/etc/os-release"))
-            {
-                var lines = File.ReadAllLines("/etc/os-release");
-                foreach (var line in lines)
-                {
-                    if (line.StartsWith("PRETTY_NAME="))
-                    {
-                        sb.AppendLine($"OS: {line[12..].Trim('"')}");
-                        break;
-                    }
-                }
-            }
-        }
-        catch { }
+        string os = Platform.Linux.SystemInfoCollector.GetOsName();
+        if (os.Length > 0)
+            sb.AppendLine($"OS: {os}");
 
         // Desktop environment
         var desktop = Environment.GetEnvironmentVariable("XDG_CURRENT_DESKTOP") ?? "?";
@@ -1811,71 +1798,22 @@ public static class Diagnostics
     {
         sb.AppendLine("--- CPU ---");
 
-        // Parse /proc/cpuinfo first record (defensive: some fields absent on
-        // ARM / Snapdragon X1 / virtualized systems).
-        string? model = null, family = null, modelNum = null, stepping = null, microcode = null;
-        try
-        {
-            if (File.Exists("/proc/cpuinfo"))
-            {
-                foreach (var line in File.ReadLines("/proc/cpuinfo"))
-                {
-                    if (string.IsNullOrWhiteSpace(line))
-                        break; // first record only
-
-                    int colon = line.IndexOf(':');
-                    if (colon < 0)
-                        continue;
-                    var key = line[..colon].Trim();
-                    var val = line[(colon + 1)..].Trim();
-
-                    switch (key)
-                    {
-                        case "model name":
-                            model ??= val;
-                            break;
-                        case "Model":
-                            model ??= val;
-                            break;     // ARM
-                        case "cpu family":
-                            family ??= val;
-                            break;
-                        case "model":
-                            modelNum ??= val;
-                            break;
-                        case "stepping":
-                            stepping ??= val;
-                            break;
-                        case "microcode":
-                            microcode ??= val;
-                            break;
-                        case "CPU implementer":
-                            family ??= val;
-                            break;
-                    }
-                }
-            }
-        }
-        catch (Exception ex)
-        {
-            sb.AppendLine($"  (/proc/cpuinfo read failed: {ex.Message})");
-        }
-
-        if (model != null)
+        var cpu = Platform.Linux.SystemInfoCollector.ReadCpuInfo();
+        if (cpu.ModelName.Length > 0)
         {
             var parts = new List<string>();
-            if (family != null)
-                parts.Add($"family {family}");
-            if (modelNum != null)
+            if (cpu.Family.Length > 0)
+                parts.Add($"family {cpu.Family}");
+            if (cpu.Model.Length > 0)
             {
-                string modelHex = int.TryParse(modelNum, out int m) ? m.ToString("X") : modelNum;
+                string modelHex = int.TryParse(cpu.Model, out int m) ? m.ToString("X") : cpu.Model;
                 parts.Add($"model 0x{modelHex}");
             }
-            if (stepping != null)
-                parts.Add($"stepping {stepping}");
+            if (cpu.Stepping.Length > 0)
+                parts.Add($"stepping {cpu.Stepping}");
             sb.AppendLine(parts.Count > 0
-                ? $"  Model: {model} ({string.Join(", ", parts)})"
-                : $"  Model: {model}");
+                ? $"  Model: {cpu.ModelName} ({string.Join(", ", parts)})"
+                : $"  Model: {cpu.ModelName}");
         }
         else
         {
@@ -1887,8 +1825,8 @@ public static class Diagnostics
         var microcodeSysfs = Platform.Linux.SysfsHelper.ReadAttribute("/sys/devices/system/cpu/cpu0/microcode/version");
         if (microcodeSysfs != null)
             sb.AppendLine($"  Microcode: {microcodeSysfs}");
-        else if (microcode != null)
-            sb.AppendLine($"  Microcode: {microcode}");
+        else if (cpu.Microcode.Length > 0)
+            sb.AppendLine($"  Microcode: {cpu.Microcode}");
 
         // Online vs total cores
         int online = 0, total = 0;
