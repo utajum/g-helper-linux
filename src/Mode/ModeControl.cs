@@ -401,11 +401,10 @@ public class ModeControl
         SetPerformanceMode(nextMode, notify: true);
     }
 
-    /// <summary>Auto-select mode based on AC/battery status.</summary>
+    /// <summary>Auto-select mode based on the power source: battery, AC adapter or USB-C charger.</summary>
     public void AutoPerformance(bool powerChanged = false)
     {
-        bool onAc = App.Power?.IsOnAcPower() ?? true;
-        int mode = Helpers.AppConfig.Get($"performance_{(onAc ? 1 : 0)}", -1);
+        int mode = ModeSlot.Read();
 
         if (mode >= 0)
             SetPerformanceMode(mode, powerChanged);
