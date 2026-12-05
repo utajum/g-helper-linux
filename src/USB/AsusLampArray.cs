@@ -41,7 +41,9 @@ public static class AsusLampArray
 
     static void CloseStream()
     {
-        _stream?.Dispose();
+        try
+        { _stream?.Dispose(); }
+        catch { }
         _stream = null;
     }
 
