@@ -122,11 +122,16 @@ public sealed class UdevMonitor : IDisposable
     // exit of the app, also a hard kill or a crash, where no exit handler runs.
     // fd 3 keeps stdin: a background job of sh reads /dev/null in place of stdin.
     private const string Watchdog =
-        "exec 3<&0; udevadm \"$@\" & p=$!; " +
+        "exec 3<&0; \"$@\" & p=$!; " +
         "(read -r line <&3; kill $p 2>/dev/null) & r=$!; " +
         "wait $p; s=$?; kill $r 2>/dev/null; exit $s";
 
-    internal static ProcessStartInfo StartInfo(IEnumerable<string> subsystems)
+    private static string? FindUdevadm() =>
+        (Environment.GetEnvironmentVariable("PATH") ?? "").Split(':', StringSplitOptions.RemoveEmptyEntries)
+            .Select(dir => Path.Combine(dir, "udevadm"))
+            .FirstOrDefault(File.Exists);
+
+    internal static ProcessStartInfo StartInfo(string udevadm, IEnumerable<string> subsystems)
     {
         var psi = new ProcessStartInfo
         {
@@ -139,6 +144,7 @@ public sealed class UdevMonitor : IDisposable
         psi.ArgumentList.Add("-c");
         psi.ArgumentList.Add(Watchdog);
         psi.ArgumentList.Add("sh");
+        psi.ArgumentList.Add(udevadm);
         // --udev is the processed stream, which is readable without root.
         psi.ArgumentList.Add("monitor");
         psi.ArgumentList.Add("--udev");
@@ -149,15 +155,12 @@ public sealed class UdevMonitor : IDisposable
 
     private void Spawn()
     {
-        var psi = StartInfo(_subsystems);
-
         Process proc;
         try
         {
             // sh starts without udevadm too; without it, use the reconcile timer as before.
-            if (!(Environment.GetEnvironmentVariable("PATH") ?? "").Split(':').Any(dir => File.Exists(Path.Combine(dir, "udevadm"))))
-                throw new FileNotFoundException("udevadm is not on PATH");
-            var started = Process.Start(psi);
+            string udevadm = FindUdevadm() ?? throw new FileNotFoundException("udevadm is not on PATH");
+            var started = Process.Start(StartInfo(udevadm, _subsystems));
             if (started == null)
                 throw new InvalidOperationException("Process.Start returned null");
             proc = started;

@@ -3806,21 +3806,12 @@ public static class Scenarios
         => Scenario(nameof(UdevMonitor_WatcherEndsWhenTheAppDies), sb =>
         {
             // A stand-in udevadm that writes its pid and runs until it is killed.
-            string bin = Path.Combine(sb.TempRoot, "bin");
             string pidFile = Path.Combine(sb.TempRoot, "udevadm.pid");
-            string udevadm = Path.Combine(bin, "udevadm");
-            Directory.CreateDirectory(bin);
+            string udevadm = Path.Combine(sb.TempRoot, "udevadm");
             File.WriteAllText(udevadm, $"#!/bin/sh\necho $$ > {pidFile}\nexec sleep 600\n");
             File.SetUnixFileMode(udevadm, UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute);
 
-            string? path = Environment.GetEnvironmentVariable("PATH");
-            Environment.SetEnvironmentVariable("PATH", bin + ":" + path);
-            System.Diagnostics.Process proc;
-            try
-            { proc = System.Diagnostics.Process.Start(UdevMonitor.StartInfo(["drm"]))!; }
-            finally
-            { Environment.SetEnvironmentVariable("PATH", path); }
-            using var _ = proc;
+            using var proc = System.Diagnostics.Process.Start(UdevMonitor.StartInfo(udevadm, ["drm"]))!;
             int pid = 0;
             try
             {
