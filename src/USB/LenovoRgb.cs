@@ -62,9 +62,9 @@ internal enum LenovoSpectrumLayout
 ///   effect: 1 static, 3 breath, 4 wave, 6 smooth. All-zero packet = off.
 ///
 /// Spectrum per-key (ITE VID 0x048D, 960-byte feature report 0x07):
-///   header [07, op, size, 03]. Implemented subset:
-///   brightness get/set (ops 0xCD/0xCE, 0-9), profile get/set (0xCA/0xC8, 1-6),
-///   key map (0xC4/0xC5), and one whole-keyboard effect on the current profile
+///   header [07, op, size, 03]. Implemented subset: compatibility (0xD1),
+///   brightness set (0xCE, 0-9), current profile (0xCA, 1-6), key map
+///   (0xC4/0xC5), and one whole-keyboard effect on the current profile
 ///   (EffectChange 0xCB; bytes 2-3 hold the payload length).
 ///   Aurora streaming / per-key editing are not implemented.
 /// </summary>
@@ -179,62 +179,95 @@ public static class LenovoRgb
 
     /// <summary>Modes for the UI combo (int id -> label): 4-zone modes or
     /// Spectrum effects.</summary>
-    public static Dictionary<int, string> GetModes()
+    public static Dictionary<int, string> GetModes() => Rules.Modes();
+
+    /// <summary>Id of the current mode in <see cref="GetModes"/>.</summary>
+    public static int ModeId => Rules.ModeId;
+
+    /// <summary>Select a mode id from <see cref="GetModes"/> and save it.</summary>
+    public static void SetMode(int id) => Rules.SetMode(id);
+
+    public static Dictionary<int, string> GetSpeeds() => new Dictionary<int, string>
     {
-        if (Kind == LenovoRgbKind.Spectrum)
-            return SpectrumEffects(Layout()).ToDictionary(e => (int)e, e => SpectrumNames[e]);
-        return new Dictionary<int, string>
+        { 1, "Slow" },
+        { 2, "Normal" },
+        { 3, "Fast" },
+        { 4, "Fastest" },
+    }.Where(s => s.Key <= Rules.Speeds).ToDictionary();
+
+    public static bool UsesColor() => Rules.UsesColor;
+
+    public static bool HasSecondColor() => Rules.SecondColor;
+
+    public static bool UsesSpeed() => Rules.UsesSpeed;
+
+    /// <summary>True when black picks a random color (Spectrum color effects).</summary>
+    public static bool HasRandomColor() => Rules.RandomColor;
+
+    // Mode rules of each keyboard kind; the members above ask the current one.
+    private static KindRules Rules => Kind == LenovoRgbKind.Spectrum ? SpectrumKindRules : FourZoneKindRules;
+    private static readonly KindRules FourZoneKindRules = new FourZoneRules();
+    private static readonly KindRules SpectrumKindRules = new SpectrumRules();
+
+    private abstract class KindRules
+    {
+        public abstract Dictionary<int, string> Modes();
+        public abstract int ModeId { get; }
+        public abstract void SetMode(int id);
+        public abstract int Speeds { get; }
+        public abstract bool UsesColor { get; }
+        public abstract bool UsesSpeed { get; }
+        public abstract bool SecondColor { get; }
+        public abstract bool RandomColor { get; }
+        public abstract bool Apply();
+    }
+
+    private sealed class FourZoneRules : KindRules
+    {
+        public override Dictionary<int, string> Modes() => new()
         {
             { (int)LenovoRgbMode.Static, "Static" },
             { (int)LenovoRgbMode.Breath, "Breath" },
             { (int)LenovoRgbMode.Wave, "Wave" },
             { (int)LenovoRgbMode.Smooth, "Smooth" },
         };
-    }
 
-    /// <summary>Id of the current mode in <see cref="GetModes"/>.</summary>
-    public static int ModeId => Kind == LenovoRgbKind.Spectrum ? (int)Effect : (int)Mode;
+        public override int ModeId => (int)Mode;
 
-    /// <summary>Select a mode id from <see cref="GetModes"/> and save it.</summary>
-    public static void SetMode(int id)
-    {
-        if (Kind == LenovoRgbKind.Spectrum)
-        {
-            Effect = (LenovoSpectrumEffect)id;
-            Helpers.AppConfig.Set("lenovo_spectrum_effect", id);
-        }
-        else
+        public override void SetMode(int id)
         {
             Mode = (LenovoRgbMode)id;
             Helpers.AppConfig.Set("lenovo_rgb_mode", id);
         }
+
+        public override int Speeds => 4;
+        public override bool UsesColor => Mode is LenovoRgbMode.Static or LenovoRgbMode.Breath;
+        public override bool UsesSpeed => Mode != LenovoRgbMode.Static;
+        public override bool SecondColor => UsesColor;
+        public override bool RandomColor => false;
+        public override bool Apply() => ApplyFourZone();
     }
 
-    public static Dictionary<int, string> GetSpeeds()
+    private sealed class SpectrumRules : KindRules
     {
-        var speeds = new Dictionary<int, string>
+        public override Dictionary<int, string> Modes() =>
+            SpectrumEffects(Layout()).ToDictionary(e => (int)e, e => SpectrumNames[e]);
+
+        public override int ModeId => (int)Effect;
+
+        public override void SetMode(int id)
         {
-            { 1, "Slow" },
-            { 2, "Normal" },
-            { 3, "Fast" },
-        };
-        if (Kind != LenovoRgbKind.Spectrum)
-            speeds[4] = "Fastest";
-        return speeds;
+            Effect = (LenovoSpectrumEffect)id;
+            Helpers.AppConfig.Set("lenovo_spectrum_effect", id);
+        }
+
+        public override int Speeds => 3;
+        public override bool UsesColor => SpectrumUsesColor(Effect);
+        public override bool UsesSpeed => Effect != LenovoSpectrumEffect.Always;
+        public override bool SecondColor => false;
+        public override bool RandomColor => UsesColor;
+        public override bool Apply() => ApplySpectrum();
     }
-
-    public static bool UsesColor() => Kind == LenovoRgbKind.Spectrum
-        ? SpectrumUsesColor(Effect)
-        : Mode is LenovoRgbMode.Static or LenovoRgbMode.Breath;
-
-    public static bool HasSecondColor() => Kind == LenovoRgbKind.FourZone && UsesColor();
-
-    public static bool UsesSpeed() => Kind == LenovoRgbKind.Spectrum
-        ? Effect != LenovoSpectrumEffect.Always
-        : Mode != LenovoRgbMode.Static;
-
-    /// <summary>True when black picks a random color (Spectrum color effects).</summary>
-    public static bool HasRandomColor() => Kind == LenovoRgbKind.Spectrum && UsesColor();
 
     public static int GetColorArgb() => unchecked((int)0xFF000000 | (ColorR << 16) | (ColorG << 8) | ColorB);
     public static int GetColor2Argb() => unchecked((int)0xFF000000 | (Color2R << 16) | (Color2G << 8) | Color2B);
@@ -280,7 +313,7 @@ public static class LenovoRgb
                     var kind = FeatureReportLengths(ReadDescriptor(dev))
                         .Select(length => KindOf(pid, length))
                         .FirstOrDefault(k => k != LenovoRgbKind.None);
-                    if (kind == LenovoRgbKind.Spectrum && !SpectrumCompatible(fd))
+                    if (kind == LenovoRgbKind.Spectrum && !SpectrumCompatible((op, args) => FdQuery(fd, op, args)))
                     {
                         Helpers.Logger.WriteLine($"LenovoRgb: Spectrum keyboard at {dev} is not compatible");
                         kind = LenovoRgbKind.None;
@@ -306,14 +339,18 @@ public static class LenovoRgb
 
     /// <summary>The compatibility query (op 0xD1) replies 0 in byte 4 (LLT
     /// SpectrumDeviceFactory).</summary>
-    private static bool SpectrumCompatible(int fd)
+    internal static bool SpectrumCompatible(Func<byte, byte[], byte[]?> query) =>
+        query(0xD1, []) is { } reply && reply[4] == 0;
+
+    /// <summary>Send [07 op C0 03 args] on an open hidraw fd and read the reply.</summary>
+    private static byte[]? FdQuery(int fd, byte op, byte[] args)
     {
-        var request = SpectrumRequest(0xD1);
+        var request = SpectrumRequest(op, args);
         if (ioctl(fd, Sfeature(request.Length), request) < 0)
-            return false;
+            return null;
         var reply = new byte[SpectrumReportLength];
         reply[0] = 0x07;
-        return ioctl(fd, Gfeature(reply.Length), reply) >= 0 && reply[4] == 0;
+        return ioctl(fd, Gfeature(reply.Length), reply) >= 0 ? reply : null;
     }
 
     private static byte[] ReadDescriptor(string dev)
@@ -464,12 +501,7 @@ public static class LenovoRgb
         // One apply at a time: a Spectrum apply is several request/reply pairs.
         lock (_applyLock)
         {
-            bool ok = Kind switch
-            {
-                LenovoRgbKind.FourZone => ApplyFourZone(),
-                LenovoRgbKind.Spectrum => ApplySpectrum(),
-                _ => false,
-            };
+            bool ok = Kind != LenovoRgbKind.None && Rules.Apply();
             _applyTested = true;
             _applyOk = ok;
             return ok;
@@ -583,7 +615,10 @@ public static class LenovoRgb
         else
             payload.Add(0x00);
 
-        ushort[] effectKeys = oneZone ? [1] : keys;
+        // Ripples and Lighting cover only the keyboard keys (codes below 0x100, LLT).
+        ushort[] effectKeys = oneZone ? [1]
+            : effect is LenovoSpectrumEffect.Ripples or LenovoSpectrumEffect.Lighting ? keys.Where(k => k < 0x100).ToArray()
+            : keys;
         payload.Add((byte)effectKeys.Length);
         foreach (ushort key in effectKeys)
             payload.AddRange([(byte)key, (byte)(key >> 8)]);
@@ -721,13 +756,6 @@ public static class LenovoRgb
     public static bool SpectrumSetBrightness(int level) =>
         SetFeature(SpectrumRequest(0xCE, (byte)Math.Clamp(level, 0, 9)));
 
-    /// <summary>Spectrum brightness 0-9 (op 0xCD), -1 on failure.</summary>
-    public static int SpectrumGetBrightness() => SpectrumQuery(0xCD) is { } reply ? reply[4] : -1;
-
-    /// <summary>Select a Spectrum hardware profile (1-6, op 0xC8).</summary>
-    public static bool SpectrumSetProfile(int profile) =>
-        SetFeature(SpectrumRequest(0xC8, (byte)Math.Clamp(profile, 1, 6)));
-
     /// <summary>Load persisted state and apply on startup.</summary>
     public static void Init()
     {
@@ -736,8 +764,12 @@ public static class LenovoRgb
 
         Mode = (LenovoRgbMode)Helpers.AppConfig.Get("lenovo_rgb_mode", (int)LenovoRgbMode.Static);
         Effect = (LenovoSpectrumEffect)Helpers.AppConfig.Get("lenovo_spectrum_effect", (int)LenovoSpectrumEffect.Always);
-        if (Kind == LenovoRgbKind.Spectrum && !GetModes().ContainsKey((int)Effect))
+        if (!GetModes().ContainsKey(ModeId))
+        {
+            // A saved mode this keyboard hides falls back to the first one.
+            Mode = LenovoRgbMode.Static;
             Effect = LenovoSpectrumEffect.Always;
+        }
         Speed = Math.Clamp(Helpers.AppConfig.Get("lenovo_rgb_speed", 2), 1, GetSpeeds().Count);
         Brightness = Helpers.AppConfig.Get("lenovo_rgb_brightness", 2);
         SetColor(Helpers.AppConfig.Get("lenovo_rgb_color", unchecked((int)0xFFFFFFFF)));

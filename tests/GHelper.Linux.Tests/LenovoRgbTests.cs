@@ -44,6 +44,21 @@ public static class LenovoRgbTests
             Harness.AssertEqual(0, LenovoRgb.FeatureReportLengths([]).Count, "empty descriptor");
         });
 
+        Harness.Scenario("LenovoRgb_SpectrumCompatible_ByQueryReply", _ =>
+        {
+            byte[]? Reply(byte status)
+            {
+                var reply = new byte[960];
+                reply[4] = status;
+                return reply;
+            }
+            byte asked = 0;
+            Harness.Assert(LenovoRgb.SpectrumCompatible((op, args) => { asked = op; return Reply(0); }), "status 0");
+            Harness.AssertEqual((byte)0xD1, asked, "compatibility op");
+            Harness.Assert(!LenovoRgb.SpectrumCompatible((_, _) => Reply(1)), "status 1");
+            Harness.Assert(!LenovoRgb.SpectrumCompatible((_, _) => null), "no reply");
+        });
+
         Harness.Scenario("LenovoRgb_FeatureReportLengths_PerCollection", _ =>
         {
             // Collection 1: report 0xCC, 32 bytes; collection 2: report 0xDD, 64 bytes.
@@ -84,6 +99,9 @@ public static class LenovoRgbTests
             var random = LenovoRgb.SpectrumEffectReport(1, LenovoSpectrumEffect.Raining, 2, null, [0x0001], LenovoSpectrumLayout.PerKey);
             Harness.AssertEqual((byte)0x01, random[18], "no color = random color mode");
             Harness.AssertEqual((byte)0x00, random[21], "no color list");
+
+            var ripples = LenovoRgb.SpectrumEffectReport(1, LenovoSpectrumEffect.Ripples, 2, null, [0x0001, 0x01F0], LenovoSpectrumLayout.PerKey);
+            Harness.AssertEqual("010100", Convert.ToHexString(ripples[22..25]), "ripples: keyboard keys only");
 
             var oneZone = LenovoRgb.SpectrumEffectReport(1, LenovoSpectrumEffect.Always, 2, (1, 2, 3), [], LenovoSpectrumLayout.OneZone);
             Harness.AssertEqual((byte)0x04, oneZone[16], "1-zone direction left to right");
