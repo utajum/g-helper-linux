@@ -23,8 +23,12 @@ internal static class XgMobileGpu
     }
 
     /// <summary>After the switch: rescan until a dGPU shows up, then load its driver. False when none comes up.</summary>
-    internal static bool Attach(bool docked)
+    internal static bool Attach()
     {
+        bool docked = IsDocked();
+        // The firmware can leave the internal dGPU off after the dock turns off.
+        if (!docked && AppConfig.GetString("gpu_mode") != "eco" && App.Wmi?.GetGpuEco() == true)
+            App.Wmi.SetGpuEco(false);
         for (int i = 0; i < 3 && DgpuPci.Find() == null; i++)
         {
             SysfsHelper.WriteAttribute("/sys/bus/pci/rescan", "1");
@@ -53,11 +57,11 @@ internal static class XgMobileGpu
     /// </summary>
     internal static void SyncSleepFix(bool allowPkexec = true)
     {
-        const string driver = "/sys/bus/platform/drivers/amd_pmc";
+        string driver = SysfsHelper.HostPath("/sys/bus/platform/drivers/amd_pmc");
         if (!AppConfig.ContainsModel("GV301Q") || !Directory.Exists(driver))
             return;
         bool bound = Directory.EnumerateFileSystemEntries(driver, "AMD*:*").Any();
-        bool docked = SysfsHelper.ReadFromAnyBackend(AsusAttributes.EgpuEnable, 0) > 0;
+        bool docked = IsDocked();
         if (docked != bound)
             return;
         string verb = docked ? "unbind" : "bind";
@@ -65,4 +69,6 @@ internal static class XgMobileGpu
             sudoTimeoutMs: 5000, allowPkexec: allowPkexec);
         Logger.WriteLine($"XGMobile: amd-pmc {verb} {(r != null ? "OK" : "FAILED")}");
     }
+
+    private static bool IsDocked() => SysfsHelper.ReadFromAnyBackend(AsusAttributes.EgpuEnable, 0) > 0;
 }
