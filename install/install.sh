@@ -599,12 +599,13 @@ fi
 #  files its startup check and Updates window repair.
 # ══════════════════════════════════════════════════════════════════════════════
 
-# ── Discrete-GPU detection (vendor-neutral, not ASUS-specific) ──
+# ── Discrete-GPU detection ──
 # Scan PCI for a discrete VGA/3D function: NVIDIA (0x10de), or AMD (0x1002) that
-# is NOT boot_vga (so the APU/iGPU is excluded). The GPU boot service is only
-# useful on machines that actually have a dGPU
+# is NOT boot_vga (so the APU/iGPU is excluded). In Eco the dGPU is off the
+# bus, so the ASUS dgpu_disable / gpu_mux_mode switch also counts, as in the app.
+# The GPU boot service is only useful on machines that actually have a dGPU
 has_discrete_gpu() {
-    local d vendor cls bootvga
+    local d vendor cls bootvga a
     for d in /sys/bus/pci/devices/*/; do
         [[ -r "$d/class" && -r "$d/vendor" ]] || continue
         cls=$(cat "$d/class" 2>/dev/null)
@@ -615,6 +616,11 @@ has_discrete_gpu() {
             bootvga=$(cat "$d/boot_vga" 2>/dev/null || echo 0)
             [[ "$bootvga" == "1" ]] || return 0
         fi
+    done
+    for a in dgpu_disable gpu_mux_mode; do
+        [[ -e /sys/bus/platform/devices/asus-nb-wmi/$a \
+            || -e /sys/devices/platform/asus-nb-wmi/$a \
+            || -e /sys/class/firmware-attributes/asus-armoury/attributes/$a/current_value ]] && return 0
     done
     return 1
 }

@@ -217,6 +217,8 @@ public static class Scenarios
         Topo_TwoDisplayFunctions_SecondGpu();
         Topo_EcoArtifacts_SecondGpu();
         Topo_LoadedNvidiaModule_SecondGpu();
+        Topo_AsusEcoNoWmi_SecondGpu();
+        Topo_AsusLegacyMuxNoWmi_SecondGpu();
         Topo_ValidatedSlotCache_SecondGpu();
         Topo_ForeignSlotCache_NotSecondGpu();
         Topo_StaleSlotCache_ClearedAfterThreeStarts();
@@ -1625,6 +1627,28 @@ public static class Scenarios
 
             Assert(GPUModeControl.HasSecondGpu(),
                 "loaded nvidia module = hidden dGPU");
+        });
+
+    static void Topo_AsusEcoNoWmi_SecondGpu()
+        => Scenario(nameof(Topo_AsusEcoNoWmi_SecondGpu), sb =>
+        {
+            // ASUS Eco: dgpu_disable took the dGPU off the bus. App.Wmi is
+            // null, as in the root --apply-system-files run (issue #337).
+            sb.WriteFakeIntelIgpuDevice();
+            sb.WriteFakeAsusAttr("dgpu_disable");
+            Assert(GPUModeControl.HasSecondGpu(), "asus-armoury dgpu_disable = hidden dGPU");
+
+            AppConfig.Set("no_gpu", 1);
+            Assert(!GPUModeControl.HasSecondGpu(), "no_gpu vetoes the ASUS switch");
+        });
+
+    static void Topo_AsusLegacyMuxNoWmi_SecondGpu()
+        => Scenario(nameof(Topo_AsusLegacyMuxNoWmi_SecondGpu), sb =>
+        {
+            // Kernel without asus-armoury: the switch is in asus-nb-wmi.
+            sb.WriteFakeIntelIgpuDevice();
+            sb.WriteFakeAsusAttr("gpu_mux_mode", legacy: true);
+            Assert(GPUModeControl.HasSecondGpu(), "asus-nb-wmi gpu_mux_mode = hidden dGPU");
         });
 
     static void Topo_ValidatedSlotCache_SecondGpu()

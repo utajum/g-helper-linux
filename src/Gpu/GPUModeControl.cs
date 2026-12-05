@@ -388,16 +388,16 @@ public class GPUModeControl
             return true;
         if (DgpuPci.ValidatedSlotCached())
             return true;
-        if (!AppConfig.NoGpu())
-        {
-            var wmi = App.Wmi;
-            if (wmi != null
-                && (wmi.IsFeatureSupported(AsusAttributes.DgpuDisable)
-                    || wmi.IsFeatureSupported(AsusAttributes.GpuMuxMode)))
-                return true;
-        }
+        if (!AppConfig.NoGpu() && (HasAsusAttr(AsusAttributes.DgpuDisable) || HasAsusAttr(AsusAttributes.GpuMuxMode)))
+            return true;
         return false;
     }
+
+    // Reads sysfs, not App.Wmi: the root --apply-system-files run has no App.Wmi.
+    private static bool HasAsusAttr(AttrDef a) =>
+        File.Exists(SysfsHelper.HostPath(Path.Combine(SysfsHelper.AsusWmiPlatform, a.LegacyName)))
+        || File.Exists(SysfsHelper.HostPath(Path.Combine(SysfsHelper.AsusBusPlatform, a.LegacyName)))
+        || File.Exists(SysfsHelper.HostPath(Path.Combine(SysfsHelper.FirmwareAttributes, a.FwAttrName, "current_value")));
 
     /// <summary>Check config flag (UI state). May be true even before the file is written.</summary>
     internal static bool IsEcoPersistentConfig()
