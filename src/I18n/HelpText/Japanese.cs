@@ -179,9 +179,9 @@ internal static class Japanese
         ["ExtraWindow.checkSlashLidClosed"] = "蓋を閉じているときも Slash ライトをオンのままにします。",
 
         // Extra window: Input
-        ["ExtraWindow.comboKeyM4"] = "ROG / M5 キーの動作 (例: モードの切り替え、G-Helper を開く)。G-Helper がキーを読み取るので、アプリの実行中だけ動作します。",
-        ["ExtraWindow.comboKeyFnF4"] = "Fn+F4 (Aura キー) の動作。G-Helper がキーを読み取るので、アプリの実行中だけ動作します。",
-        ["ExtraWindow.comboKeyFnF5"] = "Fn+F5 / M4 キーの動作。G-Helper がキーを読み取るので、アプリの実行中だけ動作します。",
+        ["ExtraWindow.comboKeyM4"] = "この行のキーの動作 (例: モードの切り替え、G-Helper を開く)。G-Helper がキーを読み取るので、アプリの実行中だけ動作します。",
+        ["ExtraWindow.comboKeyFnF4"] = "この行のキーの動作 (例: モードの切り替え、G-Helper を開く)。G-Helper がキーを読み取るので、アプリの実行中だけ動作します。",
+        ["ExtraWindow.comboKeyFnF5"] = "この行のキーの動作 (例: モードの切り替え、G-Helper を開く)。G-Helper がキーを読み取るので、アプリの実行中だけ動作します。",
         ["ExtraWindow.checkLenovoFnLock"] = "ファームウェアの Fn ロック: F1-F12 が Fn なしでファンクションキーとして動作します。",
         ["ExtraWindow.checkTabletMode"] = "キーボードを外している間、G-Helper はデスクトップにタブレットモードを通知します。デスクトップは画面を回転し、画面キーボードを表示できます。",
         ["ExtraWindow.buttonFnLockDetails"] = "ファンクションキーの割り当て変更を開きます: ホットキー、取り込むデバイス、各 F キーが送る内容。",

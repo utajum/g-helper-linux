@@ -179,9 +179,9 @@ internal static class Nepali
         ["ExtraWindow.checkSlashLidClosed"] = "ढकनी बन्द हुँदा पनि Slash बत्ती सक्रिय राख्छ।",
 
         // Extra window: Input
-        ["ExtraWindow.comboKeyM4"] = "ROG / M5 कुञ्जीको कार्य, जस्तै मोड बदल्ने वा G-Helper खोल्ने। G-Helper ले कुञ्जी पढ्छ, त्यसैले एप चलिरहँदा मात्र काम गर्छ।",
-        ["ExtraWindow.comboKeyFnF4"] = "Fn+F4 (Aura कुञ्जी) को कार्य। G-Helper ले कुञ्जी पढ्छ, त्यसैले एप चलिरहँदा मात्र काम गर्छ।",
-        ["ExtraWindow.comboKeyFnF5"] = "Fn+F5 / M4 कुञ्जीको कार्य। G-Helper ले कुञ्जी पढ्छ, त्यसैले एप चलिरहँदा मात्र काम गर्छ।",
+        ["ExtraWindow.comboKeyM4"] = "यो पङ्क्तिको कुञ्जीको कार्य, जस्तै मोड बदल्ने वा G-Helper खोल्ने। G-Helper ले कुञ्जी पढ्छ, त्यसैले एप चलिरहँदा मात्र काम गर्छ।",
+        ["ExtraWindow.comboKeyFnF4"] = "यो पङ्क्तिको कुञ्जीको कार्य, जस्तै मोड बदल्ने वा G-Helper खोल्ने। G-Helper ले कुञ्जी पढ्छ, त्यसैले एप चलिरहँदा मात्र काम गर्छ।",
+        ["ExtraWindow.comboKeyFnF5"] = "यो पङ्क्तिको कुञ्जीको कार्य, जस्तै मोड बदल्ने वा G-Helper खोल्ने। G-Helper ले कुञ्जी पढ्छ, त्यसैले एप चलिरहँदा मात्र काम गर्छ।",
         ["ExtraWindow.checkLenovoFnLock"] = "फर्मवेयर Fn लक: F1-F12 ले Fn बिना फङ्सन कुञ्जीझैं काम गर्छन्।",
         ["ExtraWindow.checkTabletMode"] = "किबोर्ड हटाइएको बेला G-Helper ले डेस्कटपलाई ट्याब्लेट मोड जनाउँछ। डेस्कटपले स्क्रिन घुमाउन र अन-स्क्रिन किबोर्ड देखाउन सक्छ।",
         ["ExtraWindow.buttonFnLockDetails"] = "फङ्सन कुञ्जी रिम्याप खोल्छ: हटकी, समातिएका उपकरण र हरेक F-कुञ्जीले के पठाउँछ।",

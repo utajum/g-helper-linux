@@ -179,9 +179,9 @@ internal static class Hungarian
         ["ExtraWindow.checkSlashLidClosed"] = "Bekapcsolva tartja a Slash fényeket lecsukott fedélnél.",
 
         // Extra window: Input
-        ["ExtraWindow.comboKeyM4"] = "A ROG / M5 billentyű művelete, például módváltás vagy a G-Helper megnyitása. A G-Helper olvassa a billentyűt, így csak az alkalmazás futása közben működik.",
-        ["ExtraWindow.comboKeyFnF4"] = "Az Fn+F4 (Aura billentyű) művelete. A G-Helper olvassa a billentyűt, így csak az alkalmazás futása közben működik.",
-        ["ExtraWindow.comboKeyFnF5"] = "Az Fn+F5 / M4 billentyű művelete. A G-Helper olvassa a billentyűt, így csak az alkalmazás futása közben működik.",
+        ["ExtraWindow.comboKeyM4"] = "Az ebben a sorban lévő billentyű művelete, például módváltás vagy a G-Helper megnyitása. A G-Helper olvassa a billentyűt, így csak az alkalmazás futása közben működik.",
+        ["ExtraWindow.comboKeyFnF4"] = "Az ebben a sorban lévő billentyű művelete, például módváltás vagy a G-Helper megnyitása. A G-Helper olvassa a billentyűt, így csak az alkalmazás futása közben működik.",
+        ["ExtraWindow.comboKeyFnF5"] = "Az ebben a sorban lévő billentyű művelete, például módváltás vagy a G-Helper megnyitása. A G-Helper olvassa a billentyűt, így csak az alkalmazás futása közben működik.",
         ["ExtraWindow.checkLenovoFnLock"] = "A firmware Fn-zárja: az F1-F12 Fn nélkül funkcióbillentyűként működik.",
         ["ExtraWindow.checkTabletMode"] = "Amíg a billentyűzet le van választva, a G-Helper táblagép módot jelez az asztali környezetnek. Az asztal elforgathatja a képernyőt és megjelenítheti a képernyő-billentyűzetet.",
         ["ExtraWindow.buttonFnLockDetails"] = "Megnyitja a funkcióbillentyűk újrarendelését: gyorsbillentyű, elfogott eszközök és hogy mit küld az egyes F-billentyű.",

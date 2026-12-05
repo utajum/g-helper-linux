@@ -179,9 +179,9 @@ internal static class Bengali
         ["ExtraWindow.checkSlashLidClosed"] = "ঢাকনা বন্ধ থাকলেও Slash আলো চালু রাখে।",
 
         // Extra window: Input
-        ["ExtraWindow.comboKeyM4"] = "ROG / M5 কী-র অ্যাকশন, যেমন মোড বদল বা G-Helper খোলা। G-Helper কী পড়ে, তাই এটি শুধু অ্যাপ চলার সময় কাজ করে।",
-        ["ExtraWindow.comboKeyFnF4"] = "Fn+F4 (Aura কী)-এর অ্যাকশন। G-Helper কী পড়ে, তাই এটি শুধু অ্যাপ চলার সময় কাজ করে।",
-        ["ExtraWindow.comboKeyFnF5"] = "Fn+F5 / M4 কী-র অ্যাকশন। G-Helper কী পড়ে, তাই এটি শুধু অ্যাপ চলার সময় কাজ করে।",
+        ["ExtraWindow.comboKeyM4"] = "এই সারির কী-র অ্যাকশন, যেমন মোড বদল বা G-Helper খোলা। G-Helper কী পড়ে, তাই এটি শুধু অ্যাপ চলার সময় কাজ করে।",
+        ["ExtraWindow.comboKeyFnF4"] = "এই সারির কী-র অ্যাকশন, যেমন মোড বদল বা G-Helper খোলা। G-Helper কী পড়ে, তাই এটি শুধু অ্যাপ চলার সময় কাজ করে।",
+        ["ExtraWindow.comboKeyFnF5"] = "এই সারির কী-র অ্যাকশন, যেমন মোড বদল বা G-Helper খোলা। G-Helper কী পড়ে, তাই এটি শুধু অ্যাপ চলার সময় কাজ করে।",
         ["ExtraWindow.checkLenovoFnLock"] = "ফার্মওয়্যার Fn লক: F1-F12 Fn ছাড়াই ফাংশন কী হিসেবে কাজ করে।",
         ["ExtraWindow.checkTabletMode"] = "কিবোর্ড খোলা থাকলে G-Helper ডেস্কটপকে ট্যাবলেট মোড জানায়। ডেস্কটপ স্ক্রিন ঘোরাতে এবং অন-স্ক্রিন কিবোর্ড দেখাতে পারে।",
         ["ExtraWindow.buttonFnLockDetails"] = "ফাংশন কী রিম্যাপ খোলে: হটকি, ধরা ডিভাইস এবং প্রতিটি F-কী কী পাঠায়।",

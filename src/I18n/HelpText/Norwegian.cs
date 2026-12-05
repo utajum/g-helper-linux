@@ -179,9 +179,9 @@ internal static class Norwegian
         ["ExtraWindow.checkSlashLidClosed"] = "Holder Slash-lysene på når lokket er lukket.",
 
         // Extra window: Input
-        ["ExtraWindow.comboKeyM4"] = "Handling for ROG- / M5-tasten, for eksempel bytte modus eller åpne G-Helper. G-Helper leser tasten, så det virker bare mens appen kjører.",
-        ["ExtraWindow.comboKeyFnF4"] = "Handling for Fn+F4 (Aura-tasten). G-Helper leser tasten, så det virker bare mens appen kjører.",
-        ["ExtraWindow.comboKeyFnF5"] = "Handling for Fn+F5 / M4-tasten. G-Helper leser tasten, så det virker bare mens appen kjører.",
+        ["ExtraWindow.comboKeyM4"] = "Handling for tasten i denne raden, for eksempel bytte modus eller åpne G-Helper. G-Helper leser tasten, så det virker bare mens appen kjører.",
+        ["ExtraWindow.comboKeyFnF4"] = "Handling for tasten i denne raden, for eksempel bytte modus eller åpne G-Helper. G-Helper leser tasten, så det virker bare mens appen kjører.",
+        ["ExtraWindow.comboKeyFnF5"] = "Handling for tasten i denne raden, for eksempel bytte modus eller åpne G-Helper. G-Helper leser tasten, så det virker bare mens appen kjører.",
         ["ExtraWindow.checkLenovoFnLock"] = "Fastvarens Fn-lås: F1-F12 virker som funksjonstaster uten Fn.",
         ["ExtraWindow.checkTabletMode"] = "Når tastaturet er tatt av, melder G-Helper nettbrettmodus til skrivebordet. Skrivebordet kan rotere skjermen og vise skjermtastaturet.",
         ["ExtraWindow.buttonFnLockDetails"] = "Åpner omdefineringen av funksjonstastene: hurtigtast, fangede enheter og hva hver F-tast sender.",

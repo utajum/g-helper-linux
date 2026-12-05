@@ -179,9 +179,9 @@ internal static class French
         ["ExtraWindow.checkSlashLidClosed"] = "Garde les lumières Slash allumées quand le capot est fermé.",
 
         // Extra window: Input
-        ["ExtraWindow.comboKeyM4"] = "Action de la touche ROG / M5, par exemple changer de mode ou ouvrir G-Helper. G-Helper lit la touche, donc cela ne marche que quand l'application tourne.",
-        ["ExtraWindow.comboKeyFnF4"] = "Action de Fn+F4 (touche Aura). G-Helper lit la touche, donc cela ne marche que quand l'application tourne.",
-        ["ExtraWindow.comboKeyFnF5"] = "Action de Fn+F5 / touche M4. G-Helper lit la touche, donc cela ne marche que quand l'application tourne.",
+        ["ExtraWindow.comboKeyM4"] = "Action de la touche de cette ligne, par exemple changer de mode ou ouvrir G-Helper. G-Helper lit la touche, donc cela ne marche que quand l'application tourne.",
+        ["ExtraWindow.comboKeyFnF4"] = "Action de la touche de cette ligne, par exemple changer de mode ou ouvrir G-Helper. G-Helper lit la touche, donc cela ne marche que quand l'application tourne.",
+        ["ExtraWindow.comboKeyFnF5"] = "Action de la touche de cette ligne, par exemple changer de mode ou ouvrir G-Helper. G-Helper lit la touche, donc cela ne marche que quand l'application tourne.",
         ["ExtraWindow.checkLenovoFnLock"] = "Verrouillage Fn du firmware : F1-F12 agissent comme touches de fonction sans Fn.",
         ["ExtraWindow.checkTabletMode"] = "Quand le clavier est détaché, G-Helper signale le mode tablette au bureau. Le bureau peut faire pivoter l'écran et afficher le clavier virtuel.",
         ["ExtraWindow.buttonFnLockDetails"] = "Ouvre la réaffectation des touches de fonction : raccourci, périphériques capturés et ce que chaque touche F envoie.",

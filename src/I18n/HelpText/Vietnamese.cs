@@ -179,9 +179,9 @@ internal static class Vietnamese
         ["ExtraWindow.checkSlashLidClosed"] = "Giữ đèn Slash bật khi gập nắp.",
 
         // Extra window: Input
-        ["ExtraWindow.comboKeyM4"] = "Thao tác cho phím ROG / M5, ví dụ chuyển chế độ hoặc mở G-Helper. G-Helper đọc phím, nên chỉ hoạt động khi ứng dụng đang chạy.",
-        ["ExtraWindow.comboKeyFnF4"] = "Thao tác cho Fn+F4 (phím Aura). G-Helper đọc phím, nên chỉ hoạt động khi ứng dụng đang chạy.",
-        ["ExtraWindow.comboKeyFnF5"] = "Thao tác cho phím Fn+F5 / M4. G-Helper đọc phím, nên chỉ hoạt động khi ứng dụng đang chạy.",
+        ["ExtraWindow.comboKeyM4"] = "Thao tác cho phím ở hàng này, ví dụ chuyển chế độ hoặc mở G-Helper. G-Helper đọc phím, nên chỉ hoạt động khi ứng dụng đang chạy.",
+        ["ExtraWindow.comboKeyFnF4"] = "Thao tác cho phím ở hàng này, ví dụ chuyển chế độ hoặc mở G-Helper. G-Helper đọc phím, nên chỉ hoạt động khi ứng dụng đang chạy.",
+        ["ExtraWindow.comboKeyFnF5"] = "Thao tác cho phím ở hàng này, ví dụ chuyển chế độ hoặc mở G-Helper. G-Helper đọc phím, nên chỉ hoạt động khi ứng dụng đang chạy.",
         ["ExtraWindow.checkLenovoFnLock"] = "Khóa Fn của firmware: F1-F12 hoạt động như phím chức năng mà không cần Fn.",
         ["ExtraWindow.checkTabletMode"] = "Khi tháo bàn phím, G-Helper báo chế độ máy tính bảng cho màn hình nền. Màn hình nền có thể xoay màn hình và hiện bàn phím ảo.",
         ["ExtraWindow.buttonFnLockDetails"] = "Mở gán lại phím chức năng: phím tắt, thiết bị được bắt và nội dung mỗi phím F gửi đi.",

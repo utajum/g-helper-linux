@@ -179,9 +179,9 @@ internal static class PortugueseBR
         ["ExtraWindow.checkSlashLidClosed"] = "Mantém as luzes Slash ligadas com a tampa fechada.",
 
         // Extra window: Input
-        ["ExtraWindow.comboKeyM4"] = "Ação da tecla ROG / M5, por exemplo trocar de modo ou abrir o G-Helper. O G-Helper lê a tecla, então só funciona enquanto o app roda.",
-        ["ExtraWindow.comboKeyFnF4"] = "Ação de Fn+F4 (tecla Aura). O G-Helper lê a tecla, então só funciona enquanto o app roda.",
-        ["ExtraWindow.comboKeyFnF5"] = "Ação de Fn+F5 / tecla M4. O G-Helper lê a tecla, então só funciona enquanto o app roda.",
+        ["ExtraWindow.comboKeyM4"] = "Ação da tecla desta linha, por exemplo trocar de modo ou abrir o G-Helper. O G-Helper lê a tecla, então só funciona enquanto o app roda.",
+        ["ExtraWindow.comboKeyFnF4"] = "Ação da tecla desta linha, por exemplo trocar de modo ou abrir o G-Helper. O G-Helper lê a tecla, então só funciona enquanto o app roda.",
+        ["ExtraWindow.comboKeyFnF5"] = "Ação da tecla desta linha, por exemplo trocar de modo ou abrir o G-Helper. O G-Helper lê a tecla, então só funciona enquanto o app roda.",
         ["ExtraWindow.checkLenovoFnLock"] = "Trava Fn do firmware: F1-F12 funcionam como teclas de função sem Fn.",
         ["ExtraWindow.checkTabletMode"] = "Com o teclado removido, o G-Helper informa o modo tablet ao desktop. O desktop pode girar a tela e mostrar o teclado virtual.",
         ["ExtraWindow.buttonFnLockDetails"] = "Abre o remapeamento das teclas de função: atalho, dispositivos capturados e o que cada tecla F envia.",

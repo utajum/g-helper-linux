@@ -179,9 +179,9 @@ internal static class Serbian
         ["ExtraWindow.checkSlashLidClosed"] = "Држи светла Slash упаљена са затвореним поклопцем.",
 
         // Extra window: Input
-        ["ExtraWindow.comboKeyM4"] = "Радња тастера ROG / M5, на пример промена режима или отварање G-Helper. G-Helper чита тастер, па ради само док апликација ради.",
-        ["ExtraWindow.comboKeyFnF4"] = "Радња за Fn+F4 (тастер Aura). G-Helper чита тастер, па ради само док апликација ради.",
-        ["ExtraWindow.comboKeyFnF5"] = "Радња за Fn+F5 / тастер M4. G-Helper чита тастер, па ради само док апликација ради.",
+        ["ExtraWindow.comboKeyM4"] = "Радња тастера у овом реду, на пример промена режима или отварање G-Helper. G-Helper чита тастер, па ради само док апликација ради.",
+        ["ExtraWindow.comboKeyFnF4"] = "Радња тастера у овом реду, на пример промена режима или отварање G-Helper. G-Helper чита тастер, па ради само док апликација ради.",
+        ["ExtraWindow.comboKeyFnF5"] = "Радња тастера у овом реду, на пример промена режима или отварање G-Helper. G-Helper чита тастер, па ради само док апликација ради.",
         ["ExtraWindow.checkLenovoFnLock"] = "Закључавање Fn у фирмверу: F1-F12 раде као функцијски тастери без Fn.",
         ["ExtraWindow.checkTabletMode"] = "Док је тастатура одвојена, G-Helper пријављује радној површини режим таблета. Радна површина може да окрене екран и прикаже тастатуру на екрану.",
         ["ExtraWindow.buttonFnLockDetails"] = "Отвара пресликавање функцијских тастера: пречицу, захваћене уређаје и шта сваки тастер F шаље.",

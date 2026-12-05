@@ -179,9 +179,9 @@ internal static class Italian
         ["ExtraWindow.checkSlashLidClosed"] = "Tiene accese le luci Slash con il coperchio chiuso.",
 
         // Extra window: Input
-        ["ExtraWindow.comboKeyM4"] = "Azione del tasto ROG / M5, per esempio cambiare modalità o aprire G-Helper. G-Helper legge il tasto, quindi funziona solo mentre l'app è in esecuzione.",
-        ["ExtraWindow.comboKeyFnF4"] = "Azione di Fn+F4 (tasto Aura). G-Helper legge il tasto, quindi funziona solo mentre l'app è in esecuzione.",
-        ["ExtraWindow.comboKeyFnF5"] = "Azione di Fn+F5 / tasto M4. G-Helper legge il tasto, quindi funziona solo mentre l'app è in esecuzione.",
+        ["ExtraWindow.comboKeyM4"] = "Azione del tasto di questa riga, per esempio cambiare modalità o aprire G-Helper. G-Helper legge il tasto, quindi funziona solo mentre l'app è in esecuzione.",
+        ["ExtraWindow.comboKeyFnF4"] = "Azione del tasto di questa riga, per esempio cambiare modalità o aprire G-Helper. G-Helper legge il tasto, quindi funziona solo mentre l'app è in esecuzione.",
+        ["ExtraWindow.comboKeyFnF5"] = "Azione del tasto di questa riga, per esempio cambiare modalità o aprire G-Helper. G-Helper legge il tasto, quindi funziona solo mentre l'app è in esecuzione.",
         ["ExtraWindow.checkLenovoFnLock"] = "Blocco Fn del firmware: F1-F12 funzionano come tasti funzione senza Fn.",
         ["ExtraWindow.checkTabletMode"] = "Con la tastiera staccata, G-Helper segnala la modalità tablet al desktop. Il desktop può ruotare lo schermo e mostrare la tastiera su schermo.",
         ["ExtraWindow.buttonFnLockDetails"] = "Apre la rimappatura dei tasti funzione: scorciatoia, dispositivi catturati e cosa invia ogni tasto F.",

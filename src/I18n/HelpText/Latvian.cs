@@ -179,9 +179,9 @@ internal static class Latvian
         ["ExtraWindow.checkSlashLidClosed"] = "Tur Slash gaismas ieslēgtas, kad vāks ir aizvērts.",
 
         // Extra window: Input
-        ["ExtraWindow.comboKeyM4"] = "Darbība taustiņam ROG / M5, piemēram, režīma pārslēgšana vai G-Helper atvēršana. G-Helper nolasa taustiņu, tāpēc tas darbojas tikai, kamēr lietotne darbojas.",
-        ["ExtraWindow.comboKeyFnF4"] = "Darbība taustiņiem Fn+F4 (Aura taustiņš). G-Helper nolasa taustiņu, tāpēc tas darbojas tikai, kamēr lietotne darbojas.",
-        ["ExtraWindow.comboKeyFnF5"] = "Darbība taustiņiem Fn+F5 / M4. G-Helper nolasa taustiņu, tāpēc tas darbojas tikai, kamēr lietotne darbojas.",
+        ["ExtraWindow.comboKeyM4"] = "Darbība šīs rindas taustiņam, piemēram, režīma pārslēgšana vai G-Helper atvēršana. G-Helper nolasa taustiņu, tāpēc tas darbojas tikai, kamēr lietotne darbojas.",
+        ["ExtraWindow.comboKeyFnF4"] = "Darbība šīs rindas taustiņam, piemēram, režīma pārslēgšana vai G-Helper atvēršana. G-Helper nolasa taustiņu, tāpēc tas darbojas tikai, kamēr lietotne darbojas.",
+        ["ExtraWindow.comboKeyFnF5"] = "Darbība šīs rindas taustiņam, piemēram, režīma pārslēgšana vai G-Helper atvēršana. G-Helper nolasa taustiņu, tāpēc tas darbojas tikai, kamēr lietotne darbojas.",
         ["ExtraWindow.checkLenovoFnLock"] = "Aparātprogrammatūras Fn bloķēšana: F1-F12 darbojas kā funkciju taustiņi bez Fn.",
         ["ExtraWindow.checkTabletMode"] = "Kamēr tastatūra ir atvienota, G-Helper ziņo darbvirsmai par planšetdatora režīmu. Darbvirsma var pagriezt ekrānu un parādīt ekrāna tastatūru.",
         ["ExtraWindow.buttonFnLockDetails"] = "Atver funkciju taustiņu pārkartēšanu: īsinājumtaustiņš, pārtvertās ierīces un ko sūta katrs F taustiņš.",
