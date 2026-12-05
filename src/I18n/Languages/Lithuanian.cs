@@ -981,6 +981,7 @@ public static class Lithuanian
         ["xgm_tooltip_eco"] = "Pirma išjunkite Eco režimą",
         ["xgm_disable_title"] = "Išjungiama XG Mobile",
         ["xgm_disable_message"] = "Ar uždarėte visas programas, veikiančias XG Mobile?",
+        ["xgm_enable_message"] = "Programos, naudojančios dGPU, bus uždarytos. Tęsti?",
         ["xgm_toggled_immediate"] = "XG Mobile perjungta - aktyvi po ~15 sekundžių",
         ["xgm_toggled_reboot"] = "XG Mobile perjungta - paleiskite iš naujo, kad pritaikytumėte",
         ["xgm_extra_header"] = "XG Mobile dokas",

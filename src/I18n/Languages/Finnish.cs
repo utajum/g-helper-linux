@@ -852,6 +852,7 @@ public static class Finnish
         ["xgm_tooltip_eco"] = "Poistu ensin Eco-tilasta",
         ["xgm_disable_title"] = "Poistetaan XG Mobile",
         ["xgm_disable_message"] = "Suljitko kaikki XG Mobilella käynnissä olevat sovellukset?",
+        ["xgm_enable_message"] = "dGPU:ta käyttävät sovellukset suljetaan. Jatketaanko?",
         ["xgm_toggled_immediate"] = "XG Mobile vaihdettu - aktivoituu noin 15 sekunnissa",
         ["xgm_toggled_reboot"] = "XG Mobile vaihdettu - käynnistä uudelleen ottaaksesi käyttöön",
         ["xgm_extra_header"] = "XG Mobile -telakka",

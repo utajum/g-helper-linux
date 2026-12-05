@@ -984,6 +984,7 @@ public static class English
         ["xgm_tooltip_eco"] = "Switch out of Eco mode first",
         ["xgm_disable_title"] = "Disabling XG Mobile",
         ["xgm_disable_message"] = "Did you close all applications running on XG Mobile?",
+        ["xgm_enable_message"] = "Apps that use the dGPU will be closed. Continue?",
         ["xgm_toggled_immediate"] = "XG Mobile toggled - active in ~15 seconds",
         ["xgm_toggled_reboot"] = "XG Mobile toggled - reboot to apply",
         ["xgm_extra_header"] = "XG Mobile Dock",

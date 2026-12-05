@@ -981,6 +981,7 @@ public static class Nepali
         ["xgm_tooltip_eco"] = "पहिले Eco मोडबाट बाहिर निस्कनुहोस्",
         ["xgm_disable_title"] = "XG Mobile अक्षम हुँदै",
         ["xgm_disable_message"] = "के तपाईंले XG Mobile मा चलिरहेका सबै अनुप्रयोग बन्द गर्नुभयो?",
+        ["xgm_enable_message"] = "dGPU प्रयोग गर्ने अनुप्रयोगहरू बन्द गरिनेछन्। जारी राख्ने?",
         ["xgm_toggled_immediate"] = "XG Mobile टगल भयो - ~15 सेकेन्डमा सक्रिय",
         ["xgm_toggled_reboot"] = "XG Mobile टगल भयो - लागू गर्न रिबुट गर्नुहोस्",
         ["xgm_extra_header"] = "XG Mobile डक",

@@ -852,6 +852,7 @@ public static class Macedonian
         ["xgm_tooltip_eco"] = "Прво излезете од Eco режим",
         ["xgm_disable_title"] = "Оневозможување на XG Mobile",
         ["xgm_disable_message"] = "Дали ги затворивте сите апликации што работат на XG Mobile?",
+        ["xgm_enable_message"] = "Апликациите што користат dGPU ќе бидат затворени. Да продолжи?",
         ["xgm_toggled_immediate"] = "XG Mobile префрлен - активен за ~15 секунди",
         ["xgm_toggled_reboot"] = "XG Mobile префрлен - рестартирајте за применување",
         ["xgm_extra_header"] = "XG Mobile докинг станица",

@@ -852,6 +852,7 @@ public static class Japanese
         ["xgm_tooltip_eco"] = "先に Eco モードを終了してください",
         ["xgm_disable_title"] = "XG Mobile を無効化",
         ["xgm_disable_message"] = "XG Mobile で動作中のすべてのアプリケーションを閉じましたか？",
+        ["xgm_enable_message"] = "dGPU を使用しているアプリは終了されます。続行しますか？",
         ["xgm_toggled_immediate"] = "XG Mobile を切り替え - 約 15 秒で有効",
         ["xgm_toggled_reboot"] = "XG Mobile を切り替え - 適用には再起動が必要",
         ["xgm_extra_header"] = "XG Mobile ドック",

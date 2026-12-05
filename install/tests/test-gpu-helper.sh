@@ -52,6 +52,16 @@ mkdir -p "$EC_DIR"
         process_ops.c nvidia_ops.c pci_ops.c wmi_ops.c ec_ops.c msr_ops.c lenovo_ops.c bpf_ops.c lsm_ops.c -ldl
 ) || { echo "FATAL: gpu-helper ec test build failed" >&2; exit 2; }
 
+# amd-pmc test build: /sys under $PMC_DIR.
+PMC_DIR="$WORK/pmc"
+PMC_BIN="$WORK/gpu-helper-pmc"
+mkdir -p "$PMC_DIR"
+(
+    cd "$SRC_DIR" || exit 1
+    cc -O2 -Wall -Wno-unused-result -DNDEBUG -DGH_PMC_TEST="\"$PMC_DIR\"" -o "$PMC_BIN" gpu-helper.c \
+        process_ops.c nvidia_ops.c pci_ops.c wmi_ops.c ec_ops.c msr_ops.c lenovo_ops.c bpf_ops.c lsm_ops.c -ldl
+) || { echo "FATAL: gpu-helper amd-pmc test build failed" >&2; exit 2; }
+
 # A BDF and a slot that exist on no machine, so accepted writes fail with ENOENT.
 NO_BDF="0000:fe:1f.7"
 NO_SLOT="ghelper-test-none"
@@ -163,6 +173,56 @@ test_pci_remove_bad_bdf() {
 
 test_pci_remove_valid_bdf_passes_validation() {
     expect 3 "pci-remove: open /sys/bus/pci/devices/$NO_BDF/remove" -- pci-remove "$NO_BDF"
+}
+
+# -- amd-pmc --------------------------------------------------------------------
+test_amd_pmc_usage() {
+    expect 1 "usage: amd-pmc" -- amd-pmc || return 1
+    expect 1 "usage: amd-pmc" -- amd-pmc remove || return 1
+    expect 1 "usage: amd-pmc" -- amd-pmc unbind extra
+}
+
+pmc_run() { OUT="$("$PMC_BIN" "$@" 2>&1)"; RC=$?; }
+
+PMC_DRV_DIR="$PMC_DIR/sys/bus/platform/drivers/amd_pmc"
+
+# Fake platform bus with the amd_pmc driver; "<name>+bound" is bound to it.
+pmc_setup() {
+    rm -rf "$PMC_DIR" && mkdir -p "$PMC_DRV_DIR" "$PMC_DIR/sys/bus/platform/devices"
+    : > "$PMC_DRV_DIR/bind"
+    : > "$PMC_DRV_DIR/unbind"
+    local d name
+    for d in "$@"; do
+        name="${d%+bound}"
+        mkdir -p "$PMC_DIR/sys/bus/platform/devices/$name"
+        if [[ "$d" == *+bound ]]; then
+            ln -s "$PMC_DRV_DIR" "$PMC_DIR/sys/bus/platform/devices/$name/driver"
+            ln -s "../../devices/$name" "$PMC_DRV_DIR/$name"
+        fi
+    done
+}
+
+test_amd_pmc_unbind() {
+    pmc_setup "AMDI0005:00+bound" "AMDI0010:00"
+    pmc_run amd-pmc unbind
+    [[ $RC -eq 0 && "$(cat "$PMC_DRV_DIR/unbind")" == "AMDI0005:00" ]] \
+        || fail "rc=$RC unbind=$(cat "$PMC_DRV_DIR/unbind")"
+}
+
+test_amd_pmc_bind_only_unbound_pmc() {
+    pmc_setup "AMDI0005:00" "AMDI0006:00+bound" "AMDI0010:00" "AMDI00051:00"
+    pmc_run amd-pmc bind
+    [[ $RC -eq 0 && "$(cat "$PMC_DRV_DIR/bind")" == "AMDI0005:00" ]] \
+        || fail "rc=$RC bind=$(cat "$PMC_DRV_DIR/bind")"
+}
+
+test_amd_pmc_without_driver() {
+    pmc_setup "AMDI0005:00"
+    rm -rf "$PMC_DRV_DIR"
+    pmc_run amd-pmc unbind
+    [[ $RC -eq 0 ]] || { fail "unbind rc=$RC"; return 1; }
+    pmc_run amd-pmc bind
+    [[ $RC -eq 3 ]] || fail "bind rc=$RC"
 }
 
 # -- slot-power -----------------------------------------------------------------
@@ -687,6 +747,10 @@ for name in \
     pci_remove_usage \
     pci_remove_bad_bdf \
     pci_remove_valid_bdf_passes_validation \
+    amd_pmc_usage \
+    amd_pmc_unbind \
+    amd_pmc_bind_only_unbound_pmc \
+    amd_pmc_without_driver \
     slot_power_usage \
     slot_power_bad_slot \
     slot_power_bad_value \

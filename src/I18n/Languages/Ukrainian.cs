@@ -849,6 +849,7 @@ public static class Ukrainian
         ["xgm_tooltip_eco"] = "Спершу вийдіть із режиму Eco",
         ["xgm_disable_title"] = "Вимкнення XG Mobile",
         ["xgm_disable_message"] = "Ви закрили всі програми, що працюють на XG Mobile?",
+        ["xgm_enable_message"] = "Програми, що використовують dGPU, буде закрито. Продовжити?",
         ["xgm_toggled_immediate"] = "XG Mobile перемкнено - активний через ~15 секунд",
         ["xgm_toggled_reboot"] = "XG Mobile перемкнено - перезавантажте для застосування",
         ["xgm_extra_header"] = "Док-станція XG Mobile",

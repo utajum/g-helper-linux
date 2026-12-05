@@ -849,6 +849,7 @@ public static class Dutch
         ["xgm_tooltip_eco"] = "Schakel eerst Eco-modus uit",
         ["xgm_disable_title"] = "XG Mobile uitschakelen",
         ["xgm_disable_message"] = "Heb je alle applicaties die op XG Mobile draaien afgesloten?",
+        ["xgm_enable_message"] = "Apps die de dGPU gebruiken worden afgesloten. Doorgaan?",
         ["xgm_toggled_immediate"] = "XG Mobile geschakeld - actief over ~15 seconden",
         ["xgm_toggled_reboot"] = "XG Mobile geschakeld - herstart om toe te passen",
         ["xgm_extra_header"] = "XG Mobile-dock",

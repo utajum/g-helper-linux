@@ -981,6 +981,7 @@ public static class Slovenian
         ["xgm_tooltip_eco"] = "Najprej preklopite iz načina Eco",
         ["xgm_disable_title"] = "Onemogočanje XG Mobile",
         ["xgm_disable_message"] = "Ste zaprli vse aplikacije, ki tečejo na XG Mobile?",
+        ["xgm_enable_message"] = "Aplikacije, ki uporabljajo dGPU, bodo zaprte. Nadaljujem?",
         ["xgm_toggled_immediate"] = "XG Mobile preklopljen - aktiven čez ~15 sekund",
         ["xgm_toggled_reboot"] = "XG Mobile preklopljen - znova zaženite za uporabo",
         ["xgm_extra_header"] = "Priklopna postaja XG Mobile",

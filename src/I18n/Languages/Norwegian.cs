@@ -852,6 +852,7 @@ public static class Norwegian
         ["xgm_tooltip_eco"] = "Forlat Eco-modus først",
         ["xgm_disable_title"] = "Deaktiverer XG Mobile",
         ["xgm_disable_message"] = "Lukket du alle programmer som kjører på XG Mobile?",
+        ["xgm_enable_message"] = "Apper som bruker dGPU-en blir lukket. Fortsette?",
         ["xgm_toggled_immediate"] = "XG Mobile vekslet - aktiv om ~15 sekunder",
         ["xgm_toggled_reboot"] = "XG Mobile vekslet - start på nytt for å bruke",
         ["xgm_extra_header"] = "XG Mobile-dokk",

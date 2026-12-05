@@ -849,6 +849,7 @@ public static class Polish
         ["xgm_tooltip_eco"] = "Najpierw wyjdź z trybu Eco",
         ["xgm_disable_title"] = "Wyłączanie XG Mobile",
         ["xgm_disable_message"] = "Czy zamknąłeś wszystkie aplikacje działające na XG Mobile?",
+        ["xgm_enable_message"] = "Aplikacje używające dGPU zostaną zamknięte. Kontynuować?",
         ["xgm_toggled_immediate"] = "XG Mobile przełączone - aktywne za ~15 sekund",
         ["xgm_toggled_reboot"] = "XG Mobile przełączone - uruchom ponownie, aby zastosować",
         ["xgm_extra_header"] = "Stacja dokująca XG Mobile",

@@ -852,6 +852,7 @@ public static class Arabic
         ["xgm_tooltip_eco"] = "اخرج من وضع Eco أولاً",
         ["xgm_disable_title"] = "تعطيل XG Mobile",
         ["xgm_disable_message"] = "هل أغلقت جميع التطبيقات التي تعمل على XG Mobile؟",
+        ["xgm_enable_message"] = "سيتم إغلاق التطبيقات التي تستخدم dGPU. هل تريد المتابعة؟",
         ["xgm_toggled_immediate"] = "تم تبديل XG Mobile - سيُفعَّل خلال نحو 15 ثانية",
         ["xgm_toggled_reboot"] = "تم تبديل XG Mobile - أعد التشغيل للتطبيق",
         ["xgm_extra_header"] = "قاعدة XG Mobile",

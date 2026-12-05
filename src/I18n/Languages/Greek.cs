@@ -852,6 +852,7 @@ public static class Greek
         ["xgm_tooltip_eco"] = "Βγείτε πρώτα από τη λειτουργία Eco",
         ["xgm_disable_title"] = "Απενεργοποίηση XG Mobile",
         ["xgm_disable_message"] = "Κλείσατε όλες τις εφαρμογές που εκτελούνται στο XG Mobile;",
+        ["xgm_enable_message"] = "Οι εφαρμογές που χρησιμοποιούν την dGPU θα κλείσουν. Συνέχεια;",
         ["xgm_toggled_immediate"] = "Εναλλαγή XG Mobile - ενεργό σε ~15 δευτερόλεπτα",
         ["xgm_toggled_reboot"] = "Εναλλαγή XG Mobile - επανεκκίνηση για εφαρμογή",
         ["xgm_extra_header"] = "Dock XG Mobile",

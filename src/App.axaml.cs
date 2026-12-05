@@ -1314,6 +1314,10 @@ public class App : Application
             { USB.Aura.ApplyConfiguredBrightness("Resume"); }
             catch { }
 
+            // The XG Mobile dock expects the handshake again after sleep.
+            if (AppConfig.IsAsusDevice())
+                Task.Run(() => USB.XGM.Init());
+
             // Z13: send all of the keyboard and lightbar lighting again.
             if (AppConfig.IsZ13())
                 USB.Aura.Reapply("Resume");

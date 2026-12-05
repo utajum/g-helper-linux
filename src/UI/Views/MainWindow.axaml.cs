@@ -2490,6 +2490,16 @@ public partial class MainWindow : Window
             { USB.XGM.Reset(); }
             catch (Exception ex) { Helpers.Logger.WriteLine($"XGM.Reset (pre-disable): {ex.Message}"); }
         }
+        else if (Gpu.DgpuPci.Find() != null && await Task.Run(() => Gpu.DgpuDriver.IsActive()))
+        {
+            // The internal dGPU driver unloads before the switch.
+            bool yes = await Dialogs.ConfirmDialog.ShowAsync(
+                this,
+                Labels.Get("xgm_label"),
+                Labels.Get("xgm_enable_message"));
+            if (!yes)
+                return;
+        }
 
         _xgmToggling = true;
         RefreshXgMobile();
@@ -2497,8 +2507,18 @@ public partial class MainWindow : Window
         bool enabling = targetValue == "1";
         await Task.Run(async () =>
         {
-            var result = SysfsHelper.WriteToAllBackendsDetailed(
-                Platform.Linux.AsusAttributes.EgpuEnable, targetValue);
+            if (!Gpu.XgMobileGpu.Release())
+            {
+                Avalonia.Threading.Dispatcher.UIThread.Post(() =>
+                    App.System?.ShowNotification(Labels.Get("xgm_label"),
+                        Labels.Get("gpu_switch_failed"), "dialog-warning"));
+                return;
+            }
+
+            // One write: writing every backend would call the firmware twice.
+            bool fwAttr = enablePath.StartsWith(SysfsHelper.FirmwareAttributes, StringComparison.Ordinal);
+            bool written = SysfsHelper.WriteAttribute(enablePath, targetValue);
+            var result = new SysfsHelper.BackendWriteResult { Legacy = written && !fwAttr, FwAttr = written && fwAttr };
 
             // Optional 6850M raw_wmi fallback: if the user has the special
             // RX 6850M dock and only the fw-attr path took the write, also
@@ -2521,7 +2541,8 @@ public partial class MainWindow : Window
             Helpers.Logger.WriteLine(
                 $"XGMobile: egpu_enable {raw} -> {targetValue} (legacy={result.Legacy} fwAttr={result.FwAttr})");
 
-            if (enabling && result.Any)
+            // Sent even when the firmware call reports an error, as on Windows.
+            if (enabling)
             {
                 try
                 { USB.XGM.Init(); }
@@ -2559,6 +2580,15 @@ public partial class MainWindow : Window
             // the UI to reflect the new state regardless of which backend
             // handled the write.
             await Task.Delay(TimeSpan.FromSeconds(15));
+
+            bool docked = (SysfsHelper.ReadAttribute(enablePath)?.Trim() ?? "0") != "0";
+            if (!Gpu.XgMobileGpu.Attach(docked))
+            {
+                Avalonia.Threading.Dispatcher.UIThread.Post(() =>
+                    App.System?.ShowNotification(Labels.Get("xgm_label"),
+                        Labels.Get("gpu_reenable_failed"), "dialog-warning"));
+            }
+            Gpu.XgMobileGpu.SyncSleepFix();
 
             // Post-enable steps that must run after the dock GPU has had
             // time to enumerate on PCIe (mirrors Windows g-helper

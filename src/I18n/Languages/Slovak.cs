@@ -981,6 +981,7 @@ public static class Slovak
         ["xgm_tooltip_eco"] = "Najprv prepnite z režimu Eco",
         ["xgm_disable_title"] = "Zakazuje sa XG Mobile",
         ["xgm_disable_message"] = "Zatvorili ste všetky aplikácie bežiace na XG Mobile?",
+        ["xgm_enable_message"] = "Aplikácie používajúce dGPU budú ukončené. Pokračovať?",
         ["xgm_toggled_immediate"] = "XG Mobile prepnuté - aktívne o ~15 sekúnd",
         ["xgm_toggled_reboot"] = "XG Mobile prepnuté - reštartujte na použitie",
         ["xgm_extra_header"] = "Dok XG Mobile",

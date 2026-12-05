@@ -852,6 +852,7 @@ public static class ChineseSimplified
         ["xgm_tooltip_eco"] = "请先退出 Eco 模式",
         ["xgm_disable_title"] = "正在停用 XG Mobile",
         ["xgm_disable_message"] = "您是否已关闭所有运行在 XG Mobile 上的应用程序？",
+        ["xgm_enable_message"] = "使用 dGPU 的应用将被关闭。是否继续？",
         ["xgm_toggled_immediate"] = "XG Mobile 已切换 - 约 15 秒内生效",
         ["xgm_toggled_reboot"] = "XG Mobile 已切换 - 重启后生效",
         ["xgm_extra_header"] = "XG Mobile 扩展坞",

@@ -852,6 +852,7 @@ public static class Danish
         ["xgm_tooltip_eco"] = "Forlad Eco-tilstand først",
         ["xgm_disable_title"] = "Deaktiverer XG Mobile",
         ["xgm_disable_message"] = "Har du lukket alle programmer, der kører på XG Mobile?",
+        ["xgm_enable_message"] = "Apps, der bruger dGPU'en, bliver lukket. Fortsæt?",
         ["xgm_toggled_immediate"] = "XG Mobile skiftet - aktiv om ~15 sekunder",
         ["xgm_toggled_reboot"] = "XG Mobile skiftet - genstart for at anvende",
         ["xgm_extra_header"] = "XG Mobile-dok",

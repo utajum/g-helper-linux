@@ -849,6 +849,7 @@ public static class French
         ["xgm_tooltip_eco"] = "Quittez d'abord le mode Eco",
         ["xgm_disable_title"] = "Désactivation de XG Mobile",
         ["xgm_disable_message"] = "Avez-vous fermé toutes les applications utilisant XG Mobile ?",
+        ["xgm_enable_message"] = "Les applications qui utilisent le dGPU seront fermées. Continuer ?",
         ["xgm_toggled_immediate"] = "XG Mobile basculé - actif dans environ 15 secondes",
         ["xgm_toggled_reboot"] = "XG Mobile basculé - redémarrer pour appliquer",
         ["xgm_extra_header"] = "Dock XG Mobile",

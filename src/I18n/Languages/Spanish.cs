@@ -849,6 +849,7 @@ public static class Spanish
         ["xgm_tooltip_eco"] = "Sal primero del modo Eco",
         ["xgm_disable_title"] = "Deshabilitando XG Mobile",
         ["xgm_disable_message"] = "¿Cerraste todas las aplicaciones que se ejecutan en XG Mobile?",
+        ["xgm_enable_message"] = "Se cerrarán las aplicaciones que usan la dGPU. ¿Continuar?",
         ["xgm_toggled_immediate"] = "XG Mobile conmutado - activo en ~15 segundos",
         ["xgm_toggled_reboot"] = "XG Mobile conmutado - reinicia para aplicar",
         ["xgm_extra_header"] = "Base XG Mobile",

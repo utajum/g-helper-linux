@@ -852,6 +852,7 @@ public static class Serbian
         ["xgm_tooltip_eco"] = "Prvo izađite iz Eco režima",
         ["xgm_disable_title"] = "Onemogućavanje XG Mobile",
         ["xgm_disable_message"] = "Da li ste zatvorili sve aplikacije koje rade na XG Mobile?",
+        ["xgm_enable_message"] = "Aplikacije koje koriste dGPU biće zatvorene. Nastaviti?",
         ["xgm_toggled_immediate"] = "XG Mobile prebačen - aktivan za ~15 sekundi",
         ["xgm_toggled_reboot"] = "XG Mobile prebačen - ponovo pokrenite za primenu",
         ["xgm_extra_header"] = "XG Mobile dok",

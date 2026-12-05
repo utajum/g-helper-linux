@@ -852,6 +852,7 @@ public static class Indonesian
         ["xgm_tooltip_eco"] = "Keluar dari mode Eco terlebih dahulu",
         ["xgm_disable_title"] = "Menonaktifkan XG Mobile",
         ["xgm_disable_message"] = "Sudahkah Anda menutup semua aplikasi yang berjalan pada XG Mobile?",
+        ["xgm_enable_message"] = "Aplikasi yang menggunakan dGPU akan ditutup. Lanjutkan?",
         ["xgm_toggled_immediate"] = "XG Mobile beralih - aktif dalam ~15 detik",
         ["xgm_toggled_reboot"] = "XG Mobile beralih - mulai ulang untuk menerapkan",
         ["xgm_extra_header"] = "Dock XG Mobile",

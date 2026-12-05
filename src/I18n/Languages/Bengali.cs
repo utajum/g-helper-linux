@@ -981,6 +981,7 @@ public static class Bengali
         ["xgm_tooltip_eco"] = "প্রথমে Eco মোড থেকে বের হন",
         ["xgm_disable_title"] = "XG Mobile নিষ্ক্রিয় হচ্ছে",
         ["xgm_disable_message"] = "আপনি কি XG Mobile-এ চলমান সব অ্যাপ্লিকেশন বন্ধ করেছেন?",
+        ["xgm_enable_message"] = "dGPU ব্যবহারকারী অ্যাপগুলি বন্ধ করা হবে। চালিয়ে যাবেন?",
         ["xgm_toggled_immediate"] = "XG Mobile টগল হয়েছে - ~15 সেকেন্ডে সক্রিয়",
         ["xgm_toggled_reboot"] = "XG Mobile টগল হয়েছে - প্রয়োগ করতে রিবুট করুন",
         ["xgm_extra_header"] = "XG Mobile ডক",

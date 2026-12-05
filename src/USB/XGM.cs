@@ -201,8 +201,8 @@ public static class XGM
     /// <summary>
     /// Send the dock authentication handshake and restore the persisted
     /// LED on/off state. The dock expects to see the ASCII string
-    /// <c>^ASUS Tech.Inc.</c> as the payload of a 0x5E feature report
-    /// shortly after the laptop enables the PCIe link; without it,
+    /// <c>^ASUS Tech.Inc.</c> as a 0x5E feature report (the caret is the
+    /// report id) shortly after the laptop enables the PCIe link; without it,
     /// subsequent fan / LED writes are silently ignored on some firmware
     /// revisions. Mirrors Windows g-helper <c>USB/XGM.cs:Init</c> which
     /// also calls <c>Light(AppConfig.Is("xmg_light"))</c> right after
@@ -214,14 +214,14 @@ public static class XGM
         if (!IsConnected())
             return false;
 
-        // ASCII "^ASUS Tech.Inc." - 15 bytes including the leading caret.
+        // Write() adds the 0x5E report id, which is the leading caret.
         // Bytes after the auth string remain zero-padded.
-        var auth = Encoding.ASCII.GetBytes("^ASUS Tech.Inc.");
+        var auth = Encoding.ASCII.GetBytes("ASUS Tech.Inc.");
         Helpers.Logger.WriteLine("XGM: sending init handshake (^ASUS Tech.Inc.)");
         bool ok = Write(auth, "XGM:Init");
 
-        // 0xE6 follows the handshake; some docks ignore LED state without it.
-        Write(new byte[] { 0xE6 }, "XGM:Init:E6");
+        // E4 02 tells the dock the host is up (E4 01 is the sleep notice).
+        Write(new byte[] { 0xE4, 0x02 }, "XGM:Init:E4");
 
         // Match Windows: restore the LED on/off state immediately after the
         // handshake. Brightness is restored separately by InitLight() at
@@ -380,6 +380,9 @@ public static class XGM
     {
         try
         {
+            // The dock can still be on from before a reboot.
+            Gpu.XgMobileGpu.SyncSleepFix(allowPkexec: false);
+
             if (!IsConnected())
             {
                 Helpers.Logger.WriteLine("XGM: no dock present, skipping init");

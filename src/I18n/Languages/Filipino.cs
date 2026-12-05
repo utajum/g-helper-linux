@@ -981,6 +981,7 @@ public static class Filipino
         ["xgm_tooltip_eco"] = "Lumabas muna sa Eco mode",
         ["xgm_disable_title"] = "Dini-disable ang XG Mobile",
         ["xgm_disable_message"] = "Isinara mo na ba ang lahat ng application na tumatakbo sa XG Mobile?",
+        ["xgm_enable_message"] = "Isasara ang mga app na gumagamit ng dGPU. Magpatuloy?",
         ["xgm_toggled_immediate"] = "Na-toggle ang XG Mobile - aktibo sa ~15 segundo",
         ["xgm_toggled_reboot"] = "Na-toggle ang XG Mobile - mag-reboot para ilapat",
         ["xgm_extra_header"] = "XG Mobile Dock",
