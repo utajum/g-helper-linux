@@ -252,7 +252,7 @@ internal static class Polish
         ["FansWindow.buttonGpuApply"] = "Zapisuje teraz ustawienia GPU.",
         ["FansWindow.buttonGpuReset"] = "Przywraca domyślne ustawienia GPU i je zapisuje.",
         ["FansWindow.textModeCommand"] = "Polecenie powłoki uruchamiane po każdym przejściu do tego trybu (ręcznym lub automatycznym). Działa przez /bin/sh -c. Każdy tryb ma własne polecenie.",
-        ["FansWindow.numReapplyTime"] = "Zapisuje ponownie limity mocy CPU i GPU co N sekund. Pomaga, gdy BIOS je resetuje. 0 wyłącza.",
+        ["FansWindow.numReapplyTime"] = "Zapisuje ponownie krzywe wentylatorów, limity mocy CPU i zapisany limit temperatury Ryzen (Tctl) co N sekund. Pomaga, gdy BIOS je resetuje. 0 wyłącza.",
         ["FansWindow.comboMode"] = "Tryb, który edytujesz. Wybór trybu przełącza też laptopa na ten tryb.",
         ["FansWindow.buttonMonitor"] = "Otwiera wykresy na żywo temperatur, prędkości wentylatorów i mocy.",
         ["FansWindow.buttonApplyFans"] = "Zapisuje teraz krzywe wentylatorów do firmware i zachowuje je dla tego trybu.",

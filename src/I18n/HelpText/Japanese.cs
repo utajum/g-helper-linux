@@ -252,7 +252,7 @@ internal static class Japanese
         ["FansWindow.buttonGpuApply"] = "GPU 設定を今すぐ書き込みます。",
         ["FansWindow.buttonGpuReset"] = "GPU 設定を既定値に戻して書き込みます。",
         ["FansWindow.textModeCommand"] = "このモードに切り替えるたび (手動または自動) に実行するシェルコマンド。/bin/sh -c で実行されます。モードごとに別のコマンドを設定できます。",
-        ["FansWindow.numReapplyTime"] = "N 秒ごとに CPU と GPU の電力制限を書き込み直します。BIOS が制限をリセットする場合に役立ちます。0 でオフになります。",
+        ["FansWindow.numReapplyTime"] = "N 秒ごとにファンカーブ、CPU の電力制限、保存済みの Ryzen 温度制限 (Tctl)を書き込み直します。BIOS が制限をリセットする場合に役立ちます。0 でオフになります。",
         ["FansWindow.comboMode"] = "編集するモード。モードを選ぶとノート PC もそのモードに切り替わります。",
         ["FansWindow.buttonMonitor"] = "温度、ファン速度、電力のリアルタイムグラフを開きます。",
         ["FansWindow.buttonApplyFans"] = "ファンカーブを今すぐファームウェアに書き込み、このモード用に保存します。",

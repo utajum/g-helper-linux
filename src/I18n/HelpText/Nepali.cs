@@ -252,7 +252,7 @@ internal static class Nepali
         ["FansWindow.buttonGpuApply"] = "GPU सेटिङहरू अहिले लेख्छ।",
         ["FansWindow.buttonGpuReset"] = "GPU सेटिङहरूलाई पूर्वनिर्धारितमा फर्काउँछ र लेख्छ।",
         ["FansWindow.textModeCommand"] = "यो मोडमा हरेक पटक गएपछि (हातले वा स्वतः) चल्ने शेल कमान्ड। /bin/sh -c ले चल्छ। हरेक मोडको आफ्नै कमान्ड हुन्छ।",
-        ["FansWindow.numReapplyTime"] = "हरेक N सेकेन्डमा CPU र GPU पावर सीमा फेरि लेख्छ। BIOS ले तिनलाई रिसेट गर्दा मद्दत गर्छ। 0 ले यसलाई बन्द गर्छ।",
+        ["FansWindow.numReapplyTime"] = "हरेक N सेकेन्डमा पङ्खा कर्भ, CPU पावर सीमा र सुरक्षित गरिएको Ryzen तापक्रम सीमा (Tctl) फेरि लेख्छ। BIOS ले तिनलाई रिसेट गर्दा मद्दत गर्छ। 0 ले यसलाई बन्द गर्छ।",
         ["FansWindow.comboMode"] = "तपाईंले सम्पादन गरिरहेको मोड। मोड छान्दा ल्यापटप पनि त्यही मोडमा जान्छ।",
         ["FansWindow.buttonMonitor"] = "तापक्रम, पङ्खाको गति र पावरका प्रत्यक्ष चार्ट खोल्छ।",
         ["FansWindow.buttonApplyFans"] = "पङ्खा कर्भ अहिले फर्मवेयरमा लेख्छ र यो मोडका लागि सुरक्षित गर्छ।",

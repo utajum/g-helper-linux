@@ -252,7 +252,7 @@ internal static class ChineseSimplified
         ["FansWindow.buttonGpuApply"] = "立即写入 GPU 设置。",
         ["FansWindow.buttonGpuReset"] = "将 GPU 设置恢复为默认值并写入。",
         ["FansWindow.textModeCommand"] = "每次切换到此模式后（手动或自动）运行的 Shell 命令。通过 /bin/sh -c 运行。每个模式有自己的命令。",
-        ["FansWindow.numReapplyTime"] = "每 N 秒重新写入一次 CPU 和 GPU 功率限制。在 BIOS 重置限制时有帮助。0 表示关闭。",
+        ["FansWindow.numReapplyTime"] = "每 N 秒重新写入一次风扇曲线、CPU 功率限制和已保存的 Ryzen 温度限制（Tctl）。在 BIOS 重置限制时有帮助。0 表示关闭。",
         ["FansWindow.comboMode"] = "正在编辑的模式。选择模式也会将笔记本切换到该模式。",
         ["FansWindow.buttonMonitor"] = "打开温度、风扇转速和功率的实时图表。",
         ["FansWindow.buttonApplyFans"] = "立即将风扇曲线写入固件，并为此模式保存。",

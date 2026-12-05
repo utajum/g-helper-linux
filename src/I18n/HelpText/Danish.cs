@@ -252,7 +252,7 @@ internal static class Danish
         ["FansWindow.buttonGpuApply"] = "Skriver GPU-indstillingerne nu.",
         ["FansWindow.buttonGpuReset"] = "Sætter GPU-indstillingerne tilbage til standard og skriver dem.",
         ["FansWindow.textModeCommand"] = "Shell-kommando, der kører efter hvert skift til denne tilstand (manuelt eller automatisk). Kører med /bin/sh -c. Hver tilstand har sin egen kommando.",
-        ["FansWindow.numReapplyTime"] = "Skriver CPU- og GPU-effektgrænserne igen hvert N. sekund. Hjælper, når BIOS nulstiller dem. 0 slår det fra.",
+        ["FansWindow.numReapplyTime"] = "Skriver blæserkurverne, CPU-effektgrænserne og den gemte Ryzen-temperaturgrænse (Tctl) igen hvert N. sekund. Hjælper, når BIOS nulstiller dem. 0 slår det fra.",
         ["FansWindow.comboMode"] = "Tilstand, du redigerer. Valg af en tilstand skifter også den bærbare til den.",
         ["FansWindow.buttonMonitor"] = "Åbner live grafer over temperaturer, blæserhastigheder og effekt.",
         ["FansWindow.buttonApplyFans"] = "Skriver blæserkurverne til firmwaren nu og gemmer dem for denne tilstand.",

@@ -398,7 +398,7 @@ public static class Hungarian
         ["mode_command_hint"] = "Minden módváltás után /bin/sh -c-vel fut (manuális + automatikus AC/DC). Módonként; váltson módot az egyenkénti szerkesztéshez.",
         ["reapply_power_label"] = "Teljesítmény újraalkalmazása:",
         ["reapply_power_unit"] = "másodperc (0 = ki)",
-        ["reapply_power_hint"] = "Újraírja a CPU/GPU teljesítménykorlátokat ennyi időnként. Hasznos, ha a BIOS felülírja a PPT-t.",
+        ["reapply_power_hint"] = "Újraírja a ventilátorgörbéket, a CPU teljesítménykorlátokat és a mentett Ryzen hőmérsékleti korlátot (Tctl) ennyi időnként. Hasznos, ha a BIOS felülírja a PPT-t.",
         ["auto_apply_power"] = "Teljesítmény korlátok automatikus alkalmazása mód váltáskor",
         ["raw_wmi_mode"] = "Nyers WMI mód (kísérleti - GPU Eco ACPI debugfs-en keresztül)",
         ["raw_wmi_hint"] = "Közvetlenül kommunikál az ASUS firmware GPUEco metódusával a /sys/kernel/debug/asus-nb-wmi-n keresztül, megkerülve a kernel sysfs jelenlét-ellenőrzését. Csak régebbi Vivobook / Zenbook firmware-eken használja, ahol a dgpu_disable hiányzik, de az ACPI metódus még működik. Minden hívás pkexec promptot igényel, és a ghelper újraindul a beállítás váltásakor. Teljesen figyelmen kívül hagyva, ha a fenti PCI mód engedélyezve van.",

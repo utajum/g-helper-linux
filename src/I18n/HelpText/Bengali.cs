@@ -252,7 +252,7 @@ internal static class Bengali
         ["FansWindow.buttonGpuApply"] = "GPU সেটিংস এখনই লেখে।",
         ["FansWindow.buttonGpuReset"] = "GPU সেটিংস ডিফল্টে ফেরায় এবং লেখে।",
         ["FansWindow.textModeCommand"] = "এই মোডে প্রতিবার যাওয়ার পরে (হাতে বা স্বয়ংক্রিয়ভাবে) চলা শেল কমান্ড। /bin/sh -c দিয়ে চলে। প্রতিটি মোডের নিজস্ব কমান্ড আছে।",
-        ["FansWindow.numReapplyTime"] = "প্রতি N সেকেন্ডে CPU ও GPU পাওয়ার লিমিট আবার লেখে। BIOS সেগুলো রিসেট করলে সাহায্য করে। 0 এটি বন্ধ করে।",
+        ["FansWindow.numReapplyTime"] = "প্রতি N সেকেন্ডে ফ্যান কার্ভ, CPU পাওয়ার লিমিট ও সংরক্ষিত Ryzen তাপমাত্রা সীমা (Tctl) আবার লেখে। BIOS সেগুলো রিসেট করলে সাহায্য করে। 0 এটি বন্ধ করে।",
         ["FansWindow.comboMode"] = "যে মোড আপনি সম্পাদনা করছেন। মোড বাছলে ল্যাপটপও সেই মোডে যায়।",
         ["FansWindow.buttonMonitor"] = "তাপমাত্রা, ফ্যানের গতি ও পাওয়ারের লাইভ চার্ট খোলে।",
         ["FansWindow.buttonApplyFans"] = "ফ্যান কার্ভ এখনই ফার্মওয়্যারে লেখে এবং এই মোডের জন্য সংরক্ষণ করে।",

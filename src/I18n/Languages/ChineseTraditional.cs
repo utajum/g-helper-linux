@@ -401,7 +401,7 @@ public static class ChineseTraditional
         ["mode_command_hint"] = "每次模式切換後透過 /bin/sh -c 執行（手動 + 自動 AC/DC）。依模式分別設定；切換模式以編輯各自的命令。",
         ["reapply_power_label"] = "重新套用功率：",
         ["reapply_power_unit"] = "秒（0 = 關閉）",
-        ["reapply_power_hint"] = "依此間隔重新寫入 CPU/GPU 功率限制。在 BIOS 覆蓋 PPT 時有用。",
+        ["reapply_power_hint"] = "依此間隔重新寫入風扇曲線、CPU 功率限制和已儲存的 Ryzen 溫度限制（Tctl）。在 BIOS 覆蓋 PPT 時有用。",
         ["auto_apply_power"] = "切換模式時自動套用功率限制",
         ["raw_wmi_mode"] = "Raw WMI 模式（實驗性 - 透過 ACPI debugfs 控制 GPU Eco）",
         ["raw_wmi_hint"] = "直接透過 /sys/kernel/debug/asus-nb-wmi 與 ASUS 韌體 GPUEco 方法通訊，繞過內核的 sysfs 存在檢查。僅在 dgpu_disable 缺失但 ACPI 方法仍可運作的較舊 Vivobook / Zenbook 韌體上使用。每次呼叫都需要 pkexec 提示，切換選項時 ghelper 會重新啟動。當上方 PCI 模式啟用時此選項被完全忽略。",

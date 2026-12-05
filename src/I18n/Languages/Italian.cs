@@ -398,7 +398,7 @@ public static class Italian
         ["mode_command_hint"] = "Eseguito tramite /bin/sh -c dopo ogni cambio modalità (manuale + auto AC/DC). Per modalità; cambia modalità per modificarne ciascuna.",
         ["reapply_power_label"] = "Riapplica potenza:",
         ["reapply_power_unit"] = "secondi (0 = disattivato)",
-        ["reapply_power_hint"] = "Riscrive i limiti di potenza CPU/GPU a questo intervallo. Utile quando il BIOS sovrascrive il PPT.",
+        ["reapply_power_hint"] = "Riscrive le curve delle ventole, i limiti di potenza della CPU e il limite di temperatura Ryzen (Tctl) salvato a questo intervallo. Utile quando il BIOS sovrascrive il PPT.",
         ["auto_apply_power"] = "Applica automaticamente i limiti di potenza al cambio modalità",
         ["raw_wmi_mode"] = "Modalità WMI diretta (sperimentale - GPU Eco tramite ACPI debugfs)",
         ["raw_wmi_hint"] = "Parla direttamente con il metodo GPUEco del firmware ASUS attraverso /sys/kernel/debug/asus-nb-wmi, bypassando il controllo di presenza sysfs del kernel. Usa questo solo su firmware Vivobook / Zenbook più vecchi dove dgpu_disable è mancante ma il metodo ACPI funziona ancora. Ogni chiamata richiede un prompt pkexec e ghelper si riavvia quando l'opzione viene commutata. Completamente ignorato quando la modalità PCI sopra è abilitata.",

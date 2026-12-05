@@ -252,7 +252,7 @@ internal static class Arabic
         ["FansWindow.buttonGpuApply"] = "يكتب إعدادات GPU الآن.",
         ["FansWindow.buttonGpuReset"] = "يعيد إعدادات GPU إلى القيم الافتراضية ويكتبها.",
         ["FansWindow.textModeCommand"] = "أمر shell يُنفَّذ بعد كل انتقال إلى هذا الوضع (يدويًا أو تلقائيًا). يُنفَّذ عبر /bin/sh -c. لكل وضع أمره الخاص.",
-        ["FansWindow.numReapplyTime"] = "يعيد كتابة حدود طاقة CPU و GPU كل N ثانية. يفيد عندما يعيد BIOS ضبطها. القيمة 0 تطفئه.",
+        ["FansWindow.numReapplyTime"] = "يعيد كتابة منحنيات المراوح وحدود طاقة CPU وحد حرارة Ryzen (Tctl) المحفوظ كل N ثانية. يفيد عندما يعيد BIOS ضبطها. القيمة 0 تطفئه.",
         ["FansWindow.comboMode"] = "الوضع الذي تعدّله. اختيار وضع ينقل الحاسوب المحمول إليه أيضًا.",
         ["FansWindow.buttonMonitor"] = "يفتح رسومًا بيانية مباشرة للحرارة وسرعة المراوح والطاقة.",
         ["FansWindow.buttonApplyFans"] = "يكتب منحنيات المراوح في البرنامج الثابت الآن ويحفظها لهذا الوضع.",

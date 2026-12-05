@@ -252,7 +252,7 @@ internal static class Latvian
         ["FansWindow.buttonGpuApply"] = "Tūlīt ieraksta GPU iestatījumus.",
         ["FansWindow.buttonGpuReset"] = "Atgriež GPU iestatījumus uz noklusējumiem un ieraksta tos.",
         ["FansWindow.textModeCommand"] = "Čaulas komanda, kas izpildās pēc katras pārslēgšanās uz šo režīmu (ar roku vai automātiski). Izpildās ar /bin/sh -c. Katram režīmam ir sava komanda.",
-        ["FansWindow.numReapplyTime"] = "Atkal ieraksta CPU un GPU jaudas ierobežojumus ik pēc N sekundēm. Palīdz, ja BIOS tos atiestata. 0 to izslēdz.",
+        ["FansWindow.numReapplyTime"] = "Atkal ieraksta ventilatoru līknes, CPU jaudas ierobežojumus un saglabāto Ryzen temperatūras ierobežojumu (Tctl) ik pēc N sekundēm. Palīdz, ja BIOS tos atiestata. 0 to izslēdz.",
         ["FansWindow.comboMode"] = "Režīms, ko rediģējat. Režīma izvēle arī pārslēdz klēpjdatoru uz to.",
         ["FansWindow.buttonMonitor"] = "Atver temperatūru, ventilatoru ātrumu un jaudas tiešraides grafikus.",
         ["FansWindow.buttonApplyFans"] = "Tūlīt ieraksta ventilatoru līknes aparātprogrammatūrā un saglabā tās šim režīmam.",

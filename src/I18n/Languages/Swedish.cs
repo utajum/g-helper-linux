@@ -401,7 +401,7 @@ public static class Swedish
         ["mode_command_hint"] = "Körs via /bin/sh -c efter varje lägesbyte (manuellt + auto AC/DC). Per läge; byt läge för att redigera vart och ett.",
         ["reapply_power_label"] = "Återapplicera effekt:",
         ["reapply_power_unit"] = "sekunder (0 = av)",
-        ["reapply_power_hint"] = "Skriv om CPU/GPU-effektgränser med detta intervall. Användbart när BIOS skriver över PPT.",
+        ["reapply_power_hint"] = "Skriv om fläktkurvor, CPU-effektgränser och den sparade Ryzen-temperaturgränsen (Tctl) med detta intervall. Användbart när BIOS skriver över PPT.",
         ["auto_apply_power"] = "Auto-tillämpa effektgränser vid lägsbyte",
         ["raw_wmi_mode"] = "Rått WMI-läge (experimentellt - GPU Eco via ACPI debugfs)",
         ["raw_wmi_hint"] = "Pratar direkt med ASUS firmware GPUEco-metoden via /sys/kernel/debug/asus-nb-wmi, kringgår kärnans sysfs-närvarokontroll. Använd detta endast på äldre Vivobook / Zenbook firmware där dgpu_disable saknas men ACPI-metoden fortfarande fungerar. Varje anrop kräver en pkexec-prompt och ghelper startar om när alternativet växlas. Helt ignorerat när PCI-läge ovan är aktiverat.",

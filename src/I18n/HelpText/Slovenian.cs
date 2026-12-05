@@ -252,7 +252,7 @@ internal static class Slovenian
         ["FansWindow.buttonGpuApply"] = "Zdaj zapiše nastavitve GPU.",
         ["FansWindow.buttonGpuReset"] = "Vrne nastavitve GPU na privzete in jih zapiše.",
         ["FansWindow.textModeCommand"] = "Ukaz lupine, ki se zažene po vsakem preklopu v ta način (ročnem ali samodejnem). Teče prek /bin/sh -c. Vsak način ima svoj ukaz.",
-        ["FansWindow.numReapplyTime"] = "Znova zapiše omejitve moči CPU in GPU vsakih N sekund. Pomaga, ko jih BIOS ponastavi. 0 to izklopi.",
+        ["FansWindow.numReapplyTime"] = "Znova zapiše krivulje ventilatorjev, omejitve moči CPU in shranjeno temperaturno omejitev Ryzen (Tctl) vsakih N sekund. Pomaga, ko jih BIOS ponastavi. 0 to izklopi.",
         ["FansWindow.comboMode"] = "Način, ki ga urejate. Izbira načina tudi preklopi prenosnik v ta način.",
         ["FansWindow.buttonMonitor"] = "Odpre žive grafe temperatur, hitrosti ventilatorjev in moči.",
         ["FansWindow.buttonApplyFans"] = "Zdaj zapiše krivulje ventilatorjev v strojno programsko opremo in jih shrani za ta način.",

@@ -252,7 +252,7 @@ internal static class Hungarian
         ["FansWindow.buttonGpuApply"] = "Most beírja a GPU beállításokat.",
         ["FansWindow.buttonGpuReset"] = "Visszaállítja a GPU beállításokat alapértékre, és beírja őket.",
         ["FansWindow.textModeCommand"] = "Shell parancs, amely minden erre a módra váltás után lefut (kézzel vagy automatikusan). A /bin/sh -c futtatja. Minden módnak saját parancsa van.",
-        ["FansWindow.numReapplyTime"] = "N másodpercenként újraírja a CPU és GPU teljesítménykorlátokat. Segít, ha a BIOS visszaállítja őket. A 0 kikapcsolja.",
+        ["FansWindow.numReapplyTime"] = "N másodpercenként újraírja a ventilátorgörbéket, a CPU teljesítménykorlátokat és a mentett Ryzen hőmérsékleti korlátot (Tctl). Segít, ha a BIOS visszaállítja őket. A 0 kikapcsolja.",
         ["FansWindow.comboMode"] = "A mód, amelyet szerkesztesz. Egy mód kiválasztása a laptopot is erre a módra váltja.",
         ["FansWindow.buttonMonitor"] = "Élő grafikonokat nyit a hőmérsékletekről, ventilátorsebességekről és teljesítményről.",
         ["FansWindow.buttonApplyFans"] = "Most beírja a ventilátorgörbéket a firmware-be, és ehhez a módhoz menti őket.",

@@ -398,7 +398,7 @@ public static class Turkish
         ["mode_command_hint"] = "Her mod değişikliğinden sonra /bin/sh -c üzerinden çalışır (manuel + otomatik AC/DC). Mod başına; her birini düzenlemek için modu değiştirin.",
         ["reapply_power_label"] = "Gücü yeniden uygula:",
         ["reapply_power_unit"] = "saniye (0 = kapalı)",
-        ["reapply_power_hint"] = "Bu aralıkta CPU/GPU güç limitlerini yeniden yazar. BIOS, PPT'yi ezdiğinde kullanışlıdır.",
+        ["reapply_power_hint"] = "Bu aralıkta fan eğrilerini, CPU güç limitlerini ve kayıtlı Ryzen sıcaklık sınırını (Tctl) yeniden yazar. BIOS, PPT'yi ezdiğinde kullanışlıdır.",
         ["auto_apply_power"] = "Mod değişikliğinde güç limitlerini otomatik uygula",
         ["raw_wmi_mode"] = "Ham WMI modu (deneysel - ACPI debugfs üzerinden GPU Eco)",
         ["raw_wmi_hint"] = "ASUS bellenimi GPUEco yöntemiyle /sys/kernel/debug/asus-nb-wmi aracılığıyla doğrudan konuşur, çekirdeğin sysfs varlık kontrolünü atlar. Bunu yalnızca dgpu_disable'ın eksik olduğu ancak ACPI yönteminin hala çalıştığı eski Vivobook / Zenbook belleniminde kullanın. Her çağrı bir pkexec istemi gerektirir ve ghelper seçenek değiştirildiğinde yeniden başlatılır. Yukarıdaki PCI modu etkinleştirildiğinde tamamen göz ardı edilir.",

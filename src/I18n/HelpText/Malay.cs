@@ -252,7 +252,7 @@ internal static class Malay
         ["FansWindow.buttonGpuApply"] = "Menulis tetapan GPU sekarang.",
         ["FansWindow.buttonGpuReset"] = "Menetapkan tetapan GPU kembali kepada lalai dan menulisnya.",
         ["FansWindow.textModeCommand"] = "Arahan shell yang berjalan selepas setiap pertukaran ke mod ini (secara manual atau automatik). Berjalan dengan /bin/sh -c. Setiap mod mempunyai arahannya sendiri.",
-        ["FansWindow.numReapplyTime"] = "Menulis semula had kuasa CPU dan GPU setiap N saat. Membantu apabila BIOS menetapkannya semula. 0 mematikannya.",
+        ["FansWindow.numReapplyTime"] = "Menulis semula lengkung kipas, had kuasa CPU dan had suhu Ryzen (Tctl) yang disimpan setiap N saat. Membantu apabila BIOS menetapkannya semula. 0 mematikannya.",
         ["FansWindow.comboMode"] = "Mod yang anda sunting. Memilih mod juga menukar komputer riba kepada mod itu.",
         ["FansWindow.buttonMonitor"] = "Membuka carta langsung suhu, kelajuan kipas dan kuasa.",
         ["FansWindow.buttonApplyFans"] = "Menulis lengkung kipas ke perisian tegar sekarang dan menyimpannya untuk mod ini.",

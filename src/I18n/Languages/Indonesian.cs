@@ -401,7 +401,7 @@ public static class Indonesian
         ["mode_command_hint"] = "Dijalankan via /bin/sh -c setelah setiap pergantian mode (manual + otomatis AC/DC). Per-mode; ganti mode untuk mengedit masing-masing.",
         ["reapply_power_label"] = "Terapkan ulang daya:",
         ["reapply_power_unit"] = "detik (0 = mati)",
-        ["reapply_power_hint"] = "Menulis ulang batas daya CPU/GPU pada interval ini. Berguna saat BIOS menimpa PPT.",
+        ["reapply_power_hint"] = "Menulis ulang kurva kipas, batas daya CPU, dan batas suhu Ryzen (Tctl) yang tersimpan pada interval ini. Berguna saat BIOS menimpa PPT.",
         ["auto_apply_power"] = "Terapkan batas daya otomatis saat ganti mode",
         ["raw_wmi_mode"] = "Mode WMI mentah (eksperimental - GPU Eco via ACPI debugfs)",
         ["raw_wmi_hint"] = "Berbicara langsung dengan metode GPUEco firmware ASUS melalui /sys/kernel/debug/asus-nb-wmi, melewati pemeriksaan keberadaan sysfs kernel. Gunakan ini hanya pada firmware Vivobook / Zenbook yang lebih lama di mana dgpu_disable hilang tetapi metode ACPI masih berfungsi. Setiap panggilan memerlukan prompt pkexec dan ghelper dimulai ulang ketika opsi dialihkan. Diabaikan sepenuhnya ketika mode PCI di atas diaktifkan.",

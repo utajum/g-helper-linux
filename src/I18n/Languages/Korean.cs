@@ -401,7 +401,7 @@ public static class Korean
         ["mode_command_hint"] = "모드 전환(수동 + 자동 AC/DC)마다 /bin/sh -c 로 실행됩니다. 모드별 설정이며, 각각 편집하려면 모드를 전환하세요.",
         ["reapply_power_label"] = "전력 재적용:",
         ["reapply_power_unit"] = "초 (0 = 끔)",
-        ["reapply_power_hint"] = "이 간격으로 CPU/GPU 전력 제한을 다시 기록합니다. BIOS가 PPT를 덮어쓸 때 유용합니다.",
+        ["reapply_power_hint"] = "이 간격으로 팬 곡선, CPU 전력 제한, 저장된 Ryzen 온도 제한(Tctl)을 다시 기록합니다. BIOS가 PPT를 덮어쓸 때 유용합니다.",
         ["auto_apply_power"] = "모드 변경 시 전력 제한 자동 적용",
         ["raw_wmi_mode"] = "Raw WMI 모드 (실험적 - ACPI debugfs를 통한 GPU Eco)",
         ["raw_wmi_hint"] = "/sys/kernel/debug/asus-nb-wmi를 통해 ASUS 펌웨어 GPUEco 메서드와 직접 통신하여 커널의 sysfs 존재 확인을 우회합니다. dgpu_disable이 없지만 ACPI 메서드가 여전히 작동하는 구형 Vivobook / Zenbook 펌웨어에서만 사용하세요. 각 호출에는 pkexec 프롬프트가 필요하며 옵션을 전환하면 ghelper가 재시작됩니다. 위의 PCI 모드가 활성화된 경우 완전히 무시됩니다.",

@@ -111,6 +111,38 @@ public static class RyzenPower
         return false;
     }
 
+    /// <summary>True when a temp limit is saved on a CPU family whose firmware
+    /// resets it under load (upstream g-helper IsReapplyTempRequired).</summary>
+    public static bool NeedsTempReapply => IsTempResetFamily && SavedValue("tctl-temp") != null;
+
+    // Renoir, Lucienne, Van Gogh, Mendocino, Cezanne, Rembrandt, Phoenix, Hawk Point (CPUID as in RyzenAdj lib/cpuid.c).
+    private static bool IsTempResetFamily { get; } = DetectTempResetFamily();
+
+    private static bool DetectTempResetFamily()
+    {
+        try
+        {
+            int family = 0;
+            foreach (var line in File.ReadLines("/proc/cpuinfo"))
+            {
+                var kv = line.Split(':', 2, StringSplitOptions.TrimEntries);
+                if (kv.Length < 2)
+                    continue;
+                if (kv[0] == "cpu family")
+                    family = int.Parse(kv[1]);
+                else if (kv[0] == "model")
+                {
+                    int model = int.Parse(kv[1]);
+                    return family == 0x17
+                        ? model is 96 or 104 or 144 or 145 or 160
+                        : family == 0x19 && model is 80 or 64 or 68 or 116 or 120 or 117;
+                }
+            }
+        }
+        catch { }
+        return false;
+    }
+
     public static HashSet<string>? SupportedParams => _probed ? _supported : Probe();
 
     public static bool Available => SupportedParams is { Count: > 0 };
@@ -257,13 +289,13 @@ public static class RyzenPower
     /// are retried (Ryzen Controller behavior). Returns true when every
     /// remaining arg was accepted.
     /// </summary>
-    public static bool Apply(IReadOnlyCollection<(string Param, int Raw)> settings, bool interactive = true)
+    public static bool Apply(IReadOnlyCollection<(string Param, int Raw)> settings, bool interactive = true, bool quiet = false)
     {
         lock (_sync)
-            return ApplyLocked(settings, interactive);
+            return ApplyLocked(settings, interactive, quiet);
     }
 
-    private static bool ApplyLocked(IReadOnlyCollection<(string Param, int Raw)> settings, bool interactive)
+    private static bool ApplyLocked(IReadOnlyCollection<(string Param, int Raw)> settings, bool interactive, bool quiet)
     {
         var pending = settings
             .Where(s => !_confirmedUnsupported.Contains(s.Param))
@@ -280,7 +312,8 @@ public static class RyzenPower
 
             if (exitCode == 0)
             {
-                Log($"applied {string.Join(" ", args)}");
+                if (!quiet)
+                    Log($"applied {string.Join(" ", args)}");
                 return true;
             }
 
@@ -389,6 +422,15 @@ public static class RyzenPower
             return;
         Log($"re-applying {batch.Count} saved value(s) at start");
         Apply(batch, interactive: false);
+    }
+
+    /// <summary>Re-apply the saved temp limit on a reapply timer tick.
+    /// Non-interactive, no probe, and no log line on success.</summary>
+    public static void ReapplyTempLimit()
+    {
+        int? saved = SavedValue("tctl-temp");
+        if (saved != null && _supported?.Contains("tctl-temp") == true)
+            Apply([("tctl-temp", (int)Clamp("tctl-temp", saved.Value))], interactive: false, quiet: true);
     }
 
     /// <summary>

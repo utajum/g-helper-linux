@@ -543,7 +543,7 @@ public static class Nepali
         ["mode_command_hint"] = "प्रत्येक मोड स्विचपछि /bin/sh -c मार्फत चल्छ (म्यानुअल + स्वतः AC/DC)। प्रति-मोड; प्रत्येक सम्पादन गर्न मोड स्विच गर्नुहोस्।",
         ["reapply_power_label"] = "पावर पुनः लागू गर्नुहोस्:",
         ["reapply_power_unit"] = "सेकेन्ड (0 = बन्द)",
-        ["reapply_power_hint"] = "यो अन्तरालमा CPU/GPU पावर सीमा पुनः लेख्छ। BIOS ले PPT बिगार्दा उपयोगी।",
+        ["reapply_power_hint"] = "यो अन्तरालमा पङ्खा कर्भ, CPU पावर सीमा र सुरक्षित गरिएको Ryzen तापक्रम सीमा (Tctl) पुनः लेख्छ। BIOS ले PPT बिगार्दा उपयोगी।",
         ["auto_apply_power"] = "मोड परिवर्तनमा पावर सीमा स्वतः लागू गर्नुहोस्",
         ["raw_wmi_mode"] = "Raw WMI मोड (प्रयोगात्मक - ACPI debugfs मार्फत GPU Eco)",
         ["raw_wmi_hint"] = "कर्नेलको sysfs उपस्थिति जाँच बाइपास गर्दै /sys/kernel/debug/asus-nb-wmi मार्फत सिधै ASUS फर्मवेयर GPUEco विधिसँग कुरा गर्छ। dgpu_disable नभएको तर ACPI विधि अझै काम गर्ने पुरानो Vivobook / Zenbook फर्मवेयरमा मात्र प्रयोग गर्नुहोस्। प्रत्येक कलमा pkexec प्रम्प्ट चाहिन्छ र विकल्प टगल गर्दा ghelper पुनः सुरु हुन्छ। माथिको PCI मोड सक्षम हुँदा पूर्ण रूपमा बेवास्ता गरिन्छ।",

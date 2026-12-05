@@ -401,7 +401,7 @@ public static class Arabic
         ["mode_command_hint"] = "يُنفَّذ عبر /bin/sh -c بعد كل تبديل وضع (يدوي + تلقائي AC/DC). لكل وضع على حدة؛ بدّل الأوضاع لتعديل كل منها.",
         ["reapply_power_label"] = "إعادة تطبيق الطاقة:",
         ["reapply_power_unit"] = "ثانية (0 = إيقاف)",
-        ["reapply_power_hint"] = "إعادة كتابة حدود طاقة CPU/GPU بهذا الفاصل الزمني. مفيد عندما يقوم BIOS بإعادة ضبط PPT.",
+        ["reapply_power_hint"] = "إعادة كتابة منحنيات المراوح وحدود طاقة CPU وحد حرارة Ryzen (Tctl) المحفوظ بهذا الفاصل الزمني. مفيد عندما يقوم BIOS بإعادة ضبط PPT.",
         ["auto_apply_power"] = "تطبيق حدود الطاقة تلقائياً عند تغيير الوضع",
         ["raw_wmi_mode"] = "وضع WMI الخام (تجريبي - GPU Eco عبر ACPI debugfs)",
         ["raw_wmi_hint"] = "يتواصل مع طريقة GPUEco لبرنامج ASUS الثابت عبر /sys/kernel/debug/asus-nb-wmi مباشرة، متجاوزاً فحص حضور sysfs في النواة. استخدم هذا فقط على إصدارات Vivobook / Zenbook القديمة حيث dgpu_disable مفقود لكن طريقة ACPI لا تزال تعمل. كل استدعاء يحتاج إلى مطالبة pkexec ويعاد تشغيل ghelper عند تبديل الخيار. يتم تجاهله تماماً عند تمكين وضع PCI أعلاه.",

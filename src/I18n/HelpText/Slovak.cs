@@ -252,7 +252,7 @@ internal static class Slovak
         ["FansWindow.buttonGpuApply"] = "Zapíše teraz nastavenia GPU.",
         ["FansWindow.buttonGpuReset"] = "Vráti nastavenia GPU na predvolené a zapíše ich.",
         ["FansWindow.textModeCommand"] = "Príkaz shellu, ktorý sa spustí po každom prepnutí do tohto režimu (ručnom aj automatickom). Beží cez /bin/sh -c. Každý režim má svoj príkaz.",
-        ["FansWindow.numReapplyTime"] = "Zapisuje limity výkonu CPU a GPU znova každých N sekúnd. Pomáha, keď ich BIOS resetuje. 0 to vypne.",
+        ["FansWindow.numReapplyTime"] = "Zapisuje krivky ventilátorov, limity výkonu CPU a uložený teplotný limit Ryzen (Tctl) znova každých N sekúnd. Pomáha, keď ich BIOS resetuje. 0 to vypne.",
         ["FansWindow.comboMode"] = "Režim, ktorý upravujete. Výber režimu tiež prepne notebook do tohto režimu.",
         ["FansWindow.buttonMonitor"] = "Otvorí živé grafy teplôt, otáčok ventilátorov a výkonu.",
         ["FansWindow.buttonApplyFans"] = "Zapíše teraz krivky ventilátorov do firmvéru a uloží ich pre tento režim.",
