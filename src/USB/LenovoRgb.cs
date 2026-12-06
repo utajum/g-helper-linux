@@ -89,6 +89,9 @@ public static class LenovoRgb
         "83KY", "83F5", "83LV", "83F6", "83F4", "83RU", "83RV", "83EY",
     };
 
+    // LLT HasAlternativeFullSpectrumLayout: full keyboards without the rear zone.
+    private static readonly HashSet<string> AlternativeFullTypes = new() { "83G0", "83AG" };
+
     // Spectrum effects in LLT list order; Always shows as "Static".
     private static readonly Dictionary<LenovoSpectrumEffect, string> SpectrumNames = new()
     {
@@ -587,8 +590,8 @@ public static class LenovoRgb
     private static bool ApplySpectrum()
     {
         var layout = Layout();
-        ushort[] keys = layout == LenovoSpectrumLayout.OneZone ? [] : SpectrumKeys();
-        if (layout != LenovoSpectrumLayout.OneZone && keys.Length == 0)
+        ushort[] keys = layout == LenovoSpectrumLayout.PerKey ? SpectrumKeys() : [];
+        if (layout == LenovoSpectrumLayout.PerKey && keys.Length == 0)
         {
             Helpers.Logger.WriteLine("LenovoRgb: Spectrum key map read failed");
             return false;
@@ -611,7 +614,7 @@ public static class LenovoRgb
 
     /// <summary>EffectChange (0xCB) report with one effect on <paramref name="keys"/>
     /// (LLT LENOVO_SPECTRUM_EFFECT_DESCRIPTION.ToBytes). A null color picks
-    /// random colors; a 1-zone keyboard takes key 1.</summary>
+    /// random colors; a 1-zone keyboard takes key 1, a 24-zone one keys 1-24.</summary>
     internal static byte[] SpectrumEffectReport(byte profile, LenovoSpectrumEffect effect, int speed,
         (byte R, byte G, byte B)? color, ushort[] keys, LenovoSpectrumLayout layout)
     {
@@ -635,8 +638,11 @@ public static class LenovoRgb
         else
             payload.Add(0x00);
 
-        // Ripples and Lighting cover only the keyboard keys (codes below 0x100, LLT).
+        // 24-zone: the 24 zone codes of the LLT 24-zone control, as the key map
+        // can miss a zone. Ripples and Lighting cover only the keyboard keys
+        // (codes below 0x100, LLT).
         ushort[] effectKeys = oneZone ? [1]
+            : layout == LenovoSpectrumLayout.TwentyFourZone ? Enumerable.Range(1, 24).Select(k => (ushort)k).ToArray()
             : effect is LenovoSpectrumEffect.Ripples or LenovoSpectrumEffect.Lighting ? keys.Where(k => k < 0x100).ToArray()
             : keys;
         payload.Add((byte)effectKeys.Length);
@@ -766,14 +772,16 @@ public static class LenovoRgb
     private static ushort[] SpectrumKeys()
     {
         if (_spectrumKeys is not { Length: > 0 })
-            _spectrumKeys = ReadKeyMap(SpectrumQuery);
+            _spectrumKeys = ReadKeyMap(SpectrumQuery, AlternativeFullTypes.Contains(MachineType()));
         return _spectrumKeys;
     }
 
     /// <summary>Distinct non-zero key codes of the keyboard key map (LLT
     /// GetKeyMapAsync): key count (0xC4), one key page per row (0xC5), then
-    /// the secondary page. Empty when a read fails.</summary>
-    internal static ushort[] ReadKeyMap(Func<byte, byte[], byte[]?> query)
+    /// the secondary page. Empty when a read fails. A full 22x9 map without
+    /// the alternative layout also gets the rear lights 1001-1018, as the LLT
+    /// rear zone adds them.</summary>
+    internal static ushort[] ReadKeyMap(Func<byte, byte[], byte[]?> query, bool alternativeFull)
     {
         var count = query(0xC4, [7]);
         if (count == null)
@@ -792,6 +800,12 @@ public static class LenovoRgb
                 if (code > 0 && !keys.Contains(code))
                     keys.Add(code);
             }
+        }
+        if (width == 22 && height == 9 && !alternativeFull)
+        {
+            foreach (int code in Enumerable.Range(1001, 18))
+                if (!keys.Contains((ushort)code))
+                    keys.Add((ushort)code);
         }
         return keys.ToArray();
     }
