@@ -759,8 +759,8 @@ public static class LenovoRgb
     }
 
     /// <summary>Take the effect a Spectrum keyboard runs again, as LLT does
-    /// each time its page shows. False on a 4-zone keyboard or when the
-    /// read gives nothing.</summary>
+    /// each time its page shows. False on a 4-zone keyboard or when no
+    /// effect is taken.</summary>
     public static bool Reload() => Rules.KeepsEffect && LoadSpectrumEffect();
 
     /// <summary>Effect, speed and color of the first effect in a profile
