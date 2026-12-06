@@ -220,7 +220,7 @@ public static class LenovoRgb
         public abstract bool UsesSpeed { get; }
         public abstract bool SecondColor { get; }
         public abstract bool RandomColor { get; }
-        // The keyboard keeps its effect, so start and resume send nothing.
+        // The keyboard keeps its effect, so start and resume do not write it.
         public abstract bool KeepsEffect { get; }
         public abstract bool Apply();
     }
@@ -500,7 +500,8 @@ public static class LenovoRgb
 
     //  apply 
 
-    /// <summary>Apply the current Mode/Speed/Brightness/colors to the keyboard.</summary>
+    /// <summary>Apply the current mode or effect, speed, colors and (4-zone)
+    /// brightness to the keyboard.</summary>
     public static bool Apply()
     {
         // One apply at a time: a Spectrum apply is several request/reply pairs.
