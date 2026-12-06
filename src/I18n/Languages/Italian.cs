@@ -372,7 +372,7 @@ public static class Italian
         ["key_rog_m5"] = "Tasto ROG / M5",
         ["key_fnf4_aura"] = "Fn+F4 (Aura)",
         ["key_fnf5_m4"] = "Fn+F5 / M4",
-        ["key_novo"] = "Pulsante Novo",
+        ["key_novo"] = "Pulsante Novo / Fn+N",
         ["key_refresh_rate"] = "Tasto frequenza di aggiornamento",
         ["key_star"] = "Tasto stella",
 

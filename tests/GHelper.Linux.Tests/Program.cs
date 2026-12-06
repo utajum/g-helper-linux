@@ -43,6 +43,7 @@ public static class Program
             PlasmaPanelLayoutTests.RunAll();
             SpeechTests.RunAll();
             LenovoRgbTests.RunAll();
+            LenovoKeyTests.RunAll();
         }
         finally
         {

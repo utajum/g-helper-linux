@@ -71,7 +71,7 @@ public static class InputDispatcher
         { "cc",     "ally_toggle_mode" }, // Ally Cmd Center → cycle controller mode
         // Lenovo hardware buttons (ExtraWindow remaps m4 to novo, fnf4 to
         // refresh_rate, fnf5 to star; the star key has no default action).
-        { "novo",         "ghelper" },        // Novo button (KEY_PROG1/2) → toggle window
+        { "novo",         "ghelper" },        // Novo button (KEY_PROG1/2), Fn+N -> toggle window
         { "refresh_rate", "screen_refresh" }, // KEY_REFRESH_RATE_TOGGLE → cycle refresh
     };
 

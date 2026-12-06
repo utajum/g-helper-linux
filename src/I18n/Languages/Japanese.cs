@@ -375,7 +375,7 @@ public static class Japanese
         ["key_rog_m5"] = "ROG / M5 キー",
         ["key_fnf4_aura"] = "Fn+F4 (Aura)",
         ["key_fnf5_m4"] = "Fn+F5 / M4",
-        ["key_novo"] = "Novo ボタン",
+        ["key_novo"] = "Novo ボタン / Fn+N",
         ["key_refresh_rate"] = "リフレッシュレート キー",
         ["key_star"] = "スター キー",
 

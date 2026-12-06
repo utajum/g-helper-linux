@@ -375,7 +375,7 @@ public static class ChineseSimplified
         ["key_rog_m5"] = "ROG / M5 键",
         ["key_fnf4_aura"] = "Fn+F4（Aura）",
         ["key_fnf5_m4"] = "Fn+F5 / M4",
-        ["key_novo"] = "Novo 按钮",
+        ["key_novo"] = "Novo 按钮 / Fn+N",
         ["key_refresh_rate"] = "刷新率键",
         ["key_star"] = "星形键",
 

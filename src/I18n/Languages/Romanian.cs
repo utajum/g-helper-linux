@@ -372,7 +372,7 @@ public static class Romanian
         ["key_rog_m5"] = "Tasta ROG / M5",
         ["key_fnf4_aura"] = "Fn+F4 (Aura)",
         ["key_fnf5_m4"] = "Fn+F5 / M4",
-        ["key_novo"] = "Butonul Novo",
+        ["key_novo"] = "Butonul Novo / Fn+N",
         ["key_refresh_rate"] = "Tasta ratei de reîmprospătare",
         ["key_star"] = "Tasta stea",
 
