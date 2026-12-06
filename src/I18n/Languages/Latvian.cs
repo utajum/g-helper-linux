@@ -516,7 +516,7 @@ public static class Latvian
         ["key_rog_m5"] = "ROG / M5 taustiņš",
         ["key_fnf4_aura"] = "Fn+F4 (Aura)",
         ["key_fnf5_m4"] = "Fn+F5 / M4",
-        ["key_novo"] = "Novo poga",
+        ["key_novo"] = "Novo poga / Fn+N",
         ["key_refresh_rate"] = "Atsvaidzes intensitātes taustiņš",
         ["key_star"] = "Zvaigznes taustiņš",
 

@@ -371,7 +371,7 @@ public static class French
         ["key_rog_m5"] = "Touche ROG / M5",
         ["key_fnf4_aura"] = "Fn+F4 (Aura)",
         ["key_fnf5_m4"] = "Fn+F5 / M4",
-        ["key_novo"] = "Bouton Novo",
+        ["key_novo"] = "Bouton Novo / Fn+N",
         ["key_refresh_rate"] = "Touche de taux de rafraîchissement",
         ["key_star"] = "Touche étoile",
 

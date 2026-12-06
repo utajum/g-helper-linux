@@ -371,7 +371,7 @@ public static class PortugueseBR
         ["key_rog_m5"] = "Tecla ROG / M5",
         ["key_fnf4_aura"] = "Fn+F4 (Aura)",
         ["key_fnf5_m4"] = "Fn+F5 / M4",
-        ["key_novo"] = "Botão Novo",
+        ["key_novo"] = "Botão Novo / Fn+N",
         ["key_refresh_rate"] = "Tecla de taxa de atualização",
         ["key_star"] = "Tecla estrela",
 

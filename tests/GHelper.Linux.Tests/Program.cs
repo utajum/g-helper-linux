@@ -41,6 +41,7 @@ public static class Program
             ModeSlotTests.RunAll();
             HidIdleCloseTests.RunAll();
             LenovoRgbTests.RunAll();
+            LenovoKeyTests.RunAll();
         }
         finally
         {

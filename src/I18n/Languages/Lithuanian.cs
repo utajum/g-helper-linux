@@ -516,7 +516,7 @@ public static class Lithuanian
         ["key_rog_m5"] = "ROG / M5 klavišas",
         ["key_fnf4_aura"] = "Fn+F4 (Aura)",
         ["key_fnf5_m4"] = "Fn+F5 / M4",
-        ["key_novo"] = "Novo mygtukas",
+        ["key_novo"] = "Novo mygtukas / Fn+N",
         ["key_refresh_rate"] = "Atnaujinimo dažnio klavišas",
         ["key_star"] = "Žvaigždutės klavišas",
 

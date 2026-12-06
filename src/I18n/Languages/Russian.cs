@@ -371,7 +371,7 @@ public static class Russian
         ["key_rog_m5"] = "Клавиша ROG / M5",
         ["key_fnf4_aura"] = "Fn+F4 (Aura)",
         ["key_fnf5_m4"] = "Fn+F5 / M4",
-        ["key_novo"] = "Кнопка Novo",
+        ["key_novo"] = "Кнопка Novo / Fn+N",
         ["key_refresh_rate"] = "Клавиша частоты обновления",
         ["key_star"] = "Клавиша со звездой",
 

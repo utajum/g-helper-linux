@@ -374,7 +374,7 @@ public static class Danish
         ["key_rog_m5"] = "ROG / M5-tast",
         ["key_fnf4_aura"] = "Fn+F4 (Aura)",
         ["key_fnf5_m4"] = "Fn+F5 / M4",
-        ["key_novo"] = "Novo-knap",
+        ["key_novo"] = "Novo-knap / Fn+N",
         ["key_refresh_rate"] = "Opdateringshastighedstast",
         ["key_star"] = "Stjernetast",
 

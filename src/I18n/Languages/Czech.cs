@@ -371,7 +371,7 @@ public static class Czech
         ["key_rog_m5"] = "Klávesa ROG / M5",
         ["key_fnf4_aura"] = "Fn+F4 (Aura)",
         ["key_fnf5_m4"] = "Fn+F5 / M4",
-        ["key_novo"] = "Tlačítko Novo",
+        ["key_novo"] = "Tlačítko Novo / Fn+N",
         ["key_refresh_rate"] = "Klávesa obnovovací frekvence",
         ["key_star"] = "Klávesa s hvězdičkou",
 

@@ -827,8 +827,8 @@ public partial class ExtraWindow : Window
     private readonly Dictionary<ComboBox, string> _keyBindingCombos = new();
 
     /// <summary>The three key rows of this device: controls, binding name and
-    /// label text. Lenovo: Novo button (KEY_PROG1/2), refresh-rate key and
-    /// star key (KEY_FAVORITES).</summary>
+    /// label text. Lenovo: Novo button (KEY_PROG1/2) and Fn+N, refresh-rate
+    /// key and star key (KEY_FAVORITES).</summary>
     private (ComboBox Combo, TextBlock Label, string Binding, string Text)[] KeyRows()
     {
         if (Helpers.AppConfig.IsLenovoDevice())

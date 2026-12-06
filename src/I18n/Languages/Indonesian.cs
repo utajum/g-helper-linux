@@ -374,7 +374,7 @@ public static class Indonesian
         ["key_rog_m5"] = "Tombol ROG / M5",
         ["key_fnf4_aura"] = "Fn+F4 (Aura)",
         ["key_fnf5_m4"] = "Fn+F5 / M4",
-        ["key_novo"] = "Tombol Novo",
+        ["key_novo"] = "Tombol Novo / Fn+N",
         ["key_refresh_rate"] = "Tombol Laju Penyegaran",
         ["key_star"] = "Tombol Bintang",
 
