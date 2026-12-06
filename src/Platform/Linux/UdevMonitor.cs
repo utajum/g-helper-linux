@@ -64,7 +64,7 @@ public sealed class UdevMonitor : IDisposable
         _subsystems = subsystems;
         _debounce = debounce;
         _onBatch = onBatch;
-        // Runs on every exit (Quit, in-app restart), so udevadm does not outlive the app.
+        // Runs on a normal exit (Quit, in-app restart); the watchdog in StartInfo covers a hard kill or crash.
         AppDomain.CurrentDomain.ProcessExit += (_, _) => Stop();
     }
 
@@ -118,25 +118,65 @@ public sealed class UdevMonitor : IDisposable
         catch { }
     }
 
-    private void Spawn()
+    // Why sh: udevadm never reads its stdin, so it cannot notice that the app died.
+    // This script waits on a pipe from the app and stops udevadm when the pipe closes.
+    // The kernel closes the pipe on every exit of the app, also after a hard kill or a
+    // crash, where no exit handler of the app runs. "$@" is udevadm and its arguments.
+    private const string Watchdog = """
+        # A background job reads /dev/null as stdin, so keep the pipe from the app as fd 3.
+        exec 3<&0
+
+        # Start udevadm in the background.
+        "$@" &
+        udevadm=$!
+
+        # Wait until the app closes the pipe (it exits or dies), then stop udevadm.
+        (read -r line <&3; kill $udevadm 2>/dev/null) &
+        waiter=$!
+
+        # udevadm ended (stopped above, or on its own): stop the waiter and pass on the
+        # exit code, so the app sees the exit and can restart the watcher.
+        wait $udevadm
+        status=$?
+        kill $waiter 2>/dev/null
+        exit $status
+        """;
+
+    private static string? FindUdevadm() =>
+        (Environment.GetEnvironmentVariable("PATH") ?? "").Split(':', StringSplitOptions.RemoveEmptyEntries)
+            .Select(dir => Path.Combine(dir, "udevadm"))
+            .FirstOrDefault(File.Exists);
+
+    internal static ProcessStartInfo StartInfo(string udevadm, IEnumerable<string> subsystems)
     {
         var psi = new ProcessStartInfo
         {
-            FileName = "udevadm",
+            FileName = "/bin/sh",
+            RedirectStandardInput = true,
             RedirectStandardOutput = true,
             RedirectStandardError = true,
             UseShellExecute = false,
         };
+        psi.ArgumentList.Add("-c");
+        psi.ArgumentList.Add(Watchdog);
+        psi.ArgumentList.Add("sh");
+        psi.ArgumentList.Add(udevadm);
         // --udev is the processed stream, which is readable without root.
         psi.ArgumentList.Add("monitor");
         psi.ArgumentList.Add("--udev");
-        foreach (var sub in _subsystems)
+        foreach (var sub in subsystems)
             psi.ArgumentList.Add($"--subsystem-match={sub}");
+        return psi;
+    }
 
+    private void Spawn()
+    {
         Process proc;
         try
         {
-            var started = Process.Start(psi);
+            // sh would start without udevadm too; without udevadm the reconcile timer is used.
+            string udevadm = FindUdevadm() ?? throw new FileNotFoundException("udevadm is not on PATH");
+            var started = Process.Start(StartInfo(udevadm, _subsystems));
             if (started == null)
                 throw new InvalidOperationException("Process.Start returned null");
             proc = started;
