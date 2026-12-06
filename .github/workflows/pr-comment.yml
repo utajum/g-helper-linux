@@ -40,14 +40,19 @@ jobs:
             exit 1
           fi
           pr_sha=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$pr_number" --jq .head.sha)
-          if [[ "$head_sha" != "$RUN_SHA" || "$pr_sha" != "$RUN_SHA" ]]; then
-            echo "::error::PR #$pr_number head $pr_sha does not match built commit $RUN_SHA"
+          if [[ "$head_sha" != "$RUN_SHA" ]]; then
+            echo "::error::PR metadata commit $head_sha does not match built commit $RUN_SHA"
             exit 1
+          fi
+          if [[ "$pr_sha" != "$RUN_SHA" ]]; then
+            echo "::notice::PR #$pr_number head $pr_sha does not match built commit $RUN_SHA, no comment"
+            exit 0
           fi
           echo "pr_number=$pr_number" >> "$GITHUB_OUTPUT"
           echo "head_sha=$head_sha" >> "$GITHUB_OUTPUT"
 
       - name: Download all artifacts
+        if: steps.meta.outputs.pr_number != ''
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           path: artifacts
@@ -55,6 +60,7 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Bundle artifacts
+        if: steps.meta.outputs.pr_number != ''
         run: |
           mkdir -p bundle
           cp artifacts/ghelper/ghelper                       bundle/
@@ -62,6 +68,7 @@ jobs:
           chmod +x bundle/ghelper bundle/GHelper-x86_64.AppImage
 
       - name: Upload combined artifact
+        if: steps.meta.outputs.pr_number != ''
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: g-helper-linux-pr-${{ steps.meta.outputs.pr_number }}
@@ -69,6 +76,7 @@ jobs:
           retention-days: 7
 
       - name: Post or update PR comment
+        if: steps.meta.outputs.pr_number != ''
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         env:
           PR_NUMBER: ${{ steps.meta.outputs.pr_number }}
