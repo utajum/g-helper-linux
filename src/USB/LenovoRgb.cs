@@ -61,7 +61,8 @@ internal enum LenovoSpectrumLayout
 ///    zone3 RGB, zone4 RGB, 0, waveLTR, waveRTL, 13 zero bytes]
 ///   effect: 1 static, 3 breath, 4 wave, 6 smooth. All-zero packet = off.
 ///
-/// Spectrum per-key (ITE VID 0x048D, 960-byte feature report 0x07):
+/// Spectrum per-key, 24-zone or 1-zone (ITE VID 0x048D, 960-byte feature
+/// report 0x07):
 ///   header [07, op, size, 03]. Implemented subset: compatibility (0xD1),
 ///   brightness set (0xCE, 0-9), current profile (0xCA), key map
 ///   (0xC4/0xC5), read of the first effect (0xCC), and one whole-keyboard
