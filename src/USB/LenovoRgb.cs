@@ -772,16 +772,16 @@ public static class LenovoRgb
     private static ushort[] SpectrumKeys()
     {
         if (_spectrumKeys is not { Length: > 0 })
-            _spectrumKeys = ReadKeyMap(SpectrumQuery, AlternativeFullTypes.Contains(MachineType()));
+            _spectrumKeys = ReadEffectKeys(SpectrumQuery, AlternativeFullTypes.Contains(MachineType()));
         return _spectrumKeys;
     }
 
-    /// <summary>Distinct non-zero key codes of the keyboard key map (LLT
-    /// GetKeyMapAsync): key count (0xC4), one key page per row (0xC5), then
-    /// the secondary page. Empty when a read fails. A full 22x9 map without
-    /// the alternative layout also gets the rear lights 1001-1018, as the LLT
-    /// rear zone adds them.</summary>
-    internal static ushort[] ReadKeyMap(Func<byte, byte[], byte[]?> query, bool alternativeFull)
+    /// <summary>Key codes a whole-keyboard effect takes: the distinct non-zero
+    /// codes of the key map (LLT GetKeyMapAsync: key count 0xC4, one key page
+    /// per row 0xC5, then the secondary page), and on a full 22x9 map without
+    /// the alternative layout the rear lights 1001-1018 the LLT rear zone
+    /// adds. Empty when a read fails.</summary>
+    internal static ushort[] ReadEffectKeys(Func<byte, byte[], byte[]?> query, bool alternativeFull)
     {
         var count = query(0xC4, [7]);
         if (count == null)

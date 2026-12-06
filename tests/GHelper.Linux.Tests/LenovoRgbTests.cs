@@ -147,7 +147,7 @@ public static class LenovoRgbTests
             Harness.AssertEqual(LenovoSpectrumLayout.PerKey, LenovoRgb.SpectrumLayout("83KY", "Legion 9 18IAX10"), "per-key model");
         });
 
-        Harness.Scenario("LenovoRgb_ReadKeyMap_RowsThenSecondaryPage", _ =>
+        Harness.Scenario("LenovoRgb_ReadEffectKeys_RowsThenSecondaryPage", _ =>
         {
             var requests = new List<string>();
             var replies = new Dictionary<string, ushort[]>
@@ -156,7 +156,7 @@ public static class LenovoRgbTests
                 ["C5 07 01"] = [2, 3, 4],
                 ["C5 08 00"] = [5, 0, 0],
             };
-            var keys = LenovoRgb.ReadKeyMap((op, args) =>
+            var keys = LenovoRgb.ReadEffectKeys((op, args) =>
             {
                 string request = $"{op:X2} {string.Join(" ", args.Select(a => a.ToString("X2")))}";
                 requests.Add(request);
@@ -177,7 +177,7 @@ public static class LenovoRgbTests
             Harness.AssertEqual("1,2,3,4,5", string.Join(",", keys.Select(k => (int)k)), "distinct non-zero codes");
         });
 
-        Harness.Scenario("LenovoRgb_ReadKeyMap_FullLayoutAddsRearLights", _ =>
+        Harness.Scenario("LenovoRgb_ReadEffectKeys_FullLayoutAddsRearLights", _ =>
         {
             byte[]? Query(byte op, byte[] args)
             {
@@ -188,15 +188,15 @@ public static class LenovoRgbTests
                     BitConverter.GetBytes((ushort)1001).CopyTo(reply, 7);
                 return reply;
             }
-            var full = LenovoRgb.ReadKeyMap(Query, false);
+            var full = LenovoRgb.ReadEffectKeys(Query, false);
             Harness.AssertEqual(18, full.Length, "rear lights 1001-1018");
             Harness.AssertEqual("1001,1018", $"{full.Min()},{full.Max()}", "rear light codes");
-            Harness.AssertEqual("1001", string.Join(",", LenovoRgb.ReadKeyMap(Query, true).Select(k => (int)k)), "alternative layout");
+            Harness.AssertEqual("1001", string.Join(",", LenovoRgb.ReadEffectKeys(Query, true).Select(k => (int)k)), "alternative layout");
         });
 
-        Harness.Scenario("LenovoRgb_ReadKeyMap_FailedPageGivesNoKeys", _ =>
+        Harness.Scenario("LenovoRgb_ReadEffectKeys_FailedPageGivesNoKeys", _ =>
         {
-            var keys = LenovoRgb.ReadKeyMap((op, args) =>
+            var keys = LenovoRgb.ReadEffectKeys((op, args) =>
             {
                 if (op == 0xC5 && args[0] == 8)
                     return null;
