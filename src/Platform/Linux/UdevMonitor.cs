@@ -118,13 +118,29 @@ public sealed class UdevMonitor : IDisposable
         catch { }
     }
 
-    // sh ends udevadm when our end of its stdin closes. The kernel closes it on every
-    // exit of the app, also a hard kill or a crash, where no exit handler runs.
-    // fd 3 keeps stdin: a background job of sh reads /dev/null in place of stdin.
-    private const string Watchdog =
-        "exec 3<&0; \"$@\" & p=$!; " +
-        "(read -r line <&3; kill $p 2>/dev/null) & r=$!; " +
-        "wait $p; s=$?; kill $r 2>/dev/null; exit $s";
+    // Why sh: udevadm never reads its stdin, so it cannot notice that the app died.
+    // This script waits on a pipe from the app and stops udevadm when the pipe closes.
+    // The kernel closes the pipe on every exit of the app, also after a hard kill or a
+    // crash, where no exit handler of the app runs. "$@" is udevadm and its arguments.
+    private const string Watchdog = """
+        # A background job reads /dev/null as stdin, so keep the pipe from the app as fd 3.
+        exec 3<&0
+
+        # Start udevadm in the background.
+        "$@" &
+        udevadm=$!
+
+        # Wait until the app closes the pipe (it exits or dies), then stop udevadm.
+        (read -r line <&3; kill $udevadm 2>/dev/null) &
+        waiter=$!
+
+        # udevadm ended (stopped above, or on its own): stop the waiter and pass on the
+        # exit code, so the app sees the exit and can restart the watcher.
+        wait $udevadm
+        status=$?
+        kill $waiter 2>/dev/null
+        exit $status
+        """;
 
     private static string? FindUdevadm() =>
         (Environment.GetEnvironmentVariable("PATH") ?? "").Split(':', StringSplitOptions.RemoveEmptyEntries)
