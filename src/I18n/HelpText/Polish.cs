@@ -179,9 +179,9 @@ internal static class Polish
         ["ExtraWindow.checkSlashLidClosed"] = "Utrzymuje światła Slash włączone przy zamkniętej pokrywie.",
 
         // Extra window: Input
-        ["ExtraWindow.comboKeyM4"] = "Akcja klawisza ROG / M5, na przykład zmiana trybu lub otwarcie G-Helper. G-Helper odczytuje klawisz, więc działa tylko, gdy aplikacja jest uruchomiona.",
-        ["ExtraWindow.comboKeyFnF4"] = "Akcja dla Fn+F4 (klawisz Aura). G-Helper odczytuje klawisz, więc działa tylko, gdy aplikacja jest uruchomiona.",
-        ["ExtraWindow.comboKeyFnF5"] = "Akcja dla Fn+F5 / klawisza M4. G-Helper odczytuje klawisz, więc działa tylko, gdy aplikacja jest uruchomiona.",
+        ["ExtraWindow.comboKeyM4"] = "Akcja klawisza w tym wierszu, na przykład zmiana trybu lub otwarcie G-Helper. G-Helper odczytuje klawisz, więc działa tylko, gdy aplikacja jest uruchomiona.",
+        ["ExtraWindow.comboKeyFnF4"] = "Akcja klawisza w tym wierszu, na przykład zmiana trybu lub otwarcie G-Helper. G-Helper odczytuje klawisz, więc działa tylko, gdy aplikacja jest uruchomiona.",
+        ["ExtraWindow.comboKeyFnF5"] = "Akcja klawisza w tym wierszu, na przykład zmiana trybu lub otwarcie G-Helper. G-Helper odczytuje klawisz, więc działa tylko, gdy aplikacja jest uruchomiona.",
         ["ExtraWindow.checkLenovoFnLock"] = "Blokada Fn w firmware: F1-F12 działają jak klawisze funkcyjne bez Fn.",
         ["ExtraWindow.checkTabletMode"] = "Gdy klawiatura jest odłączona, G-Helper zgłasza pulpitowi tryb tabletu. Pulpit może obrócić ekran i pokazać klawiaturę ekranową.",
         ["ExtraWindow.buttonFnLockDetails"] = "Otwiera przemapowanie klawiszy funkcyjnych: skrót, przechwytywane urządzenia i to, co wysyła każdy klawisz F.",

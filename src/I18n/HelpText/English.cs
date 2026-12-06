@@ -180,9 +180,9 @@ internal static class English
         ["ExtraWindow.checkSlashLidClosed"] = "Keeps the Slash lights on when the lid is closed.",
 
         // Extra window: Input
-        ["ExtraWindow.comboKeyM4"] = "Action for the ROG / M5 key, for example switch mode or open G-Helper. G-Helper reads the key, so it works only while the app runs.",
-        ["ExtraWindow.comboKeyFnF4"] = "Action for Fn+F4 (Aura key). G-Helper reads the key, so it works only while the app runs.",
-        ["ExtraWindow.comboKeyFnF5"] = "Action for Fn+F5 / M4 key. G-Helper reads the key, so it works only while the app runs.",
+        ["ExtraWindow.comboKeyM4"] = "Action for the key in this row, for example switch mode or open G-Helper. G-Helper reads the key, so it works only while the app runs.",
+        ["ExtraWindow.comboKeyFnF4"] = "Action for the key in this row, for example switch mode or open G-Helper. G-Helper reads the key, so it works only while the app runs.",
+        ["ExtraWindow.comboKeyFnF5"] = "Action for the key in this row, for example switch mode or open G-Helper. G-Helper reads the key, so it works only while the app runs.",
         ["ExtraWindow.checkLenovoFnLock"] = "Firmware Fn lock: F1-F12 act as function keys without Fn.",
         ["ExtraWindow.checkTabletMode"] = "While the keyboard is detached, G-Helper reports tablet mode to the desktop. The desktop can rotate the screen and show the on-screen keyboard.",
         ["ExtraWindow.buttonFnLockDetails"] = "Opens the function key remap: hotkey, captured devices and what each F-key sends.",

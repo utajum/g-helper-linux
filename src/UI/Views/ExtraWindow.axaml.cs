@@ -184,9 +184,8 @@ public partial class ExtraWindow : Window
         ToolTip.SetTip(btnGpuTrayText, Labels.Get("tray_text_color"));
 
         // Key Bindings
-        labelKeyM4.Text = Labels.Get("key_rog_m5");
-        labelKeyFnF4.Text = Labels.Get("key_fnf4_aura");
-        labelKeyFnF5.Text = Labels.Get("key_fnf5_m4");
+        foreach (var row in KeyRows())
+            row.Label.Text = row.Text;
 
         // Power Management
         ToolTip.SetTip(panelEpp, Labels.Get("epp_tooltip"));
@@ -827,35 +826,37 @@ public partial class ExtraWindow : Window
     /// <summary>Maps combo box controls to their config key names.</summary>
     private readonly Dictionary<ComboBox, string> _keyBindingCombos = new();
 
+    /// <summary>The three key rows of this device: controls, binding name and
+    /// label text. Lenovo: Novo button (KEY_PROG1/2) and Fn+N, refresh-rate
+    /// key and star key (KEY_FAVORITES).</summary>
+    private (ComboBox Combo, TextBlock Label, string Binding, string Text)[] KeyRows()
+    {
+        if (Helpers.AppConfig.IsLenovoDevice())
+            return
+            [
+                (comboKeyM4, labelKeyM4, "novo", Labels.Get("key_novo")),
+                (comboKeyFnF4, labelKeyFnF4, "refresh_rate", Labels.Get("key_refresh_rate")),
+                (comboKeyFnF5, labelKeyFnF5, "star", Labels.Get("key_star")),
+            ];
+        if (Helpers.AppConfig.IsAlly())
+            return
+            [
+                (comboKeyM4, labelKeyM4, "m4", Labels.Get("ally_extra_btn_rog")),
+                (comboKeyFnF4, labelKeyFnF4, "paddle", Labels.Get("ally_extra_btn_paddle")),
+                (comboKeyFnF5, labelKeyFnF5, "cc", Labels.Get("ally_extra_btn_cc")),
+            ];
+        return
+        [
+            (comboKeyM4, labelKeyM4, "m4", Labels.Get("key_rog_m5")),
+            (comboKeyFnF4, labelKeyFnF4, "fnf4", Labels.Get("key_fnf4_aura")),
+            (comboKeyFnF5, labelKeyFnF5, "fnf5", Labels.Get("key_fnf5_m4")),
+        ];
+    }
+
     private void InitKeyBindings()
     {
-        bool isAlly = Helpers.AppConfig.IsAlly();
-        bool isLenovo = Helpers.AppConfig.IsLenovoDevice();
-
-        if (isLenovo)
-        {
-            // Lenovo bindable keys: Novo button (KEY_PROG1/2) and the
-            // refresh-rate toggle key; there is no third configurable key.
-            _keyBindingCombos[comboKeyM4] = "novo";
-            _keyBindingCombos[comboKeyFnF4] = "refresh_rate";
-            labelKeyM4.Text = Input.InputDispatcher.ConfigurableKeyNames["novo"];
-            labelKeyFnF4.Text = Input.InputDispatcher.ConfigurableKeyNames["refresh_rate"];
-            comboKeyFnF5.IsVisible = false;
-            labelKeyFnF5.IsVisible = false;
-        }
-        else
-        {
-            _keyBindingCombos[comboKeyM4] = "m4";
-            _keyBindingCombos[comboKeyFnF4] = isAlly ? "paddle" : "fnf4";
-            _keyBindingCombos[comboKeyFnF5] = isAlly ? "cc" : "fnf5";
-
-            if (isAlly)
-            {
-                labelKeyM4.Text = Labels.Get("ally_extra_btn_rog");
-                labelKeyFnF4.Text = Labels.Get("ally_extra_btn_paddle");
-                labelKeyFnF5.Text = Labels.Get("ally_extra_btn_cc");
-            }
-        }
+        foreach (var row in KeyRows())
+            _keyBindingCombos[row.Combo] = row.Binding;
 
         foreach (var (combo, bindingName) in _keyBindingCombos)
         {

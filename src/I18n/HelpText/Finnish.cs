@@ -179,9 +179,9 @@ internal static class Finnish
         ["ExtraWindow.checkSlashLidClosed"] = "Pitää Slash-valot päällä kannen ollessa suljettuna.",
 
         // Extra window: Input
-        ["ExtraWindow.comboKeyM4"] = "ROG- / M5-näppäimen toiminto, esimerkiksi tilan vaihto tai G-Helperin avaaminen. G-Helper lukee näppäintä, joten se toimii vain sovelluksen ollessa käynnissä.",
-        ["ExtraWindow.comboKeyFnF4"] = "Fn+F4:n (Aura-näppäin) toiminto. G-Helper lukee näppäintä, joten se toimii vain sovelluksen ollessa käynnissä.",
-        ["ExtraWindow.comboKeyFnF5"] = "Fn+F5- / M4-näppäimen toiminto. G-Helper lukee näppäintä, joten se toimii vain sovelluksen ollessa käynnissä.",
+        ["ExtraWindow.comboKeyM4"] = "Tämän rivin näppäimen toiminto, esimerkiksi tilan vaihto tai G-Helperin avaaminen. G-Helper lukee näppäintä, joten se toimii vain sovelluksen ollessa käynnissä.",
+        ["ExtraWindow.comboKeyFnF4"] = "Tämän rivin näppäimen toiminto, esimerkiksi tilan vaihto tai G-Helperin avaaminen. G-Helper lukee näppäintä, joten se toimii vain sovelluksen ollessa käynnissä.",
+        ["ExtraWindow.comboKeyFnF5"] = "Tämän rivin näppäimen toiminto, esimerkiksi tilan vaihto tai G-Helperin avaaminen. G-Helper lukee näppäintä, joten se toimii vain sovelluksen ollessa käynnissä.",
         ["ExtraWindow.checkLenovoFnLock"] = "Laiteohjelmiston Fn-lukko: F1-F12 toimivat toimintonäppäiminä ilman Fn-näppäintä.",
         ["ExtraWindow.checkTabletMode"] = "Kun näppäimistö on irrotettu, G-Helper ilmoittaa työpöydälle tablettitilan. Työpöytä voi kääntää näytön ja näyttää näyttönäppäimistön.",
         ["ExtraWindow.buttonFnLockDetails"] = "Avaa toimintonäppäinten uudelleenmäärityksen: pikanäppäin, kaapatut laitteet ja mitä kukin F-näppäin lähettää.",

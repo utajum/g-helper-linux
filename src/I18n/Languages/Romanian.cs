@@ -371,6 +371,9 @@ public static class Romanian
         ["key_rog_m5"] = "Tasta ROG / M5",
         ["key_fnf4_aura"] = "Fn+F4 (Aura)",
         ["key_fnf5_m4"] = "Fn+F5 / M4",
+        ["key_novo"] = "Butonul Novo / Fn+N",
+        ["key_refresh_rate"] = "Tasta ratei de reîmprospătare",
+        ["key_star"] = "Tasta stea",
 
         ["power_mgmt_header"] = "Gestionare alimentare",
         ["platform_profile_unavailable"] = "Nu este expus de firmware",
@@ -642,6 +645,21 @@ public static class Romanian
         ["speed_slow"] = "Lent",
         ["speed_normal"] = "Normal",
         ["speed_fast"] = "Rapid",
+        ["speed_fastest"] = "Foarte rapid",
+
+        // LENOVO RGB EFFECTS
+        ["lenovo_rgb_spiral_rainbow"] = "Curcubeu în spirală",
+        ["lenovo_rgb_rainbow_wave"] = "Val curcubeu",
+        ["lenovo_rgb_color_change"] = "Schimbare de culoare",
+        ["lenovo_rgb_color_wave"] = "Val de culoare",
+        ["lenovo_rgb_color_pulse"] = "Puls de culoare",
+        ["lenovo_rgb_smooth"] = "Lin",
+        ["lenovo_rgb_raining"] = "Ploaie",
+        ["lenovo_rgb_ripples"] = "Undă",
+        ["lenovo_rgb_lighting"] = "Iluminare",
+        ["lenovo_rgb_horse_race_lamp"] = "Lumini alergătoare",
+        ["lenovo_rgb_breath"] = "Respirație",
+        ["lenovo_rgb_wave"] = "Val",
 
         // SYSTEM INFO WINDOW
         ["sysinfo_title"] = "Informații despre sistem",

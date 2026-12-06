@@ -179,9 +179,9 @@ internal static class Lithuanian
         ["ExtraWindow.checkSlashLidClosed"] = "Laiko Slash šviesas įjungtas, kai dangtis uždarytas.",
 
         // Extra window: Input
-        ["ExtraWindow.comboKeyM4"] = "Veiksmas klavišui ROG / M5, pavyzdžiui, režimo perjungimas arba G-Helper atidarymas. G-Helper nuskaito klavišą, todėl jis veikia tik kol programa veikia.",
-        ["ExtraWindow.comboKeyFnF4"] = "Veiksmas klavišams Fn+F4 (Aura klavišas). G-Helper nuskaito klavišą, todėl jis veikia tik kol programa veikia.",
-        ["ExtraWindow.comboKeyFnF5"] = "Veiksmas klavišams Fn+F5 / M4. G-Helper nuskaito klavišą, todėl jis veikia tik kol programa veikia.",
+        ["ExtraWindow.comboKeyM4"] = "Veiksmas šios eilutės klavišui, pavyzdžiui, režimo perjungimas arba G-Helper atidarymas. G-Helper nuskaito klavišą, todėl jis veikia tik kol programa veikia.",
+        ["ExtraWindow.comboKeyFnF4"] = "Veiksmas šios eilutės klavišui, pavyzdžiui, režimo perjungimas arba G-Helper atidarymas. G-Helper nuskaito klavišą, todėl jis veikia tik kol programa veikia.",
+        ["ExtraWindow.comboKeyFnF5"] = "Veiksmas šios eilutės klavišui, pavyzdžiui, režimo perjungimas arba G-Helper atidarymas. G-Helper nuskaito klavišą, todėl jis veikia tik kol programa veikia.",
         ["ExtraWindow.checkLenovoFnLock"] = "Programinės aparatinės įrangos Fn užraktas: F1-F12 veikia kaip funkciniai klavišai be Fn.",
         ["ExtraWindow.checkTabletMode"] = "Kai klaviatūra atjungta, G-Helper praneša darbalaukiui apie planšetės režimą. Darbalaukis gali pasukti ekraną ir parodyti ekrano klaviatūrą.",
         ["ExtraWindow.buttonFnLockDetails"] = "Atidaro funkcinių klavišų perskyrimą: spartusis klavišas, perimami įrenginiai ir ką siunčia kiekvienas F klavišas.",

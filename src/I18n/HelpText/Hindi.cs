@@ -179,9 +179,9 @@ internal static class Hindi
         ["ExtraWindow.checkSlashLidClosed"] = "ढक्कन बंद होने पर Slash लाइटें चालू रखता है।",
 
         // Extra window: Input
-        ["ExtraWindow.comboKeyM4"] = "ROG / M5 कुंजी का एक्शन, जैसे मोड बदलना या G-Helper खोलना। G-Helper कुंजी पढ़ता है, इसलिए यह केवल ऐप चलते समय काम करता है।",
-        ["ExtraWindow.comboKeyFnF4"] = "Fn+F4 (Aura कुंजी) का एक्शन। G-Helper कुंजी पढ़ता है, इसलिए यह केवल ऐप चलते समय काम करता है।",
-        ["ExtraWindow.comboKeyFnF5"] = "Fn+F5 / M4 कुंजी का एक्शन। G-Helper कुंजी पढ़ता है, इसलिए यह केवल ऐप चलते समय काम करता है।",
+        ["ExtraWindow.comboKeyM4"] = "इस पंक्ति की कुंजी का एक्शन, जैसे मोड बदलना या G-Helper खोलना। G-Helper कुंजी पढ़ता है, इसलिए यह केवल ऐप चलते समय काम करता है।",
+        ["ExtraWindow.comboKeyFnF4"] = "इस पंक्ति की कुंजी का एक्शन, जैसे मोड बदलना या G-Helper खोलना। G-Helper कुंजी पढ़ता है, इसलिए यह केवल ऐप चलते समय काम करता है।",
+        ["ExtraWindow.comboKeyFnF5"] = "इस पंक्ति की कुंजी का एक्शन, जैसे मोड बदलना या G-Helper खोलना। G-Helper कुंजी पढ़ता है, इसलिए यह केवल ऐप चलते समय काम करता है।",
         ["ExtraWindow.checkLenovoFnLock"] = "फ़र्मवेयर Fn लॉक: F1-F12 बिना Fn के फ़ंक्शन कुंजियों की तरह काम करती हैं।",
         ["ExtraWindow.checkTabletMode"] = "कीबोर्ड हटे रहने पर G-Helper डेस्कटॉप को टैबलेट मोड बताता है। डेस्कटॉप स्क्रीन घुमा सकता है और ऑन-स्क्रीन कीबोर्ड दिखा सकता है।",
         ["ExtraWindow.buttonFnLockDetails"] = "फ़ंक्शन कुंजी रीमैप खोलता है: हॉटकी, पकड़े गए डिवाइस और हर F-कुंजी क्या भेजती है।",

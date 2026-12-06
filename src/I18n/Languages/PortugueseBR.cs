@@ -371,6 +371,9 @@ public static class PortugueseBR
         ["key_rog_m5"] = "Tecla ROG / M5",
         ["key_fnf4_aura"] = "Fn+F4 (Aura)",
         ["key_fnf5_m4"] = "Fn+F5 / M4",
+        ["key_novo"] = "Botão Novo / Fn+N",
+        ["key_refresh_rate"] = "Tecla de taxa de atualização",
+        ["key_star"] = "Tecla estrela",
 
         ["power_mgmt_header"] = "Gerenciamento de energia",
         ["platform_profile_unavailable"] = "Não exposto pelo firmware",
@@ -642,6 +645,21 @@ public static class PortugueseBR
         ["speed_slow"] = "Lento",
         ["speed_normal"] = "Normal",
         ["speed_fast"] = "Rápido",
+        ["speed_fastest"] = "Muito rápido",
+
+        // LENOVO RGB EFFECTS
+        ["lenovo_rgb_spiral_rainbow"] = "Arco-íris em espiral",
+        ["lenovo_rgb_rainbow_wave"] = "Onda de arco-íris",
+        ["lenovo_rgb_color_change"] = "Mudança de cor",
+        ["lenovo_rgb_color_wave"] = "Onda de cores",
+        ["lenovo_rgb_color_pulse"] = "Pulso de cores",
+        ["lenovo_rgb_smooth"] = "Suave",
+        ["lenovo_rgb_raining"] = "Chuva",
+        ["lenovo_rgb_ripples"] = "Ondulação",
+        ["lenovo_rgb_lighting"] = "Iluminação",
+        ["lenovo_rgb_horse_race_lamp"] = "Luzes sequenciais",
+        ["lenovo_rgb_breath"] = "Respiração",
+        ["lenovo_rgb_wave"] = "Onda",
 
         // SYSTEM INFO WINDOW
         ["sysinfo_title"] = "Informações do sistema",

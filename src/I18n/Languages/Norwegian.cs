@@ -374,6 +374,9 @@ public static class Norwegian
         ["key_rog_m5"] = "ROG / M5-tast",
         ["key_fnf4_aura"] = "Fn+F4 (Aura)",
         ["key_fnf5_m4"] = "Fn+F5 / M4",
+        ["key_novo"] = "Novo-knapp / Fn+N",
+        ["key_refresh_rate"] = "Oppdateringsfrekvenstast",
+        ["key_star"] = "Stjernetast",
 
         ["power_mgmt_header"] = "Strømstyring",
         ["platform_profile_unavailable"] = "Ikke eksponert av fastvaren",
@@ -645,6 +648,21 @@ public static class Norwegian
         ["speed_slow"] = "Sakte",
         ["speed_normal"] = "Normal",
         ["speed_fast"] = "Rask",
+        ["speed_fastest"] = "Raskest",
+
+        // LENOVO RGB EFFECTS
+        ["lenovo_rgb_spiral_rainbow"] = "Spiralregnbue",
+        ["lenovo_rgb_rainbow_wave"] = "Regnbuebølge",
+        ["lenovo_rgb_color_change"] = "Fargeskifte",
+        ["lenovo_rgb_color_wave"] = "Fargebølge",
+        ["lenovo_rgb_color_pulse"] = "Fargepuls",
+        ["lenovo_rgb_smooth"] = "Jevn",
+        ["lenovo_rgb_raining"] = "Regn",
+        ["lenovo_rgb_ripples"] = "Krusning",
+        ["lenovo_rgb_lighting"] = "Belysning",
+        ["lenovo_rgb_horse_race_lamp"] = "Løpelys",
+        ["lenovo_rgb_breath"] = "Pust",
+        ["lenovo_rgb_wave"] = "Bølge",
 
         // SYSTEM INFO WINDOW
         ["sysinfo_title"] = "Systeminformasjon",

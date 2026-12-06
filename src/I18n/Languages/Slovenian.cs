@@ -516,6 +516,9 @@ public static class Slovenian
         ["key_rog_m5"] = "Tipka ROG / M5",
         ["key_fnf4_aura"] = "Fn+F4 (Aura)",
         ["key_fnf5_m4"] = "Fn+F5 / M4",
+        ["key_novo"] = "Gumb Novo / Fn+N",
+        ["key_refresh_rate"] = "Tipka za hitrost osveževanja",
+        ["key_star"] = "Tipka z zvezdico",
 
         ["power_mgmt_header"] = "Upravljanje napajanja",
         ["platform_profile_unavailable"] = "Vdelana programska oprema tega ne razkriva",
@@ -787,6 +790,21 @@ public static class Slovenian
         ["speed_slow"] = "Počasi",
         ["speed_normal"] = "Normalno",
         ["speed_fast"] = "Hitro",
+        ["speed_fastest"] = "Najhitreje",
+
+        // LENOVO RGB EFFECTS
+        ["lenovo_rgb_spiral_rainbow"] = "Spiralna mavrica",
+        ["lenovo_rgb_rainbow_wave"] = "Mavrični val",
+        ["lenovo_rgb_color_change"] = "Menjava barve",
+        ["lenovo_rgb_color_wave"] = "Barvni val",
+        ["lenovo_rgb_color_pulse"] = "Barvni utrip",
+        ["lenovo_rgb_smooth"] = "Gladko",
+        ["lenovo_rgb_raining"] = "Dež",
+        ["lenovo_rgb_ripples"] = "Valovanje",
+        ["lenovo_rgb_lighting"] = "Osvetlitev",
+        ["lenovo_rgb_horse_race_lamp"] = "Tekoče luči",
+        ["lenovo_rgb_breath"] = "Dihanje",
+        ["lenovo_rgb_wave"] = "Val",
 
         // SYSTEM INFO WINDOW
         ["sysinfo_title"] = "Sistemske informacije",

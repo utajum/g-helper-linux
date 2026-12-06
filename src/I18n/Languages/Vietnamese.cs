@@ -371,6 +371,9 @@ public static class Vietnamese
         ["key_rog_m5"] = "Phím ROG / M5",
         ["key_fnf4_aura"] = "Fn+F4 (Aura)",
         ["key_fnf5_m4"] = "Fn+F5 / M4",
+        ["key_novo"] = "Nút Novo / Fn+N",
+        ["key_refresh_rate"] = "Phím tần số quét",
+        ["key_star"] = "Phím ngôi sao",
 
         ["power_mgmt_header"] = "Quản lý nguồn",
         ["platform_profile_unavailable"] = "Firmware không cung cấp",
@@ -642,6 +645,21 @@ public static class Vietnamese
         ["speed_slow"] = "Chậm",
         ["speed_normal"] = "Bình thường",
         ["speed_fast"] = "Nhanh",
+        ["speed_fastest"] = "Nhanh nhất",
+
+        // LENOVO RGB EFFECTS
+        ["lenovo_rgb_spiral_rainbow"] = "Cầu vồng xoắn ốc",
+        ["lenovo_rgb_rainbow_wave"] = "Sóng cầu vồng",
+        ["lenovo_rgb_color_change"] = "Đổi màu",
+        ["lenovo_rgb_color_wave"] = "Sóng màu",
+        ["lenovo_rgb_color_pulse"] = "Nhịp màu",
+        ["lenovo_rgb_smooth"] = "Mượt",
+        ["lenovo_rgb_raining"] = "Mưa",
+        ["lenovo_rgb_ripples"] = "Gợn sóng",
+        ["lenovo_rgb_lighting"] = "Chiếu sáng",
+        ["lenovo_rgb_horse_race_lamp"] = "Đèn chạy",
+        ["lenovo_rgb_breath"] = "Thở",
+        ["lenovo_rgb_wave"] = "Sóng",
 
         // SYSTEM INFO WINDOW
         ["sysinfo_title"] = "Thông tin hệ thống",

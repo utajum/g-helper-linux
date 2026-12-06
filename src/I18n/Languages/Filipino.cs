@@ -516,6 +516,9 @@ public static class Filipino
         ["key_rog_m5"] = "ROG / M5 Key",
         ["key_fnf4_aura"] = "Fn+F4 (Aura)",
         ["key_fnf5_m4"] = "Fn+F5 / M4",
+        ["key_novo"] = "Novo Button / Fn+N",
+        ["key_refresh_rate"] = "Refresh Rate Key",
+        ["key_star"] = "Star Key",
 
         ["power_mgmt_header"] = "Pamamahala ng Power",
         ["platform_profile_unavailable"] = "Hindi ibinibigay ng firmware",
@@ -787,6 +790,21 @@ public static class Filipino
         ["speed_slow"] = "Mabagal",
         ["speed_normal"] = "Normal",
         ["speed_fast"] = "Mabilis",
+        ["speed_fastest"] = "Pinakamabilis",
+
+        // LENOVO RGB EFFECTS
+        ["lenovo_rgb_spiral_rainbow"] = "Spiral Rainbow",
+        ["lenovo_rgb_rainbow_wave"] = "Rainbow Wave",
+        ["lenovo_rgb_color_change"] = "Color Change",
+        ["lenovo_rgb_color_wave"] = "Color Wave",
+        ["lenovo_rgb_color_pulse"] = "Color Pulse",
+        ["lenovo_rgb_smooth"] = "Smooth",
+        ["lenovo_rgb_raining"] = "Raining",
+        ["lenovo_rgb_ripples"] = "Ripples",
+        ["lenovo_rgb_lighting"] = "Lighting",
+        ["lenovo_rgb_horse_race_lamp"] = "Horse Race Lamp",
+        ["lenovo_rgb_breath"] = "Breath",
+        ["lenovo_rgb_wave"] = "Wave",
 
         // SYSTEM INFO WINDOW
         ["sysinfo_title"] = "Impormasyon ng System",

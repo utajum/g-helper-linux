@@ -179,9 +179,9 @@ internal static class Indonesian
         ["ExtraWindow.checkSlashLidClosed"] = "Menjaga lampu Slash tetap menyala saat lid tertutup.",
 
         // Extra window: Input
-        ["ExtraWindow.comboKeyM4"] = "Aksi untuk tombol ROG / M5, misalnya ganti mode atau buka G-Helper. G-Helper membaca tombol ini, jadi hanya bekerja saat aplikasi berjalan.",
-        ["ExtraWindow.comboKeyFnF4"] = "Aksi untuk Fn+F4 (tombol Aura). G-Helper membaca tombol ini, jadi hanya bekerja saat aplikasi berjalan.",
-        ["ExtraWindow.comboKeyFnF5"] = "Aksi untuk tombol Fn+F5 / M4. G-Helper membaca tombol ini, jadi hanya bekerja saat aplikasi berjalan.",
+        ["ExtraWindow.comboKeyM4"] = "Aksi untuk tombol di baris ini, misalnya ganti mode atau buka G-Helper. G-Helper membaca tombol ini, jadi hanya bekerja saat aplikasi berjalan.",
+        ["ExtraWindow.comboKeyFnF4"] = "Aksi untuk tombol di baris ini, misalnya ganti mode atau buka G-Helper. G-Helper membaca tombol ini, jadi hanya bekerja saat aplikasi berjalan.",
+        ["ExtraWindow.comboKeyFnF5"] = "Aksi untuk tombol di baris ini, misalnya ganti mode atau buka G-Helper. G-Helper membaca tombol ini, jadi hanya bekerja saat aplikasi berjalan.",
         ["ExtraWindow.checkLenovoFnLock"] = "Kunci Fn firmware: F1-F12 berfungsi sebagai tombol fungsi tanpa Fn.",
         ["ExtraWindow.checkTabletMode"] = "Saat keyboard dilepas, G-Helper melaporkan mode tablet ke desktop. Desktop dapat memutar layar dan menampilkan keyboard layar.",
         ["ExtraWindow.buttonFnLockDetails"] = "Membuka pemetaan ulang tombol fungsi: hotkey, perangkat yang ditangkap, dan apa yang dikirim setiap tombol F.",

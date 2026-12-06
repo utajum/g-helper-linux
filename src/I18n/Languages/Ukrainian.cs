@@ -371,6 +371,9 @@ public static class Ukrainian
         ["key_rog_m5"] = "Клавіша ROG / M5",
         ["key_fnf4_aura"] = "Fn+F4 (Aura)",
         ["key_fnf5_m4"] = "Fn+F5 / M4",
+        ["key_novo"] = "Кнопка Novo / Fn+N",
+        ["key_refresh_rate"] = "Клавіша частоти оновлення",
+        ["key_star"] = "Клавіша із зірочкою",
 
         ["power_mgmt_header"] = "Керування живленням",
         ["platform_profile_unavailable"] = "Не надається прошивкою",
@@ -642,6 +645,21 @@ public static class Ukrainian
         ["speed_slow"] = "Повільно",
         ["speed_normal"] = "Нормально",
         ["speed_fast"] = "Швидко",
+        ["speed_fastest"] = "Дуже швидко",
+
+        // LENOVO RGB EFFECTS
+        ["lenovo_rgb_spiral_rainbow"] = "Спіральна веселка",
+        ["lenovo_rgb_rainbow_wave"] = "Райдужна хвиля",
+        ["lenovo_rgb_color_change"] = "Зміна кольору",
+        ["lenovo_rgb_color_wave"] = "Кольорова хвиля",
+        ["lenovo_rgb_color_pulse"] = "Кольоровий пульс",
+        ["lenovo_rgb_smooth"] = "Плавний",
+        ["lenovo_rgb_raining"] = "Дощ",
+        ["lenovo_rgb_ripples"] = "Брижі",
+        ["lenovo_rgb_lighting"] = "Підсвічування",
+        ["lenovo_rgb_horse_race_lamp"] = "Біжучі вогні",
+        ["lenovo_rgb_breath"] = "Дихання",
+        ["lenovo_rgb_wave"] = "Хвиля",
 
         // SYSTEM INFO WINDOW
         ["sysinfo_title"] = "Інформація про систему",

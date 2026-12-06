@@ -47,8 +47,9 @@ public class LinuxLenovoWmi : IHardwareControl
     public event Action<int>? WmiEvent { add { } remove { } }
 
     /// <summary>Fired for the configurable Lenovo keys: "novo" (Novo button,
-    /// KEY_PROG1/PROG2 on "Ideapad extra buttons") and "refresh_rate"
-    /// (KEY_REFRESH_RATE_TOGGLE from the ideapad WMI hotkeys).</summary>
+    /// KEY_PROG1/PROG2 on "Ideapad extra buttons", and Fn+N, KEY_ROOT_MENU),
+    /// "refresh_rate" (KEY_REFRESH_RATE_TOGGLE) and "star" (KEY_FAVORITES, the
+    /// star key); Fn+N, refresh-rate and star come from the ideapad WMI hotkeys.</summary>
     public event Action<string>? KeyBindingEvent;
 
     public event Action<string>? PlatformProfileChanged;
@@ -511,19 +512,23 @@ public class LinuxLenovoWmi : IHardwareControl
         StartInputLoops();
     }
 
-    //  evdev input: Novo button, refresh-rate key, camera lens cover 
+    //  evdev input: Novo button, Fn+N, refresh-rate key, star key, camera lens cover
 
     private const ushort EvKey = 1;
     private const ushort EvSw = 5;
     private const ushort KeyProg1 = 148;
     private const ushort KeyProg2 = 149;
+    private const ushort KeyFavorites = 364;
     private const ushort KeyRefreshRateToggle = 0x232;
+    private const ushort KeyRootMenu = 0x26a;
     private const ushort SwCameraLensCover = 0x09;
 
     /// <summary>Open the Lenovo extra-button input devices and forward their
     /// events as configurable key bindings:
     ///   "Ideapad extra buttons"     KEY_PROG1/PROG2 (Novo button) -> "novo"
+    ///                               KEY_ROOT_MENU (Fn+N)          -> "novo"
     ///                               KEY_REFRESH_RATE_TOGGLE       -> "refresh_rate"
+    ///                               KEY_FAVORITES (star key)      -> "star"
     ///   "Lenovo WMI Camera Button"  EV_SW SW_CAMERA_LENS_COVER (logged; the
     ///                               kernel input event already reaches the DE)
     /// </summary>
@@ -557,6 +562,16 @@ public class LinuxLenovoWmi : IHardwareControl
         }
     }
 
+    /// <summary>Key binding of an "Ideapad extra buttons" key, null for other
+    /// keys. Fn+N opens the app like the Novo button, as LLT does for Fn+N.</summary>
+    internal static string? KeyBinding(ushort code) => code switch
+    {
+        KeyProg1 or KeyProg2 or KeyRootMenu => "novo",
+        KeyRefreshRateToggle => "refresh_rate",
+        KeyFavorites => "star",
+        _ => null,
+    };
+
     private void ReadInputEvents(FileStream fs)
     {
         var buffer = new byte[24]; // struct input_event on 64-bit
@@ -571,19 +586,10 @@ public class LinuxLenovoWmi : IHardwareControl
                 ushort code = BitConverter.ToUInt16(buffer, 18);
                 int value = BitConverter.ToInt32(buffer, 20);
 
-                if (type == EvKey && value == 1)
+                if (type == EvKey && value == 1 && KeyBinding(code) is { } binding)
                 {
-                    switch (code)
-                    {
-                        case KeyProg1 or KeyProg2:
-                            Helpers.Logger.WriteLine($"LinuxLenovoWmi: Novo button (KEY_PROG{code - KeyProg1 + 1})");
-                            KeyBindingEvent?.Invoke("novo");
-                            break;
-                        case KeyRefreshRateToggle:
-                            Helpers.Logger.WriteLine("LinuxLenovoWmi: refresh-rate toggle key");
-                            KeyBindingEvent?.Invoke("refresh_rate");
-                            break;
-                    }
+                    Helpers.Logger.WriteLine($"LinuxLenovoWmi: key {code} -> {binding}");
+                    KeyBindingEvent?.Invoke(binding);
                 }
                 else if (type == EvSw && code == SwCameraLensCover)
                 {

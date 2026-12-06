@@ -374,6 +374,9 @@ public static class Indonesian
         ["key_rog_m5"] = "Tombol ROG / M5",
         ["key_fnf4_aura"] = "Fn+F4 (Aura)",
         ["key_fnf5_m4"] = "Fn+F5 / M4",
+        ["key_novo"] = "Tombol Novo / Fn+N",
+        ["key_refresh_rate"] = "Tombol Laju Penyegaran",
+        ["key_star"] = "Tombol Bintang",
 
         ["power_mgmt_header"] = "Manajemen Daya",
         ["platform_profile_unavailable"] = "Tidak disediakan oleh firmware",
@@ -645,6 +648,21 @@ public static class Indonesian
         ["speed_slow"] = "Lambat",
         ["speed_normal"] = "Normal",
         ["speed_fast"] = "Cepat",
+        ["speed_fastest"] = "Tercepat",
+
+        // LENOVO RGB EFFECTS
+        ["lenovo_rgb_spiral_rainbow"] = "Pelangi Spiral",
+        ["lenovo_rgb_rainbow_wave"] = "Gelombang Pelangi",
+        ["lenovo_rgb_color_change"] = "Perubahan Warna",
+        ["lenovo_rgb_color_wave"] = "Gelombang Warna",
+        ["lenovo_rgb_color_pulse"] = "Denyut Warna",
+        ["lenovo_rgb_smooth"] = "Halus",
+        ["lenovo_rgb_raining"] = "Hujan",
+        ["lenovo_rgb_ripples"] = "Riak",
+        ["lenovo_rgb_lighting"] = "Pencahayaan",
+        ["lenovo_rgb_horse_race_lamp"] = "Lampu Berjalan",
+        ["lenovo_rgb_breath"] = "Napas",
+        ["lenovo_rgb_wave"] = "Gelombang",
 
         // SYSTEM INFO WINDOW
         ["sysinfo_title"] = "Informasi Sistem",

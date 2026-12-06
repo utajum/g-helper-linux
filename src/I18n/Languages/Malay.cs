@@ -516,6 +516,9 @@ public static class Malay
         ["key_rog_m5"] = "Kekunci ROG / M5",
         ["key_fnf4_aura"] = "Fn+F4 (Aura)",
         ["key_fnf5_m4"] = "Fn+F5 / M4",
+        ["key_novo"] = "Butang Novo / Fn+N",
+        ["key_refresh_rate"] = "Kekunci Kadar Segar Semula",
+        ["key_star"] = "Kekunci Bintang",
 
         ["power_mgmt_header"] = "Pengurusan kuasa",
         ["platform_profile_unavailable"] = "Tidak didedahkan oleh perisian tegar",
@@ -787,6 +790,21 @@ public static class Malay
         ["speed_slow"] = "Perlahan",
         ["speed_normal"] = "Biasa",
         ["speed_fast"] = "Pantas",
+        ["speed_fastest"] = "Terpantas",
+
+        // LENOVO RGB EFFECTS
+        ["lenovo_rgb_spiral_rainbow"] = "Pelangi pilin",
+        ["lenovo_rgb_rainbow_wave"] = "Gelombang pelangi",
+        ["lenovo_rgb_color_change"] = "Tukar warna",
+        ["lenovo_rgb_color_wave"] = "Gelombang warna",
+        ["lenovo_rgb_color_pulse"] = "Denyut warna",
+        ["lenovo_rgb_smooth"] = "Lancar",
+        ["lenovo_rgb_raining"] = "Hujan",
+        ["lenovo_rgb_ripples"] = "Riak",
+        ["lenovo_rgb_lighting"] = "Pencahayaan",
+        ["lenovo_rgb_horse_race_lamp"] = "Lampu berlari",
+        ["lenovo_rgb_breath"] = "Bernafas",
+        ["lenovo_rgb_wave"] = "Gelombang",
 
         // SYSTEM INFO WINDOW
         ["sysinfo_title"] = "Maklumat sistem",

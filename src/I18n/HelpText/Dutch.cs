@@ -179,9 +179,9 @@ internal static class Dutch
         ["ExtraWindow.checkSlashLidClosed"] = "Houdt de Slash-lampjes aan als de klep dicht is.",
 
         // Extra window: Input
-        ["ExtraWindow.comboKeyM4"] = "Actie voor de ROG- / M5-toets, bijvoorbeeld van modus wisselen of G-Helper openen. G-Helper leest de toets, dus het werkt alleen terwijl de app draait.",
-        ["ExtraWindow.comboKeyFnF4"] = "Actie voor Fn+F4 (Aura-toets). G-Helper leest de toets, dus het werkt alleen terwijl de app draait.",
-        ["ExtraWindow.comboKeyFnF5"] = "Actie voor Fn+F5 / M4-toets. G-Helper leest de toets, dus het werkt alleen terwijl de app draait.",
+        ["ExtraWindow.comboKeyM4"] = "Actie voor de toets in deze rij, bijvoorbeeld van modus wisselen of G-Helper openen. G-Helper leest de toets, dus het werkt alleen terwijl de app draait.",
+        ["ExtraWindow.comboKeyFnF4"] = "Actie voor de toets in deze rij, bijvoorbeeld van modus wisselen of G-Helper openen. G-Helper leest de toets, dus het werkt alleen terwijl de app draait.",
+        ["ExtraWindow.comboKeyFnF5"] = "Actie voor de toets in deze rij, bijvoorbeeld van modus wisselen of G-Helper openen. G-Helper leest de toets, dus het werkt alleen terwijl de app draait.",
         ["ExtraWindow.checkLenovoFnLock"] = "Fn-vergrendeling van de firmware: F1-F12 werken zonder Fn als functietoetsen.",
         ["ExtraWindow.checkTabletMode"] = "Als het toetsenbord is losgekoppeld, meldt G-Helper tabletmodus aan het bureaublad. Het bureaublad kan het scherm draaien en het schermtoetsenbord tonen.",
         ["ExtraWindow.buttonFnLockDetails"] = "Opent de herindeling van de functietoetsen: sneltoets, vastgelegde apparaten en wat elke F-toets stuurt.",

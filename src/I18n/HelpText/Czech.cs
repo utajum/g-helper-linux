@@ -179,9 +179,9 @@ internal static class Czech
         ["ExtraWindow.checkSlashLidClosed"] = "Nechá světla Slash svítit při zavřeném víku.",
 
         // Extra window: Input
-        ["ExtraWindow.comboKeyM4"] = "Akce klávesy ROG / M5, například přepnutí režimu nebo otevření G-Helper. G-Helper klávesu čte, takže funguje jen, když aplikace běží.",
-        ["ExtraWindow.comboKeyFnF4"] = "Akce pro Fn+F4 (klávesa Aura). G-Helper klávesu čte, takže funguje jen, když aplikace běží.",
-        ["ExtraWindow.comboKeyFnF5"] = "Akce pro Fn+F5 / klávesu M4. G-Helper klávesu čte, takže funguje jen, když aplikace běží.",
+        ["ExtraWindow.comboKeyM4"] = "Akce klávesy v tomto řádku, například přepnutí režimu nebo otevření G-Helper. G-Helper klávesu čte, takže funguje jen, když aplikace běží.",
+        ["ExtraWindow.comboKeyFnF4"] = "Akce klávesy v tomto řádku, například přepnutí režimu nebo otevření G-Helper. G-Helper klávesu čte, takže funguje jen, když aplikace běží.",
+        ["ExtraWindow.comboKeyFnF5"] = "Akce klávesy v tomto řádku, například přepnutí režimu nebo otevření G-Helper. G-Helper klávesu čte, takže funguje jen, když aplikace běží.",
         ["ExtraWindow.checkLenovoFnLock"] = "Zámek Fn ve firmwaru: F1-F12 fungují jako funkční klávesy bez Fn.",
         ["ExtraWindow.checkTabletMode"] = "Když je klávesnice odpojená, G-Helper hlásí prostředí režim tabletu. Prostředí může otočit obrazovku a zobrazit klávesnici na obrazovce.",
         ["ExtraWindow.buttonFnLockDetails"] = "Otevře přemapování funkčních kláves: klávesovou zkratku, zachycená zařízení a co každá klávesa F posílá.",

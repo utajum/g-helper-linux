@@ -374,6 +374,9 @@ public static class Finnish
         ["key_rog_m5"] = "ROG / M5 -näppäin",
         ["key_fnf4_aura"] = "Fn+F4 (Aura)",
         ["key_fnf5_m4"] = "Fn+F5 / M4",
+        ["key_novo"] = "Novo-painike / Fn+N",
+        ["key_refresh_rate"] = "Virkistystaajuusnäppäin",
+        ["key_star"] = "Tähtinäppäin",
 
         ["power_mgmt_header"] = "Virranhallinta",
         ["platform_profile_unavailable"] = "Laiteohjelmisto ei tarjoa tätä",
@@ -645,6 +648,21 @@ public static class Finnish
         ["speed_slow"] = "Hidas",
         ["speed_normal"] = "Normaali",
         ["speed_fast"] = "Nopea",
+        ["speed_fastest"] = "Nopein",
+
+        // LENOVO RGB EFFECTS
+        ["lenovo_rgb_spiral_rainbow"] = "Spiraalisateenkaari",
+        ["lenovo_rgb_rainbow_wave"] = "Sateenkaariaalto",
+        ["lenovo_rgb_color_change"] = "Värinvaihto",
+        ["lenovo_rgb_color_wave"] = "Väriaalto",
+        ["lenovo_rgb_color_pulse"] = "Värisyke",
+        ["lenovo_rgb_smooth"] = "Pehmeä",
+        ["lenovo_rgb_raining"] = "Sade",
+        ["lenovo_rgb_ripples"] = "Aaltoilu",
+        ["lenovo_rgb_lighting"] = "Valaistus",
+        ["lenovo_rgb_horse_race_lamp"] = "Juoksevat valot",
+        ["lenovo_rgb_breath"] = "Hengitys",
+        ["lenovo_rgb_wave"] = "Aalto",
 
         // SYSTEM INFO WINDOW
         ["sysinfo_title"] = "Järjestelmätiedot",

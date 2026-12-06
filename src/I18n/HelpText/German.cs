@@ -179,9 +179,9 @@ internal static class German
         ["ExtraWindow.checkSlashLidClosed"] = "Lässt die Slash-Lichter an, wenn der Deckel zu ist.",
 
         // Extra window: Input
-        ["ExtraWindow.comboKeyM4"] = "Aktion für die ROG- / M5-Taste, zum Beispiel Modus wechseln oder G-Helper öffnen. G-Helper liest die Taste, daher geht es nur, während die App läuft.",
-        ["ExtraWindow.comboKeyFnF4"] = "Aktion für Fn+F4 (Aura-Taste). G-Helper liest die Taste, daher geht es nur, während die App läuft.",
-        ["ExtraWindow.comboKeyFnF5"] = "Aktion für Fn+F5 / M4-Taste. G-Helper liest die Taste, daher geht es nur, während die App läuft.",
+        ["ExtraWindow.comboKeyM4"] = "Aktion für die Taste in dieser Zeile, zum Beispiel Modus wechseln oder G-Helper öffnen. G-Helper liest die Taste, daher geht es nur, während die App läuft.",
+        ["ExtraWindow.comboKeyFnF4"] = "Aktion für die Taste in dieser Zeile, zum Beispiel Modus wechseln oder G-Helper öffnen. G-Helper liest die Taste, daher geht es nur, während die App läuft.",
+        ["ExtraWindow.comboKeyFnF5"] = "Aktion für die Taste in dieser Zeile, zum Beispiel Modus wechseln oder G-Helper öffnen. G-Helper liest die Taste, daher geht es nur, während die App läuft.",
         ["ExtraWindow.checkLenovoFnLock"] = "Fn-Sperre der Firmware: F1-F12 arbeiten ohne Fn als Funktionstasten.",
         ["ExtraWindow.checkTabletMode"] = "Bei abgenommener Tastatur meldet G-Helper dem Desktop den Tablet-Modus. Der Desktop kann den Bildschirm drehen und die Bildschirmtastatur zeigen.",
         ["ExtraWindow.buttonFnLockDetails"] = "Öffnet die Umbelegung der Funktionstasten: Hotkey, erfasste Geräte und was jede F-Taste sendet.",
