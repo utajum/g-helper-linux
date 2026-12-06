@@ -108,10 +108,23 @@ public static class LenovoRgbTests
             Harness.AssertEqual("010100", Convert.ToHexString(oneZone[25..28]), "1-zone takes key 1");
         });
 
+        Harness.Scenario("LenovoRgb_FirstSpectrumEffect_FromProfileDescription", _ =>
+        {
+            var pulse = LenovoRgb.FirstSpectrumEffect(
+                LenovoRgb.SpectrumEffectReport(3, LenovoSpectrumEffect.ColorPulse, 3, (1, 2, 3), [0x0001], LenovoSpectrumLayout.PerKey));
+            Harness.AssertEqual("ColorPulse 3 (1, 2, 3)", $"{pulse?.Effect} {pulse?.Speed} {pulse?.Color}", "color list");
+
+            var raining = LenovoRgb.FirstSpectrumEffect(
+                LenovoRgb.SpectrumEffectReport(1, LenovoSpectrumEffect.Raining, 1, null, [0x0001], LenovoSpectrumLayout.PerKey));
+            Harness.Assert(raining is { Effect: LenovoSpectrumEffect.Raining, Color: null }, "random color");
+
+            Harness.Assert(LenovoRgb.FirstSpectrumEffect(new byte[960]) == null, "no effect");
+        });
+
         Harness.Scenario("LenovoRgb_SpectrumEffects_HiddenByLayout", _ =>
         {
             Harness.AssertEqual(13, LenovoRgb.SpectrumEffects(LenovoSpectrumLayout.PerKey).Count(), "per-key: all effects");
-            Harness.AssertEqual("Always,RainbowWave,ColorPulse,HorseRaceLamp,Breath,Wave",
+            Harness.AssertEqual("Always,ColorPulse",
                 string.Join(",", LenovoRgb.SpectrumEffects(LenovoSpectrumLayout.OneZone)), "1-zone");
             var zones24 = LenovoRgb.SpectrumEffects(LenovoSpectrumLayout.TwentyFourZone).ToList();
             Harness.AssertEqual(10, zones24.Count, "24-zone count");

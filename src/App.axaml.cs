@@ -1333,7 +1333,7 @@ public class App : Application
                     Task.Run(() => Platform.Linux.Lenovo.LenovoFeatures.ApplyMicBoostFix());
 
                 if (USB.LenovoRgb.IsAvailable())
-                    Task.Run(() => USB.LenovoRgb.Apply());
+                    Task.Run(USB.LenovoRgb.Reapply);
             }
 
             ReapplyMousePeripheralState();
