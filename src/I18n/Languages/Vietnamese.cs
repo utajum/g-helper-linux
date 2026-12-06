@@ -646,6 +646,21 @@ public static class Vietnamese
         ["speed_slow"] = "Chậm",
         ["speed_normal"] = "Bình thường",
         ["speed_fast"] = "Nhanh",
+        ["speed_fastest"] = "Nhanh nhất",
+
+        // LENOVO RGB EFFECTS
+        ["lenovo_rgb_spiral_rainbow"] = "Cầu vồng xoắn ốc",
+        ["lenovo_rgb_rainbow_wave"] = "Sóng cầu vồng",
+        ["lenovo_rgb_color_change"] = "Đổi màu",
+        ["lenovo_rgb_color_wave"] = "Sóng màu",
+        ["lenovo_rgb_color_pulse"] = "Nhịp màu",
+        ["lenovo_rgb_smooth"] = "Mượt",
+        ["lenovo_rgb_raining"] = "Mưa",
+        ["lenovo_rgb_ripples"] = "Gợn sóng",
+        ["lenovo_rgb_lighting"] = "Chiếu sáng",
+        ["lenovo_rgb_horse_race_lamp"] = "Đèn chạy",
+        ["lenovo_rgb_breath"] = "Thở",
+        ["lenovo_rgb_wave"] = "Sóng",
 
         // SYSTEM INFO WINDOW
         ["sysinfo_title"] = "Thông tin hệ thống",

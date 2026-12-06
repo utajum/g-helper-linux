@@ -646,6 +646,21 @@ public static class PortugueseBR
         ["speed_slow"] = "Lento",
         ["speed_normal"] = "Normal",
         ["speed_fast"] = "Rápido",
+        ["speed_fastest"] = "Muito rápido",
+
+        // LENOVO RGB EFFECTS
+        ["lenovo_rgb_spiral_rainbow"] = "Arco-íris em espiral",
+        ["lenovo_rgb_rainbow_wave"] = "Onda de arco-íris",
+        ["lenovo_rgb_color_change"] = "Mudança de cor",
+        ["lenovo_rgb_color_wave"] = "Onda de cores",
+        ["lenovo_rgb_color_pulse"] = "Pulso de cores",
+        ["lenovo_rgb_smooth"] = "Suave",
+        ["lenovo_rgb_raining"] = "Chuva",
+        ["lenovo_rgb_ripples"] = "Ondulação",
+        ["lenovo_rgb_lighting"] = "Iluminação",
+        ["lenovo_rgb_horse_race_lamp"] = "Luzes sequenciais",
+        ["lenovo_rgb_breath"] = "Respiração",
+        ["lenovo_rgb_wave"] = "Onda",
 
         // SYSTEM INFO WINDOW
         ["sysinfo_title"] = "Informações do sistema",

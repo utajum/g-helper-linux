@@ -646,6 +646,21 @@ public static class Dutch
         ["speed_slow"] = "Langzaam",
         ["speed_normal"] = "Normaal",
         ["speed_fast"] = "Snel",
+        ["speed_fastest"] = "Snelst",
+
+        // LENOVO RGB EFFECTS
+        ["lenovo_rgb_spiral_rainbow"] = "Spiraalregenboog",
+        ["lenovo_rgb_rainbow_wave"] = "Regenbooggolf",
+        ["lenovo_rgb_color_change"] = "Kleurwissel",
+        ["lenovo_rgb_color_wave"] = "Kleurgolf",
+        ["lenovo_rgb_color_pulse"] = "Kleurpuls",
+        ["lenovo_rgb_smooth"] = "Vloeiend",
+        ["lenovo_rgb_raining"] = "Regen",
+        ["lenovo_rgb_ripples"] = "Rimpeling",
+        ["lenovo_rgb_lighting"] = "Verlichting",
+        ["lenovo_rgb_horse_race_lamp"] = "Looplicht",
+        ["lenovo_rgb_breath"] = "Ademhaling",
+        ["lenovo_rgb_wave"] = "Golf",
 
         // SYSTEM INFO WINDOW
         ["sysinfo_title"] = "Systeeminformatie",

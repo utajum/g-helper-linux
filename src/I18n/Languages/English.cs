@@ -820,6 +820,21 @@ public static class English
         ["speed_slow"] = "Slow",
         ["speed_normal"] = "Normal",
         ["speed_fast"] = "Fast",
+        ["speed_fastest"] = "Fastest",
+
+        // LENOVO RGB EFFECTS
+        ["lenovo_rgb_spiral_rainbow"] = "Spiral Rainbow",
+        ["lenovo_rgb_rainbow_wave"] = "Rainbow Wave",
+        ["lenovo_rgb_color_change"] = "Color Change",
+        ["lenovo_rgb_color_wave"] = "Color Wave",
+        ["lenovo_rgb_color_pulse"] = "Color Pulse",
+        ["lenovo_rgb_smooth"] = "Smooth",
+        ["lenovo_rgb_raining"] = "Raining",
+        ["lenovo_rgb_ripples"] = "Ripples",
+        ["lenovo_rgb_lighting"] = "Lighting",
+        ["lenovo_rgb_horse_race_lamp"] = "Horse Race Lamp",
+        ["lenovo_rgb_breath"] = "Breath",
+        ["lenovo_rgb_wave"] = "Wave",
 
         // SYSTEM INFO WINDOW
         ["sysinfo_title"] = "System Information",

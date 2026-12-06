@@ -649,6 +649,21 @@ public static class Finnish
         ["speed_slow"] = "Hidas",
         ["speed_normal"] = "Normaali",
         ["speed_fast"] = "Nopea",
+        ["speed_fastest"] = "Nopein",
+
+        // LENOVO RGB EFFECTS
+        ["lenovo_rgb_spiral_rainbow"] = "Spiraalisateenkaari",
+        ["lenovo_rgb_rainbow_wave"] = "Sateenkaariaalto",
+        ["lenovo_rgb_color_change"] = "Värinvaihto",
+        ["lenovo_rgb_color_wave"] = "Väriaalto",
+        ["lenovo_rgb_color_pulse"] = "Värisyke",
+        ["lenovo_rgb_smooth"] = "Pehmeä",
+        ["lenovo_rgb_raining"] = "Sade",
+        ["lenovo_rgb_ripples"] = "Aaltoilu",
+        ["lenovo_rgb_lighting"] = "Valaistus",
+        ["lenovo_rgb_horse_race_lamp"] = "Juoksevat valot",
+        ["lenovo_rgb_breath"] = "Hengitys",
+        ["lenovo_rgb_wave"] = "Aalto",
 
         // SYSTEM INFO WINDOW
         ["sysinfo_title"] = "Järjestelmätiedot",

@@ -646,6 +646,21 @@ public static class Hungarian
         ["speed_slow"] = "Lassú",
         ["speed_normal"] = "Normál",
         ["speed_fast"] = "Gyors",
+        ["speed_fastest"] = "Leggyorsabb",
+
+        // LENOVO RGB EFFECTS
+        ["lenovo_rgb_spiral_rainbow"] = "Spirál szivárvány",
+        ["lenovo_rgb_rainbow_wave"] = "Szivárványhullám",
+        ["lenovo_rgb_color_change"] = "Színváltás",
+        ["lenovo_rgb_color_wave"] = "Színhullám",
+        ["lenovo_rgb_color_pulse"] = "Színpulzálás",
+        ["lenovo_rgb_smooth"] = "Lágy",
+        ["lenovo_rgb_raining"] = "Eső",
+        ["lenovo_rgb_ripples"] = "Fodrozódás",
+        ["lenovo_rgb_lighting"] = "Világítás",
+        ["lenovo_rgb_horse_race_lamp"] = "Futófény",
+        ["lenovo_rgb_breath"] = "Lélegzés",
+        ["lenovo_rgb_wave"] = "Hullám",
 
         // SYSTEM INFO WINDOW
         ["sysinfo_title"] = "Rendszerinformáció",

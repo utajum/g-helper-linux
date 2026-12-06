@@ -817,6 +817,21 @@ public static class Slovenian
         ["speed_slow"] = "Počasi",
         ["speed_normal"] = "Normalno",
         ["speed_fast"] = "Hitro",
+        ["speed_fastest"] = "Najhitreje",
+
+        // LENOVO RGB EFFECTS
+        ["lenovo_rgb_spiral_rainbow"] = "Spiralna mavrica",
+        ["lenovo_rgb_rainbow_wave"] = "Mavrični val",
+        ["lenovo_rgb_color_change"] = "Menjava barve",
+        ["lenovo_rgb_color_wave"] = "Barvni val",
+        ["lenovo_rgb_color_pulse"] = "Barvni utrip",
+        ["lenovo_rgb_smooth"] = "Gladko",
+        ["lenovo_rgb_raining"] = "Dež",
+        ["lenovo_rgb_ripples"] = "Valovanje",
+        ["lenovo_rgb_lighting"] = "Osvetlitev",
+        ["lenovo_rgb_horse_race_lamp"] = "Tekoče luči",
+        ["lenovo_rgb_breath"] = "Dihanje",
+        ["lenovo_rgb_wave"] = "Val",
 
         // SYSTEM INFO WINDOW
         ["sysinfo_title"] = "Sistemske informacije",

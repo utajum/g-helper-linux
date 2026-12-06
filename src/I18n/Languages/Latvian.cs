@@ -817,6 +817,21 @@ public static class Latvian
         ["speed_slow"] = "Lēni",
         ["speed_normal"] = "Normāli",
         ["speed_fast"] = "Ātri",
+        ["speed_fastest"] = "Visātrāk",
+
+        // LENOVO RGB EFFECTS
+        ["lenovo_rgb_spiral_rainbow"] = "Spirālveida varavīksne",
+        ["lenovo_rgb_rainbow_wave"] = "Varavīksnes vilnis",
+        ["lenovo_rgb_color_change"] = "Krāsu maiņa",
+        ["lenovo_rgb_color_wave"] = "Krāsu vilnis",
+        ["lenovo_rgb_color_pulse"] = "Krāsu pulss",
+        ["lenovo_rgb_smooth"] = "Vienmērīgs",
+        ["lenovo_rgb_raining"] = "Lietus",
+        ["lenovo_rgb_ripples"] = "Vilnītis",
+        ["lenovo_rgb_lighting"] = "Apgaismojums",
+        ["lenovo_rgb_horse_race_lamp"] = "Skrejošās gaismas",
+        ["lenovo_rgb_breath"] = "Elpošana",
+        ["lenovo_rgb_wave"] = "Vilnis",
 
         // SYSTEM INFO WINDOW
         ["sysinfo_title"] = "Sistēmas informācija",

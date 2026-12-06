@@ -817,6 +817,21 @@ public static class Bengali
         ["speed_slow"] = "ধীর",
         ["speed_normal"] = "স্বাভাবিক",
         ["speed_fast"] = "দ্রুত",
+        ["speed_fastest"] = "দ্রুততম",
+
+        // LENOVO RGB EFFECTS
+        ["lenovo_rgb_spiral_rainbow"] = "সর্পিল রংধনু",
+        ["lenovo_rgb_rainbow_wave"] = "রংধনু ঢেউ",
+        ["lenovo_rgb_color_change"] = "রঙ পরিবর্তন",
+        ["lenovo_rgb_color_wave"] = "রঙের ঢেউ",
+        ["lenovo_rgb_color_pulse"] = "রঙের স্পন্দন",
+        ["lenovo_rgb_smooth"] = "মসৃণ",
+        ["lenovo_rgb_raining"] = "বৃষ্টি",
+        ["lenovo_rgb_ripples"] = "তরঙ্গ",
+        ["lenovo_rgb_lighting"] = "আলোকসজ্জা",
+        ["lenovo_rgb_horse_race_lamp"] = "চলমান আলো",
+        ["lenovo_rgb_breath"] = "শ্বাস",
+        ["lenovo_rgb_wave"] = "ঢেউ",
 
         // SYSTEM INFO WINDOW
         ["sysinfo_title"] = "সিস্টেম তথ্য",

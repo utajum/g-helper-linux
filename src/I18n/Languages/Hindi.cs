@@ -817,6 +817,21 @@ public static class Hindi
         ["speed_slow"] = "धीमा",
         ["speed_normal"] = "सामान्य",
         ["speed_fast"] = "तेज़",
+        ["speed_fastest"] = "सबसे तेज़",
+
+        // LENOVO RGB EFFECTS
+        ["lenovo_rgb_spiral_rainbow"] = "सर्पिल इंद्रधनुष",
+        ["lenovo_rgb_rainbow_wave"] = "इंद्रधनुष लहर",
+        ["lenovo_rgb_color_change"] = "रंग परिवर्तन",
+        ["lenovo_rgb_color_wave"] = "रंग लहर",
+        ["lenovo_rgb_color_pulse"] = "रंग स्पंदन",
+        ["lenovo_rgb_smooth"] = "सहज",
+        ["lenovo_rgb_raining"] = "वर्षा",
+        ["lenovo_rgb_ripples"] = "तरंग",
+        ["lenovo_rgb_lighting"] = "प्रकाश",
+        ["lenovo_rgb_horse_race_lamp"] = "चलती रोशनी",
+        ["lenovo_rgb_breath"] = "श्वास",
+        ["lenovo_rgb_wave"] = "लहर",
 
         // SYSTEM INFO WINDOW
         ["sysinfo_title"] = "सिस्टम जानकारी",

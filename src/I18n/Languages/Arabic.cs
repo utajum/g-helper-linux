@@ -649,6 +649,21 @@ public static class Arabic
         ["speed_slow"] = "بطيء",
         ["speed_normal"] = "عادي",
         ["speed_fast"] = "سريع",
+        ["speed_fastest"] = "الأسرع",
+
+        // LENOVO RGB EFFECTS
+        ["lenovo_rgb_spiral_rainbow"] = "قوس قزح حلزوني",
+        ["lenovo_rgb_rainbow_wave"] = "موجة قوس قزح",
+        ["lenovo_rgb_color_change"] = "تغيير اللون",
+        ["lenovo_rgb_color_wave"] = "موجة الألوان",
+        ["lenovo_rgb_color_pulse"] = "نبض الألوان",
+        ["lenovo_rgb_smooth"] = "انتقال سلس",
+        ["lenovo_rgb_raining"] = "مطر",
+        ["lenovo_rgb_ripples"] = "تموّج",
+        ["lenovo_rgb_lighting"] = "إضاءة",
+        ["lenovo_rgb_horse_race_lamp"] = "أضواء متتابعة",
+        ["lenovo_rgb_breath"] = "تنفس",
+        ["lenovo_rgb_wave"] = "موجة",
 
         // SYSTEM INFO WINDOW
         ["sysinfo_title"] = "معلومات النظام",

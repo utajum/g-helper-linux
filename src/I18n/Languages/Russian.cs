@@ -646,6 +646,21 @@ public static class Russian
         ["speed_slow"] = "Медленно",
         ["speed_normal"] = "Нормально",
         ["speed_fast"] = "Быстро",
+        ["speed_fastest"] = "Очень быстро",
+
+        // LENOVO RGB EFFECTS
+        ["lenovo_rgb_spiral_rainbow"] = "Спиральная радуга",
+        ["lenovo_rgb_rainbow_wave"] = "Радужная волна",
+        ["lenovo_rgb_color_change"] = "Смена цвета",
+        ["lenovo_rgb_color_wave"] = "Цветовая волна",
+        ["lenovo_rgb_color_pulse"] = "Цветовой пульс",
+        ["lenovo_rgb_smooth"] = "Плавный",
+        ["lenovo_rgb_raining"] = "Дождь",
+        ["lenovo_rgb_ripples"] = "Рябь",
+        ["lenovo_rgb_lighting"] = "Подсветка",
+        ["lenovo_rgb_horse_race_lamp"] = "Бегущие огни",
+        ["lenovo_rgb_breath"] = "Дыхание",
+        ["lenovo_rgb_wave"] = "Волна",
 
         // MISC
         // SYSTEM INFO WINDOW

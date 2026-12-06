@@ -649,6 +649,21 @@ public static class Norwegian
         ["speed_slow"] = "Sakte",
         ["speed_normal"] = "Normal",
         ["speed_fast"] = "Rask",
+        ["speed_fastest"] = "Raskest",
+
+        // LENOVO RGB EFFECTS
+        ["lenovo_rgb_spiral_rainbow"] = "Spiralregnbue",
+        ["lenovo_rgb_rainbow_wave"] = "Regnbuebølge",
+        ["lenovo_rgb_color_change"] = "Fargeskifte",
+        ["lenovo_rgb_color_wave"] = "Fargebølge",
+        ["lenovo_rgb_color_pulse"] = "Fargepuls",
+        ["lenovo_rgb_smooth"] = "Jevn",
+        ["lenovo_rgb_raining"] = "Regn",
+        ["lenovo_rgb_ripples"] = "Krusning",
+        ["lenovo_rgb_lighting"] = "Belysning",
+        ["lenovo_rgb_horse_race_lamp"] = "Løpelys",
+        ["lenovo_rgb_breath"] = "Pust",
+        ["lenovo_rgb_wave"] = "Bølge",
 
         // SYSTEM INFO WINDOW
         ["sysinfo_title"] = "Systeminformasjon",
