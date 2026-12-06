@@ -92,6 +92,8 @@ public partial class MainWindow : Window
             App.MainWindowInstance = null;
         };
 
+        Platform.Linux.PlasmaPanels.Watch(this, () => WindowPositioner.BottomRight(this));
+
         // ASUS mice: show a button per connected mouse, update on hot-plug,
         // refresh battery readings whenever the window regains focus.
         Peripherals.PeripheralsProvider.DeviceChanged += () =>

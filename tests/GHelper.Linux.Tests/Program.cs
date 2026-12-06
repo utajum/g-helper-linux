@@ -40,6 +40,7 @@ public static class Program
             Z13KeyboardTests.RunAll();
             ModeSlotTests.RunAll();
             HidIdleCloseTests.RunAll();
+            PlasmaPanelLayoutTests.RunAll();
         }
         finally
         {
