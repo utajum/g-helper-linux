@@ -656,7 +656,7 @@ public static class Korean
         ["lenovo_rgb_color_change"] = "색상 변경",
         ["lenovo_rgb_color_wave"] = "색상 웨이브",
         ["lenovo_rgb_color_pulse"] = "색상 펄스",
-        ["lenovo_rgb_smooth"] = "부드럽게",
+        ["lenovo_rgb_smooth"] = "부드러움",
         ["lenovo_rgb_raining"] = "비",
         ["lenovo_rgb_ripples"] = "파문",
         ["lenovo_rgb_lighting"] = "조명",
