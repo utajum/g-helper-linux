@@ -61,6 +61,9 @@ class Program
             return;
         }
 
+        // Ask KDE for its panels now, so the answer is there when the window opens.
+        PlasmaPanels.Refresh();
+
         NativeLibExtractor.ExtractAndLoad();
 
         // Suppress X11 SMLib/ICELib noise on pure-Wayland sessions (COSMIC, niri).
