@@ -63,9 +63,10 @@ internal enum LenovoSpectrumLayout
 ///
 /// Spectrum per-key (ITE VID 0x048D, 960-byte feature report 0x07):
 ///   header [07, op, size, 03]. Implemented subset: compatibility (0xD1),
-///   brightness set (0xCE, 0-9), current profile (0xCA, 1-6), key map
-///   (0xC4/0xC5), and one whole-keyboard effect on the current profile
-///   (EffectChange 0xCB; bytes 2-3 hold the payload length).
+///   brightness set (0xCE, 0-9), current profile (0xCA), key map
+///   (0xC4/0xC5), read of the first effect (0xCC), and one whole-keyboard
+///   effect on the current profile (EffectChange 0xCB; bytes 2-3 hold the
+///   payload length).
 ///   Aurora streaming / per-key editing are not implemented.
 /// </summary>
 public static class LenovoRgb
@@ -219,6 +220,8 @@ public static class LenovoRgb
         public abstract bool UsesSpeed { get; }
         public abstract bool SecondColor { get; }
         public abstract bool RandomColor { get; }
+        // The keyboard keeps its effect, so start and resume send nothing.
+        public abstract bool KeepsEffect { get; }
         public abstract bool Apply();
     }
 
@@ -245,6 +248,7 @@ public static class LenovoRgb
         public override bool UsesSpeed => Mode != LenovoRgbMode.Static;
         public override bool SecondColor => UsesColor;
         public override bool RandomColor => false;
+        public override bool KeepsEffect => false;
         public override bool Apply() => ApplyFourZone();
     }
 
@@ -266,6 +270,7 @@ public static class LenovoRgb
         public override bool UsesSpeed => Effect != LenovoSpectrumEffect.Always;
         public override bool SecondColor => false;
         public override bool RandomColor => UsesColor;
+        public override bool KeepsEffect => true;
         public override bool Apply() => ApplySpectrum();
     }
 
@@ -508,6 +513,14 @@ public static class LenovoRgb
         }
     }
 
+    /// <summary>Send the saved state again after resume; a Spectrum keyboard
+    /// keeps its effect (LLT).</summary>
+    public static void Reapply()
+    {
+        if (!Rules.KeepsEffect)
+            Apply();
+    }
+
     /// <summary>Turn the backlight off (all-zero 4-zone packet / brightness 0).</summary>
     public static bool Off()
     {
@@ -580,8 +593,14 @@ public static class LenovoRgb
             return false;
         }
 
+        if (SpectrumGetProfile() is not { } profile)
+        {
+            Helpers.Logger.WriteLine("LenovoRgb: Spectrum profile read failed");
+            return false;
+        }
+
         (byte, byte, byte)? color = ColorR == 0 && ColorG == 0 && ColorB == 0 ? null : (ColorR, ColorG, ColorB);
-        var report = SpectrumEffectReport(SpectrumGetProfile(), Effect, Speed, color, keys, layout);
+        var report = SpectrumEffectReport(profile, Effect, Speed, color, keys, layout);
 
         // The effect leaves the brightness as it is, as in LLT.
         bool ok = SetFeature(report);
@@ -636,21 +655,15 @@ public static class LenovoRgb
     private static bool SpectrumUsesColor(LenovoSpectrumEffect effect) => effect is not
         (LenovoSpectrumEffect.SpiralRainbow or LenovoSpectrumEffect.RainbowWave or LenovoSpectrumEffect.Wave);
 
-    /// <summary>Effects the keyboard shows (LLT GetHiddenEffectTypes), in UI order.</summary>
+    /// <summary>Effects the keyboard shows, in UI order: the two effects of the
+    /// LLT 1-zone control, else all but LLT GetHiddenEffectTypes.</summary>
     internal static IEnumerable<LenovoSpectrumEffect> SpectrumEffects(LenovoSpectrumLayout layout)
     {
-        LenovoSpectrumEffect[] hidden = layout switch
-        {
-            LenovoSpectrumLayout.OneZone =>
-            [
-                LenovoSpectrumEffect.ColorChange, LenovoSpectrumEffect.ColorWave, LenovoSpectrumEffect.Raining,
-                LenovoSpectrumEffect.SpiralRainbow, LenovoSpectrumEffect.Ripples, LenovoSpectrumEffect.Smooth,
-                LenovoSpectrumEffect.Lighting,
-            ],
-            LenovoSpectrumLayout.TwentyFourZone =>
-                [LenovoSpectrumEffect.Lighting, LenovoSpectrumEffect.Raining, LenovoSpectrumEffect.Ripples],
-            _ => [],
-        };
+        if (layout == LenovoSpectrumLayout.OneZone)
+            return [LenovoSpectrumEffect.Always, LenovoSpectrumEffect.ColorPulse];
+        LenovoSpectrumEffect[] hidden = layout == LenovoSpectrumLayout.TwentyFourZone
+            ? [LenovoSpectrumEffect.Lighting, LenovoSpectrumEffect.Raining, LenovoSpectrumEffect.Ripples]
+            : [];
         return SpectrumNames.Keys.Where(e => !hidden.Contains(e));
     }
 
@@ -715,9 +728,39 @@ public static class LenovoRgb
         return request;
     }
 
-    /// <summary>Current Spectrum profile 1-6 (op 0xCA), 1 on failure.</summary>
-    private static byte SpectrumGetProfile() =>
-        SpectrumQuery(0xCA) is { } reply && reply[4] is >= 1 and <= 6 ? reply[4] : (byte)1;
+    /// <summary>Current Spectrum profile (op 0xCA), null on failure.</summary>
+    private static byte? SpectrumGetProfile() => SpectrumQuery(0xCA)?[4];
+
+    /// <summary>Take the effect the keyboard runs: the first effect of the
+    /// current profile (op 0xCC), as the LLT controls show it.</summary>
+    private static void LoadSpectrumEffect()
+    {
+        lock (_applyLock)
+        {
+            if (SpectrumGetProfile() is not { } profile || SpectrumQuery(0xCC, profile) is not { } reply
+                || FirstSpectrumEffect(reply) is not { } current || !GetModes().ContainsKey((int)current.Effect))
+                return;
+            Effect = current.Effect;
+            if (current.Speed is >= 1 and <= 3)
+                Speed = current.Speed;
+            if (SpectrumUsesColor(current.Effect))
+                SetColor(current.Color is { } c ? c.R << 16 | c.G << 8 | c.B : 0);
+            Helpers.Logger.WriteLine($"LenovoRgb: Spectrum profile {profile} runs {Effect}");
+        }
+    }
+
+    /// <summary>Effect, speed and color of the first effect in a profile
+    /// description (op 0xCC reply, LLT FromBytes), null when there is none.
+    /// The random color mode gives a null color.</summary>
+    internal static (LenovoSpectrumEffect Effect, int Speed, (byte R, byte G, byte B)? Color)? FirstSpectrumEffect(byte[] description)
+    {
+        if (description[7] == 0)
+            return null;
+        (byte, byte, byte)? color = description[18] == 2 && description[21] > 0
+            ? (description[22], description[23], description[24])
+            : null;
+        return ((LenovoSpectrumEffect)description[10], description[12], color);
+    }
 
     private static ushort[] SpectrumKeys()
     {
@@ -756,7 +799,8 @@ public static class LenovoRgb
     public static bool SpectrumSetBrightness(int level) =>
         SetFeature(SpectrumRequest(0xCE, (byte)Math.Clamp(level, 0, 9)));
 
-    /// <summary>Load persisted state and apply on startup.</summary>
+    /// <summary>Load persisted state on startup, then apply it (4-zone) or
+    /// take the effect the keyboard runs (Spectrum).</summary>
     public static void Init()
     {
         if (!IsAvailable())
@@ -775,6 +819,9 @@ public static class LenovoRgb
         SetColor(Helpers.AppConfig.Get("lenovo_rgb_color", unchecked((int)0xFFFFFFFF)));
         SetColor2(Helpers.AppConfig.Get("lenovo_rgb_color2", 0));
 
-        Apply();
+        if (Rules.KeepsEffect)
+            LoadSpectrumEffect();
+        else
+            Apply();
     }
 }

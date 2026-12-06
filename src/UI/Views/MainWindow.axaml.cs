@@ -1434,9 +1434,9 @@ public partial class MainWindow : Window
             }
             Helpers.Logger.WriteLine($"Lenovo RGB keyboard found ({USB.LenovoRgb.Kind}) - initializing RGB controls");
             USB.LenovoRgb.Init();
-            // Init() runs Apply(); IsAvailable() now reflects whether the
-            // firmware accepted the write. False on SKUs that detect but
-            // reject SetFeature.
+            // Init() runs Apply() on a 4-zone keyboard; IsAvailable() now
+            // reflects whether the firmware accepted the write. False on SKUs
+            // that detect but reject SetFeature.
             if (!USB.LenovoRgb.IsAvailable())
             {
                 Helpers.Logger.WriteLine("Lenovo RGB apply failed - RGB controls hidden");
