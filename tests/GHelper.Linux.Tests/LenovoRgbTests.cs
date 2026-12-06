@@ -106,6 +106,11 @@ public static class LenovoRgbTests
             var oneZone = LenovoRgb.SpectrumEffectReport(1, LenovoSpectrumEffect.Always, 2, (1, 2, 3), [], LenovoSpectrumLayout.OneZone);
             Harness.AssertEqual((byte)0x04, oneZone[16], "1-zone direction left to right");
             Harness.AssertEqual("010100", Convert.ToHexString(oneZone[25..28]), "1-zone takes key 1");
+
+            var zones24 = LenovoRgb.SpectrumEffectReport(1, LenovoSpectrumEffect.Always, 2, (1, 2, 3), [0x0001], LenovoSpectrumLayout.TwentyFourZone);
+            Harness.AssertEqual((byte)24, zones24[25], "24-zone key count");
+            Harness.AssertEqual("01000200", Convert.ToHexString(zones24[26..30]), "24-zone first keys");
+            Harness.AssertEqual("1800", Convert.ToHexString(zones24[72..74]), "24-zone last key");
         });
 
         Harness.Scenario("LenovoRgb_FirstSpectrumEffect_FromProfileDescription", _ =>
@@ -167,9 +172,26 @@ public static class LenovoRgbTests
                         BitConverter.GetBytes(replies[request][x]).CopyTo(reply, 7 + 3 * x);
                 }
                 return reply;
-            });
+            }, false);
             Harness.AssertEqual("C4 07|C5 07 00|C5 07 01|C5 08 00", string.Join("|", requests), "request order");
             Harness.AssertEqual("1,2,3,4,5", string.Join(",", keys.Select(k => (int)k)), "distinct non-zero codes");
+        });
+
+        Harness.Scenario("LenovoRgb_ReadKeyMap_FullLayoutAddsRearLights", _ =>
+        {
+            byte[]? Query(byte op, byte[] args)
+            {
+                var reply = new byte[960];
+                reply[5] = 9;  // rows
+                reply[6] = 22; // keys per row
+                if (op == 0xC5 && args[1] == 0)
+                    BitConverter.GetBytes((ushort)1001).CopyTo(reply, 7);
+                return reply;
+            }
+            var full = LenovoRgb.ReadKeyMap(Query, false);
+            Harness.AssertEqual(18, full.Length, "rear lights 1001-1018");
+            Harness.AssertEqual("1001,1018", $"{full.Min()},{full.Max()}", "rear light codes");
+            Harness.AssertEqual("1001", string.Join(",", LenovoRgb.ReadKeyMap(Query, true).Select(k => (int)k)), "alternative layout");
         });
 
         Harness.Scenario("LenovoRgb_ReadKeyMap_FailedPageGivesNoKeys", _ =>
@@ -183,7 +205,7 @@ public static class LenovoRgbTests
                 reply[6] = 1;
                 reply[7] = 9;
                 return reply;
-            });
+            }, false);
             Harness.AssertEqual(0, keys.Length, "no keys");
         });
     }
