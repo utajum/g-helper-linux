@@ -1,5 +1,6 @@
-// Lenovo RGB keyboard: detection by HID feature report length, Spectrum
-// effect report bytes and effect lists (rules from LenovoLegionToolkit).
+// Lenovo RGB keyboard: detection by HID feature report length and the
+// compatibility query, Spectrum effect report bytes, effect lists, and the
+// reads of the current effect and the effect keys (rules from LenovoLegionToolkit).
 
 using GHelper.Linux.USB;
 
@@ -126,7 +127,7 @@ public static class LenovoRgbTests
             Harness.Assert(LenovoRgb.FirstSpectrumEffect(new byte[960]) == null, "no effect");
         });
 
-        Harness.Scenario("LenovoRgb_SpectrumEffects_HiddenByLayout", _ =>
+        Harness.Scenario("LenovoRgb_SpectrumEffects_ByLayout", _ =>
         {
             Harness.AssertEqual(13, LenovoRgb.SpectrumEffects(LenovoSpectrumLayout.PerKey).Count(), "per-key: all effects");
             Harness.AssertEqual("Always,ColorPulse",
