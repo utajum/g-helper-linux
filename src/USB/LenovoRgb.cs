@@ -739,22 +739,29 @@ public static class LenovoRgb
     private static byte? SpectrumGetProfile() => SpectrumQuery(0xCA)?[4];
 
     /// <summary>Take the effect the keyboard runs: the first effect of the
-    /// current profile (op 0xCC), as the LLT controls show it.</summary>
-    private static void LoadSpectrumEffect()
+    /// current profile (op 0xCC), as the LLT controls show it. False when
+    /// the read fails or the effect is not in the list.</summary>
+    private static bool LoadSpectrumEffect()
     {
         lock (_applyLock)
         {
             if (SpectrumGetProfile() is not { } profile || SpectrumQuery(0xCC, profile) is not { } reply
                 || FirstSpectrumEffect(reply) is not { } current || !GetModes().ContainsKey((int)current.Effect))
-                return;
+                return false;
             Effect = current.Effect;
             if (current.Speed is >= 1 and <= 3)
                 Speed = current.Speed;
             if (SpectrumUsesColor(current.Effect))
                 SetColor(current.Color is { } c ? c.R << 16 | c.G << 8 | c.B : 0);
             Helpers.Logger.WriteLine($"LenovoRgb: Spectrum profile {profile} runs {Effect}");
+            return true;
         }
     }
+
+    /// <summary>Take the effect a Spectrum keyboard runs again, as LLT does
+    /// each time its page shows. False on a 4-zone keyboard or when the
+    /// read gives nothing.</summary>
+    public static bool Reload() => Rules.KeepsEffect && LoadSpectrumEffect();
 
     /// <summary>Effect, speed and color of the first effect in a profile
     /// description (op 0xCC reply, LLT FromBytes), null when there is none.

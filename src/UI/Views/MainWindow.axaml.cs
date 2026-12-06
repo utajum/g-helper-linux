@@ -1413,6 +1413,19 @@ public partial class MainWindow : Window
         InitAura();
         RefreshAuraCombos();
         UpdateColorButtons();
+
+        // A Spectrum keyboard can change its effect with its own keys: show
+        // the effect it runs on each refresh, as LLT does on each page show.
+        if (_auraInitialized && IsLenovoRgb)
+            Task.Run(() =>
+            {
+                if (USB.LenovoRgb.Reload())
+                    Dispatcher.UIThread.Post(() =>
+                    {
+                        RefreshAuraCombos();
+                        UpdateColorButtons();
+                    });
+            });
     }
 
     /// <summary>
