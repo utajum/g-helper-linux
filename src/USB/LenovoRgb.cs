@@ -1,5 +1,6 @@
 using System.Runtime.InteropServices;
 using System.Text.RegularExpressions;
+using GHelper.Linux.I18n;
 
 namespace GHelper.Linux.USB;
 
@@ -94,21 +95,21 @@ public static class LenovoRgb
     private static readonly HashSet<string> AlternativeFullTypes = new() { "83G0", "83AG" };
 
     // Spectrum effects in LLT list order; Always shows as "Static".
-    private static readonly Dictionary<LenovoSpectrumEffect, string> SpectrumNames = new()
+    private static Dictionary<LenovoSpectrumEffect, string> SpectrumNames() => new()
     {
-        { LenovoSpectrumEffect.Always, "Static" },
-        { LenovoSpectrumEffect.SpiralRainbow, "Spiral Rainbow" },
-        { LenovoSpectrumEffect.RainbowWave, "Rainbow Wave" },
-        { LenovoSpectrumEffect.ColorChange, "Color Change" },
-        { LenovoSpectrumEffect.ColorWave, "Color Wave" },
-        { LenovoSpectrumEffect.ColorPulse, "Color Pulse" },
-        { LenovoSpectrumEffect.Smooth, "Smooth" },
-        { LenovoSpectrumEffect.Raining, "Raining" },
-        { LenovoSpectrumEffect.Ripples, "Ripples" },
-        { LenovoSpectrumEffect.Lighting, "Lighting" },
-        { LenovoSpectrumEffect.HorseRaceLamp, "Horse Race Lamp" },
-        { LenovoSpectrumEffect.Breath, "Breath" },
-        { LenovoSpectrumEffect.Wave, "Wave" },
+        { LenovoSpectrumEffect.Always, Labels.Get("aura_static") },
+        { LenovoSpectrumEffect.SpiralRainbow, Labels.Get("lenovo_rgb_spiral_rainbow") },
+        { LenovoSpectrumEffect.RainbowWave, Labels.Get("lenovo_rgb_rainbow_wave") },
+        { LenovoSpectrumEffect.ColorChange, Labels.Get("lenovo_rgb_color_change") },
+        { LenovoSpectrumEffect.ColorWave, Labels.Get("lenovo_rgb_color_wave") },
+        { LenovoSpectrumEffect.ColorPulse, Labels.Get("lenovo_rgb_color_pulse") },
+        { LenovoSpectrumEffect.Smooth, Labels.Get("lenovo_rgb_smooth") },
+        { LenovoSpectrumEffect.Raining, Labels.Get("lenovo_rgb_raining") },
+        { LenovoSpectrumEffect.Ripples, Labels.Get("lenovo_rgb_ripples") },
+        { LenovoSpectrumEffect.Lighting, Labels.Get("lenovo_rgb_lighting") },
+        { LenovoSpectrumEffect.HorseRaceLamp, Labels.Get("lenovo_rgb_horse_race_lamp") },
+        { LenovoSpectrumEffect.Breath, Labels.Get("lenovo_rgb_breath") },
+        { LenovoSpectrumEffect.Wave, Labels.Get("lenovo_rgb_wave") },
     };
 
     // P/Invoke (raw hidraw feature-report ioctls)
@@ -194,10 +195,10 @@ public static class LenovoRgb
 
     public static Dictionary<int, string> GetSpeeds() => new Dictionary<int, string>
     {
-        { 1, "Slow" },
-        { 2, "Normal" },
-        { 3, "Fast" },
-        { 4, "Fastest" },
+        { 1, Labels.Get("speed_slow") },
+        { 2, Labels.Get("speed_normal") },
+        { 3, Labels.Get("speed_fast") },
+        { 4, Labels.Get("speed_fastest") },
     }.Where(s => s.Key <= Rules.Speeds).ToDictionary();
 
     public static bool UsesColor() => Rules.UsesColor;
@@ -233,10 +234,10 @@ public static class LenovoRgb
     {
         public override Dictionary<int, string> Modes() => new()
         {
-            { (int)LenovoRgbMode.Static, "Static" },
-            { (int)LenovoRgbMode.Breath, "Breath" },
-            { (int)LenovoRgbMode.Wave, "Wave" },
-            { (int)LenovoRgbMode.Smooth, "Smooth" },
+            { (int)LenovoRgbMode.Static, Labels.Get("aura_static") },
+            { (int)LenovoRgbMode.Breath, Labels.Get("lenovo_rgb_breath") },
+            { (int)LenovoRgbMode.Wave, Labels.Get("lenovo_rgb_wave") },
+            { (int)LenovoRgbMode.Smooth, Labels.Get("lenovo_rgb_smooth") },
         };
 
         public override int ModeId => (int)Mode;
@@ -258,8 +259,11 @@ public static class LenovoRgb
 
     private sealed class SpectrumRules : KindRules
     {
-        public override Dictionary<int, string> Modes() =>
-            SpectrumEffects(Layout()).ToDictionary(e => (int)e, e => SpectrumNames[e]);
+        public override Dictionary<int, string> Modes()
+        {
+            var names = SpectrumNames();
+            return SpectrumEffects(Layout()).ToDictionary(e => (int)e, e => names[e]);
+        }
 
         public override int ModeId => (int)Effect;
 
@@ -672,7 +676,7 @@ public static class LenovoRgb
         LenovoSpectrumEffect[] hidden = layout == LenovoSpectrumLayout.TwentyFourZone
             ? [LenovoSpectrumEffect.Lighting, LenovoSpectrumEffect.Raining, LenovoSpectrumEffect.Ripples]
             : [];
-        return SpectrumNames.Keys.Where(e => !hidden.Contains(e));
+        return SpectrumNames().Keys.Where(e => !hidden.Contains(e));
     }
 
     /// <summary>Layout by machine type and model (LLT Is24ZoneKeyboard, and

@@ -645,6 +645,21 @@ public static class Romanian
         ["speed_slow"] = "Lent",
         ["speed_normal"] = "Normal",
         ["speed_fast"] = "Rapid",
+        ["speed_fastest"] = "Foarte rapid",
+
+        // LENOVO RGB EFFECTS
+        ["lenovo_rgb_spiral_rainbow"] = "Curcubeu în spirală",
+        ["lenovo_rgb_rainbow_wave"] = "Val curcubeu",
+        ["lenovo_rgb_color_change"] = "Schimbare de culoare",
+        ["lenovo_rgb_color_wave"] = "Val de culoare",
+        ["lenovo_rgb_color_pulse"] = "Puls de culoare",
+        ["lenovo_rgb_smooth"] = "Lin",
+        ["lenovo_rgb_raining"] = "Ploaie",
+        ["lenovo_rgb_ripples"] = "Undă",
+        ["lenovo_rgb_lighting"] = "Iluminare",
+        ["lenovo_rgb_horse_race_lamp"] = "Lumini alergătoare",
+        ["lenovo_rgb_breath"] = "Respirație",
+        ["lenovo_rgb_wave"] = "Val",
 
         // SYSTEM INFO WINDOW
         ["sysinfo_title"] = "Informații despre sistem",

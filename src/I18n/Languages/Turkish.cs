@@ -645,6 +645,21 @@ public static class Turkish
         ["speed_slow"] = "Yavaş",
         ["speed_normal"] = "Normal",
         ["speed_fast"] = "Hızlı",
+        ["speed_fastest"] = "En hızlı",
+
+        // LENOVO RGB EFFECTS
+        ["lenovo_rgb_spiral_rainbow"] = "Sarmal Gökkuşağı",
+        ["lenovo_rgb_rainbow_wave"] = "Gökkuşağı Dalgası",
+        ["lenovo_rgb_color_change"] = "Renk Değişimi",
+        ["lenovo_rgb_color_wave"] = "Renk Dalgası",
+        ["lenovo_rgb_color_pulse"] = "Renk Nabzı",
+        ["lenovo_rgb_smooth"] = "Yumuşak",
+        ["lenovo_rgb_raining"] = "Yağmur",
+        ["lenovo_rgb_ripples"] = "Dalgalanma",
+        ["lenovo_rgb_lighting"] = "Aydınlatma",
+        ["lenovo_rgb_horse_race_lamp"] = "Yürüyen Işıklar",
+        ["lenovo_rgb_breath"] = "Nefes",
+        ["lenovo_rgb_wave"] = "Dalga",
 
         // SYSTEM INFO WINDOW
         ["sysinfo_title"] = "Sistem Bilgileri",

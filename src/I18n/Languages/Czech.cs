@@ -645,6 +645,21 @@ public static class Czech
         ["speed_slow"] = "Pomalý",
         ["speed_normal"] = "Normální",
         ["speed_fast"] = "Rychlý",
+        ["speed_fastest"] = "Nejrychlejší",
+
+        // LENOVO RGB EFFECTS
+        ["lenovo_rgb_spiral_rainbow"] = "Spirálová duha",
+        ["lenovo_rgb_rainbow_wave"] = "Duhová vlna",
+        ["lenovo_rgb_color_change"] = "Změna barvy",
+        ["lenovo_rgb_color_wave"] = "Barevná vlna",
+        ["lenovo_rgb_color_pulse"] = "Barevný puls",
+        ["lenovo_rgb_smooth"] = "Plynulý",
+        ["lenovo_rgb_raining"] = "Déšť",
+        ["lenovo_rgb_ripples"] = "Vlnky",
+        ["lenovo_rgb_lighting"] = "Osvětlení",
+        ["lenovo_rgb_horse_race_lamp"] = "Běžící světla",
+        ["lenovo_rgb_breath"] = "Dýchání",
+        ["lenovo_rgb_wave"] = "Vlna",
 
         // SYSTEM INFO WINDOW
         ["sysinfo_title"] = "Informace o systému",

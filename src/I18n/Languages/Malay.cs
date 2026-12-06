@@ -790,6 +790,21 @@ public static class Malay
         ["speed_slow"] = "Perlahan",
         ["speed_normal"] = "Biasa",
         ["speed_fast"] = "Pantas",
+        ["speed_fastest"] = "Terpantas",
+
+        // LENOVO RGB EFFECTS
+        ["lenovo_rgb_spiral_rainbow"] = "Pelangi pilin",
+        ["lenovo_rgb_rainbow_wave"] = "Gelombang pelangi",
+        ["lenovo_rgb_color_change"] = "Tukar warna",
+        ["lenovo_rgb_color_wave"] = "Gelombang warna",
+        ["lenovo_rgb_color_pulse"] = "Denyut warna",
+        ["lenovo_rgb_smooth"] = "Lancar",
+        ["lenovo_rgb_raining"] = "Hujan",
+        ["lenovo_rgb_ripples"] = "Riak",
+        ["lenovo_rgb_lighting"] = "Pencahayaan",
+        ["lenovo_rgb_horse_race_lamp"] = "Lampu berlari",
+        ["lenovo_rgb_breath"] = "Bernafas",
+        ["lenovo_rgb_wave"] = "Gelombang",
 
         // SYSTEM INFO WINDOW
         ["sysinfo_title"] = "Maklumat sistem",

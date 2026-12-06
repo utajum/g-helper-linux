@@ -648,6 +648,21 @@ public static class ChineseSimplified
         ["speed_slow"] = "慢",
         ["speed_normal"] = "正常",
         ["speed_fast"] = "快",
+        ["speed_fastest"] = "最快",
+
+        // LENOVO RGB EFFECTS
+        ["lenovo_rgb_spiral_rainbow"] = "螺旋彩虹",
+        ["lenovo_rgb_rainbow_wave"] = "彩虹波浪",
+        ["lenovo_rgb_color_change"] = "颜色变换",
+        ["lenovo_rgb_color_wave"] = "色彩波浪",
+        ["lenovo_rgb_color_pulse"] = "色彩脉冲",
+        ["lenovo_rgb_smooth"] = "平滑",
+        ["lenovo_rgb_raining"] = "雨滴",
+        ["lenovo_rgb_ripples"] = "涟漪",
+        ["lenovo_rgb_lighting"] = "灯光",
+        ["lenovo_rgb_horse_race_lamp"] = "跑马灯",
+        ["lenovo_rgb_breath"] = "呼吸",
+        ["lenovo_rgb_wave"] = "波浪",
 
         // SYSTEM INFO WINDOW
         ["sysinfo_title"] = "系统信息",

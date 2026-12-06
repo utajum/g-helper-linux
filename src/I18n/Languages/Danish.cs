@@ -648,6 +648,21 @@ public static class Danish
         ["speed_slow"] = "Langsom",
         ["speed_normal"] = "Normal",
         ["speed_fast"] = "Hurtig",
+        ["speed_fastest"] = "Hurtigst",
+
+        // LENOVO RGB EFFECTS
+        ["lenovo_rgb_spiral_rainbow"] = "Spiralregnbue",
+        ["lenovo_rgb_rainbow_wave"] = "Regnbuebølge",
+        ["lenovo_rgb_color_change"] = "Farveskift",
+        ["lenovo_rgb_color_wave"] = "Farvebølge",
+        ["lenovo_rgb_color_pulse"] = "Farvepuls",
+        ["lenovo_rgb_smooth"] = "Jævn",
+        ["lenovo_rgb_raining"] = "Regn",
+        ["lenovo_rgb_ripples"] = "Krusning",
+        ["lenovo_rgb_lighting"] = "Belysning",
+        ["lenovo_rgb_horse_race_lamp"] = "Løbelys",
+        ["lenovo_rgb_breath"] = "Åndedræt",
+        ["lenovo_rgb_wave"] = "Bølge",
 
         // SYSTEM INFO WINDOW
         ["sysinfo_title"] = "Systeminformation",

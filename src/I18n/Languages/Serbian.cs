@@ -648,6 +648,21 @@ public static class Serbian
         ["speed_slow"] = "Споро",
         ["speed_normal"] = "Нормално",
         ["speed_fast"] = "Брзо",
+        ["speed_fastest"] = "Најбрже",
+
+        // LENOVO RGB EFFECTS
+        ["lenovo_rgb_spiral_rainbow"] = "Спирална дуга",
+        ["lenovo_rgb_rainbow_wave"] = "Талас дуге",
+        ["lenovo_rgb_color_change"] = "Промена боје",
+        ["lenovo_rgb_color_wave"] = "Талас боја",
+        ["lenovo_rgb_color_pulse"] = "Пулс боја",
+        ["lenovo_rgb_smooth"] = "Глатко",
+        ["lenovo_rgb_raining"] = "Киша",
+        ["lenovo_rgb_ripples"] = "Таласање",
+        ["lenovo_rgb_lighting"] = "Осветљење",
+        ["lenovo_rgb_horse_race_lamp"] = "Покретна светла",
+        ["lenovo_rgb_breath"] = "Дисање",
+        ["lenovo_rgb_wave"] = "Талас",
 
         // SYSTEM INFO WINDOW
         ["sysinfo_title"] = "Информације о систему",

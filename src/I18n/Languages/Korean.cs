@@ -648,6 +648,21 @@ public static class Korean
         ["speed_slow"] = "느림",
         ["speed_normal"] = "보통",
         ["speed_fast"] = "빠름",
+        ["speed_fastest"] = "가장 빠름",
+
+        // LENOVO RGB EFFECTS
+        ["lenovo_rgb_spiral_rainbow"] = "나선형 레인보우",
+        ["lenovo_rgb_rainbow_wave"] = "레인보우 웨이브",
+        ["lenovo_rgb_color_change"] = "색상 변경",
+        ["lenovo_rgb_color_wave"] = "색상 웨이브",
+        ["lenovo_rgb_color_pulse"] = "색상 펄스",
+        ["lenovo_rgb_smooth"] = "부드럽게",
+        ["lenovo_rgb_raining"] = "비",
+        ["lenovo_rgb_ripples"] = "파문",
+        ["lenovo_rgb_lighting"] = "조명",
+        ["lenovo_rgb_horse_race_lamp"] = "흐르는 불빛",
+        ["lenovo_rgb_breath"] = "호흡",
+        ["lenovo_rgb_wave"] = "웨이브",
 
         // SYSTEM INFO WINDOW
         ["sysinfo_title"] = "시스템 정보",

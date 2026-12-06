@@ -648,6 +648,21 @@ public static class Japanese
         ["speed_slow"] = "遅い",
         ["speed_normal"] = "普通",
         ["speed_fast"] = "速い",
+        ["speed_fastest"] = "最速",
+
+        // LENOVO RGB EFFECTS
+        ["lenovo_rgb_spiral_rainbow"] = "スパイラルレインボー",
+        ["lenovo_rgb_rainbow_wave"] = "レインボーウェーブ",
+        ["lenovo_rgb_color_change"] = "カラーチェンジ",
+        ["lenovo_rgb_color_wave"] = "カラーウェーブ",
+        ["lenovo_rgb_color_pulse"] = "カラーパルス",
+        ["lenovo_rgb_smooth"] = "スムーズ",
+        ["lenovo_rgb_raining"] = "レイン",
+        ["lenovo_rgb_ripples"] = "リップル",
+        ["lenovo_rgb_lighting"] = "ライティング",
+        ["lenovo_rgb_horse_race_lamp"] = "流れるライト",
+        ["lenovo_rgb_breath"] = "ブリージング",
+        ["lenovo_rgb_wave"] = "ウェーブ",
 
         // SYSTEM INFO WINDOW
         ["sysinfo_title"] = "システム情報",
