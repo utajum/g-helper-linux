@@ -3865,6 +3865,8 @@ public static class Scenarios
     // A script that writes its pid to "<path>.pid" and runs until it is killed.
     static string StandIn(Harness.Sandbox sb, string name)
     {
+        if (!OperatingSystem.IsLinux())
+            throw new PlatformNotSupportedException("The udev watcher tests require Linux.");
         string path = Path.Combine(sb.TempRoot, name);
         File.WriteAllText(path, $"#!/bin/sh\necho $$ > {path}.pid\nexec sleep 600\n");
         File.SetUnixFileMode(path, UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute);
