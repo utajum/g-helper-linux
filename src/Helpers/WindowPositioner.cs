@@ -38,21 +38,15 @@ public static class WindowPositioner
     /// </summary>
     public static void BottomRight(Window window)
     {
-        var screen = GetPrimaryScreen(window);
-        if (screen == null)
-            return;
-        // On KDE the X11 work area can miss panels, so ask Plasma first.
-        var wa = Platform.Linux.PlasmaPanels.GetWorkArea(screen) ?? screen.WorkingArea;
-
         if (window.FrameSize != null)
         {
             // Window was previously shown - FrameSize available, position is exact
-            ApplyBottomRight(window, "reshow", screen, wa);
+            ApplyBottomRight(window, "reshow");
             return;
         }
 
         // Phase 1: initial estimate before first Show() (uses MinHeight for SizeToContent)
-        ApplyBottomRight(window, "estimate", screen, wa);
+        ApplyBottomRight(window, "estimate");
 
         // Phase 2: reposition after layout when FrameSize/ClientSize is known.
         // Post at Loaded priority so the render pass completes first.
@@ -61,15 +55,21 @@ public static class WindowPositioner
         {
             window.Opened -= handler;
             Dispatcher.UIThread.Post(
-                () => ApplyBottomRight(window, "final", screen, wa),
+                () => ApplyBottomRight(window, "final"),
                 DispatcherPriority.Loaded);
         };
         window.Opened += handler;
     }
 
     /// <summary>Apply bottom-right positioning with current best size info.</summary>
-    private static void ApplyBottomRight(Window window, string phase, Screen screen, PixelRect wa)
+    private static void ApplyBottomRight(Window window, string phase)
     {
+        var screen = GetPrimaryScreen(window);
+        if (screen == null)
+            return;
+
+        // On KDE the X11 work area can miss panels, so ask Plasma first.
+        var wa = Platform.Linux.PlasmaPanels.GetWorkArea(screen) ?? screen.WorkingArea;
         double scale = screen.Scaling;
 
         // Trust ClientSize only after layout (final/reshow), not before Show (estimate)
