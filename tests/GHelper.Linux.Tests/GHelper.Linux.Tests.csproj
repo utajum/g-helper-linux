@@ -112,7 +112,9 @@
     <Compile Include="../../src/Input/Z13Keyboard.cs" />
     <Compile Include="../../src/USB/HidIdleClose.cs" />
     <Compile Include="../../src/USB/LenovoRgb.cs" />
-    <Compile Include="../../src/Platform/Linux/Lenovo/*.cs" />
+    <Compile Include="../../src/Platform/Linux/Lenovo/LinuxLenovoWmi.cs" />
+    <Compile Include="../../src/Platform/Linux/Lenovo/LenovoSysfs.cs" />
+    <Compile Include="../../src/Platform/Linux/Lenovo/LenovoDetection.cs" />
     <Compile Include="../../src/Mode/Modes.cs" />
     <Compile Include="../../src/Helpers/AppConfig.cs" />
     <!-- ASUS mouse port: MouseModelTests compare every model with the Windows source. -->

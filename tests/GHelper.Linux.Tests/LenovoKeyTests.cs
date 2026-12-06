@@ -11,7 +11,7 @@ public static class LenovoKeyTests
         Console.WriteLine();
         Console.WriteLine("--- Lenovo keys ---");
 
-        Harness.Scenario("LenovoKeys_FnN_OpensAppLikeNovo", _ =>
+        Harness.Scenario("LenovoKeys_BindingOfEachKey", _ =>
         {
             // ideapad-laptop sends KEY_ROOT_MENU for Fn+N (WMI key 0x2a, LLT FnN).
             Harness.AssertEqual("novo", LinuxLenovoWmi.KeyBinding(0x26a), "KEY_ROOT_MENU");
