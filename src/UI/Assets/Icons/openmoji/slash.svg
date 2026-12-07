@@ -1,0 +1,10 @@
+<svg id="emoji" viewBox="8.50 12.50 55.00 47.00" xmlns="http://www.w3.org/2000/svg">
+  <!-- Custom Slash icon (OpenMoji has none): a laptop lid with the diagonal Slash LED strip. -->
+  <g id="color">
+    <rect x="11" y="15" width="50" height="42" rx="4" fill="#3F3F3F"/>
+    <path fill="none" stroke="#92D3F5" stroke-width="4" stroke-dasharray="3.6 1.6" d="m19,23 34,26"/>
+  </g>
+  <g id="line">
+    <rect x="11" y="15" width="50" height="42" rx="4" fill="none" stroke="#000" stroke-linejoin="round" stroke-width="2"/>
+  </g>
+</svg>

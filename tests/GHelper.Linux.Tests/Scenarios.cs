@@ -293,6 +293,9 @@ public static class Scenarios
         MiniLed_Reapply_OtherModel_NoWrite();
         MiniLed_Reapply_NoMiniLed_NoWrite();
 
+        Console.WriteLine("\n Lid lights ");
+        LidLights_EachModelGetsOnePanel();
+
         Console.WriteLine("\n LED trigger (Lenovo keyboard Auto) ");
         LedTrigger_ListedActive();
         LedTrigger_ListedInactive();
@@ -2441,6 +2444,45 @@ public static class Scenarios
             GHelper.Linux.Display.MiniLed.Reapply(sb.Wmi);
 
             AssertEqual(0, sb.Wmi.MiniLedWrites.Count, "no write");
+        });
+
+    // The main window shows the AnimeMatrix panel on IsAnimeMatrix models and the
+    // Slash Lighting panel on IsSlash models. Real DMI names; no model gets both.
+    static void LidLights_EachModelGetsOnePanel()
+        => Scenario(nameof(LidLights_EachModelGetsOnePanel), _ =>
+        {
+            var model = typeof(AppConfig).GetField("_model", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static)!;
+            string[] matrix =
+            [
+                "ROG Zephyrus G14 GA401QEC_GA401QEC", "ROG Zephyrus G14 GA402XY_GA402XY",
+                "ROG Zephyrus M16 GU604VY_GU604VY", "ROG Strix G16 G615LW_G615LW",
+                "ROG Strix SCAR 16 G635LX_G635LX", "ROG Strix G18 G815LW_G815LW",
+                "ROG Strix SCAR 18 G835LX_G835LX",
+            ];
+            string[] slash =
+            [
+                "ROG Zephyrus G14 GA403UV_GA403UV", "ROG Zephyrus G14 GA403WR_GA403WR",
+                "ROG Zephyrus G16 GU605MV_GU605MV", "ROG Zephyrus G16 GU605CW_GU605CW",
+                "ROG Zephyrus G16 GA605WV_GA605WV", "ROG Zephyrus G14 GU405AW",
+                "ROG Zephyrus G16 GU606AX", "ROG Zephyrus Duo GX651AX",
+            ];
+            try
+            {
+                foreach (var name in matrix)
+                {
+                    model.SetValue(null, name);
+                    Assert(AppConfig.IsAnimeMatrix() && !AppConfig.IsSlash(), name + ": AnimeMatrix panel only");
+                }
+                foreach (var name in slash)
+                {
+                    model.SetValue(null, name);
+                    Assert(AppConfig.IsSlash() && !AppConfig.IsAnimeMatrix(), name + ": Slash panel only");
+                }
+            }
+            finally
+            {
+                model.SetValue(null, null);
+            }
         });
 
     // Lenovo keyboard Auto (kernel 7.5+): the "ideapad-auto" LED trigger.
