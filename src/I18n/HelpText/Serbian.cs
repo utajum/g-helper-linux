@@ -38,7 +38,7 @@ internal static class Serbian
         ["MainWindow.comboMatrixBrightness"] = "Осветљеност екрана AniMe Matrix на поклопцу.",
         ["MainWindow.buttonMatrixSettings"] = "Отвара подешавања слике AniMe Matrix: слика или GIF, увећање, контраст, гама, скалирање и ротација.",
         ["MainWindow.comboSlashMode"] = "Анимација LED траке Slash. Додатно користи подешавања из Додатно > Осветљење > Slash осветљење.",
-        ["MainWindow.comboSlashBrightness"] = "Осветљеност LED траке Slash. Уз Додатно, осветљеност задаје Додатно > Осветљење > Slash осветљење.",
+        ["MainWindow.comboSlashBrightness"] = "Осветљеност LED траке Slash. Када је изабрано Додатно, осветљеност задаје Додатно > Осветљење > Slash осветљење.",
         ["MainWindow.buttonSlashSettings"] = "Отвара Додатно > Осветљење > Slash осветљење: анимација, осветљеност, брзина и када трака светли.",
         ["MainWindow.sliderBattery"] = "Ограничење пуњења батерије. Пуњење стаје на овом нивоу да би батерија дуже трајала. Уписује се у драјвер батерије у језгру; остаје после поновног покретања ако су системске датотеке инсталиране.",
         ["MainWindow.buttonBattery60"] = "Пуни само до 60%. Најбоље за век батерије када је лаптоп скоро стално на мрежи.",

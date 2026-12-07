@@ -38,7 +38,7 @@ internal static class Polish
         ["MainWindow.comboMatrixBrightness"] = "Jasność ekranu AniMe Matrix na pokrywie.",
         ["MainWindow.buttonMatrixSettings"] = "Otwiera ustawienia obrazu AniMe Matrix: obraz lub GIF, powiększenie, kontrast, gamma, skalowanie i obrót.",
         ["MainWindow.comboSlashMode"] = "Animacja paska LED Slash. Dodatkowe używa ustawień z Dodatkowe > Podświetlenie > Podswietlenie Slash.",
-        ["MainWindow.comboSlashBrightness"] = "Jasność paska LED Slash. Przy Dodatkowe jasność ustawia Dodatkowe > Podświetlenie > Podswietlenie Slash.",
+        ["MainWindow.comboSlashBrightness"] = "Jasność paska LED Slash. Gdy wybrano Dodatkowe, jasność ustawia Dodatkowe > Podświetlenie > Podswietlenie Slash.",
         ["MainWindow.buttonSlashSettings"] = "Otwiera Dodatkowe > Podświetlenie > Podswietlenie Slash: animacja, jasność, szybkość i kiedy światła świecą.",
         ["MainWindow.sliderBattery"] = "Limit ładowania baterii. Ładowanie zatrzymuje się na tym poziomie, aby bateria dłużej działała. Zapisywany w sterowniku baterii jądra; zostaje po restarcie, jeśli pliki systemowe są zainstalowane.",
         ["MainWindow.buttonBattery60"] = "Ładuj tylko do 60%. Najlepsze dla żywotności baterii, gdy laptop jest prawie zawsze podłączony.",

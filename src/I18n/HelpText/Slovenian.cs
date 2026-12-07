@@ -38,7 +38,7 @@ internal static class Slovenian
         ["MainWindow.comboMatrixBrightness"] = "Svetlost zaslona AniMe Matrix na pokrovu.",
         ["MainWindow.buttonMatrixSettings"] = "Odpre nastavitve slike AniMe Matrix: slika ali GIF, povečava, kontrast, gama, prilagajanje velikosti in sukanje.",
         ["MainWindow.comboSlashMode"] = "Animacija traku LED Slash. Dodatno uporabi nastavitve iz Dodatno > Osvetlitev > Slash osvetlitev.",
-        ["MainWindow.comboSlashBrightness"] = "Svetlost traku LED Slash. Pri Dodatno svetlost nastavi Dodatno > Osvetlitev > Slash osvetlitev.",
+        ["MainWindow.comboSlashBrightness"] = "Svetlost traku LED Slash. Ko je izbrano Dodatno, svetlost nastavi Dodatno > Osvetlitev > Slash osvetlitev.",
         ["MainWindow.buttonSlashSettings"] = "Odpre Dodatno > Osvetlitev > Slash osvetlitev: animacija, svetlost, hitrost in kdaj lučke svetijo.",
         ["MainWindow.sliderBattery"] = "Omejitev polnjenja baterije. Polnjenje se ustavi pri tej ravni, da baterija dlje zdrži. Zapiše se v gonilnik baterije v jedru; ostane po ponovnem zagonu, če so nameščene sistemske datoteke.",
         ["MainWindow.buttonBattery60"] = "Polni samo do 60%. Najboljše za življenjsko dobo baterije, ko je prenosnik skoraj vedno priklopljen.",

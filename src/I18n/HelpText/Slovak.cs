@@ -38,7 +38,7 @@ internal static class Slovak
         ["MainWindow.comboMatrixBrightness"] = "Jas displeja AniMe Matrix na veku.",
         ["MainWindow.buttonMatrixSettings"] = "Otvorí nastavenia obrázka AniMe Matrix: obrázok alebo GIF, priblíženie, kontrast, gama, škálovanie a otočenie.",
         ["MainWindow.comboSlashMode"] = "Animácia LED pásika Slash. Extra použije nastavenia z Extra > Osvetlenie > Podsvietenie Slash.",
-        ["MainWindow.comboSlashBrightness"] = "Jas LED pásika Slash. Pri Extra nastaví jas Extra > Osvetlenie > Podsvietenie Slash.",
+        ["MainWindow.comboSlashBrightness"] = "Jas LED pásika Slash. Keď je vybraté Extra, jas nastaví Extra > Osvetlenie > Podsvietenie Slash.",
         ["MainWindow.buttonSlashSettings"] = "Otvorí Extra > Osvetlenie > Podsvietenie Slash: animácia, jas, rýchlosť a kedy svetlá svietia.",
         ["MainWindow.sliderBattery"] = "Limit nabíjania batérie. Nabíjanie sa zastaví na tejto úrovni, aby batéria vydržala dlhšie. Zapisuje sa do ovládača batérie v jadre; zostane po reštarte, ak sú nainštalované systémové súbory.",
         ["MainWindow.buttonBattery60"] = "Nabíjať len do 60%. Najlepšie pre životnosť batérie, keď je notebook skoro stále v sieti.",

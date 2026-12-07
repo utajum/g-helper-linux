@@ -38,7 +38,7 @@ internal static class Lithuanian
         ["MainWindow.comboMatrixBrightness"] = "Dangčio AniMe Matrix ekrano ryškumas.",
         ["MainWindow.buttonMatrixSettings"] = "Atidaro AniMe Matrix paveikslėlio nustatymus: vaizdas ar GIF, mastelis, kontrastas, gama, mastelio keitimas ir pasukimas.",
         ["MainWindow.comboSlashMode"] = "Slash LED juostos animacija. Papildomi naudoja nustatymus iš Papildomi > Apšvietimas > Slash apsvietimas.",
-        ["MainWindow.comboSlashBrightness"] = "Slash LED juostos ryškumas. Su Papildomi ryškumą nustato Papildomi > Apšvietimas > Slash apsvietimas.",
+        ["MainWindow.comboSlashBrightness"] = "Slash LED juostos ryškumas. Kai pasirinkta Papildomi, ryškumą nustato Papildomi > Apšvietimas > Slash apsvietimas.",
         ["MainWindow.buttonSlashSettings"] = "Atidaro Papildomi > Apšvietimas > Slash apsvietimas: animacija, ryškumas, greitis ir kada šviesos dega.",
         ["MainWindow.sliderBattery"] = "Baterijos įkrovimo riba. Įkrovimas sustoja šiame lygyje, kad baterija tarnautų ilgiau. Įrašoma į branduolio baterijos tvarkyklę; lieka po paleidimo iš naujo, kai sistemos failai įdiegti.",
         ["MainWindow.buttonBattery60"] = "Įkrauti tik iki 60%. Geriausia baterijos tarnavimui, kai nešiojamasis kompiuteris beveik visada prijungtas prie tinklo.",

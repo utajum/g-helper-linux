@@ -38,7 +38,7 @@ internal static class Latvian
         ["MainWindow.comboMatrixBrightness"] = "Vāka AniMe Matrix displeja spilgtums.",
         ["MainWindow.buttonMatrixSettings"] = "Atver AniMe Matrix attēla iestatījumus: attēls vai GIF, tālummaiņa, kontrasts, gamma, mērogošana un pagriešana.",
         ["MainWindow.comboSlashMode"] = "Slash LED joslas animācija. Papildu izmanto iestatījumus sadaļā Papildu > Apgaismojums > Slash apgaismojums.",
-        ["MainWindow.comboSlashBrightness"] = "Slash LED joslas spilgtums. Ar Papildu spilgtumu nosaka Papildu > Apgaismojums > Slash apgaismojums.",
+        ["MainWindow.comboSlashBrightness"] = "Slash LED joslas spilgtums. Ja ir izvēlēts Papildu, spilgtumu nosaka Papildu > Apgaismojums > Slash apgaismojums.",
         ["MainWindow.buttonSlashSettings"] = "Atver Papildu > Apgaismojums > Slash apgaismojums: animācija, spilgtums, ātrums un kad gaismas deg.",
         ["MainWindow.sliderBattery"] = "Akumulatora uzlādes ierobežojums. Uzlāde apstājas šajā līmenī, lai akumulators kalpotu ilgāk. Ierakstīts kodola akumulatora draiverī; paliek pēc restarta, ja sistēmas faili ir instalēti.",
         ["MainWindow.buttonBattery60"] = "Uzlādēt tikai līdz 60%. Labākais akumulatora mūžam, ja klēpjdators lielāko daļu laika ir pieslēgts tīklam.",
