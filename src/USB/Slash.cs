@@ -28,6 +28,13 @@ public static class Slash
         SlashMode.GameOver, SlashMode.Start, SlashMode.Buzzer,
     };
 
+    /// <summary>
+    /// Modes of the main window Slash Lighting panel. AniMatrixControl.SetSlash runs
+    /// mode matrix_running - 1, and matrix_running 0 applies the Extra window settings (Init).
+    /// Audio is left out: SetSlash has no audio visualizer.
+    /// </summary>
+    public static readonly SlashMode[] PanelModes = Enum.GetValues<SlashMode>()[..(int)SlashMode.Audio];
+
     /// <summary>Firmware mode code for a mode (from SlashDevice.ModeCodes).</summary>
     public static int ModeCode(SlashMode m) => SlashDevice.ModeCodes[m];
 
@@ -35,6 +42,7 @@ public static class Slash
     public static string ModeName(SlashMode m) => m switch
     {
         SlashMode.GameOver => "Game Over",
+        SlashMode.BatteryLevel => "Battery Level",
         _ => m.ToString(),
     };
 

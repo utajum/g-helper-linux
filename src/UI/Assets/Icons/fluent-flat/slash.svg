@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Custom Slash icon (no emoji set has one): a laptop lid with the
+     diagonal Slash LED strip, like the Slash icon of Windows G-Helper. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="8.46 16.46 111.09 95.09">
+  <rect x="10" y="18" width="108" height="92" rx="14" fill="#607d8b"/>
+  <rect x="18" y="26" width="92" height="76" rx="8" fill="#263238"/>
+  <path d="M 34 40 L 94 88" stroke="#4dd0e1" stroke-opacity="0.45"
+        stroke-width="18" stroke-linecap="round"/>
+  <path d="M 34 40 L 94 88" stroke="#e0f7fa" stroke-width="9"
+        stroke-dasharray="7.6 3.4"/>
+</svg>

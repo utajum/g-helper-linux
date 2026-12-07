@@ -47,6 +47,18 @@ line - chose the repeat / loop visual over the original stopwatch
 because echo IS repeated sound), `wave` (reverb), `headphones`
 (self-monitor).
 
+Required Slash icon (1, the Slash Lighting panel of the main window):
+`slash`. Icon sets use a square with a slash or a laptop via the Iconify
+API (bootstrap and iconoir `slash-square`, lucide `square-slash`, tabler
+and tabler-phosphor `square-forbid`, phosphor `selection-slash` and
+`selection-slash-light`, fluent-system `slash-forward-24-regular`,
+material `pen-size-3`, game-icons `quick-slash`, icomoon-free and
+pixelarticons `laptop`, papirus `laptop-symbolic`). No emoji set has a
+Slash: `noto/slash.svg` is a hand-made laptop lid with the Slash LED
+strip, copied to twemoji, blobmoji, emojitwo and fluent-*; openmoji and
+openmoji-black have the same drawing in OpenMoji style. Same colour and
+`viewBox` treatment as the other icons of each set.
+
 Optional bold variants (5, used in section headers): `bolt-bold`,
 `gamepad-bold`, `desktop-bold`, `keyboard-bold`, `battery-bold`.
 

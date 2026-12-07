@@ -141,6 +141,7 @@ public partial class MainWindow : Window
         RefreshFnLockButton();
         RefreshAudioToggle();
         RefreshAnimeMatrix();
+        RefreshSlash();
         RefreshSensorData();
         RefreshAllyPanel();
 
@@ -1821,8 +1822,8 @@ public partial class MainWindow : Window
     public void RefreshAnimeMatrix()
     {
         bool devMode = Helpers.AppConfig.Is("show_anime_matrix_dev");
-        bool hasDevice = App.AnimeMatrix?.IsValid == true;
-        bool show = devMode || hasDevice || Helpers.AppConfig.IsAnimeMatrix() || Helpers.AppConfig.IsSlash();
+        bool hasDevice = App.AnimeMatrix?.deviceMatrix is not null;
+        bool show = devMode || hasDevice || Helpers.AppConfig.IsAnimeMatrix();
 
         panelAnimeMatrix.IsVisible = show;
 
@@ -1839,11 +1840,39 @@ public partial class MainWindow : Window
             comboMatrixBrightness.SelectedIndex = bright;
     }
 
+    /// <summary>
+    /// Show the Slash Lighting panel on Slash models or when the dev
+    /// checkbox (<c>show_slash_dev</c>) is enabled. Its combos set the same
+    /// matrix_running and matrix_brightness as the AnimeMatrix panel.
+    /// </summary>
+    public void RefreshSlash()
+    {
+        bool show = Helpers.AppConfig.IsSlash() || Helpers.AppConfig.Is("show_slash_dev");
+
+        panelSlash.IsVisible = show;
+
+        if (!show)
+            return;
+
+        if (comboSlashMode.ItemCount == 1)
+            foreach (var slashMode in Slash.PanelModes)
+                comboSlashMode.Items.Add(Slash.ModeName(slashMode));
+
+        int mode = Helpers.AppConfig.Get("matrix_running", 0);
+        if (mode >= 0 && mode < comboSlashMode.ItemCount)
+            comboSlashMode.SelectedIndex = mode;
+
+        // AniMatrixControl.SetSlash reads 0 (Off) when the key is not set.
+        int bright = Helpers.AppConfig.Get("matrix_brightness", 0);
+        if (bright >= 0 && bright < comboSlashBrightness.ItemCount)
+            comboSlashBrightness.SelectedIndex = bright;
+    }
+
     private void ComboMatrixMode_SelectionChanged(object? sender, Avalonia.Controls.SelectionChangedEventArgs e)
     {
         if (!_layoutReady)
             return;
-        int mode = comboMatrixMode.SelectedIndex;
+        int mode = ((ComboBox)sender!).SelectedIndex;
         Helpers.AppConfig.Set("matrix_running", mode);
         App.AnimeMatrix?.SetDevice();
     }
@@ -1852,9 +1881,15 @@ public partial class MainWindow : Window
     {
         if (!_layoutReady)
             return;
-        int bright = comboMatrixBrightness.SelectedIndex;
+        int bright = ((ComboBox)sender!).SelectedIndex;
         Helpers.AppConfig.Set("matrix_brightness", bright);
         App.AnimeMatrix?.SetDevice();
+    }
+
+    private void ButtonSlashSettings_Click(object? sender, RoutedEventArgs e)
+    {
+        ButtonExtra_Click(sender, e);
+        _extraWindow?.ShowSlashSettings();
     }
 
     private MatrixWindow? _matrixWindow;

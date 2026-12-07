@@ -241,6 +241,14 @@ public partial class ExtraWindow : Window
         ApplySearch();
     }
 
+    /// <summary>Opens the Lighting tab and scrolls to the Slash Lighting section.</summary>
+    public void ShowSlashSettings()
+    {
+        textSearch.Text = "";
+        tabStrip.SelectedIndex = Array.IndexOf(_tabPanels, tabLighting);
+        Dispatcher.UIThread.Post(() => panelSlash.BringIntoView(), DispatcherPriority.Loaded);
+    }
+
     private void Search_KeyDown(object? sender, KeyEventArgs e)
     {
         if (e.Key == Key.F && e.KeyModifiers == KeyModifiers.Control)
