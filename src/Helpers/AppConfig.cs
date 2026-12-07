@@ -582,7 +582,7 @@ public static class AppConfig
         ContainsModel(" M5406KA") || ContainsModel(" M5406NA") || ContainsModel(" M5406UA") || ContainsModel(" M5406WA") ||
         ContainsModel(" M5506NA") || ContainsModel(" M5506UA") || ContainsModel(" M5506WA") ||
         ContainsModel(" M5606KA") || ContainsModel(" M5606NA") || ContainsModel(" M5606UA") || ContainsModel(" M5606WA") ||
-        (IsTUF() && !(ContainsModel("FX507Z") || ContainsModel("FA617") || (ContainsModel("FA607") && !ContainsModel("FA607N")) || ContainsModel("FX607")));
+        (IsTUF() && !(ContainsModel("FX507Z") || ContainsModel("FA617") || (ContainsModel("FA607") && !ContainsModel("FA607N")) || ContainsModel("FX607") || ContainsModel("FA401WU") || ContainsModel("FA401WV")));
 
     // Dynamic boost
     public static bool DynamicBoost5() => ContainsModel("GZ301ZE") ||

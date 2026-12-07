@@ -296,6 +296,9 @@ public static class Scenarios
         Console.WriteLine("\n Lid lights ");
         LidLights_EachModelGetsOnePanel();
 
+        Console.WriteLine("\n Charge limit ");
+        ChargeLimit_FA401WUandWV_Not6080();
+
         Console.WriteLine("\n LED trigger (Lenovo keyboard Auto) ");
         LedTrigger_ListedActive();
         LedTrigger_ListedInactive();
@@ -2477,6 +2480,29 @@ public static class Scenarios
                 {
                     model.SetValue(null, name);
                     Assert(AppConfig.IsSlash() && !AppConfig.IsAnimeMatrix(), name + ": Slash panel only");
+                }
+            }
+            finally
+            {
+                model.SetValue(null, null);
+            }
+        });
+
+    static void ChargeLimit_FA401WUandWV_Not6080()
+        => Scenario(nameof(ChargeLimit_FA401WUandWV_Not6080), _ =>
+        {
+            var model = typeof(AppConfig).GetField("_model", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static)!;
+            try
+            {
+                foreach (var name in new[] { "ASUS TUF Gaming A14 FA401WV_FA401WV", "ASUS TUF Gaming A14 FA401WU_FA401WU" })
+                {
+                    model.SetValue(null, name);
+                    Assert(!AppConfig.IsChargeLimit6080(), name + ": no 60/80/100 list");
+                }
+                foreach (var name in new[] { "ASUS TUF Gaming A14 FA401UV_FA401UV", "ASUS TUF Gaming A14 FA401KH_FA401KH" })
+                {
+                    model.SetValue(null, name);
+                    Assert(AppConfig.IsChargeLimit6080(), name + ": 60/80/100 list");
                 }
             }
             finally
