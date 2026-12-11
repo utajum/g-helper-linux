@@ -41,7 +41,8 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
-        panelAudio.IsVisible = !Helpers.AppConfig.Is("disable_audio");
+        panelAudio.IsVisible = !Helpers.AppConfig.Is("disable_audio") || Speech.Dictation.Visible;
+        Speech.Dictation.Changed += RefreshAudioToggle;
         Labels.LanguageChanged += () => Avalonia.Threading.Dispatcher.UIThread.Post(() => ApplyLabels());
         InitDonate();
 
@@ -2169,6 +2170,24 @@ public partial class MainWindow : Window
         _audioWindow?.RefreshFromMain();
     }
 
+    private AsrWindow? _asrWindow;
+
+    private void ButtonAsr_Click(object? sender, RoutedEventArgs e)
+    {
+        if (_asrWindow == null || !_asrWindow.IsVisible)
+        {
+            _asrWindow = new AsrWindow();
+            if (Helpers.AppConfig.Is("topmost"))
+                _asrWindow.Topmost = true;
+            WindowPositioner.CenterOfMainWindowOrPrimaryMonitor(_asrWindow);
+            _asrWindow.Show();
+        }
+        else
+        {
+            _asrWindow.Activate();
+        }
+    }
+
     /// <summary>
     /// Click on the chain-configuration button below the toggle: opens the
     /// dedicated audio window. Never changes the helper's running state.
@@ -2196,9 +2215,14 @@ public partial class MainWindow : Window
     /// </summary>
     public void RefreshAudioToggle()
     {
+        // With the virtual microphone disabled, the row stays for the speech to text button.
         bool audioVisible = !Helpers.AppConfig.Is("disable_audio");
-        bool changed = panelAudio.IsVisible != audioVisible;
-        panelAudio.IsVisible = audioVisible;
+        bool asrVisible = Speech.Dictation.Visible;
+        bool changed = panelAudio.IsVisible != (audioVisible || asrVisible);
+        panelAudio.IsVisible = audioVisible || asrVisible;
+        buttonAudio.IsVisible = buttonAudioToggle.IsVisible = audioVisible;
+        buttonAsr.IsVisible = asrVisible;
+        buttonAsr.Classes.Set("audio-on", Speech.Dictation.On);
 
         bool on = Helpers.AudioHelper.Instance.IsRunning;
         labelAudioToggle.Text = on ? Labels.Get("audio_toggle_on") : Labels.Get("audio_toggle_off");

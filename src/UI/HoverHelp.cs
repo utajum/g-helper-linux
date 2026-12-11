@@ -90,8 +90,9 @@ internal static class HoverHelp
     {
         if (control.Name is not { } name)
             return null;
-        var window = control.FindLogicalAncestorOfType<Window>();
-        return (window == null ? null : Help.Get(_lang, window.GetType().Name + "." + name))
+        // A panel shown in more than one window has its own keys: "AsrPanel.x".
+        var owner = (Control?)control.FindLogicalAncestorOfType<UserControl>() ?? control.FindLogicalAncestorOfType<Window>();
+        return (owner == null ? null : Help.Get(_lang, owner.GetType().Name + "." + name))
             ?? Help.Get(_lang, name);
     }
 

@@ -2,6 +2,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:i18n="clr-namespace:GHelper.Linux.UI"
         xmlns:ctrl="clr-namespace:GHelper.Linux.UI.Controls"
+        xmlns:views="clr-namespace:GHelper.Linux.UI.Views"
         x:Class="GHelper.Linux.UI.Views.ExtraWindow"
         Title="Extra Settings"
         Width="600"
@@ -1187,6 +1188,10 @@
                                       Margin="0,4"
                                       IsCheckedChanged="CheckDisableAudio_Changed" />
 
+                            <CheckBox x:Name="checkDisableAsr" Content="{i18n:Label disable_asr_label}"
+                                      Margin="0,4"
+                                      IsCheckedChanged="CheckDisableAsr_Changed" />
+
                             <StackPanel>
                                 <CheckBox x:Name="checkLenovoMicFix"
                                           Content="Fix internal microphone distortion (limit mic boost)"
@@ -1197,6 +1202,11 @@
                                            FontSize="10" Margin="20,0,0,4" TextWrapping="Wrap" IsVisible="False" />
                             </StackPanel>
                         </StackPanel>
+                    </Border>
+
+                    <!-- Speech to text: the same controls as its window. -->
+                    <Border x:Name="borderAsr" Classes="panel">
+                        <views:AsrPanel />
                     </Border>
 
                     <Border Classes="panel">

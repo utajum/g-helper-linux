@@ -1334,6 +1334,15 @@ public class LinuxAsusWmi : IHardwareControl
 
                         pendingScanCode = -1;
                     }
+                    else if (type == 1 && value == 0)
+                    {
+                        string releasedKey = pendingScanCode >= 0 ? MapScanCodeToBindingName(pendingScanCode) : "";
+                        if (releasedKey == "")
+                            releasedKey = MapLinuxKeyToBindingName(code);
+                        if (releasedKey != "")
+                            KeyBindingReleased?.Invoke(releasedKey);
+                        pendingScanCode = -1;
+                    }
                 }
             }
         }
@@ -1455,6 +1464,8 @@ public class LinuxAsusWmi : IHardwareControl
     /// The string is the binding name that maps to AppConfig key.
     /// </summary>
     public event Action<string>? KeyBindingEvent;
+
+    public event Action<string>? KeyBindingReleased;
 
     /// <summary>
     /// Map Linux KEY_* codes to configurable key binding names.

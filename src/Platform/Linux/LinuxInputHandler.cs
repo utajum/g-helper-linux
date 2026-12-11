@@ -13,6 +13,7 @@ public class LinuxInputHandler : IInputHandler
 {
     public event Action<int>? HotkeyPressed;
     public event Action<string>? KeyBindingPressed;
+    public event Action<string>? KeyBindingReleased;
     private volatile bool _listening;
 
     public void StartListening()
@@ -22,6 +23,7 @@ public class LinuxInputHandler : IInputHandler
         {
             App.Wmi.WmiEvent += OnWmiEvent;
             App.Wmi.KeyBindingEvent += OnKeyBindingEvent;
+            App.Wmi.KeyBindingReleased += OnKeyBindingReleased;
             App.Wmi.SubscribeEvents();
         }
         Helpers.Logger.WriteLine("Input handler started");
@@ -34,6 +36,7 @@ public class LinuxInputHandler : IInputHandler
         {
             App.Wmi.WmiEvent -= OnWmiEvent;
             App.Wmi.KeyBindingEvent -= OnKeyBindingEvent;
+            App.Wmi.KeyBindingReleased -= OnKeyBindingReleased;
         }
         Helpers.Logger.WriteLine("Input handler stopped");
     }
@@ -50,6 +53,13 @@ public class LinuxInputHandler : IInputHandler
         if (!_listening)
             return;
         KeyBindingPressed?.Invoke(bindingName);
+    }
+
+    private void OnKeyBindingReleased(string bindingName)
+    {
+        if (!_listening)
+            return;
+        KeyBindingReleased?.Invoke(bindingName);
     }
 
     public void Dispose()

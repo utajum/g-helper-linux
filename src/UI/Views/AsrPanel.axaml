@@ -1,0 +1,59 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:i18n="clr-namespace:GHelper.Linux.UI"
+             x:Class="GHelper.Linux.UI.Views.AsrPanel">
+
+    <!-- Speech to text settings. Shown in the Speech to text window and,
+         with the same controls, in the Extra window. -->
+    <StackPanel Spacing="8">
+        <Grid ColumnDefinitions="*,Auto">
+            <TextBlock Classes="header" Text="{i18n:Label asr_title}" VerticalAlignment="Center" />
+            <Button Grid.Column="1" x:Name="buttonAsrToggle" Classes="ghelper"
+                    Click="ButtonAsrToggle_Click"
+                    Height="26" Padding="10,0" MinWidth="78" VerticalAlignment="Center">
+                <TextBlock x:Name="labelAsrToggle" Text="Off" HorizontalAlignment="Center"
+                           FontSize="13" FontWeight="SemiBold" VerticalAlignment="Center" />
+            </Button>
+        </Grid>
+
+        <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto" ColumnSpacing="12" RowSpacing="4">
+            <TextBlock Classes="label-dim" Text="{i18n:Label asr_model}" />
+            <TextBlock Grid.Column="1" x:Name="labelAsrModel" TextWrapping="Wrap" />
+            <TextBlock Grid.Row="1" Classes="label-dim" Text="{i18n:Label asr_status}" />
+            <TextBlock Grid.Row="1" Grid.Column="1" x:Name="labelAsrStatus" TextWrapping="Wrap" />
+        </Grid>
+
+        <StackPanel Orientation="Horizontal" Spacing="6">
+            <Button x:Name="buttonAsrDownload" Classes="ghelper" Height="28" Padding="12,0"
+                    Content="{i18n:Label asr_download}" Click="ButtonAsrDownload_Click" />
+            <Button x:Name="buttonAsrDelete" Classes="ghelper" Height="28" Padding="12,0"
+                    Content="{i18n:Label asr_delete}" Click="ButtonAsrDelete_Click" />
+        </StackPanel>
+        <ProgressBar x:Name="progressAsr" Minimum="0" Maximum="100" Height="6" IsVisible="False" />
+
+        <TextBlock Classes="header" Text="{i18n:Label asr_hold_to_talk}" Margin="0,6,0,0" />
+        <Grid ColumnDefinitions="Auto,*,Auto" RowDefinitions="Auto,Auto" ColumnSpacing="12" RowSpacing="6">
+            <TextBlock Classes="label-dim" Text="{i18n:Label asr_app_key}" VerticalAlignment="Center" />
+            <ComboBox Grid.Column="1" Grid.ColumnSpan="2" x:Name="comboAsrKey"
+                      HorizontalAlignment="Stretch" SelectionChanged="ComboAsrKey_Changed" />
+            <TextBlock Grid.Row="1" Classes="label-dim" Text="{i18n:Label asr_desktop_shortcut}"
+                       VerticalAlignment="Center" />
+            <TextBlock Grid.Row="1" Grid.Column="1" x:Name="labelAsrShortcut" VerticalAlignment="Center"
+                       TextWrapping="Wrap" />
+            <Button Grid.Row="1" Grid.Column="2" x:Name="buttonAsrShortcut" Classes="ghelper"
+                    Height="28" Padding="12,0"
+                    Content="{i18n:Label asr_set}" Click="ButtonAsrShortcut_Click" />
+        </Grid>
+        <TextBlock Classes="label-dim" Text="{i18n:Label asr_tip}" FontSize="11" TextWrapping="Wrap" />
+
+        <TextBlock Classes="header" Text="{i18n:Label asr_test}" Margin="0,6,0,0" />
+        <TextBox x:Name="textAsrPreview" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap"
+                 Height="90" PlaceholderText="{i18n:Label asr_test_hint}" />
+        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="6">
+            <Button x:Name="buttonAsrTest" Classes="ghelper" Height="32" HorizontalAlignment="Stretch"
+                    HorizontalContentAlignment="Center" Content="{i18n:Label asr_hold_to_test}" />
+            <Button Grid.Column="1" x:Name="buttonAsrClear" Classes="ghelper" Height="32" Padding="12,0"
+                    Content="{i18n:Label asr_clear}" Click="ButtonAsrClear_Click" />
+        </Grid>
+    </StackPanel>
+</UserControl>

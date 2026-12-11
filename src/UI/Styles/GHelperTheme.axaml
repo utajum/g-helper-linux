@@ -54,6 +54,21 @@
         <Setter Property="Background" Value="#4A3530" />
     </Style>
 
+    <!-- On state of the microphone and speech to text switches: a green accent
+         that does not clash with the blue of the perf / GPU modes. -->
+    <Style Selector="Button.audio-on">
+        <Setter Property="Background" Value="#50C878" />
+        <Setter Property="Foreground" Value="#FFFFFF" />
+        <Setter Property="BorderBrush" Value="#50C878" />
+        <Setter Property="BorderThickness" Value="1" />
+    </Style>
+    <Style Selector="Button.audio-on:pointerover /template/ ContentPresenter">
+        <Setter Property="Background" Value="#67D48B" />
+    </Style>
+    <Style Selector="Button.audio-on:pressed /template/ ContentPresenter">
+        <Setter Property="Background" Value="#3FB565" />
+    </Style>
+
     <!-- Tall mode-selector buttons (perf/GPU) with icon above text -->
     <Style Selector="Button.ghelper-tall">
         <Setter Property="Background" Value="#373737" />

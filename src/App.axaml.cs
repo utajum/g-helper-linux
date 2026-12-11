@@ -449,6 +449,8 @@ public class App : Application
                 });
             }
 
+            Avalonia.Threading.Dispatcher.UIThread.Post(Speech.Dictation.Apply);
+
             // Lenovo internal-mic boost clamp (ALC287 distortion fix): applied
             // at startup and after every resume while the option is on.
             if (AppConfig.IsLenovoDevice() && AppConfig.Is("lenovo_mic_boost_fix"))
@@ -661,6 +663,7 @@ public class App : Application
 
         Input.HotkeyPressed += GHelper.Linux.Input.InputDispatcher.DispatchHotkey;
         Input.KeyBindingPressed += GHelper.Linux.Input.InputDispatcher.DispatchKeyBinding;
+        Input.KeyBindingReleased += GHelper.Linux.Input.InputDispatcher.DispatchKeyBindingRelease;
         Input.StartListening();
 
         // Firmware-driven profile changes (Lenovo Fn+Q): adopt the new mode in
@@ -1523,6 +1526,9 @@ public class App : Application
         { GHelper.Linux.Fan.ManualFanService.Stop(); }
         catch { }
         try
+        { Speech.Dictation.Shutdown(); }
+        catch { }
+        try
         { Input?.Dispose(); }
         catch { }
         try
@@ -1558,6 +1564,7 @@ public class App : Application
         AnimeMatrix?.Dispose();
         GHelper.Linux.Input.NumberPad.Stop();
         GHelper.Linux.Fan.ManualFanService.Stop();
+        Speech.Dictation.Shutdown();
         Platform.Linux.StatusLed.Shutdown();
         Input?.Dispose();
         Wmi?.Dispose();

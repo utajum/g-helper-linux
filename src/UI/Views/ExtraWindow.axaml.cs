@@ -64,9 +64,11 @@ public partial class ExtraWindow : Window
 
             StartBrightnessPolling();
         };
+        Speech.Dictation.Changed += OnDictationChanged;
         Closed += (_, _) =>
         {
             _brightnessTimer?.Stop();
+            Speech.Dictation.Changed -= OnDictationChanged;
         };
     }
 
@@ -837,32 +839,23 @@ public partial class ExtraWindow : Window
 
     private void InitKeyBindings()
     {
-        bool isAlly = Helpers.AppConfig.IsAlly();
-        bool isLenovo = Helpers.AppConfig.IsLenovoDevice();
+        // One row per configurable key of this device (Lenovo has two).
+        var keys = Input.InputDispatcher.BindableKeys();
+        ComboBox[] combos = [comboKeyM4, comboKeyFnF4, comboKeyFnF5];
+        for (int i = 0; i < keys.Length; i++)
+            _keyBindingCombos[combos[i]] = keys[i];
+        comboKeyFnF5.IsVisible = labelKeyFnF5.IsVisible = keys.Length > 2;
 
-        if (isLenovo)
+        if (Helpers.AppConfig.IsLenovoDevice())
         {
-            // Lenovo bindable keys: Novo button (KEY_PROG1/2) and the
-            // refresh-rate toggle key; there is no third configurable key.
-            _keyBindingCombos[comboKeyM4] = "novo";
-            _keyBindingCombos[comboKeyFnF4] = "refresh_rate";
             labelKeyM4.Text = Input.InputDispatcher.ConfigurableKeyNames["novo"];
             labelKeyFnF4.Text = Input.InputDispatcher.ConfigurableKeyNames["refresh_rate"];
-            comboKeyFnF5.IsVisible = false;
-            labelKeyFnF5.IsVisible = false;
         }
-        else
+        else if (Helpers.AppConfig.IsAlly())
         {
-            _keyBindingCombos[comboKeyM4] = "m4";
-            _keyBindingCombos[comboKeyFnF4] = isAlly ? "paddle" : "fnf4";
-            _keyBindingCombos[comboKeyFnF5] = isAlly ? "cc" : "fnf5";
-
-            if (isAlly)
-            {
-                labelKeyM4.Text = Labels.Get("ally_extra_btn_rog");
-                labelKeyFnF4.Text = Labels.Get("ally_extra_btn_paddle");
-                labelKeyFnF5.Text = Labels.Get("ally_extra_btn_cc");
-            }
+            labelKeyM4.Text = Labels.Get("ally_extra_btn_rog");
+            labelKeyFnF4.Text = Labels.Get("ally_extra_btn_paddle");
+            labelKeyFnF5.Text = Labels.Get("ally_extra_btn_cc");
         }
 
         foreach (var (combo, bindingName) in _keyBindingCombos)
@@ -885,6 +878,8 @@ public partial class ExtraWindow : Window
         foreach (var (actionId, _) in Input.InputDispatcher.AvailableKeyActions)
         {
             if (actionId.StartsWith("screenpad_") && !Screenpad.IsAvailable())
+                continue;
+            if (actionId == "dictate" && !Speech.Dictation.Visible)
                 continue;
             combo.Items.Add(new ComboBoxItem { Content = Input.InputDispatcher.GetKeyActionDisplayName(actionId), Tag = actionId });
             if (actionId == currentAction)
@@ -915,6 +910,7 @@ public partial class ExtraWindow : Window
 
         Helpers.AppConfig.Set(bindingName, actionId);
         Helpers.Logger.WriteLine($"Key binding: {bindingName} → {actionId}");
+        Speech.Dictation.NotifyChanged();
     }
 
     // M-KEY FIRMWARE BINDINGS
@@ -1312,6 +1308,9 @@ public partial class ExtraWindow : Window
         checkBetaChannel.IsChecked = Helpers.AppConfig.Is("beta_channel");
 
         checkDisableAudio.IsChecked = Helpers.AppConfig.Is("disable_audio");
+        checkDisableAsr.IsVisible = Speech.AsrModel.Supported;
+        checkDisableAsr.IsChecked = Helpers.AppConfig.Is(Speech.Dictation.DisableKey);
+        borderAsr.IsVisible = Speech.Dictation.Visible;
 
         // Disable OSD/notifications
         checkDisableOsd.IsChecked = Helpers.AppConfig.Is("disable_osd");
@@ -2012,6 +2011,24 @@ public partial class ExtraWindow : Window
                 Helpers.AudioHelper.Instance.Stop();
         }
         App.MainWindowInstance?.RefreshAudioToggle();
+    }
+
+    private void CheckDisableAsr_Changed(object? sender, RoutedEventArgs e)
+    {
+        if (_suppressEvents)
+            return;
+        bool disable = checkDisableAsr.IsChecked ?? false;
+        Speech.Dictation.SetDisabled(disable);
+        borderAsr.IsVisible = !disable;
+    }
+
+    // The dictate key can change in the speech panel; the key combos show it.
+    private void OnDictationChanged()
+    {
+        bool suppress = _suppressEvents;
+        _suppressEvents = true;
+        RefreshKeyBindingCombos();
+        _suppressEvents = suppress;
     }
 
     private void CheckDisableOsd_Changed(object? sender, RoutedEventArgs e)
