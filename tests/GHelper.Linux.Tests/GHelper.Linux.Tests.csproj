@@ -41,9 +41,8 @@
 
   <ItemGroup>
     <!--
-      Only compile the C# files we strictly need. Avoids dragging in
-      Avalonia UI, Skia, HID, etc. Keeps the test build fast and
-      side-effect-free.
+      Only compile the C# files we strictly need. Keeps the test build
+      fast and side-effect-free.
     -->
     <Compile Include="*.cs" />
     <Compile Include="../../src/Display/XrandrBackend.cs" />
