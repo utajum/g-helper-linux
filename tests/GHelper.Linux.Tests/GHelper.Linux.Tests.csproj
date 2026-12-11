@@ -134,6 +134,8 @@
     <Compile Include="../../src/AnimeMatrix/Communication/Packet.cs" />
     <Compile Include="../../src/AnimeMatrix/Communication/Platform/UsbProvider.cs" />
     <Compile Include="../../src/AnimeMatrix/Communication/Platform/LinuxUsbProvider.cs" />
+    <!-- Mouse window combos: ComboItemsTests refill a real Avalonia ComboBox. -->
+    <Compile Include="../../src/UI/ComboItems.cs" />
     <Compile Include="../../src/Helpers/BugReport.cs" />
     <Compile Include="../../src/Helpers/AppUpdate.cs" />
     <Compile Include="../../src/Helpers/LenovoCatalog.cs" />
@@ -145,6 +147,7 @@
 
   <ItemGroup>
     <PackageReference Include="HidSharpCore" Version="1.3.0" />
+    <PackageReference Include="Avalonia" Version="12.2.0" />
   </ItemGroup>
 
 </Project>
