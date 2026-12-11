@@ -151,7 +151,21 @@ public static class InputDispatcher
                 else if (GetKeyAction(key) == "dictate")
                     AppConfig.Remove(key);
             }
+            Speech.Dictation.NotifyChanged();
         }
+    }
+
+    /// <summary>Stores the action of a configurable key. Dictate goes through
+    /// <see cref="DictateKey"/>, so one key dictates.</summary>
+    public static void SetKeyAction(string bindingName, string action)
+    {
+        if (action == "dictate")
+        {
+            DictateKey = bindingName;
+            return;
+        }
+        AppConfig.Set(bindingName, action);
+        Speech.Dictation.NotifyChanged();
     }
 
     /// <summary>Get the current action for a configurable key binding.</summary>

@@ -908,9 +908,8 @@ public partial class ExtraWindow : Window
         if (combo.SelectedItem is not ComboBoxItem item || item.Tag is not string actionId)
             return;
 
-        Helpers.AppConfig.Set(bindingName, actionId);
+        Input.InputDispatcher.SetKeyAction(bindingName, actionId);
         Helpers.Logger.WriteLine($"Key binding: {bindingName} → {actionId}");
-        Speech.Dictation.NotifyChanged();
     }
 
     // M-KEY FIRMWARE BINDINGS

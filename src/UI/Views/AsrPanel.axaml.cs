@@ -112,7 +112,6 @@ public partial class AsrPanel : UserControl
             return;
         InputDispatcher.DictateKey = chosen.Length > 0 ? chosen : null;
         Logger.WriteLine($"Dictation key: '{chosen}'");
-        Dictation.NotifyChanged();
     }
 
     private void ButtonAsrToggle_Click(object? sender, RoutedEventArgs e) =>
