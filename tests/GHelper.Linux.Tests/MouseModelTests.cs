@@ -3,6 +3,7 @@
 // scripts/mouse-golden.sh writes it from ../g-helper.
 
 using GHelper.Linux.AnimeMatrix.Communication.Platform;
+using GHelper.Linux.Peripherals;
 using GHelper.Linux.Peripherals.Mouse;
 
 namespace GHelper.Linux.Tests;
@@ -42,14 +43,7 @@ public static class MouseModelTests
             string root = Path.Combine(Path.GetTempPath(), "ghelper-hidraw-" + Guid.NewGuid().ToString("N")[..8]);
             try
             {
-                // The sysfs layout: relative links, and the class entry is itself a link.
-                string node = Path.Combine(root, "devices", "1-3:1.2", "0003:0B05:1ACE.0007", "hidraw", "hidraw3");
-                Directory.CreateDirectory(node);
-                File.WriteAllText(Path.Combine(root, "devices", "1-3:1.2", "bInterfaceNumber"), "02\n");
-                Directory.CreateSymbolicLink(Path.Combine(node, "device"), "../../../0003:0B05:1ACE.0007");
-                string sysClass = Path.Combine(root, "class", "hidraw");
-                Directory.CreateDirectory(sysClass);
-                Directory.CreateSymbolicLink(Path.Combine(sysClass, "hidraw3"), "../../devices/1-3:1.2/0003:0B05:1ACE.0007/hidraw/hidraw3");
+                string sysClass = AddHidrawNode(root, 3, 2);
 
                 Harness.Assert(LinuxUsbProvider.PathMatches("/dev/hidraw3", "mi_02&col03", sysClass), "mi_02 matches interface 02");
                 Harness.Assert(!LinuxUsbProvider.PathMatches("/dev/hidraw3", "mi_00", sysClass), "mi_00 does not match interface 02");
@@ -61,6 +55,42 @@ public static class MouseModelTests
                 Directory.Delete(root, true);
             }
         });
+
+        // Windows skips the paths that hold the command hint, so "mi_02&col03" skips one collection.
+        Harness.Scenario("Mouse_EventListener_SkipsLikeWindows", _ =>
+        {
+            string root = Path.Combine(Path.GetTempPath(), "ghelper-hidraw-" + Guid.NewGuid().ToString("N")[..8]);
+            try
+            {
+                AddHidrawNode(root, 0, 0);
+                AddHidrawNode(root, 1, 1);
+                string sysClass = AddHidrawNode(root, 2, 2);
+
+                Harness.Assert(!PeripheralEventListener.Watches("/dev/hidraw0", null, out bool drop0, sysClass) && !drop0, "pointer interface 00 is skipped");
+                Harness.Assert(PeripheralEventListener.Watches("/dev/hidraw1", "mi_02&col03", out bool drop1, sysClass) && !drop1, "interface 01 is read in full");
+                Harness.Assert(PeripheralEventListener.Watches("/dev/hidraw2", "mi_02&col03", out bool drop2, sysClass) && drop2,
+                    "interface 02 is read without the command collection");
+                Harness.Assert(!PeripheralEventListener.Watches("/dev/hidraw2", "mi_02", out bool drop3, sysClass) && !drop3, "command interface 02 is skipped");
+            }
+            finally
+            {
+                Directory.Delete(root, true);
+            }
+        });
+    }
+
+    // The sysfs layout: relative links, and the class entry is itself a link. Returns the class directory.
+    private static string AddHidrawNode(string root, int n, int iface)
+    {
+        string usb = $"1-3:1.{iface}", hid = $"0003:0B05:1ACE.000{n}";
+        string node = Path.Combine(root, "devices", usb, hid, "hidraw", $"hidraw{n}");
+        Directory.CreateDirectory(node);
+        File.WriteAllText(Path.Combine(root, "devices", usb, "bInterfaceNumber"), $"{iface:x2}\n");
+        Directory.CreateSymbolicLink(Path.Combine(node, "device"), $"../../../{hid}");
+        string sysClass = Path.Combine(root, "class", "hidraw");
+        Directory.CreateDirectory(sysClass);
+        Directory.CreateSymbolicLink(Path.Combine(sysClass, $"hidraw{n}"), $"../../devices/{usb}/{hid}/hidraw/hidraw{n}");
+        return sysClass;
     }
 
     // Class name -> golden section (starts with "[Name]").

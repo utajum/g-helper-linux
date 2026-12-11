@@ -507,7 +507,7 @@ public abstract partial class AsusMouse : Device, IPeripheral
     public void StartEventListener()
     {
         events ??= new PeripheralEventListener(VendorID(), ProductID(), GetDisplayName(), OnEventReport);
-        events.Start(path);
+        events.Start(path, reportId);
     }
 
     public void StopEventListener()
