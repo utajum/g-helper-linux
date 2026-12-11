@@ -248,6 +248,7 @@ internal static class Dictation
             Session.Reset();
         }
         Logger.WriteLine("ASR worker exited");
+        Error ??= "the speech process stopped";
         NotifyChanged();
     }
 

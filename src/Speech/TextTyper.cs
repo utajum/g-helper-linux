@@ -27,18 +27,17 @@ internal static partial class TextTyper
     private static string _layout = "";
     private static bool _kwinLogged;
 
-    /// <summary>Creates the virtual keyboard. Call early: the compositor needs a moment
-    /// to add a new keyboard before it reads its keys.</summary>
-    internal static bool Start()
+    /// <summary>Starts the typing thread and creates the virtual keyboard. Call early: the
+    /// compositor needs a moment to add a new keyboard before it reads its keys. KWin
+    /// types without the virtual keyboard.</summary>
+    internal static void Start()
     {
-        if (!Keyboard.Start())
-            return false;
         if (_thread == null)
         {
             _thread = new Thread(TypeLoop) { IsBackground = true, Name = "TextTyper" };
             _thread.Start();
         }
-        return true;
+        Keyboard.Start();
     }
 
     internal static void Stop() => Keyboard.Dispose();
