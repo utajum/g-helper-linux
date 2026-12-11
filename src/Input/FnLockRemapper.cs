@@ -834,10 +834,14 @@ public sealed class FnLockRemapper : IDisposable
             bindingName = LinuxAsusWmi.MapScanCodeToBindingName(cachedScan);
         if (!string.IsNullOrEmpty(bindingName))
         {
-            if (ev.value == 1) // press only; release/repeat consumed silently
+            if (ev.value == 1) // press and release; repeat consumed silently
             {
                 DebugLogIfInterest(ev, $"bridge-binding({bindingName})", ev.code);
                 InputDispatcher.RaiseKeyBindingFromFnLock(bindingName);
+            }
+            else if (ev.value == 0)
+            {
+                InputDispatcher.RaiseKeyBindingReleaseFromFnLock(bindingName);
             }
             // Always suppress; clear cached scan so it isn't reused.
             _lastScanByFd.Remove(fd);

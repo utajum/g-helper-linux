@@ -228,6 +228,10 @@ public static class InputDispatcher
     public static void RaiseKeyBindingFromFnLock(string bindingName) =>
         Avalonia.Threading.Dispatcher.UIThread.Post(() => DispatchKeyBinding(bindingName));
 
+    /// <summary>The release of a key that <see cref="RaiseKeyBindingFromFnLock"/> pressed.</summary>
+    public static void RaiseKeyBindingReleaseFromFnLock(string bindingName) =>
+        Avalonia.Threading.Dispatcher.UIThread.Post(() => DispatchKeyBindingRelease(bindingName));
+
     /// <summary>
     /// Re-entry point for the FnLockRemapper when an F-key is mapped to an
     /// action target (e.g. F4 → "aura"). Bypasses the binding-name lookup
