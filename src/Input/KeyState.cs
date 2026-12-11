@@ -88,17 +88,4 @@ internal sealed class KeyState : IDisposable
                 yield return handler;
         }
     }
-
-    /// <summary>The evdev code of a key as desktops name it in a shortcut ("F7", "Pause"), or null.</summary>
-    internal static ushort? CodeOf(string name) => name switch
-    {
-        _ when name.Length is 2 or 3 && name[0] == 'F' && int.TryParse(name[1..], out int n) && n is >= 1 and <= 24 =>
-            (ushort)(n <= 10 ? 58 + n : n <= 12 ? 76 + n : 170 + n),
-        "Pause" => 119,
-        "Print" => 99,
-        "Insert" => 110,
-        "Menu" => 127,
-        "ScrollLock" => 70,
-        _ => null,
-    };
 }

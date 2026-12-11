@@ -117,6 +117,7 @@
     <Compile Include="../../src/Input/KwinFakeInput.cs" />
     <Compile Include="../../src/Speech/TextTyper.cs" />
     <Compile Include="../../src/Speech/KeyboardLayout.cs" />
+    <Compile Include="../../src/Speech/ShortcutTrigger.cs" />
     <Compile Include="../../src/Speech/DictationSession.cs" />
     <Compile Include="../../src/Speech/AsrProtocol.cs" />
     <Compile Include="../../src/Speech/AppScope.cs" />

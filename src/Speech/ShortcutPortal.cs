@@ -38,11 +38,6 @@ internal static class ShortcutPortal
     /// <summary>The key the desktop shows for the shortcut, for example "Meta+F12", or null.</summary>
     internal static string? Trigger { get; private set; }
 
-    /// <summary>The key includes a modifier, so typing while it is held would fire shortcuts.</summary>
-    internal static bool TriggerHasModifier =>
-        Trigger is { } t && new[] { "Ctrl", "Control", "Alt", "Shift", "Meta", "Super" }
-            .Any(m => t.Contains(m, StringComparison.OrdinalIgnoreCase));
-
     internal static async Task StartAsync()
     {
         DBusConnection conn;
@@ -227,10 +222,6 @@ internal static class ShortcutPortal
         return session == _session ? id : null;
     }
 
-    /// <summary>The evdev code of a trigger without modifiers ("F7"), or null.</summary>
-    internal static ushort? TriggerKey =>
-        Trigger is { } t && !TriggerHasModifier ? Input.KeyState.CodeOf(t) : null;
-
     // KDE ends a held shortcut when another key is typed and then sends no release.
     // When this user can read the trigger key, its own release ends the session.
     private static void OnKey(string? id, bool down)
@@ -239,7 +230,8 @@ internal static class ShortcutPortal
             return;
         if (down)
         {
-            if (Dictation.KeyDown(deferTyping: TriggerHasModifier) && TriggerKey is { } code)
+            string? trigger = Trigger;
+            if (Dictation.KeyDown(deferTyping: ShortcutTrigger.HasModifier(trigger)) && ShortcutTrigger.KeyCode(trigger) is { } code)
                 StartKeyWatch(code);
         }
         else

@@ -198,15 +198,27 @@ public static class SpeechTests
             Harness.AssertEqual(DictationSession.Change.Stop, s.ShortcutKeyUp(), "release before any typing stops");
         });
 
-        Harness.Scenario("Speech_KeyState_CodeOf", _ =>
+        Harness.Scenario("Speech_ShortcutTrigger_KeyCode", _ =>
         {
-            Harness.AssertEqual((ushort?)65, Input.KeyState.CodeOf("F7"), "F7");
-            Harness.AssertEqual((ushort?)88, Input.KeyState.CodeOf("F12"), "F12");
-            Harness.AssertEqual((ushort?)183, Input.KeyState.CodeOf("F13"), "F13");
-            Harness.AssertEqual((ushort?)194, Input.KeyState.CodeOf("F24"), "F24");
-            Harness.AssertEqual((ushort?)119, Input.KeyState.CodeOf("Pause"), "Pause");
-            Harness.AssertEqual(null, Input.KeyState.CodeOf("X"), "letters are not mapped");
-            Harness.AssertEqual(null, Input.KeyState.CodeOf("F25"), "no F25");
+            Harness.AssertEqual((ushort?)65, ShortcutTrigger.KeyCode("F7"), "F7");
+            Harness.AssertEqual((ushort?)88, ShortcutTrigger.KeyCode("F12"), "F12");
+            Harness.AssertEqual((ushort?)183, ShortcutTrigger.KeyCode("F13"), "F13");
+            Harness.AssertEqual((ushort?)194, ShortcutTrigger.KeyCode("F24"), "F24");
+            Harness.AssertEqual((ushort?)119, ShortcutTrigger.KeyCode("Pause"), "Pause");
+            Harness.AssertEqual(null, ShortcutTrigger.KeyCode("X"), "letters are not mapped");
+            Harness.AssertEqual(null, ShortcutTrigger.KeyCode("F25"), "no F25");
+            Harness.AssertEqual(null, ShortcutTrigger.KeyCode("Meta+F12"), "a key with a modifier is not watched");
+            Harness.AssertEqual(null, ShortcutTrigger.KeyCode(null), "no shortcut");
+        });
+
+        // A modifier in the shortcut makes the text wait for the release.
+        Harness.Scenario("Speech_ShortcutTrigger_HasModifier", _ =>
+        {
+            Harness.Assert(ShortcutTrigger.HasModifier("Meta+F12"), "Meta");
+            Harness.Assert(ShortcutTrigger.HasModifier("Ctrl+Alt+D"), "Ctrl and Alt");
+            Harness.Assert(ShortcutTrigger.HasModifier("Shift+F7"), "Shift");
+            Harness.Assert(!ShortcutTrigger.HasModifier("F7"), "plain key");
+            Harness.Assert(!ShortcutTrigger.HasModifier(null), "no shortcut");
         });
 
         // /proc/bus/input/devices of the LOQ: a keyboard with F7 (65) and a power button without it.
