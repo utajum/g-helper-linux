@@ -18,6 +18,7 @@
     <OutputType>Exe</OutputType>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <RootNamespace>GHelper.Linux.Tests</RootNamespace>
     <AssemblyName>ghelper-tests</AssemblyName>
 
@@ -111,6 +112,15 @@
     <Compile Include="../../src/Input/NumberPadPointer.cs" />
     <Compile Include="../../src/Input/NumberPad.cs" />
     <Compile Include="../../src/Input/EvdevInterop.cs" />
+    <Compile Include="../../src/Input/OskUinput.cs" />
+    <Compile Include="../../src/Input/KeyState.cs" />
+    <Compile Include="../../src/Input/KwinFakeInput.cs" />
+    <Compile Include="../../src/Speech/TextTyper.cs" />
+    <Compile Include="../../src/Speech/KeyboardLayout.cs" />
+    <Compile Include="../../src/Speech/ShortcutTrigger.cs" />
+    <Compile Include="../../src/Speech/DictationSession.cs" />
+    <Compile Include="../../src/Speech/AsrProtocol.cs" />
+    <Compile Include="../../src/Speech/AppScope.cs" />
     <Compile Include="../../src/Input/Z13Keyboard.cs" />
     <Compile Include="../../src/USB/HidIdleClose.cs" />
     <Compile Include="../../src/Helpers/AppConfig.cs" />

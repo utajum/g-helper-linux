@@ -41,6 +41,7 @@ public static class Program
             ModeSlotTests.RunAll();
             HidIdleCloseTests.RunAll();
             PlasmaPanelLayoutTests.RunAll();
+            SpeechTests.RunAll();
         }
         finally
         {

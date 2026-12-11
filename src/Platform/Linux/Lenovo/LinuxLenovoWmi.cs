@@ -51,6 +51,8 @@ public class LinuxLenovoWmi : IHardwareControl
     /// (KEY_REFRESH_RATE_TOGGLE from the ideapad WMI hotkeys).</summary>
     public event Action<string>? KeyBindingEvent;
 
+    public event Action<string>? KeyBindingReleased;
+
     public event Action<string>? PlatformProfileChanged;
 
     public LinuxLenovoWmi()
@@ -584,6 +586,13 @@ public class LinuxLenovoWmi : IHardwareControl
                             KeyBindingEvent?.Invoke("refresh_rate");
                             break;
                     }
+                }
+                else if (type == EvKey && value == 0)
+                {
+                    if (code is KeyProg1 or KeyProg2)
+                        KeyBindingReleased?.Invoke("novo");
+                    else if (code == KeyRefreshRateToggle)
+                        KeyBindingReleased?.Invoke("refresh_rate");
                 }
                 else if (type == EvSw && code == SwCameraLensCover)
                 {

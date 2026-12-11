@@ -158,6 +158,9 @@ public interface IHardwareControl : IDisposable
     /// <summary>Fired for configurable key bindings (m4, fnf4, fnf5).</summary>
     event Action<string>? KeyBindingEvent;
 
+    /// <summary>Fired when a configurable key goes up, for actions that hold the key.</summary>
+    event Action<string>? KeyBindingReleased;
+
     /// <summary>Fired when platform_profile changes outside the app (e.g. the
     /// firmware thermal-mode hotkey Fn+Q on Lenovo). Payload is the new
     /// kernel profile token ("balanced", "performance", ...).</summary>

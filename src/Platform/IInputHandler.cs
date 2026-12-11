@@ -26,6 +26,9 @@ public interface IInputHandler : IDisposable
     /// </summary>
     event Action<string>? KeyBindingPressed;
 
+    /// <summary>Fired when a configurable key goes up.</summary>
+    event Action<string>? KeyBindingReleased;
+
     /// <summary>Start listening for input events.</summary>
     void StartListening();
 

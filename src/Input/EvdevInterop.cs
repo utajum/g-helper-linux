@@ -186,6 +186,7 @@ internal static class EvdevInterop
     public static readonly uint EVIOCGID = IOR('E', 0x02, (uint)Marshal.SizeOf<InputId>());
     public static readonly uint EVIOCGRAB = IOW('E', 0x90, sizeof(int));
     public static uint EVIOCGNAME(uint len) => IOC(_IOC_READ, 'E', 0x06, len);
+    public static uint EVIOCGKEY(uint len) => IOC(_IOC_READ, 'E', 0x18, len);
     public static uint EVIOCGBIT(uint ev, uint len) => IOC(_IOC_READ, 'E', 0x20u + ev, len);
     public static uint EVIOCGABS(uint abs) => IOC(_IOC_READ, 'E', 0x40u + abs, (uint)Marshal.SizeOf<InputAbsInfo>());
 

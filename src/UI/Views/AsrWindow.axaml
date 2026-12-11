@@ -1,0 +1,16 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:i18n="clr-namespace:GHelper.Linux.UI"
+        xmlns:views="clr-namespace:GHelper.Linux.UI.Views"
+        x:Class="GHelper.Linux.UI.Views.AsrWindow"
+        Title="{i18n:Label asr_title}"
+        Width="520"
+        SizeToContent="Height"
+        CanResize="False"
+        WindowStartupLocation="CenterScreen"
+        Background="#1C1C1C"
+        Icon="avares://ghelper/UI/Assets/favicon.ico">
+    <Border Classes="panel" Margin="10">
+        <views:AsrPanel />
+    </Border>
+</Window>

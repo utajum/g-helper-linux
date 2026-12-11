@@ -59,6 +59,17 @@ strip, copied to twemoji, blobmoji, emojitwo and fluent-*; openmoji and
 openmoji-black have the same drawing in OpenMoji style. Same colour and
 `viewBox` treatment as the other icons of each set.
 
+Required speech-to-text icon (1, the button in the Microphone row):
+`dictate`. Emoji sets use U+1F5E3 SPEAKING HEAD from their upstream
+repositories; icon sets use a speaking person or a microphone via the
+Iconify API (lucide `speech`, phosphor `user-sound`, fluent-system
+`person-voice-24-regular`, material `speech-to-text`, tabler
+`microphone-2`, iconoir `microphone-speaking`, bootstrap and icomoon-free
+`mic`, game-icons `talk`, pixelarticons `message-text`, papirus
+`microphone-sensitivity-high`). Same colour and `viewBox` treatment as the
+other icons of each set. Blobmoji's head is near black upstream, so its
+greys are light (`#b0bec5`, `#eceff1`) to show on the dark button.
+
 Optional bold variants (5, used in section headers): `bolt-bold`,
 `gamepad-bold`, `desktop-bold`, `keyboard-bold`, `battery-bold`.
 

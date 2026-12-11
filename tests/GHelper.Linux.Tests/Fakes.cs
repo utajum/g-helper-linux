@@ -83,6 +83,7 @@ public sealed class FakeAsusWmi : IHardwareControl
 
     public event Action<int>? WmiEvent;
     public event Action<string>? KeyBindingEvent;
+    public event Action<string>? KeyBindingReleased { add { } remove { } }
     public event Action<string>? PlatformProfileChanged { add { } remove { } }
 
     public bool HasKbdBrightnessHwChanged => false;

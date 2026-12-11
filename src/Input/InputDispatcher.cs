@@ -42,6 +42,7 @@ public static class InputDispatcher
         { "touchpad",          "Toggle Touchpad" },
         { "screenpad_up",      "ScreenPad Brightness Up" },
         { "screenpad_down",    "ScreenPad Brightness Down" },
+        { "dictate",           "Dictate (hold)" },
         // ROG Ally controller-mode toggle. Bind this to the M1/M2 buttons on
         // the Ally chassis. Evdev codes for those buttons vary by kernel /
         // BIOS revision and aren't standard XInput - Ally users will need to
@@ -104,6 +105,7 @@ public static class InputDispatcher
             "touchpad" => Labels.Get("action_touchpad"),
             "screenpad_up" => Labels.Get("action_screenpad_up"),
             "screenpad_down" => Labels.Get("action_screenpad_down"),
+            "dictate" => Labels.Get("action_dictate"),
             "ally_toggle_mode" => Labels.Get("action_ally_toggle_mode"),
             "audio_toggle" => Labels.Get("action_audio_toggle"),
             "audio_rnnoise" => Labels.Get("action_audio_rnnoise"),
@@ -125,8 +127,45 @@ public static class InputDispatcher
             "fnf5" => Labels.Get("key_fnf5"),
             "paddle" => Labels.Get("ally_extra_btn_paddle"),
             "cc" => Labels.Get("ally_extra_btn_cc"),
-            _ => bindingName
+            _ => ConfigurableKeyNames.GetValueOrDefault(bindingName, bindingName)
         };
+    }
+
+    /// <summary>The configurable keys of this device, in the order of the Extra window.</summary>
+    public static string[] BindableKeys() =>
+        AppConfig.IsLenovoDevice() ? ["novo", "refresh_rate"]
+        : AppConfig.IsAlly() ? ["m4", "paddle", "cc"]
+        : ["m4", "fnf4", "fnf5"];
+
+    /// <summary>The one configurable key that dictates, or null. Setting a key gives the
+    /// others that dictated their default action back.</summary>
+    public static string? DictateKey
+    {
+        get => BindableKeys().FirstOrDefault(k => GetKeyAction(k) == "dictate");
+        set
+        {
+            foreach (var key in BindableKeys())
+            {
+                if (key == value)
+                    AppConfig.Set(key, "dictate");
+                else if (GetKeyAction(key) == "dictate")
+                    AppConfig.Remove(key);
+            }
+            Speech.Dictation.NotifyChanged();
+        }
+    }
+
+    /// <summary>Stores the action of a configurable key. Dictate goes through
+    /// <see cref="DictateKey"/>, so one key dictates.</summary>
+    public static void SetKeyAction(string bindingName, string action)
+    {
+        if (action == "dictate")
+        {
+            DictateKey = bindingName;
+            return;
+        }
+        AppConfig.Set(bindingName, action);
+        Speech.Dictation.NotifyChanged();
     }
 
     /// <summary>Get the current action for a configurable key binding.</summary>
@@ -179,6 +218,13 @@ public static class InputDispatcher
         ExecuteKeyAction(action);
     }
 
+    /// <summary>A configurable key went up. Only a held action (dictate) uses it.</summary>
+    public static void DispatchKeyBindingRelease(string bindingName)
+    {
+        if (GetKeyAction(bindingName) == "dictate")
+            Speech.Dictation.KeyUp();
+    }
+
     /// <summary>
     /// Re-entry point for the FnLockRemapper bridge. When fn-lock has
     /// exclusively grabbed the device that would normally deliver brightness
@@ -195,6 +241,10 @@ public static class InputDispatcher
     /// </summary>
     public static void RaiseKeyBindingFromFnLock(string bindingName) =>
         Avalonia.Threading.Dispatcher.UIThread.Post(() => DispatchKeyBinding(bindingName));
+
+    /// <summary>The release of a key that <see cref="RaiseKeyBindingFromFnLock"/> pressed.</summary>
+    public static void RaiseKeyBindingReleaseFromFnLock(string bindingName) =>
+        Avalonia.Threading.Dispatcher.UIThread.Post(() => DispatchKeyBindingRelease(bindingName));
 
     /// <summary>
     /// Re-entry point for the FnLockRemapper when an F-key is mapped to an
@@ -287,6 +337,10 @@ public static class InputDispatcher
                     App.System?.ShowNotification(Labels.Get("mini_led"),
                         nextMiniLed != 0 ? Labels.Get("enabled") : Labels.Get("disabled"),
                         "preferences-desktop-display");
+                break;
+
+            case "dictate":
+                Speech.Dictation.KeyDown();
                 break;
 
             case "camera":

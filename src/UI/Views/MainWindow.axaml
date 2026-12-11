@@ -32,21 +32,6 @@
         <Style Selector="Button.fnlock-on:pressed /template/ ContentPresenter">
             <Setter Property="Background" Value="#3AAEEF" />
         </Style>
-        <!-- audio-on mirrors fnlock-on but in a greener accent to signal
-             "noise suppression / DSP chain active" without clashing with
-             the existing perf / GPU blue. -->
-        <Style Selector="Button.audio-on">
-            <Setter Property="Background" Value="#50C878" />
-            <Setter Property="Foreground" Value="#FFFFFF" />
-            <Setter Property="BorderBrush" Value="#50C878" />
-            <Setter Property="BorderThickness" Value="1" />
-        </Style>
-        <Style Selector="Button.audio-on:pointerover /template/ ContentPresenter">
-            <Setter Property="Background" Value="#67D48B" />
-        </Style>
-        <Style Selector="Button.audio-on:pressed /template/ ContentPresenter">
-            <Setter Property="Background" Value="#3FB565" />
-        </Style>
     </Window.Styles>
 
     <ScrollViewer VerticalScrollBarVisibility="Auto"
@@ -348,14 +333,23 @@
                  body button below opens the dedicated G-Helper Audio window
                  for fine-grained per-effect control. -->
             <Border x:Name="panelAudio" Classes="panel">
-                <Grid ColumnDefinitions="Auto,*,Auto,Auto" Margin="2,0,2,0">
+                <Grid ColumnDefinitions="Auto,*,Auto,Auto,Auto" Margin="2,0,2,0">
                     <TextBlock Grid.Column="0" Text="&#x1F399;"
                                FontSize="16"
                                VerticalAlignment="Center" Margin="0,0,8,0" />
                     <TextBlock Grid.Column="1" x:Name="labelAudio" Classes="header"
                                Text="{i18n:Label audio_header_microphone}"
                                VerticalAlignment="Center" />
-                    <Button Grid.Column="2" x:Name="buttonAudio" Classes="ghelper"
+                    <!-- Speech to text: opens its window; green while it is on. -->
+                    <Button Grid.Column="2" x:Name="buttonAsr" Classes="ghelper"
+                            Click="ButtonAsr_Click"
+                            Height="26" Width="32" Padding="0"
+                            HorizontalAlignment="Center" HorizontalContentAlignment="Center"
+                            Margin="0,0,6,0" VerticalAlignment="Center">
+                        <ctrl:Icon IconName="dictate" Width="14" Height="14"
+                                   VerticalAlignment="Center" />
+                    </Button>
+                    <Button Grid.Column="3" x:Name="buttonAudio" Classes="ghelper"
                             Click="ButtonAudio_Click"
                             Height="26" Width="32" Padding="0"
                             HorizontalAlignment="Center" HorizontalContentAlignment="Center"
@@ -363,7 +357,7 @@
                         <ctrl:Icon IconName="equalizer" Width="14" Height="14"
                                    VerticalAlignment="Center" />
                     </Button>
-                    <Button Grid.Column="3" x:Name="buttonAudioToggle" Classes="ghelper"
+                    <Button Grid.Column="4" x:Name="buttonAudioToggle" Classes="ghelper"
                             Click="ButtonAudioToggle_Click"
                             Height="26" Padding="10,0"
                             MinWidth="78"

@@ -13,10 +13,8 @@ namespace GHelper.Linux.Input;
 /// Same device pattern as FnLockRemapper/NumberPad: legacy uinput_user_dev
 /// creation, EV_KEY + EV_SYN + EV_REP, keycodes 1..255 announced.
 /// </summary>
-internal sealed class OskUinput : IDisposable
+internal sealed class OskUinput(string deviceName = "G-Helper OSK") : IDisposable
 {
-    private const string DeviceName = "G-Helper OSK";
-
     private int _fd = -1;
     private readonly object _lock = new();
 
@@ -68,7 +66,7 @@ internal sealed class OskUinput : IDisposable
 
             var udev = new EvdevInterop.UinputUserDev
             {
-                name = DeviceName,
+                name = deviceName,
                 id = new EvdevInterop.InputId
                 {
                     bustype = EvdevInterop.BUS_VIRTUAL,
