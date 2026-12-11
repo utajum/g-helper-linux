@@ -70,6 +70,9 @@ public static class MouseModelTests
                 Harness.Assert(PeripheralEventListener.Watches("/dev/hidraw1", "mi_02&col03", out bool drop1, sysClass) && !drop1, "interface 01 is read in full");
                 Harness.Assert(PeripheralEventListener.Watches("/dev/hidraw2", "mi_02&col03", out bool drop2, sysClass) && drop2,
                     "interface 02 is read without the command collection");
+                // An OMNI mouse takes the receiver node as its path; on Windows it is the col03 path.
+                Harness.Assert(PeripheralEventListener.Watches("/dev/hidraw2", "/dev/hidraw2", out bool dropOmni, sysClass) && dropOmni,
+                    "OMNI receiver node is read without the command collection");
                 Harness.Assert(!PeripheralEventListener.Watches("/dev/hidraw2", "mi_02", out bool drop3, sysClass) && !drop3, "command interface 02 is skipped");
             }
             finally

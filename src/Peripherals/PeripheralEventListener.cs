@@ -23,8 +23,9 @@ internal sealed class PeripheralEventListener
     }
 
     /// <summary>Whether the listener reads a hidraw node. Linux has one node per USB interface
-    /// with all its collections, so a command hint that names a collection ("mi_02&amp;col03")
-    /// keeps the node and sets <paramref name="dropCommand"/>: Windows skips only that collection.</summary>
+    /// with all its collections. Only a hint for a whole interface ("mi_02") skips the node. A
+    /// hint for a collection ("mi_02&amp;col03") or the receiver node of an OMNI mouse keeps it and
+    /// sets <paramref name="dropCommand"/>: Windows skips only the command collection.</summary>
     internal static bool Watches(string devicePath, string? commandPath, out bool dropCommand, string sysClass = "/sys/class/hidraw")
     {
         dropCommand = false;
@@ -33,7 +34,8 @@ internal sealed class PeripheralEventListener
             return false;
         if (commandPath is null || !LinuxUsbProvider.PathMatches(devicePath, commandPath, sysClass))
             return true;
-        dropCommand = commandPath.Contains("&col", StringComparison.OrdinalIgnoreCase);
+        dropCommand = !commandPath.StartsWith("mi_", StringComparison.OrdinalIgnoreCase)
+            || commandPath.Contains("&col", StringComparison.OrdinalIgnoreCase);
         return dropCommand;
     }
 
