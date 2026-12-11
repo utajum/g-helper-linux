@@ -27,7 +27,7 @@ internal static class AsrModel
     ];
 
     private static readonly object Lock = new();
-    private static CancellationTokenSource? _download;
+    private static bool _downloading;
 
     /// <summary>Download size in MB, for the UI.</summary>
     internal static int SizeMb => (int)Math.Round(Downloads.Sum(d => d.Size) / 1_000_000.0);
@@ -60,12 +60,11 @@ internal static class AsrModel
 
     internal static void StartDownload()
     {
-        CancellationTokenSource cts;
         lock (Lock)
         {
-            if (_download != null)
+            if (_downloading)
                 return;
-            _download = cts = new CancellationTokenSource();
+            _downloading = true;
         }
         Error = null;
         Progress = 0;
@@ -74,7 +73,7 @@ internal static class AsrModel
         {
             try
             {
-                await DownloadAll(cts.Token);
+                await DownloadAll();
             }
             catch (Exception ex)
             {
@@ -85,7 +84,7 @@ internal static class AsrModel
             finally
             {
                 lock (Lock)
-                    _download = null;
+                    _downloading = false;
                 Progress = null;
                 Changed?.Invoke();
             }
@@ -111,7 +110,7 @@ internal static class AsrModel
         }
     }
 
-    private static async Task DownloadAll(CancellationToken ct)
+    private static async Task DownloadAll()
     {
         Directory.CreateDirectory(Root);
         using var http = new HttpClient { Timeout = TimeSpan.FromMinutes(30) };
@@ -121,17 +120,17 @@ internal static class AsrModel
         {
             string name = Path.GetFileName(new Uri(d.Url).LocalPath);
             string part = Path.Combine(Root, name + ".part");
-            using (var response = await http.GetAsync(d.Url, HttpCompletionOption.ResponseHeadersRead, ct))
+            using (var response = await http.GetAsync(d.Url, HttpCompletionOption.ResponseHeadersRead))
             {
                 response.EnsureSuccessStatusCode();
-                await using var source = await response.Content.ReadAsStreamAsync(ct);
+                await using var source = await response.Content.ReadAsStreamAsync();
                 await using var file = File.Create(part);
                 using var sha = IncrementalHash.CreateHash(HashAlgorithmName.SHA256);
                 var buffer = new byte[81920];
                 int n;
-                while ((n = await source.ReadAsync(buffer, ct)) > 0)
+                while ((n = await source.ReadAsync(buffer)) > 0)
                 {
-                    await file.WriteAsync(buffer.AsMemory(0, n), ct);
+                    await file.WriteAsync(buffer.AsMemory(0, n));
                     sha.AppendData(buffer, 0, n);
                     done += n;
                     double progress = Math.Min(1.0, (double)done / total);

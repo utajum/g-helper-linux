@@ -40,7 +40,6 @@ internal sealed unsafe class SpeechEngine : IDisposable
     [StructLayout(LayoutKind.Explicit)]
     private struct SpeechSegment
     {
-        [FieldOffset(0)] public long Start;
         [FieldOffset(8)] public float* Samples;
         [FieldOffset(16)] public int Count;
     }
@@ -166,17 +165,15 @@ internal sealed unsafe class SpeechEngine : IDisposable
             _vadAccept(_vad, p, samples.Length);
     }
 
-    /// <summary>Next finished phrase: its first sample index since the last reset, and its samples.</summary>
-    internal bool TryPopPhrase(out long start, out float[] samples)
+    /// <summary>Samples of the next finished phrase.</summary>
+    internal bool TryPopPhrase(out float[] samples)
     {
-        start = 0;
         samples = [];
         if (_vadEmpty(_vad) != 0)
             return false;
         SpeechSegment* seg = _vadFront(_vad);
         try
         {
-            start = seg->Start;
             samples = new ReadOnlySpan<float>(seg->Samples, seg->Count).ToArray();
         }
         finally

@@ -148,7 +148,7 @@ internal static class AsrWorker
 
         private void PopPhrases()
         {
-            while (engine.TryPopPhrase(out _, out var phrase))
+            while (engine.TryPopPhrase(out var phrase))
             {
                 // The detector pops a phrase after its pause, so the next one starts here.
                 _audio.Clear();
