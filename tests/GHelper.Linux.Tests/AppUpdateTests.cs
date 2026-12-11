@@ -58,6 +58,30 @@ public static class AppUpdateTests
         Console.WriteLine();
         Console.WriteLine("--- AppUpdate ---");
 
+        // Restart to apply after an update: the old instance still holds the lock while it shuts down.
+        Harness.Scenario("AppUpdate_Restart_WaitsForOldInstance", sb =>
+        {
+            string proc = Path.Combine(sb.TempRoot, "proc");
+            Directory.CreateDirectory(Path.Combine(proc, "self"));
+            Directory.CreateDirectory(Path.Combine(proc, "42"));
+            File.WriteAllText(Path.Combine(proc, "self", "status"), "Name:\tghelper\nPPid:\t42\n");
+            File.WriteAllText(Path.Combine(proc, "self", "comm"), "ghelper\n");
+            File.WriteAllText(Path.Combine(proc, "42", "comm"), "ghelper\n");
+
+            string path = Path.Combine(sb.TempRoot, "ghelper.lock");
+            var old = InstanceLock.Take(path, TimeSpan.Zero);
+            Harness.Assert(old != null, "the old instance holds the lock");
+            var release = Task.Delay(1500).ContinueWith(_ => old!.Dispose());
+
+            using var next = InstanceLock.Take(path, InstanceLock.WaitTime(proc));
+            release.Wait();
+            Harness.Assert(next != null, "the new instance gets the lock after the old one exits");
+
+            File.WriteAllText(Path.Combine(proc, "42", "comm"), "plasmashell\n");
+            Harness.Assert(InstanceLock.Take(path, InstanceLock.WaitTime(proc)) == null, "a second launch from the desktop does not get it");
+            Harness.Assert(InstanceLock.WaitTime(proc) == TimeSpan.FromMilliseconds(500), "a second launch waits 500 ms");
+        });
+
         Harness.Scenario("AppUpdate_BetaChannel_OffByDefault", _ =>
         {
             Harness.Assert(!AppUpdate.BetaChannel, "off on a config without the key");
