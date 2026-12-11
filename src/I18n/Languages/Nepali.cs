@@ -543,6 +543,9 @@ public static class Nepali
         ["key_rog_m5"] = "ROG / M5 कुञ्जी",
         ["key_fnf4_aura"] = "Fn+F4 (Aura)",
         ["key_fnf5_m4"] = "Fn+F5 / M4",
+        ["key_novo"] = "Novo बटन / Fn+N",
+        ["key_refresh_rate"] = "रिफ्रेस दर कुञ्जी",
+        ["key_star"] = "स्टार कुञ्जी",
 
         ["power_mgmt_header"] = "पावर व्यवस्थापन",
         ["platform_profile_unavailable"] = "फर्मवेयरमा उपलब्ध छैन",
@@ -814,6 +817,21 @@ public static class Nepali
         ["speed_slow"] = "ढिलो",
         ["speed_normal"] = "सामान्य",
         ["speed_fast"] = "छिटो",
+        ["speed_fastest"] = "सबैभन्दा छिटो",
+
+        // LENOVO RGB EFFECTS
+        ["lenovo_rgb_spiral_rainbow"] = "सर्पिल इन्द्रेणी",
+        ["lenovo_rgb_rainbow_wave"] = "इन्द्रेणी लहर",
+        ["lenovo_rgb_color_change"] = "रङ परिवर्तन",
+        ["lenovo_rgb_color_wave"] = "रङ लहर",
+        ["lenovo_rgb_color_pulse"] = "रङ स्पन्दन",
+        ["lenovo_rgb_smooth"] = "सहज",
+        ["lenovo_rgb_raining"] = "वर्षा",
+        ["lenovo_rgb_ripples"] = "तरङ्ग",
+        ["lenovo_rgb_lighting"] = "प्रकाश",
+        ["lenovo_rgb_horse_race_lamp"] = "चल्ने बत्ती",
+        ["lenovo_rgb_breath"] = "श्वास",
+        ["lenovo_rgb_wave"] = "लहर",
 
         // SYSTEM INFO WINDOW
         ["sysinfo_title"] = "सिस्टम जानकारी",

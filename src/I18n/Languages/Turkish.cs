@@ -372,6 +372,9 @@ public static class Turkish
         ["key_rog_m5"] = "ROG / M5 Tuşu",
         ["key_fnf4_aura"] = "Fn+F4 (Aura)",
         ["key_fnf5_m4"] = "Fn+F5 / M4",
+        ["key_novo"] = "Novo Düğmesi / Fn+N",
+        ["key_refresh_rate"] = "Yenileme Hızı Tuşu",
+        ["key_star"] = "Yıldız Tuşu",
 
         ["power_mgmt_header"] = "Güç Yönetimi",
         ["platform_profile_unavailable"] = "Donanım yazılımı tarafından sunulmuyor",
@@ -643,6 +646,21 @@ public static class Turkish
         ["speed_slow"] = "Yavaş",
         ["speed_normal"] = "Normal",
         ["speed_fast"] = "Hızlı",
+        ["speed_fastest"] = "En hızlı",
+
+        // LENOVO RGB EFFECTS
+        ["lenovo_rgb_spiral_rainbow"] = "Sarmal Gökkuşağı",
+        ["lenovo_rgb_rainbow_wave"] = "Gökkuşağı Dalgası",
+        ["lenovo_rgb_color_change"] = "Renk Değişimi",
+        ["lenovo_rgb_color_wave"] = "Renk Dalgası",
+        ["lenovo_rgb_color_pulse"] = "Renk Nabzı",
+        ["lenovo_rgb_smooth"] = "Yumuşak",
+        ["lenovo_rgb_raining"] = "Yağmur",
+        ["lenovo_rgb_ripples"] = "Dalgalanma",
+        ["lenovo_rgb_lighting"] = "Aydınlatma",
+        ["lenovo_rgb_horse_race_lamp"] = "Yürüyen Işıklar",
+        ["lenovo_rgb_breath"] = "Nefes",
+        ["lenovo_rgb_wave"] = "Dalga",
 
         // SYSTEM INFO WINDOW
         ["sysinfo_title"] = "Sistem Bilgileri",

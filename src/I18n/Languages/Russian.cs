@@ -372,6 +372,9 @@ public static class Russian
         ["key_rog_m5"] = "Клавиша ROG / M5",
         ["key_fnf4_aura"] = "Fn+F4 (Aura)",
         ["key_fnf5_m4"] = "Fn+F5 / M4",
+        ["key_novo"] = "Кнопка Novo / Fn+N",
+        ["key_refresh_rate"] = "Клавиша частоты обновления",
+        ["key_star"] = "Клавиша со звездой",
 
         ["power_mgmt_header"] = "Управление питанием",
         ["platform_profile_unavailable"] = "Не предоставлено прошивкой",
@@ -643,6 +646,21 @@ public static class Russian
         ["speed_slow"] = "Медленно",
         ["speed_normal"] = "Нормально",
         ["speed_fast"] = "Быстро",
+        ["speed_fastest"] = "Очень быстро",
+
+        // LENOVO RGB EFFECTS
+        ["lenovo_rgb_spiral_rainbow"] = "Спиральная радуга",
+        ["lenovo_rgb_rainbow_wave"] = "Радужная волна",
+        ["lenovo_rgb_color_change"] = "Смена цвета",
+        ["lenovo_rgb_color_wave"] = "Цветовая волна",
+        ["lenovo_rgb_color_pulse"] = "Цветовой пульс",
+        ["lenovo_rgb_smooth"] = "Плавный",
+        ["lenovo_rgb_raining"] = "Дождь",
+        ["lenovo_rgb_ripples"] = "Рябь",
+        ["lenovo_rgb_lighting"] = "Подсветка",
+        ["lenovo_rgb_horse_race_lamp"] = "Бегущие огни",
+        ["lenovo_rgb_breath"] = "Дыхание",
+        ["lenovo_rgb_wave"] = "Волна",
 
         // MISC
         // SYSTEM INFO WINDOW

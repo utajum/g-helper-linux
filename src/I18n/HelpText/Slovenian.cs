@@ -183,9 +183,9 @@ internal static class Slovenian
         ["ExtraWindow.checkSlashLidClosed"] = "Ohrani luči Slash prižgane pri zaprtem pokrovu.",
 
         // Extra window: Input
-        ["ExtraWindow.comboKeyM4"] = "Dejanje tipke ROG / M5, na primer menjava načina ali odpiranje G-Helper. G-Helper bere tipko, zato deluje le, ko aplikacija teče.",
-        ["ExtraWindow.comboKeyFnF4"] = "Dejanje za Fn+F4 (tipka Aura). G-Helper bere tipko, zato deluje le, ko aplikacija teče.",
-        ["ExtraWindow.comboKeyFnF5"] = "Dejanje za Fn+F5 / tipko M4. G-Helper bere tipko, zato deluje le, ko aplikacija teče.",
+        ["ExtraWindow.comboKeyM4"] = "Dejanje tipke v tej vrstici, na primer menjava načina ali odpiranje G-Helper. G-Helper bere tipko, zato deluje le, ko aplikacija teče.",
+        ["ExtraWindow.comboKeyFnF4"] = "Dejanje tipke v tej vrstici, na primer menjava načina ali odpiranje G-Helper. G-Helper bere tipko, zato deluje le, ko aplikacija teče.",
+        ["ExtraWindow.comboKeyFnF5"] = "Dejanje tipke v tej vrstici, na primer menjava načina ali odpiranje G-Helper. G-Helper bere tipko, zato deluje le, ko aplikacija teče.",
         ["ExtraWindow.checkLenovoFnLock"] = "Zaklep Fn v strojni programski opremi: F1-F12 delujejo kot funkcijske tipke brez Fn.",
         ["ExtraWindow.checkTabletMode"] = "Ko je tipkovnica odstranjena, G-Helper namizju sporoči način tablice. Namizje lahko zavrti zaslon in prikaže zaslonsko tipkovnico.",
         ["ExtraWindow.buttonFnLockDetails"] = "Odpre preslikavo funkcijskih tipk: bližnjico, zajete naprave in kaj pošlje vsaka tipka F.",

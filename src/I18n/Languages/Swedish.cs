@@ -375,6 +375,9 @@ public static class Swedish
         ["key_rog_m5"] = "ROG / M5-tangent",
         ["key_fnf4_aura"] = "Fn+F4 (Aura)",
         ["key_fnf5_m4"] = "Fn+F5 / M4",
+        ["key_novo"] = "Novo-knapp / Fn+N",
+        ["key_refresh_rate"] = "Uppdateringsfrekvenstangent",
+        ["key_star"] = "Stjärntangent",
 
         ["power_mgmt_header"] = "Strömhantering",
         ["platform_profile_unavailable"] = "Tillhandahålls inte av firmware",
@@ -646,6 +649,21 @@ public static class Swedish
         ["speed_slow"] = "Långsam",
         ["speed_normal"] = "Normal",
         ["speed_fast"] = "Snabb",
+        ["speed_fastest"] = "Snabbast",
+
+        // LENOVO RGB EFFECTS
+        ["lenovo_rgb_spiral_rainbow"] = "Spiralregnbåge",
+        ["lenovo_rgb_rainbow_wave"] = "Regnbågsvåg",
+        ["lenovo_rgb_color_change"] = "Färgbyte",
+        ["lenovo_rgb_color_wave"] = "Färgvåg",
+        ["lenovo_rgb_color_pulse"] = "Färgpuls",
+        ["lenovo_rgb_smooth"] = "Mjuk",
+        ["lenovo_rgb_raining"] = "Regn",
+        ["lenovo_rgb_ripples"] = "Krusning",
+        ["lenovo_rgb_lighting"] = "Belysning",
+        ["lenovo_rgb_horse_race_lamp"] = "Rinnande ljus",
+        ["lenovo_rgb_breath"] = "Andning",
+        ["lenovo_rgb_wave"] = "Våg",
 
         // SYSTEM INFO WINDOW
         ["sysinfo_title"] = "Systeminformation",

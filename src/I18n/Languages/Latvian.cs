@@ -543,6 +543,9 @@ public static class Latvian
         ["key_rog_m5"] = "ROG / M5 taustiņš",
         ["key_fnf4_aura"] = "Fn+F4 (Aura)",
         ["key_fnf5_m4"] = "Fn+F5 / M4",
+        ["key_novo"] = "Novo poga / Fn+N",
+        ["key_refresh_rate"] = "Atsvaidzes intensitātes taustiņš",
+        ["key_star"] = "Zvaigznes taustiņš",
 
         ["power_mgmt_header"] = "Barošanas pārvaldība",
         ["platform_profile_unavailable"] = "Aparātprogrammatūra to neatklāj",
@@ -814,6 +817,21 @@ public static class Latvian
         ["speed_slow"] = "Lēni",
         ["speed_normal"] = "Normāli",
         ["speed_fast"] = "Ātri",
+        ["speed_fastest"] = "Visātrāk",
+
+        // LENOVO RGB EFFECTS
+        ["lenovo_rgb_spiral_rainbow"] = "Spirālveida varavīksne",
+        ["lenovo_rgb_rainbow_wave"] = "Varavīksnes vilnis",
+        ["lenovo_rgb_color_change"] = "Krāsu maiņa",
+        ["lenovo_rgb_color_wave"] = "Krāsu vilnis",
+        ["lenovo_rgb_color_pulse"] = "Krāsu pulss",
+        ["lenovo_rgb_smooth"] = "Vienmērīgs",
+        ["lenovo_rgb_raining"] = "Lietus",
+        ["lenovo_rgb_ripples"] = "Vilnītis",
+        ["lenovo_rgb_lighting"] = "Apgaismojums",
+        ["lenovo_rgb_horse_race_lamp"] = "Skrejošās gaismas",
+        ["lenovo_rgb_breath"] = "Elpošana",
+        ["lenovo_rgb_wave"] = "Vilnis",
 
         // SYSTEM INFO WINDOW
         ["sysinfo_title"] = "Sistēmas informācija",

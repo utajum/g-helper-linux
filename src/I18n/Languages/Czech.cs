@@ -372,6 +372,9 @@ public static class Czech
         ["key_rog_m5"] = "Klávesa ROG / M5",
         ["key_fnf4_aura"] = "Fn+F4 (Aura)",
         ["key_fnf5_m4"] = "Fn+F5 / M4",
+        ["key_novo"] = "Tlačítko Novo / Fn+N",
+        ["key_refresh_rate"] = "Klávesa obnovovací frekvence",
+        ["key_star"] = "Klávesa s hvězdičkou",
 
         ["power_mgmt_header"] = "Správa napájení",
         ["platform_profile_unavailable"] = "Firmwarem neposkytováno",
@@ -643,6 +646,21 @@ public static class Czech
         ["speed_slow"] = "Pomalý",
         ["speed_normal"] = "Normální",
         ["speed_fast"] = "Rychlý",
+        ["speed_fastest"] = "Nejrychlejší",
+
+        // LENOVO RGB EFFECTS
+        ["lenovo_rgb_spiral_rainbow"] = "Spirálová duha",
+        ["lenovo_rgb_rainbow_wave"] = "Duhová vlna",
+        ["lenovo_rgb_color_change"] = "Změna barvy",
+        ["lenovo_rgb_color_wave"] = "Barevná vlna",
+        ["lenovo_rgb_color_pulse"] = "Barevný puls",
+        ["lenovo_rgb_smooth"] = "Plynulý",
+        ["lenovo_rgb_raining"] = "Déšť",
+        ["lenovo_rgb_ripples"] = "Vlnky",
+        ["lenovo_rgb_lighting"] = "Osvětlení",
+        ["lenovo_rgb_horse_race_lamp"] = "Běžící světla",
+        ["lenovo_rgb_breath"] = "Dýchání",
+        ["lenovo_rgb_wave"] = "Vlna",
 
         // SYSTEM INFO WINDOW
         ["sysinfo_title"] = "Informace o systému",

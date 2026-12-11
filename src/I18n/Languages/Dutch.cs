@@ -372,6 +372,9 @@ public static class Dutch
         ["key_rog_m5"] = "ROG / M5-toets",
         ["key_fnf4_aura"] = "Fn+F4 (Aura)",
         ["key_fnf5_m4"] = "Fn+F5 / M4",
+        ["key_novo"] = "Novo-knop / Fn+N",
+        ["key_refresh_rate"] = "Verversingssnelheidstoets",
+        ["key_star"] = "Stertoets",
 
         ["power_mgmt_header"] = "Energiebeheer",
         ["platform_profile_unavailable"] = "Niet beschikbaar via firmware",
@@ -643,6 +646,21 @@ public static class Dutch
         ["speed_slow"] = "Langzaam",
         ["speed_normal"] = "Normaal",
         ["speed_fast"] = "Snel",
+        ["speed_fastest"] = "Snelst",
+
+        // LENOVO RGB EFFECTS
+        ["lenovo_rgb_spiral_rainbow"] = "Spiraalregenboog",
+        ["lenovo_rgb_rainbow_wave"] = "Regenbooggolf",
+        ["lenovo_rgb_color_change"] = "Kleurwissel",
+        ["lenovo_rgb_color_wave"] = "Kleurgolf",
+        ["lenovo_rgb_color_pulse"] = "Kleurpuls",
+        ["lenovo_rgb_smooth"] = "Vloeiend",
+        ["lenovo_rgb_raining"] = "Regen",
+        ["lenovo_rgb_ripples"] = "Rimpeling",
+        ["lenovo_rgb_lighting"] = "Verlichting",
+        ["lenovo_rgb_horse_race_lamp"] = "Looplicht",
+        ["lenovo_rgb_breath"] = "Ademhaling",
+        ["lenovo_rgb_wave"] = "Golf",
 
         // SYSTEM INFO WINDOW
         ["sysinfo_title"] = "Systeeminformatie",

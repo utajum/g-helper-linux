@@ -375,6 +375,9 @@ public static class Greek
         ["key_rog_m5"] = "Πλήκτρο ROG / M5",
         ["key_fnf4_aura"] = "Fn+F4 (Aura)",
         ["key_fnf5_m4"] = "Fn+F5 / M4",
+        ["key_novo"] = "Κουμπί Novo / Fn+N",
+        ["key_refresh_rate"] = "Πλήκτρο ρυθμού ανανέωσης",
+        ["key_star"] = "Πλήκτρο αστεριού",
 
         ["power_mgmt_header"] = "Διαχείριση ενέργειας",
         ["platform_profile_unavailable"] = "Δεν παρέχεται από το firmware",
@@ -646,6 +649,21 @@ public static class Greek
         ["speed_slow"] = "Αργό",
         ["speed_normal"] = "Κανονικό",
         ["speed_fast"] = "Γρήγορο",
+        ["speed_fastest"] = "Ταχύτατο",
+
+        // LENOVO RGB EFFECTS
+        ["lenovo_rgb_spiral_rainbow"] = "Σπειροειδές ουράνιο τόξο",
+        ["lenovo_rgb_rainbow_wave"] = "Κύμα ουράνιου τόξου",
+        ["lenovo_rgb_color_change"] = "Αλλαγή χρώματος",
+        ["lenovo_rgb_color_wave"] = "Κύμα χρωμάτων",
+        ["lenovo_rgb_color_pulse"] = "Παλμός χρωμάτων",
+        ["lenovo_rgb_smooth"] = "Ομαλό",
+        ["lenovo_rgb_raining"] = "Βροχή",
+        ["lenovo_rgb_ripples"] = "Κυματισμός",
+        ["lenovo_rgb_lighting"] = "Φωτισμός",
+        ["lenovo_rgb_horse_race_lamp"] = "Τρεχούμενα φώτα",
+        ["lenovo_rgb_breath"] = "Αναπνοή",
+        ["lenovo_rgb_wave"] = "Κύμα",
 
         // SYSTEM INFO WINDOW
         ["sysinfo_title"] = "Πληροφορίες συστήματος",

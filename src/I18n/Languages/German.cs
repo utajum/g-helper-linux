@@ -372,6 +372,9 @@ public static class German
         ["key_rog_m5"] = "ROG / M5 Taste",
         ["key_fnf4_aura"] = "Fn+F4 (Aura)",
         ["key_fnf5_m4"] = "Fn+F5 / M4",
+        ["key_novo"] = "Novo-Taste / Fn+N",
+        ["key_refresh_rate"] = "Bildwiederholraten-Taste",
+        ["key_star"] = "Sterntaste",
 
         ["power_mgmt_header"] = "Energieverwaltung",
         ["platform_profile_unavailable"] = "Von Firmware nicht bereitgestellt",
@@ -643,6 +646,21 @@ public static class German
         ["speed_slow"] = "Langsam",
         ["speed_normal"] = "Normal",
         ["speed_fast"] = "Schnell",
+        ["speed_fastest"] = "Am schnellsten",
+
+        // LENOVO RGB EFFECTS
+        ["lenovo_rgb_spiral_rainbow"] = "Regenbogenspirale",
+        ["lenovo_rgb_rainbow_wave"] = "Regenbogenwelle",
+        ["lenovo_rgb_color_change"] = "Farbwechsel",
+        ["lenovo_rgb_color_wave"] = "Farbwelle",
+        ["lenovo_rgb_color_pulse"] = "Farbpuls",
+        ["lenovo_rgb_smooth"] = "Sanft",
+        ["lenovo_rgb_raining"] = "Regen",
+        ["lenovo_rgb_ripples"] = "Kräuseln",
+        ["lenovo_rgb_lighting"] = "Beleuchtung",
+        ["lenovo_rgb_horse_race_lamp"] = "Lauflicht",
+        ["lenovo_rgb_breath"] = "Atmen",
+        ["lenovo_rgb_wave"] = "Welle",
 
         // SYSTEM INFO WINDOW
         ["sysinfo_title"] = "Systeminformationen",

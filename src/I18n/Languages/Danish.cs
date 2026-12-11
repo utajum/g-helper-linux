@@ -375,6 +375,9 @@ public static class Danish
         ["key_rog_m5"] = "ROG / M5-tast",
         ["key_fnf4_aura"] = "Fn+F4 (Aura)",
         ["key_fnf5_m4"] = "Fn+F5 / M4",
+        ["key_novo"] = "Novo-knap / Fn+N",
+        ["key_refresh_rate"] = "Opdateringshastighedstast",
+        ["key_star"] = "Stjernetast",
 
         ["power_mgmt_header"] = "Strømstyring",
         ["platform_profile_unavailable"] = "Ikke eksponeret af firmwaren",
@@ -646,6 +649,21 @@ public static class Danish
         ["speed_slow"] = "Langsom",
         ["speed_normal"] = "Normal",
         ["speed_fast"] = "Hurtig",
+        ["speed_fastest"] = "Hurtigst",
+
+        // LENOVO RGB EFFECTS
+        ["lenovo_rgb_spiral_rainbow"] = "Spiralregnbue",
+        ["lenovo_rgb_rainbow_wave"] = "Regnbuebølge",
+        ["lenovo_rgb_color_change"] = "Farveskift",
+        ["lenovo_rgb_color_wave"] = "Farvebølge",
+        ["lenovo_rgb_color_pulse"] = "Farvepuls",
+        ["lenovo_rgb_smooth"] = "Jævn",
+        ["lenovo_rgb_raining"] = "Regn",
+        ["lenovo_rgb_ripples"] = "Krusning",
+        ["lenovo_rgb_lighting"] = "Belysning",
+        ["lenovo_rgb_horse_race_lamp"] = "Løbelys",
+        ["lenovo_rgb_breath"] = "Åndedræt",
+        ["lenovo_rgb_wave"] = "Bølge",
 
         // SYSTEM INFO WINDOW
         ["sysinfo_title"] = "Systeminformation",

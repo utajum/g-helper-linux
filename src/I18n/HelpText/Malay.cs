@@ -183,9 +183,9 @@ internal static class Malay
         ["ExtraWindow.checkSlashLidClosed"] = "Mengekalkan lampu Slash hidup apabila penutup ditutup.",
 
         // Extra window: Input
-        ["ExtraWindow.comboKeyM4"] = "Tindakan untuk kekunci ROG / M5, contohnya tukar mod atau buka G-Helper. G-Helper membaca kekunci, jadi ia berfungsi hanya semasa aplikasi berjalan.",
-        ["ExtraWindow.comboKeyFnF4"] = "Tindakan untuk Fn+F4 (kekunci Aura). G-Helper membaca kekunci, jadi ia berfungsi hanya semasa aplikasi berjalan.",
-        ["ExtraWindow.comboKeyFnF5"] = "Tindakan untuk kekunci Fn+F5 / M4. G-Helper membaca kekunci, jadi ia berfungsi hanya semasa aplikasi berjalan.",
+        ["ExtraWindow.comboKeyM4"] = "Tindakan untuk kekunci dalam baris ini, contohnya tukar mod atau buka G-Helper. G-Helper membaca kekunci, jadi ia berfungsi hanya semasa aplikasi berjalan.",
+        ["ExtraWindow.comboKeyFnF4"] = "Tindakan untuk kekunci dalam baris ini, contohnya tukar mod atau buka G-Helper. G-Helper membaca kekunci, jadi ia berfungsi hanya semasa aplikasi berjalan.",
+        ["ExtraWindow.comboKeyFnF5"] = "Tindakan untuk kekunci dalam baris ini, contohnya tukar mod atau buka G-Helper. G-Helper membaca kekunci, jadi ia berfungsi hanya semasa aplikasi berjalan.",
         ["ExtraWindow.checkLenovoFnLock"] = "Kunci Fn perisian tegar: F1-F12 berfungsi sebagai kekunci fungsi tanpa Fn.",
         ["ExtraWindow.checkTabletMode"] = "Semasa papan kekunci ditanggalkan, G-Helper melaporkan mod tablet kepada desktop. Desktop boleh memutar skrin dan menunjukkan papan kekunci pada skrin.",
         ["ExtraWindow.buttonFnLockDetails"] = "Membuka pemetaan semula kekunci fungsi: kekunci pintas, peranti yang ditangkap dan apa yang dihantar setiap kekunci F.",

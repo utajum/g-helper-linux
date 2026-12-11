@@ -375,6 +375,9 @@ public static class Korean
         ["key_rog_m5"] = "ROG / M5 키",
         ["key_fnf4_aura"] = "Fn+F4 (Aura)",
         ["key_fnf5_m4"] = "Fn+F5 / M4",
+        ["key_novo"] = "Novo 버튼 / Fn+N",
+        ["key_refresh_rate"] = "주사율 키",
+        ["key_star"] = "별표 키",
 
         ["power_mgmt_header"] = "전원 관리",
         ["platform_profile_unavailable"] = "펌웨어가 노출하지 않음",
@@ -646,6 +649,21 @@ public static class Korean
         ["speed_slow"] = "느림",
         ["speed_normal"] = "보통",
         ["speed_fast"] = "빠름",
+        ["speed_fastest"] = "가장 빠름",
+
+        // LENOVO RGB EFFECTS
+        ["lenovo_rgb_spiral_rainbow"] = "나선형 레인보우",
+        ["lenovo_rgb_rainbow_wave"] = "레인보우 웨이브",
+        ["lenovo_rgb_color_change"] = "색상 변경",
+        ["lenovo_rgb_color_wave"] = "색상 웨이브",
+        ["lenovo_rgb_color_pulse"] = "색상 펄스",
+        ["lenovo_rgb_smooth"] = "부드러움",
+        ["lenovo_rgb_raining"] = "비",
+        ["lenovo_rgb_ripples"] = "파문",
+        ["lenovo_rgb_lighting"] = "조명",
+        ["lenovo_rgb_horse_race_lamp"] = "흐르는 불빛",
+        ["lenovo_rgb_breath"] = "호흡",
+        ["lenovo_rgb_wave"] = "웨이브",
 
         // SYSTEM INFO WINDOW
         ["sysinfo_title"] = "시스템 정보",

@@ -543,6 +543,9 @@ public static class Lithuanian
         ["key_rog_m5"] = "ROG / M5 klavišas",
         ["key_fnf4_aura"] = "Fn+F4 (Aura)",
         ["key_fnf5_m4"] = "Fn+F5 / M4",
+        ["key_novo"] = "Novo mygtukas / Fn+N",
+        ["key_refresh_rate"] = "Atnaujinimo dažnio klavišas",
+        ["key_star"] = "Žvaigždutės klavišas",
 
         ["power_mgmt_header"] = "Maitinimo valdymas",
         ["platform_profile_unavailable"] = "Programinė aparatinė įranga to nepateikia",
@@ -814,6 +817,21 @@ public static class Lithuanian
         ["speed_slow"] = "Lėtai",
         ["speed_normal"] = "Normaliai",
         ["speed_fast"] = "Greitai",
+        ["speed_fastest"] = "Labai greitai",
+
+        // LENOVO RGB EFFECTS
+        ["lenovo_rgb_spiral_rainbow"] = "Spiralinė vaivorykštė",
+        ["lenovo_rgb_rainbow_wave"] = "Vaivorykštės banga",
+        ["lenovo_rgb_color_change"] = "Spalvų keitimas",
+        ["lenovo_rgb_color_wave"] = "Spalvų banga",
+        ["lenovo_rgb_color_pulse"] = "Spalvų pulsas",
+        ["lenovo_rgb_smooth"] = "Sklandus",
+        ["lenovo_rgb_raining"] = "Lietus",
+        ["lenovo_rgb_ripples"] = "Bangelės",
+        ["lenovo_rgb_lighting"] = "Apšvietimas",
+        ["lenovo_rgb_horse_race_lamp"] = "Bėgančios šviesos",
+        ["lenovo_rgb_breath"] = "Kvėpavimas",
+        ["lenovo_rgb_wave"] = "Banga",
 
         // SYSTEM INFO WINDOW
         ["sysinfo_title"] = "Sistemos informacija",

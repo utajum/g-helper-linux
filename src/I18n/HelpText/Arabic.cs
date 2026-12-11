@@ -183,9 +183,9 @@ internal static class Arabic
         ["ExtraWindow.checkSlashLidClosed"] = "يُبقي أضواء Slash مشغّلة عند إغلاق الغطاء.",
 
         // Extra window: Input
-        ["ExtraWindow.comboKeyM4"] = "إجراء مفتاح ROG / M5، مثل تبديل الوضع أو فتح G-Helper. يقرأ G-Helper المفتاح، لذا يعمل فقط أثناء تشغيل التطبيق.",
-        ["ExtraWindow.comboKeyFnF4"] = "إجراء Fn+F4 (مفتاح Aura). يقرأ G-Helper المفتاح، لذا يعمل فقط أثناء تشغيل التطبيق.",
-        ["ExtraWindow.comboKeyFnF5"] = "إجراء مفتاح Fn+F5 / M4. يقرأ G-Helper المفتاح، لذا يعمل فقط أثناء تشغيل التطبيق.",
+        ["ExtraWindow.comboKeyM4"] = "إجراء المفتاح في هذا الصف، مثل تبديل الوضع أو فتح G-Helper. يقرأ G-Helper المفتاح، لذا يعمل فقط أثناء تشغيل التطبيق.",
+        ["ExtraWindow.comboKeyFnF4"] = "إجراء المفتاح في هذا الصف، مثل تبديل الوضع أو فتح G-Helper. يقرأ G-Helper المفتاح، لذا يعمل فقط أثناء تشغيل التطبيق.",
+        ["ExtraWindow.comboKeyFnF5"] = "إجراء المفتاح في هذا الصف، مثل تبديل الوضع أو فتح G-Helper. يقرأ G-Helper المفتاح، لذا يعمل فقط أثناء تشغيل التطبيق.",
         ["ExtraWindow.checkLenovoFnLock"] = "قفل Fn في البرنامج الثابت: تعمل F1-F12 كمفاتيح وظائف دون Fn.",
         ["ExtraWindow.checkTabletMode"] = "أثناء فصل لوحة المفاتيح، يبلغ G-Helper سطح المكتب بوضع الجهاز اللوحي. يمكن لسطح المكتب تدوير الشاشة وإظهار لوحة المفاتيح على الشاشة.",
         ["ExtraWindow.buttonFnLockDetails"] = "يفتح إعادة تعيين مفاتيح الوظائف: مفتاح الاختصار، والأجهزة الملتقطة، وما يرسله كل مفتاح F.",
