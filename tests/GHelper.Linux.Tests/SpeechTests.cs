@@ -20,34 +20,47 @@ public static class SpeechTests
             Harness.AssertEqual(("us", ""), TextTyper.SplitLayout("not a layout"), "unknown");
         });
 
-        Harness.Scenario("Speech_KdeLayout", _ =>
+        const string usDe = "a(sss) 2 \"us\" \"\" \"English (US)\" \"de\" \"nodeadkeys\" \"German\"\n";
+        const string usMk = "a(sss) 2 \"us\" \"\" \"English (US)\" \"mk\" \"\" \"Macedonian\"\n";
+
+        Harness.Scenario("Speech_KeyboardLayout_KdeFirst", _ =>
         {
-            const string list = "a(sss) 2 \"us\" \"\" \"English (US)\" \"de\" \"nodeadkeys\" \"German\"\n";
-            Harness.AssertEqual("us", TextTyper.KdeLayout("u 0\n", list), "first layout");
-            Harness.AssertEqual("de+nodeadkeys", TextTyper.KdeLayout("u 1\n", list), "second layout");
-            Harness.AssertEqual(null, TextTyper.KdeLayout("u 2\n", list), "index past the list");
+            Harness.AssertEqual("us", Desktop([], ("getLayout", "u 0\n"), ("getLayoutsList", usDe)).Active(), "first layout");
+            Harness.AssertEqual("de+nodeadkeys", Desktop([], ("getLayout", "u 1\n"), ("getLayoutsList", usDe),
+                ("mru-sources", "[('xkb', 'fr')]")).Active(), "KDE wins over GNOME");
+            Harness.AssertEqual("fr", Desktop([], ("getLayout", "u 2\n"), ("getLayoutsList", usDe),
+                ("status", "   X11 Layout: fr\n")).Active(), "index past the list: the next source");
+        });
+
+        Harness.Scenario("Speech_KeyboardLayout_GnomeThenSystem", _ =>
+        {
+            Harness.AssertEqual("de+nodeadkeys", Desktop([], ("mru-sources", "[('xkb', 'de+nodeadkeys'), ('xkb', 'us')]")).Active(),
+                "GNOME, last used source");
+            Harness.AssertEqual("fr", Desktop([], ("mru-sources", "@a(ss) []"), ("sources", "[('xkb', 'fr')]")).Active(),
+                "GNOME without a last used source");
+            Harness.AssertEqual("de+nodeadkeys", Desktop([], ("status", "   X11 Layout: de,us\n  X11 Variant: nodeadkeys,\n")).Active(),
+                "system default");
+            Harness.AssertEqual("fr", Desktop([], ("status", "   X11 Layout: fr\n")).Active(), "system default without variant");
+            Harness.AssertEqual("us", Desktop([]).Active(), "no source answers");
         });
 
         // A Macedonian user dictates English: the us layout is active while the text is typed.
-        Harness.Scenario("Speech_LatinSwap", _ =>
+        Harness.Scenario("Speech_KeyboardLayout_LatinWhileTyping", _ =>
         {
-            const string list = "a(sss) 2 \"us\" \"\" \"English (US)\" \"mk\" \"\" \"Macedonian\"\n";
-            var layouts = TextTyper.KdeLayouts(list);
-            Harness.AssertEqual("us,mk", string.Join(",", layouts), "layouts of the list");
-            bool HasLatin(string l) => l != "mk" && l != "ru";
-            Harness.AssertEqual(((int, int)?)(1, 0), TextTyper.LatinSwap(1, layouts, HasLatin), "mk active: swap to us");
-            Harness.AssertEqual(null, TextTyper.LatinSwap(0, layouts, HasLatin), "us active: no swap");
-            Harness.AssertEqual(null, TextTyper.LatinSwap(1, ["ru", "mk"], HasLatin), "no Latin layout: no swap");
-            Harness.AssertEqual(null, TextTyper.LatinSwap(2, layouts, HasLatin), "index past the list");
-        });
-
-        Harness.Scenario("Speech_GnomeAndLocaleLayout", _ =>
-        {
-            Harness.AssertEqual("de+nodeadkeys", TextTyper.GnomeLayout("[('xkb', 'de+nodeadkeys'), ('xkb', 'us')]"), "mru-sources");
-            Harness.AssertEqual(null, TextTyper.GnomeLayout("@a(ss) []"), "no sources");
-            Harness.AssertEqual("de+nodeadkeys",
-                TextTyper.LocaleLayout("   X11 Layout: de,us\n  X11 Variant: nodeadkeys,\n"), "localectl");
-            Harness.AssertEqual("fr", TextTyper.LocaleLayout("   X11 Layout: fr\n"), "localectl without variant");
+            static bool HasLatin(string l) => l != "mk" && l != "ru";
+            string Typed(params (string Call, string Reply)[] replies)
+            {
+                var calls = new List<string>();
+                Desktop(calls, replies).WithLatinLayout(HasLatin, () => calls.Add("type"));
+                return string.Join(", ", calls.Where(c => !c.Contains("getLayout"))
+                    .Select(c => c.Contains("setLayout") ? "set " + c.Split(' ')[^1] : c));
+            }
+            Harness.AssertEqual("set 0, type, set 1", Typed(("getLayout", "u 1\n"), ("getLayoutsList", usMk)), "mk active: us while typing");
+            Harness.AssertEqual("type", Typed(("getLayout", "u 0\n"), ("getLayoutsList", usMk)), "us active: no change");
+            Harness.AssertEqual("type", Typed(("getLayout", "u 1\n"),
+                ("getLayoutsList", "a(sss) 2 \"ru\" \"\" \"Russian\" \"mk\" \"\" \"Macedonian\"\n")), "no Latin layout: no change");
+            Harness.AssertEqual("type", Typed(("getLayout", "u 2\n"), ("getLayoutsList", usMk)), "index past the list");
+            Harness.AssertEqual("type", Typed(), "not KDE");
         });
 
         Harness.Scenario("Speech_PlainMarks", _ =>
@@ -243,4 +256,14 @@ public static class SpeechTests
             Harness.Assert(de.TryGet('@', out var at) && at == new TextTyper.Stroke(16, false, true), "de '@' is AltGr+KEY_Q");
         });
     }
+
+    // Desktop tools that answer from a list: a reply answers the call whose arguments end
+    // with its key. Each call is added to calls.
+    static KeyboardLayout Desktop(List<string> calls, params (string Call, string Reply)[] replies) =>
+        new((command, args) =>
+        {
+            string line = command + " " + string.Join(" ", args);
+            calls.Add(line);
+            return replies.FirstOrDefault(r => line.EndsWith(" " + r.Call, StringComparison.Ordinal)).Reply;
+        });
 }

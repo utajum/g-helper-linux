@@ -1,11 +1,9 @@
 using System.Collections.Concurrent;
-using System.Globalization;
 using System.Runtime.InteropServices;
 using System.Text;
 using System.Text.RegularExpressions;
 using GHelper.Linux.Helpers;
 using GHelper.Linux.Input;
-using GHelper.Linux.Platform.Linux;
 
 namespace GHelper.Linux.Speech;
 
@@ -106,42 +104,12 @@ internal static partial class TextTyper
         if (!_kwinLogged)
             Logger.WriteLine("TextTyper: typing through KWin");
         _kwinLogged = true;
-        var swap = KdeLatinSwap();
-        if (swap is { } s)
-            SetKdeLayout(s.To);
-        kwin.Type(text);
-        kwin.Sync();
-        if (swap is { } back)
-            SetKdeLayout(back.From);
+        KeyboardLayout.Desktop.WithLatinLayout(HasLatin, () =>
+        {
+            kwin.Type(text);
+            kwin.Sync();
+        });
         return true;
-    }
-
-    private static (int From, int To)? KdeLatinSwap() =>
-        KdeReplies() is { } kde && KdeIndex(kde.Index) is { } active
-            ? LatinSwap(active, KdeLayouts(kde.List), HasLatin)
-            : null;
-
-    private static void SetKdeLayout(int index) =>
-        KdeKeyboard("setLayout", "u", index.ToString(CultureInfo.InvariantCulture));
-
-    // The busctl replies of KDE for the active layout and the layout list; null outside KDE.
-    private static (string Index, string List)? KdeReplies() =>
-        KdeKeyboard("getLayout") is { } index && KdeKeyboard("getLayoutsList") is { } list ? (index, list) : null;
-
-    private static string? KdeKeyboard(string method, params string[] args) =>
-        SysfsHelper.RunCommandWithTimeout("busctl",
-            ["--user", "call", "org.kde.keyboard", "/Layouts", "org.kde.KeyboardLayouts", method, .. args], 1000);
-
-    /// <summary>The active layout and the first Latin one in the list, when the active one
-    /// has no Latin letters; null when no swap is needed or none is possible.</summary>
-    internal static (int From, int To)? LatinSwap(int active, IReadOnlyList<string> layouts, Func<string, bool> hasLatin)
-    {
-        if (active >= layouts.Count || hasLatin(layouts[active]))
-            return null;
-        for (int i = 0; i < layouts.Count; i++)
-            if (hasLatin(layouts[i]))
-                return (active, i);
-        return null;
     }
 
     // A layout that cannot be read counts as Latin, so it is never swapped out.
@@ -158,7 +126,7 @@ internal static partial class TextTyper
 
     private static void LoadMap()
     {
-        string layout = DetectLayout();
+        string layout = KeyboardLayout.Desktop.Active();
         if (_map != null && layout == _layout)
             return;
         var (name, variant) = SplitLayout(layout);
@@ -186,69 +154,6 @@ internal static partial class TextTyper
 
     [GeneratedRegex(@"^([a-z]{2,3})(?:[+(]([\w-]+)\)?)?$")]
     private static partial Regex LayoutPattern();
-
-    // The active layout: KDE, then GNOME, then the system default, then "us".
-    private static string DetectLayout()
-    {
-        if (KdeReplies() is { } kde && KdeLayout(kde.Index, kde.List) is { } k)
-            return k;
-        string? gnome = SysfsHelper.RunCommandWithTimeout("gsettings",
-            ["get", "org.gnome.desktop.input-sources", "mru-sources"], 1000);
-        if (GnomeLayout(gnome) is { } g)
-            return g;
-        gnome = SysfsHelper.RunCommandWithTimeout("gsettings",
-            ["get", "org.gnome.desktop.input-sources", "sources"], 1000);
-        if (GnomeLayout(gnome) is { } g2)
-            return g2;
-        string? locale = SysfsHelper.RunCommandWithTimeout("localectl", ["status"], 1000);
-        return LocaleLayout(locale) ?? "us";
-    }
-
-    /// <summary>From busctl "u 1" and "a(sss) 2 "us" "" "English (US)" "de" "nodeadkeys" "German"".</summary>
-    internal static string? KdeLayout(string index, string list)
-    {
-        if (KdeIndex(index) is not { } i)
-            return null;
-        var layouts = KdeLayouts(list);
-        return i < layouts.Count && layouts[i].Length > 0 ? layouts[i] : null;
-    }
-
-    // busctl "u 1" to 1.
-    private static int? KdeIndex(string reply) =>
-        Regex.Match(reply, @"^u (\d+)") is { Success: true } m ? int.Parse(m.Groups[1].Value, CultureInfo.InvariantCulture) : null;
-
-    /// <summary>The layouts of busctl getLayoutsList, as "de+nodeadkeys" or "us".</summary>
-    internal static List<string> KdeLayouts(string list)
-    {
-        var fields = Regex.Matches(list, "\"([^\"]*)\"").Select(m => m.Groups[1].Value).ToList();
-        var layouts = new List<string>();
-        for (int i = 0; i + 1 < fields.Count; i += 3)
-            layouts.Add(fields[i + 1].Length > 0 ? $"{fields[i]}+{fields[i + 1]}" : fields[i]);
-        return layouts;
-    }
-
-    /// <summary>From gsettings "[('xkb', 'de+nodeadkeys'), ('xkb', 'us')]": the first xkb source.</summary>
-    internal static string? GnomeLayout(string? sources)
-    {
-        if (sources == null)
-            return null;
-        var m = Regex.Match(sources, @"\('xkb', '([^']+)'\)");
-        return m.Success ? m.Groups[1].Value : null;
-    }
-
-    /// <summary>From localectl "X11 Layout: de,us" and "X11 Variant: nodeadkeys,".</summary>
-    internal static string? LocaleLayout(string? status)
-    {
-        if (status == null)
-            return null;
-        var layout = Regex.Match(status, @"X11 Layout:\s*([^\s,]+)");
-        if (!layout.Success)
-            return null;
-        var variant = Regex.Match(status, @"X11 Variant:\s*([^\s,]*)");
-        return variant.Success && variant.Groups[1].Value.Length > 0
-            ? $"{layout.Groups[1].Value}+{variant.Groups[1].Value}"
-            : layout.Groups[1].Value;
-    }
 
     internal readonly record struct Stroke(ushort Code, bool Shift, bool AltGr);
 
