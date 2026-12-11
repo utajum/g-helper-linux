@@ -42,12 +42,14 @@ public static class MouseModelTests
             string root = Path.Combine(Path.GetTempPath(), "ghelper-hidraw-" + Guid.NewGuid().ToString("N")[..8]);
             try
             {
-                string hid = Path.Combine(root, "usb", "1-3:1.2", "0003:0B05:1ACE.0007");
-                Directory.CreateDirectory(hid);
-                File.WriteAllText(Path.Combine(root, "usb", "1-3:1.2", "bInterfaceNumber"), "02\n");
-                string sysClass = Path.Combine(root, "class");
-                Directory.CreateDirectory(Path.Combine(sysClass, "hidraw3"));
-                Directory.CreateSymbolicLink(Path.Combine(sysClass, "hidraw3", "device"), hid);
+                // The sysfs layout: relative links, and the class entry is itself a link.
+                string node = Path.Combine(root, "devices", "1-3:1.2", "0003:0B05:1ACE.0007", "hidraw", "hidraw3");
+                Directory.CreateDirectory(node);
+                File.WriteAllText(Path.Combine(root, "devices", "1-3:1.2", "bInterfaceNumber"), "02\n");
+                Directory.CreateSymbolicLink(Path.Combine(node, "device"), "../../../0003:0B05:1ACE.0007");
+                string sysClass = Path.Combine(root, "class", "hidraw");
+                Directory.CreateDirectory(sysClass);
+                Directory.CreateSymbolicLink(Path.Combine(sysClass, "hidraw3"), "../../devices/1-3:1.2/0003:0B05:1ACE.0007/hidraw/hidraw3");
 
                 Harness.Assert(LinuxUsbProvider.PathMatches("/dev/hidraw3", "mi_02&col03", sysClass), "mi_02 matches interface 02");
                 Harness.Assert(!LinuxUsbProvider.PathMatches("/dev/hidraw3", "mi_00", sysClass), "mi_00 does not match interface 02");

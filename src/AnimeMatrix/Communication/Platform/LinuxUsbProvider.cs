@@ -186,8 +186,13 @@ public class LinuxUsbProvider : UsbProvider
             return false;
         try
         {
+            // .NET joins a relative link with the link path as text, so resolve the class
+            // link first: a relative link below it then starts from the real directory.
+            var node = Directory.ResolveLinkTarget(Path.Combine(sysClass, Path.GetFileName(devicePath)), false);
+            if (node is null)
+                return false;
             // hidrawN/device -> .../1-3:1.2/0003:0B05:1ACE.0007; the parent is the USB interface
-            var hid = Directory.ResolveLinkTarget(Path.Combine(sysClass, Path.GetFileName(devicePath), "device"), true);
+            var hid = Directory.ResolveLinkTarget(Path.Combine(node.FullName, "device"), false);
             string? usbInterface = Path.GetDirectoryName(hid?.FullName);
             if (usbInterface is null)
                 return false;
