@@ -67,7 +67,8 @@ Iconify API (lucide `speech`, phosphor `user-sound`, fluent-system
 `microphone-2`, iconoir `microphone-speaking`, bootstrap and icomoon-free
 `mic`, game-icons `talk`, pixelarticons `message-text`, papirus
 `microphone-sensitivity-high`). Same colour and `viewBox` treatment as the
-other icons of each set.
+other icons of each set. Blobmoji's head is near black upstream, so its
+greys are light (`#b0bec5`, `#eceff1`) to show on the dark button.
 
 Optional bold variants (5, used in section headers): `bolt-bold`,
 `gamepad-bold`, `desktop-bold`, `keyboard-bold`, `battery-bold`.
