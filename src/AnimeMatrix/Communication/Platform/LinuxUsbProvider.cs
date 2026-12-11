@@ -174,20 +174,28 @@ public class LinuxUsbProvider : UsbProvider
     /// <summary>
     /// Matches a Windows HID path hint on Linux. "mi_XX" is the USB interface number of
     /// the hidraw node; all collections ("&amp;colYY") of an interface share one node.
+    /// "colYY" alone is a device with one interface, so it matches its one node.
     /// Other hints match the device path as text.
     /// </summary>
     public static bool PathMatches(HidDevice device, string path) => PathMatches(device.DevicePath, path);
 
     internal static bool PathMatches(string devicePath, string path, string sysClass = "/sys/class/hidraw")
     {
+        if (OneInterface(path))
+            return true;
         if (!path.StartsWith("mi_", StringComparison.OrdinalIgnoreCase) || path.Length < 5)
             return devicePath.Contains(path, StringComparison.OrdinalIgnoreCase);
         if (!int.TryParse(path.AsSpan(3, 2), System.Globalization.NumberStyles.HexNumber, null, out int iface))
             return false;
         try
         {
+            // .NET joins a relative link with the link path as text, so resolve the class
+            // link first: a relative link below it then starts from the real directory.
+            var node = Directory.ResolveLinkTarget(Path.Combine(sysClass, Path.GetFileName(devicePath)), false);
+            if (node is null)
+                return false;
             // hidrawN/device -> .../1-3:1.2/0003:0B05:1ACE.0007; the parent is the USB interface
-            var hid = Directory.ResolveLinkTarget(Path.Combine(sysClass, Path.GetFileName(devicePath), "device"), true);
+            var hid = Directory.ResolveLinkTarget(Path.Combine(node.FullName, "device"), false);
             string? usbInterface = Path.GetDirectoryName(hid?.FullName);
             if (usbInterface is null)
                 return false;
@@ -199,6 +207,17 @@ public class LinuxUsbProvider : UsbProvider
             return false;
         }
     }
+
+    /// <summary>Whether a path hint is for a device with one interface: Windows writes "colYY"
+    /// with no "mi_XX" part for such a device.</summary>
+    internal static bool OneInterface(string path) => path.StartsWith("col", StringComparison.OrdinalIgnoreCase);
+
+    /// <summary>Whether a path hint names one collection of an interface: "mi_02&amp;col03", "col02",
+    /// or the receiver node an OMNI mouse takes as its path (the col03 path on Windows). "mi_02"
+    /// names a whole interface.</summary>
+    internal static bool NamesCollection(string path) =>
+        !path.StartsWith("mi_", StringComparison.OrdinalIgnoreCase)
+        || path.Contains("&col", StringComparison.OrdinalIgnoreCase);
 
     /// <summary>Suppresses benign IO exceptions (NativeErrorCode == 0), re-throws genuine errors.</summary>
     private static void WrapException(IOException ex)
