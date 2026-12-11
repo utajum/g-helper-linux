@@ -205,6 +205,13 @@ public class LinuxUsbProvider : UsbProvider
         }
     }
 
+    /// <summary>Whether a path hint names one collection of an interface: "mi_02&amp;col03", or the
+    /// receiver node an OMNI mouse takes as its path (the col03 path on Windows). "mi_02" names a
+    /// whole interface.</summary>
+    internal static bool NamesCollection(string path) =>
+        !path.StartsWith("mi_", StringComparison.OrdinalIgnoreCase)
+        || path.Contains("&col", StringComparison.OrdinalIgnoreCase);
+
     /// <summary>Suppresses benign IO exceptions (NativeErrorCode == 0), re-throws genuine errors.</summary>
     private static void WrapException(IOException ex)
     {

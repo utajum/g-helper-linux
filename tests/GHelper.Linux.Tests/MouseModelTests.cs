@@ -49,6 +49,9 @@ public static class MouseModelTests
                 Harness.Assert(!LinuxUsbProvider.PathMatches("/dev/hidraw3", "mi_00", sysClass), "mi_00 does not match interface 02");
                 Harness.Assert(!LinuxUsbProvider.PathMatches("/dev/hidraw4", "mi_02", sysClass), "no sysfs entry, no match");
                 Harness.Assert(LinuxUsbProvider.PathMatches("/dev/hidraw3", "/dev/hidraw3", sysClass), "a full path matches as text");
+                Harness.Assert(!LinuxUsbProvider.NamesCollection("mi_02"), "mi_02 names a whole interface");
+                Harness.Assert(LinuxUsbProvider.NamesCollection("mi_02&col03"), "mi_02&col03 names one collection");
+                Harness.Assert(LinuxUsbProvider.NamesCollection("/dev/hidraw3"), "an OMNI receiver node names one collection");
             }
             finally
             {
