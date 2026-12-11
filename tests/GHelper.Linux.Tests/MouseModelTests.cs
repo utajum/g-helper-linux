@@ -49,6 +49,8 @@ public static class MouseModelTests
                 Harness.Assert(!LinuxUsbProvider.PathMatches("/dev/hidraw3", "mi_00", sysClass), "mi_00 does not match interface 02");
                 Harness.Assert(!LinuxUsbProvider.PathMatches("/dev/hidraw4", "mi_02", sysClass), "no sysfs entry, no match");
                 Harness.Assert(LinuxUsbProvider.PathMatches("/dev/hidraw3", "/dev/hidraw3", sysClass), "a full path matches as text");
+                Harness.Assert(LinuxUsbProvider.PathMatches("/dev/hidraw3", "col02", sysClass), "col02 alone matches the one node of its device");
+                Harness.Assert(LinuxUsbProvider.NamesCollection("col02"), "col02 names one collection");
                 Harness.Assert(!LinuxUsbProvider.NamesCollection("mi_02"), "mi_02 names a whole interface");
                 Harness.Assert(LinuxUsbProvider.NamesCollection("mi_02&col03"), "mi_02&col03 names one collection");
                 Harness.Assert(LinuxUsbProvider.NamesCollection("/dev/hidraw3"), "an OMNI receiver node names one collection");
@@ -77,6 +79,9 @@ public static class MouseModelTests
                 Harness.Assert(PeripheralEventListener.Watches("/dev/hidraw2", "/dev/hidraw2", out bool dropOmni, sysClass) && dropOmni,
                     "OMNI receiver node is read without the command collection");
                 Harness.Assert(!PeripheralEventListener.Watches("/dev/hidraw2", "mi_02", out bool drop3, sysClass) && !drop3, "command interface 02 is skipped");
+                // Windows writes no mi_XX for a device with one interface (Balteus Qi "col02").
+                Harness.Assert(PeripheralEventListener.Watches("/dev/hidraw0", "col02", out bool dropOne, sysClass) && dropOne,
+                    "the one interface of a col02 device is read without the command collection");
             }
             finally
             {

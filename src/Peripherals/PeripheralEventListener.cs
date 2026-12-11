@@ -28,8 +28,10 @@ internal sealed class PeripheralEventListener
     internal static bool Watches(string devicePath, string? commandPath, out bool dropCommand, string sysClass = "/sys/class/hidraw")
     {
         dropCommand = false;
-        // mi_00 is the pointer collection and would report every mouse movement
-        if (LinuxUsbProvider.PathMatches(devicePath, "mi_00", sysClass))
+        // mi_00 is the pointer collection and would report every mouse movement. A device with
+        // one interface has no mi_00 on Windows, so its one node stays.
+        bool oneInterface = commandPath is not null && LinuxUsbProvider.OneInterface(commandPath);
+        if (!oneInterface && LinuxUsbProvider.PathMatches(devicePath, "mi_00", sysClass))
             return false;
         if (commandPath is null || !LinuxUsbProvider.PathMatches(devicePath, commandPath, sysClass))
             return true;

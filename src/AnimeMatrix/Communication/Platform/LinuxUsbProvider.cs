@@ -174,12 +174,15 @@ public class LinuxUsbProvider : UsbProvider
     /// <summary>
     /// Matches a Windows HID path hint on Linux. "mi_XX" is the USB interface number of
     /// the hidraw node; all collections ("&amp;colYY") of an interface share one node.
+    /// "colYY" alone is a device with one interface, so it matches its one node.
     /// Other hints match the device path as text.
     /// </summary>
     public static bool PathMatches(HidDevice device, string path) => PathMatches(device.DevicePath, path);
 
     internal static bool PathMatches(string devicePath, string path, string sysClass = "/sys/class/hidraw")
     {
+        if (OneInterface(path))
+            return true;
         if (!path.StartsWith("mi_", StringComparison.OrdinalIgnoreCase) || path.Length < 5)
             return devicePath.Contains(path, StringComparison.OrdinalIgnoreCase);
         if (!int.TryParse(path.AsSpan(3, 2), System.Globalization.NumberStyles.HexNumber, null, out int iface))
@@ -205,9 +208,13 @@ public class LinuxUsbProvider : UsbProvider
         }
     }
 
-    /// <summary>Whether a path hint names one collection of an interface: "mi_02&amp;col03", or the
-    /// receiver node an OMNI mouse takes as its path (the col03 path on Windows). "mi_02" names a
-    /// whole interface.</summary>
+    /// <summary>Whether a path hint is for a device with one interface: Windows writes "colYY"
+    /// with no "mi_XX" part for such a device.</summary>
+    internal static bool OneInterface(string path) => path.StartsWith("col", StringComparison.OrdinalIgnoreCase);
+
+    /// <summary>Whether a path hint names one collection of an interface: "mi_02&amp;col03", "col02",
+    /// or the receiver node an OMNI mouse takes as its path (the col03 path on Windows). "mi_02"
+    /// names a whole interface.</summary>
     internal static bool NamesCollection(string path) =>
         !path.StartsWith("mi_", StringComparison.OrdinalIgnoreCase)
         || path.Contains("&col", StringComparison.OrdinalIgnoreCase);
