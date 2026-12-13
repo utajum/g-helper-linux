@@ -372,6 +372,9 @@ public static class Hungarian
         ["key_rog_m5"] = "ROG / M5 gomb",
         ["key_fnf4_aura"] = "Fn+F4 (Aura)",
         ["key_fnf5_m4"] = "Fn+F5 / M4",
+        ["key_novo"] = "Novo gomb / Fn+N",
+        ["key_refresh_rate"] = "Frissítési ráta gomb",
+        ["key_star"] = "Csillag gomb",
 
         ["power_mgmt_header"] = "Energiagazdálkodás",
         ["platform_profile_unavailable"] = "A firmware nem teszi elérhetővé",
@@ -643,6 +646,21 @@ public static class Hungarian
         ["speed_slow"] = "Lassú",
         ["speed_normal"] = "Normál",
         ["speed_fast"] = "Gyors",
+        ["speed_fastest"] = "Leggyorsabb",
+
+        // LENOVO RGB EFFECTS
+        ["lenovo_rgb_spiral_rainbow"] = "Spirál szivárvány",
+        ["lenovo_rgb_rainbow_wave"] = "Szivárványhullám",
+        ["lenovo_rgb_color_change"] = "Színváltás",
+        ["lenovo_rgb_color_wave"] = "Színhullám",
+        ["lenovo_rgb_color_pulse"] = "Színpulzálás",
+        ["lenovo_rgb_smooth"] = "Lágy",
+        ["lenovo_rgb_raining"] = "Eső",
+        ["lenovo_rgb_ripples"] = "Fodrozódás",
+        ["lenovo_rgb_lighting"] = "Világítás",
+        ["lenovo_rgb_horse_race_lamp"] = "Futófény",
+        ["lenovo_rgb_breath"] = "Lélegzés",
+        ["lenovo_rgb_wave"] = "Hullám",
 
         // SYSTEM INFO WINDOW
         ["sysinfo_title"] = "Rendszerinformáció",

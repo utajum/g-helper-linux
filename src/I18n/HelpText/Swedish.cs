@@ -183,9 +183,9 @@ internal static class Swedish
         ["ExtraWindow.checkSlashLidClosed"] = "Håller Slash-lamporna tända när locket är stängt.",
 
         // Extra window: Input
-        ["ExtraWindow.comboKeyM4"] = "Åtgärd för ROG- / M5-tangenten, till exempel byta läge eller öppna G-Helper. G-Helper läser tangenten, så det fungerar bara medan appen körs.",
-        ["ExtraWindow.comboKeyFnF4"] = "Åtgärd för Fn+F4 (Aura-tangenten). G-Helper läser tangenten, så det fungerar bara medan appen körs.",
-        ["ExtraWindow.comboKeyFnF5"] = "Åtgärd för Fn+F5 / M4-tangenten. G-Helper läser tangenten, så det fungerar bara medan appen körs.",
+        ["ExtraWindow.comboKeyM4"] = "Åtgärd för tangenten på den här raden, till exempel byta läge eller öppna G-Helper. G-Helper läser tangenten, så det fungerar bara medan appen körs.",
+        ["ExtraWindow.comboKeyFnF4"] = "Åtgärd för tangenten på den här raden, till exempel byta läge eller öppna G-Helper. G-Helper läser tangenten, så det fungerar bara medan appen körs.",
+        ["ExtraWindow.comboKeyFnF5"] = "Åtgärd för tangenten på den här raden, till exempel byta läge eller öppna G-Helper. G-Helper läser tangenten, så det fungerar bara medan appen körs.",
         ["ExtraWindow.checkLenovoFnLock"] = "Firmwarens Fn-lås: F1-F12 fungerar som funktionstangenter utan Fn.",
         ["ExtraWindow.checkTabletMode"] = "När tangentbordet är borttaget rapporterar G-Helper surfplatteläge till skrivbordet. Skrivbordet kan rotera skärmen och visa skärmtangentbordet.",
         ["ExtraWindow.buttonFnLockDetails"] = "Öppnar ommappningen av funktionstangenterna: snabbtangent, fångade enheter och vad varje F-tangent skickar.",

@@ -183,9 +183,9 @@ internal static class Romanian
         ["ExtraWindow.checkSlashLidClosed"] = "Ține luminile Slash aprinse când capacul e închis.",
 
         // Extra window: Input
-        ["ExtraWindow.comboKeyM4"] = "Acțiunea tastei ROG / M5, de exemplu schimbarea modului sau deschiderea G-Helper. G-Helper citește tasta, deci funcționează doar cât aplicația rulează.",
-        ["ExtraWindow.comboKeyFnF4"] = "Acțiunea pentru Fn+F4 (tasta Aura). G-Helper citește tasta, deci funcționează doar cât aplicația rulează.",
-        ["ExtraWindow.comboKeyFnF5"] = "Acțiunea pentru Fn+F5 / tasta M4. G-Helper citește tasta, deci funcționează doar cât aplicația rulează.",
+        ["ExtraWindow.comboKeyM4"] = "Acțiunea tastei de pe acest rând, de exemplu schimbarea modului sau deschiderea G-Helper. G-Helper citește tasta, deci funcționează doar cât aplicația rulează.",
+        ["ExtraWindow.comboKeyFnF4"] = "Acțiunea tastei de pe acest rând, de exemplu schimbarea modului sau deschiderea G-Helper. G-Helper citește tasta, deci funcționează doar cât aplicația rulează.",
+        ["ExtraWindow.comboKeyFnF5"] = "Acțiunea tastei de pe acest rând, de exemplu schimbarea modului sau deschiderea G-Helper. G-Helper citește tasta, deci funcționează doar cât aplicația rulează.",
         ["ExtraWindow.checkLenovoFnLock"] = "Blocarea Fn din firmware: F1-F12 funcționează ca taste funcționale fără Fn.",
         ["ExtraWindow.checkTabletMode"] = "Cât timp tastatura este detașată, G-Helper raportează modul tabletă către desktop. Desktopul poate roti ecranul și afișa tastatura de pe ecran.",
         ["ExtraWindow.buttonFnLockDetails"] = "Deschide remaparea tastelor funcționale: combinația de taste, dispozitivele capturate și ce trimite fiecare tastă F.",

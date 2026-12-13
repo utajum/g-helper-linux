@@ -183,9 +183,9 @@ internal static class Thai
         ["ExtraWindow.checkSlashLidClosed"] = "ให้ไฟ Slash เปิดอยู่เมื่อปิดฝา",
 
         // Extra window: Input
-        ["ExtraWindow.comboKeyM4"] = "การทำงานของปุ่ม ROG / M5 เช่น สลับโหมดหรือเปิด G-Helper G-Helper เป็นผู้อ่านปุ่ม จึงทำงานเฉพาะขณะแอปทำงานอยู่",
-        ["ExtraWindow.comboKeyFnF4"] = "การทำงานของ Fn+F4 (ปุ่ม Aura) G-Helper เป็นผู้อ่านปุ่ม จึงทำงานเฉพาะขณะแอปทำงานอยู่",
-        ["ExtraWindow.comboKeyFnF5"] = "การทำงานของปุ่ม Fn+F5 / M4 G-Helper เป็นผู้อ่านปุ่ม จึงทำงานเฉพาะขณะแอปทำงานอยู่",
+        ["ExtraWindow.comboKeyM4"] = "การทำงานของปุ่มในแถวนี้ เช่น สลับโหมดหรือเปิด G-Helper G-Helper เป็นผู้อ่านปุ่ม จึงทำงานเฉพาะขณะแอปทำงานอยู่",
+        ["ExtraWindow.comboKeyFnF4"] = "การทำงานของปุ่มในแถวนี้ เช่น สลับโหมดหรือเปิด G-Helper G-Helper เป็นผู้อ่านปุ่ม จึงทำงานเฉพาะขณะแอปทำงานอยู่",
+        ["ExtraWindow.comboKeyFnF5"] = "การทำงานของปุ่มในแถวนี้ เช่น สลับโหมดหรือเปิด G-Helper G-Helper เป็นผู้อ่านปุ่ม จึงทำงานเฉพาะขณะแอปทำงานอยู่",
         ["ExtraWindow.checkLenovoFnLock"] = "Fn lock ของเฟิร์มแวร์: F1-F12 ทำงานเป็นปุ่มฟังก์ชันโดยไม่ต้องกด Fn",
         ["ExtraWindow.checkTabletMode"] = "ขณะถอดคีย์บอร์ด G-Helper จะแจ้งโหมดแท็บเล็ตให้เดสก์ท็อป เดสก์ท็อปจะหมุนหน้าจอและแสดงคีย์บอร์ดบนหน้าจอได้",
         ["ExtraWindow.buttonFnLockDetails"] = "เปิดการแมปปุ่มฟังก์ชันใหม่: ปุ่มลัด อุปกรณ์ที่ดักจับ และสิ่งที่ปุ่ม F แต่ละปุ่มส่ง",

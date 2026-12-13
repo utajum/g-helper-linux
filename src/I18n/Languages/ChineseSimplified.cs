@@ -375,6 +375,9 @@ public static class ChineseSimplified
         ["key_rog_m5"] = "ROG / M5 键",
         ["key_fnf4_aura"] = "Fn+F4（Aura）",
         ["key_fnf5_m4"] = "Fn+F5 / M4",
+        ["key_novo"] = "Novo 按钮 / Fn+N",
+        ["key_refresh_rate"] = "刷新率键",
+        ["key_star"] = "星形键",
 
         ["power_mgmt_header"] = "电源管理",
         ["platform_profile_unavailable"] = "固件未公开此项",
@@ -646,6 +649,21 @@ public static class ChineseSimplified
         ["speed_slow"] = "慢",
         ["speed_normal"] = "正常",
         ["speed_fast"] = "快",
+        ["speed_fastest"] = "最快",
+
+        // LENOVO RGB EFFECTS
+        ["lenovo_rgb_spiral_rainbow"] = "螺旋彩虹",
+        ["lenovo_rgb_rainbow_wave"] = "彩虹波浪",
+        ["lenovo_rgb_color_change"] = "颜色变换",
+        ["lenovo_rgb_color_wave"] = "色彩波浪",
+        ["lenovo_rgb_color_pulse"] = "色彩脉冲",
+        ["lenovo_rgb_smooth"] = "平滑",
+        ["lenovo_rgb_raining"] = "雨滴",
+        ["lenovo_rgb_ripples"] = "涟漪",
+        ["lenovo_rgb_lighting"] = "灯光",
+        ["lenovo_rgb_horse_race_lamp"] = "跑马灯",
+        ["lenovo_rgb_breath"] = "呼吸",
+        ["lenovo_rgb_wave"] = "波浪",
 
         // SYSTEM INFO WINDOW
         ["sysinfo_title"] = "系统信息",

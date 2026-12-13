@@ -1413,6 +1413,19 @@ public partial class MainWindow : Window
         InitAura();
         RefreshAuraCombos();
         UpdateColorButtons();
+
+        // A Spectrum keyboard can change its effect with its own keys: show
+        // the effect it runs on each refresh, as LLT does on each page show.
+        if (_auraInitialized && IsLenovoRgb)
+            Task.Run(() =>
+            {
+                if (USB.LenovoRgb.Reload())
+                    Dispatcher.UIThread.Post(() =>
+                    {
+                        RefreshAuraCombos();
+                        UpdateColorButtons();
+                    });
+            });
     }
 
     /// <summary>
@@ -1434,9 +1447,9 @@ public partial class MainWindow : Window
             }
             Helpers.Logger.WriteLine($"Lenovo RGB keyboard found ({USB.LenovoRgb.Kind}) - initializing RGB controls");
             USB.LenovoRgb.Init();
-            // Init() runs Apply(); IsAvailable() now reflects whether the
-            // firmware accepted the write. False on SKUs that detect but
-            // reject SetFeature.
+            // Init() runs Apply() on a 4-zone keyboard; IsAvailable() now
+            // reflects whether the firmware accepted the write. False on SKUs
+            // that detect but reject SetFeature.
             if (!USB.LenovoRgb.IsAvailable())
             {
                 Helpers.Logger.WriteLine("Lenovo RGB apply failed - RGB controls hidden");
@@ -1600,7 +1613,7 @@ public partial class MainWindow : Window
         foreach (var kv in USB.LenovoRgb.GetModes())
         {
             comboAuraMode.Items.Add(new ComboBoxItem { Content = kv.Value, Tag = kv.Key });
-            if (kv.Key == (int)USB.LenovoRgb.Mode)
+            if (kv.Key == USB.LenovoRgb.ModeId)
                 selectedIdx = idx;
             idx++;
         }
@@ -1673,9 +1686,8 @@ public partial class MainWindow : Window
         {
             if (IsLenovoRgb)
             {
-                Helpers.Logger.WriteLine($"Lenovo RGB mode changed → {(USB.LenovoRgbMode)modeVal}");
-                Helpers.AppConfig.Set("lenovo_rgb_mode", modeVal);
-                USB.LenovoRgb.Mode = (USB.LenovoRgbMode)modeVal;
+                Helpers.Logger.WriteLine($"Lenovo RGB mode changed -> {item.Content}");
+                USB.LenovoRgb.SetMode(modeVal);
                 UpdateColorButtons();
                 ApplyAuraAsync();
                 return;
@@ -1770,7 +1782,8 @@ public partial class MainWindow : Window
     /// </summary>
     private void ShowColorPicker(string configKey, byte initR, byte initG, byte initB, Action<byte, byte, byte> onColorSet)
     {
-        bool allowRandom = configKey == "aura_color" && Aura.HasRandomColor();
+        bool allowRandom = configKey == "aura_color" && Aura.HasRandomColor()
+            || configKey == "lenovo_rgb_color" && USB.LenovoRgb.HasRandomColor();
         ColorPicker.Show(this, initR, initG, initB, onColorSet, allowRandom);
     }
 

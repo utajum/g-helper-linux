@@ -183,9 +183,9 @@ internal static class Danish
         ["ExtraWindow.checkSlashLidClosed"] = "Holder Slash-lysene tændt, når låget er lukket.",
 
         // Extra window: Input
-        ["ExtraWindow.comboKeyM4"] = "Handling for ROG- / M5-tasten, for eksempel skift tilstand eller åbn G-Helper. G-Helper læser tasten, så det virker kun, mens appen kører.",
-        ["ExtraWindow.comboKeyFnF4"] = "Handling for Fn+F4 (Aura-tasten). G-Helper læser tasten, så det virker kun, mens appen kører.",
-        ["ExtraWindow.comboKeyFnF5"] = "Handling for Fn+F5 / M4-tasten. G-Helper læser tasten, så det virker kun, mens appen kører.",
+        ["ExtraWindow.comboKeyM4"] = "Handling for tasten i denne række, for eksempel skift tilstand eller åbn G-Helper. G-Helper læser tasten, så det virker kun, mens appen kører.",
+        ["ExtraWindow.comboKeyFnF4"] = "Handling for tasten i denne række, for eksempel skift tilstand eller åbn G-Helper. G-Helper læser tasten, så det virker kun, mens appen kører.",
+        ["ExtraWindow.comboKeyFnF5"] = "Handling for tasten i denne række, for eksempel skift tilstand eller åbn G-Helper. G-Helper læser tasten, så det virker kun, mens appen kører.",
         ["ExtraWindow.checkLenovoFnLock"] = "Firmwarens Fn-lås: F1-F12 virker som funktionstaster uden Fn.",
         ["ExtraWindow.checkTabletMode"] = "Når tastaturet er taget af, melder G-Helper tablettilstand til skrivebordet. Skrivebordet kan rotere skærmen og vise skærmtastaturet.",
         ["ExtraWindow.buttonFnLockDetails"] = "Åbner omdefineringen af funktionstasterne: genvejstast, opfangede enheder og hvad hver F-tast sender.",

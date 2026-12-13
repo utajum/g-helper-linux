@@ -183,9 +183,9 @@ internal static class Filipino
         ["ExtraWindow.checkSlashLidClosed"] = "Pinapanatiling naka-on ang mga ilaw ng Slash kapag nakasara ang lid.",
 
         // Extra window: Input
-        ["ExtraWindow.comboKeyM4"] = "Aksyon para sa ROG / M5 key, halimbawa magpalit ng mode o buksan ang G-Helper. Binabasa ng G-Helper ang key, kaya gumagana lang ito habang tumatakbo ang app.",
-        ["ExtraWindow.comboKeyFnF4"] = "Aksyon para sa Fn+F4 (Aura key). Binabasa ng G-Helper ang key, kaya gumagana lang ito habang tumatakbo ang app.",
-        ["ExtraWindow.comboKeyFnF5"] = "Aksyon para sa Fn+F5 / M4 key. Binabasa ng G-Helper ang key, kaya gumagana lang ito habang tumatakbo ang app.",
+        ["ExtraWindow.comboKeyM4"] = "Aksyon para sa key sa hilerang ito, halimbawa magpalit ng mode o buksan ang G-Helper. Binabasa ng G-Helper ang key, kaya gumagana lang ito habang tumatakbo ang app.",
+        ["ExtraWindow.comboKeyFnF4"] = "Aksyon para sa key sa hilerang ito, halimbawa magpalit ng mode o buksan ang G-Helper. Binabasa ng G-Helper ang key, kaya gumagana lang ito habang tumatakbo ang app.",
+        ["ExtraWindow.comboKeyFnF5"] = "Aksyon para sa key sa hilerang ito, halimbawa magpalit ng mode o buksan ang G-Helper. Binabasa ng G-Helper ang key, kaya gumagana lang ito habang tumatakbo ang app.",
         ["ExtraWindow.checkLenovoFnLock"] = "Fn lock ng firmware: gumagana ang F1-F12 bilang function key kahit walang Fn.",
         ["ExtraWindow.checkTabletMode"] = "Habang tinanggal ang keyboard, iniuulat ng G-Helper ang tablet mode sa desktop. Kaya ng desktop na i-rotate ang screen at ipakita ang on-screen keyboard.",
         ["ExtraWindow.buttonFnLockDetails"] = "Binubuksan ang function key remap: hotkey, mga nakuhang device at kung ano ang ipinapadala ng bawat F-key.",

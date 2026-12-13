@@ -183,9 +183,9 @@ internal static class Korean
         ["ExtraWindow.checkSlashLidClosed"] = "덮개가 닫혀 있어도 Slash 조명을 켜 둡니다.",
 
         // Extra window: Input
-        ["ExtraWindow.comboKeyM4"] = "ROG / M5 키의 동작(예: 모드 전환 또는 G-Helper 열기). G-Helper가 키를 읽으므로 앱이 실행 중일 때만 동작합니다.",
-        ["ExtraWindow.comboKeyFnF4"] = "Fn+F4(Aura 키)의 동작. G-Helper가 키를 읽으므로 앱이 실행 중일 때만 동작합니다.",
-        ["ExtraWindow.comboKeyFnF5"] = "Fn+F5 / M4 키의 동작. G-Helper가 키를 읽으므로 앱이 실행 중일 때만 동작합니다.",
+        ["ExtraWindow.comboKeyM4"] = "이 행에 있는 키의 동작(예: 모드 전환 또는 G-Helper 열기). G-Helper가 키를 읽으므로 앱이 실행 중일 때만 동작합니다.",
+        ["ExtraWindow.comboKeyFnF4"] = "이 행에 있는 키의 동작(예: 모드 전환 또는 G-Helper 열기). G-Helper가 키를 읽으므로 앱이 실행 중일 때만 동작합니다.",
+        ["ExtraWindow.comboKeyFnF5"] = "이 행에 있는 키의 동작(예: 모드 전환 또는 G-Helper 열기). G-Helper가 키를 읽으므로 앱이 실행 중일 때만 동작합니다.",
         ["ExtraWindow.checkLenovoFnLock"] = "펌웨어 Fn 잠금: F1-F12가 Fn 없이 기능 키로 동작합니다.",
         ["ExtraWindow.checkTabletMode"] = "키보드를 분리한 동안 G-Helper가 데스크톱에 태블릿 모드를 알립니다. 데스크톱은 화면을 회전하고 화상 키보드를 표시할 수 있습니다.",
         ["ExtraWindow.buttonFnLockDetails"] = "기능 키 재매핑을 엽니다: 단축키, 캡처할 장치, 각 F 키가 보내는 내용.",

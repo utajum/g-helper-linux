@@ -69,21 +69,10 @@ public static class InputDispatcher
         // Ally hardware buttons (ExtraWindow remaps fnf4↔paddle, fnf5↔cc on Ally).
         { "paddle", "ghelper" },          // Ally X back paddles → toggle window
         { "cc",     "ally_toggle_mode" }, // Ally Cmd Center → cycle controller mode
-        // Lenovo hardware buttons (ExtraWindow remaps m4↔novo, fnf4↔refresh_rate).
-        { "novo",         "ghelper" },        // Novo button (KEY_PROG1/2) → toggle window
+        // Lenovo hardware buttons (ExtraWindow remaps m4 to novo, fnf4 to
+        // refresh_rate, fnf5 to star; the star key has no default action).
+        { "novo",         "ghelper" },        // Novo button (KEY_PROG1/2), Fn+N -> toggle window
         { "refresh_rate", "screen_refresh" }, // KEY_REFRESH_RATE_TOGGLE → cycle refresh
-    };
-
-    /// <summary>Human-readable names for configurable keys (for UI labels).</summary>
-    public static readonly Dictionary<string, string> ConfigurableKeyNames = new()
-    {
-        { "m4",     "ROG / M5 Key" },
-        { "fnf4",   "Fn+F4 (Aura)" },
-        { "fnf5",   "Fn+F5 / M4 (Performance)" },
-        { "paddle", "Ally Back Paddles" },
-        { "cc",     "Ally Cmd Center" },
-        { "novo",         "Novo Button" },
-        { "refresh_rate", "Refresh Rate Key" },
     };
 
     public static string GetKeyActionDisplayName(string actionId)
@@ -127,13 +116,16 @@ public static class InputDispatcher
             "fnf5" => Labels.Get("key_fnf5"),
             "paddle" => Labels.Get("ally_extra_btn_paddle"),
             "cc" => Labels.Get("ally_extra_btn_cc"),
-            _ => ConfigurableKeyNames.GetValueOrDefault(bindingName, bindingName)
+            "novo" => Labels.Get("key_novo"),
+            "refresh_rate" => Labels.Get("key_refresh_rate"),
+            "star" => Labels.Get("key_star"),
+            _ => bindingName
         };
     }
 
     /// <summary>The configurable keys of this device, in the order of the Extra window.</summary>
     public static string[] BindableKeys() =>
-        AppConfig.IsLenovoDevice() ? ["novo", "refresh_rate"]
+        AppConfig.IsLenovoDevice() ? ["novo", "refresh_rate", "star"]
         : AppConfig.IsAlly() ? ["m4", "paddle", "cc"]
         : ["m4", "fnf4", "fnf5"];
 
@@ -277,10 +269,9 @@ public static class InputDispatcher
                 {
                     // Cycle the Lenovo RGB modes in declared order.
                     var modes = new List<int>(USB.LenovoRgb.GetModes().Keys);
-                    int cur = modes.IndexOf((int)USB.LenovoRgb.Mode);
+                    int cur = modes.IndexOf(USB.LenovoRgb.ModeId);
                     int next = modes[(cur + 1 + modes.Count) % modes.Count];
-                    USB.LenovoRgb.Mode = (USB.LenovoRgbMode)next;
-                    AppConfig.Set("lenovo_rgb_mode", next);
+                    USB.LenovoRgb.SetMode(next);
                     USB.LenovoRgb.Apply();
                     modeName = USB.LenovoRgb.GetModes()[next];
                 }

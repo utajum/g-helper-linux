@@ -375,6 +375,9 @@ public static class Macedonian
         ["key_rog_m5"] = "ROG / M5 копче",
         ["key_fnf4_aura"] = "Fn+F4 (Aura)",
         ["key_fnf5_m4"] = "Fn+F5 / M4",
+        ["key_novo"] = "Копче Novo / Fn+N",
+        ["key_refresh_rate"] = "Копче за стапка на освежување",
+        ["key_star"] = "Копче со ѕвезда",
 
         ["power_mgmt_header"] = "Управување со напојување",
         ["platform_profile_unavailable"] = "Не е изложено од фирмверот",
@@ -646,6 +649,21 @@ public static class Macedonian
         ["speed_slow"] = "Бавно",
         ["speed_normal"] = "Нормално",
         ["speed_fast"] = "Брзо",
+        ["speed_fastest"] = "Најбрзо",
+
+        // LENOVO RGB EFFECTS
+        ["lenovo_rgb_spiral_rainbow"] = "Спирално виножито",
+        ["lenovo_rgb_rainbow_wave"] = "Бран на виножито",
+        ["lenovo_rgb_color_change"] = "Промена на боја",
+        ["lenovo_rgb_color_wave"] = "Бран на бои",
+        ["lenovo_rgb_color_pulse"] = "Пулс на бои",
+        ["lenovo_rgb_smooth"] = "Мазно",
+        ["lenovo_rgb_raining"] = "Дожд",
+        ["lenovo_rgb_ripples"] = "Бранување",
+        ["lenovo_rgb_lighting"] = "Осветлување",
+        ["lenovo_rgb_horse_race_lamp"] = "Подвижни светла",
+        ["lenovo_rgb_breath"] = "Дишење",
+        ["lenovo_rgb_wave"] = "Бран",
 
         // SYSTEM INFO WINDOW
         ["sysinfo_title"] = "Информации за системот",

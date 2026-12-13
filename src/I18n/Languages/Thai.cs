@@ -375,6 +375,9 @@ public static class Thai
         ["key_rog_m5"] = "ปุ่ม ROG / M5",
         ["key_fnf4_aura"] = "Fn+F4 (Aura)",
         ["key_fnf5_m4"] = "Fn+F5 / M4",
+        ["key_novo"] = "ปุ่ม Novo / Fn+N",
+        ["key_refresh_rate"] = "ปุ่มอัตรารีเฟรช",
+        ["key_star"] = "ปุ่มดาว",
 
         ["power_mgmt_header"] = "การจัดการพลังงาน",
         ["platform_profile_unavailable"] = "เฟิร์มแวร์ไม่ได้แสดงข้อมูลนี้",
@@ -646,6 +649,21 @@ public static class Thai
         ["speed_slow"] = "ช้า",
         ["speed_normal"] = "ปกติ",
         ["speed_fast"] = "เร็ว",
+        ["speed_fastest"] = "เร็วที่สุด",
+
+        // LENOVO RGB EFFECTS
+        ["lenovo_rgb_spiral_rainbow"] = "สายรุ้งเกลียว",
+        ["lenovo_rgb_rainbow_wave"] = "คลื่นสายรุ้ง",
+        ["lenovo_rgb_color_change"] = "เปลี่ยนสี",
+        ["lenovo_rgb_color_wave"] = "คลื่นสี",
+        ["lenovo_rgb_color_pulse"] = "ชีพจรสี",
+        ["lenovo_rgb_smooth"] = "นุ่มนวล",
+        ["lenovo_rgb_raining"] = "ฝน",
+        ["lenovo_rgb_ripples"] = "ระลอกคลื่น",
+        ["lenovo_rgb_lighting"] = "แสงไฟ",
+        ["lenovo_rgb_horse_race_lamp"] = "ไฟวิ่ง",
+        ["lenovo_rgb_breath"] = "หายใจ",
+        ["lenovo_rgb_wave"] = "คลื่น",
 
         // SYSTEM INFO WINDOW
         ["sysinfo_title"] = "ข้อมูลระบบ",
