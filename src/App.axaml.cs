@@ -1726,22 +1726,7 @@ public class App : Application
     internal static bool TryAcquireSingleInstanceLock()
     {
         string lockDir = Environment.GetEnvironmentVariable("XDG_RUNTIME_DIR") ?? "/tmp";
-        string lockPath = Path.Combine(lockDir, "ghelper.lock");
-
-        for (int attempt = 0; attempt < 2; attempt++)
-        {
-            try
-            {
-                _lockFile = new FileStream(lockPath, FileMode.OpenOrCreate,
-                    FileAccess.ReadWrite, FileShare.None);
-                return true;
-            }
-            catch (IOException)
-            {
-                if (attempt == 0)
-                    Thread.Sleep(500); // retry once - covers app restart race
-            }
-        }
-        return false;
+        _lockFile = InstanceLock.Take(Path.Combine(lockDir, "ghelper.lock"), InstanceLock.WaitTime());
+        return _lockFile != null;
     }
 }

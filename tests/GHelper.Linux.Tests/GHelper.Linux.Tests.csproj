@@ -137,6 +137,7 @@
     <Compile Include="../../src/UI/ComboItems.cs" />
     <Compile Include="../../src/Helpers/BugReport.cs" />
     <Compile Include="../../src/Helpers/AppUpdate.cs" />
+    <Compile Include="../../src/Helpers/InstanceLock.cs" />
     <Compile Include="../../src/Helpers/LenovoCatalog.cs" />
     <Compile Include="../../src/Helpers/Logger.cs" />
     <Compile Include="../../src/Helpers/MemoryHelper.cs" />
