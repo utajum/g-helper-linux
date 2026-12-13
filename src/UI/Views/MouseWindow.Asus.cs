@@ -10,6 +10,7 @@ using GHelper.Linux.Helpers;
 using GHelper.Linux.I18n;
 using GHelper.Linux.Peripherals;
 using GHelper.Linux.Peripherals.Mouse;
+using static GHelper.Linux.UI.ComboItems;
 
 namespace GHelper.Linux.UI.Views;
 
@@ -456,10 +457,7 @@ public partial class MouseWindow
             return;
 
         InitLightingModes(am);
-        comboLightingZone.Items.Clear();
-        foreach (var zone in _asusZones)
-            comboLightingZone.Items.Add(new ComboBoxItem { Content = ZoneName(zone) });
-        comboLightingZone.SelectedIndex = Math.Max(0, Array.IndexOf(_asusZones, _visibleZone));
+        FillCombo(comboLightingZone, _asusZones.Select(ZoneName), Array.IndexOf(_asusZones, _visibleZone));
 
         LightingSetting? ls = am.LightingSettingForZone(_visibleZone);
         if (ls is null)

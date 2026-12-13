@@ -6,6 +6,7 @@ using GHelper.Linux.I18n;
 using GHelper.Linux.Peripherals;
 using GHelper.Linux.Peripherals.Logitech;
 using GHelper.Linux.Peripherals.Mouse;
+using static GHelper.Linux.UI.ComboItems;
 
 namespace GHelper.Linux.UI.Views;
 
@@ -601,15 +602,6 @@ public partial class MouseWindow : Window
         panelForceSensing.IsEnabled = enabled;
         panelAnalogButtons.IsEnabled = enabled;
         panelLighting.IsEnabled = enabled;
-    }
-
-    private static void FillCombo(ComboBox combo, IEnumerable<string> items, int selectedIndex)
-    {
-        combo.Items.Clear();
-        foreach (var item in items)
-            combo.Items.Add(new ComboBoxItem { Content = item });
-        if (combo.Items.Count > 0)
-            combo.SelectedIndex = Math.Clamp(selectedIndex, 0, combo.Items.Count - 1);
     }
 
     // Event handlers
