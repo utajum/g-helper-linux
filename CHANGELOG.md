@@ -8,6 +8,69 @@
 
 ### Changed
 
+## v1.0.103 (2026-12-13)
+
+<img width="1040" height="866" alt="Speech to text" src="https://g-helper-linux.elevatech.xyz/ui-screenshots/AsrWindow.png" />
+<img width="683" height="684" alt="Hardware Monitor" src="https://g-helper-linux.elevatech.xyz/ui-screenshots/MonitorWindow.png" />
+
+### Added
+
+- Speech to text: hold a key and G-Helper types what you say. The English model runs locally (#360).
+- Lenovo: Spectrum keyboard effects from Lenovo Legion Toolkit. Bind the Star Key in Extra > Input (#351).
+- Hardware Monitor: RAM and VRAM chart. Drag to resize charts. A checkbox shows or hides each chart (#343).
+- Duo models: ScreenPad on/off, brightness and Follow screen brightness in Extra > Display (#302).
+- Charge to 100% once, under the battery limit. The limit comes back when full or on unplug (#301).
+- A separate performance mode for a USB-C charger. It uses the AC adapter mode until you set one (#335).
+- Beta channel checkbox in Extra > General > Startup. Each push to master makes a beta pre-release (#328).
+- Slash laptops: Slash Lighting panel in the main window. Its gear opens the Slash settings in Extra (#357).
+- ROG Flow Z13: "Tablet mode when the keyboard is detached" checkbox in Extra > Input (#333).
+
+### Fixed
+
+- Restart to apply after an update starts the new version (#364).
+- ASUS mice: G-Helper finds them and reads their buttons. Picking a DPI level keeps the app open (#363).
+- Keyboard brightness keys sent by a key remapper or by Fn-lock remap go the right way (#336).
+- KDE Plasma: the main window no longer opens under the panels (#354, #355, thanks @Matthias-VdC).
+- Camera off works while an app uses the camera. The checkbox shows the real state (#341).
+- Lenovo updates use the Lenovo update catalog when the support site refuses. A failed check shows why (#345).
+- Updates window: the loading text goes away when the BIOS and driver lists load (#346).
+- Intel undervolt: when the BIOS locks it, G-Helper says so and turns the controls off (#317).
+- The idle keyboard HID stream closes, so the USB controller can suspend (#334, #349).
+- FA401WU and FA401WV: the battery limit takes values other than 60, 80 and 100 (#358).
+- 60/80 charge limit steps for Vivobook S M5406, M5506, M5606 and for FA607N (#308, #312).
+- Ryzen: the CPU temp limit is set again on CPU families that reset it (#318).
+- G713PV is in the Ryzen reapply list, like G713PI and G713PU (#306).
+- FA507X and FA707X get the mode reset of FA507XV, which clears old power limits (#307).
+- ProArt PX13 HN7306EA: 115W max total, not 75W (#315).
+- Adolbook models get the Vivobook keyboard light and M-key rules (#316).
+- G814F and G814P are in the fan required list (#310).
+- Manual fan control works on older TUF ECs that report ODM, like the FX506LHB (#339).
+- XG Mobile: live switch, dock handshake and resume on the 2021 Flow X13 (#342, #347).
+- ROG Flow Z13: hotkeys and lighting work after keyboard reattach, lid open and resume (#333).
+- eBPF: the udev watcher ends when the app is killed or crashes (#352).
+- eBPF: the beta build is an allowed app, so it sees the dGPU and its monitors (#331).
+- Install and repair keep the GPU block helper in Eco mode (#340).
+- One nvidia-smi query per monitor tick. Diagnostics shows the cpuinfo read error again (#350).
+- Check, cross and warning marks show on systems without a symbol font (#326).
+- G-Helper starts on systems without libicu (#319).
+- Root actions use run0 when pkexec is not installed, also the NixOS module update (#325, #348).
+- Repair with no polkit agent, for example from SSH, shows the sudo command, not a silent cancel (#344).
+- Install: works without curl or cmp, and skips files that did not change (#322, #332).
+- Install: stops with a clear message on glibc older than 2.38 or on musl (#320).
+- Install: works when the user's group has another name. It reads the user from SUDO_USER first (#321, #324).
+- Install: works with a read-only /usr and /usr/local, for example KDE Linux and MicroOS (#313).
+- Install: the root step runs gpu-helper only from its root-owned path (#314).
+- Uninstall removes the menu entry and icon from root's home (#323).
+- SteamOS: G-Helper files in /etc stay after SteamOS updates (#311).
+- Fedora Atomic, Bazzite and NixOS: install adds the user to the input group (#309, #327).
+
+### Changed
+
+- One install script installs the binary. The app writes the system files (#303).
+- Diagnostics and System Info share the CPU, OS and file readers (#305).
+- Fixed label text is set in XAML and follows language changes (#304).
+- CI: the PR Comment run passes when a newer PR commit replaces the build (#353).
+
 ## v1.0.102 (2026-12-01)
 
 ### Added
