@@ -10,7 +10,7 @@
 
 ## v1.0.103 (2026-12-13)
 
-<img width="1040" height="866" alt="Speech to text" src="https://g-helper-linux.elevatech.xyz/ui-screenshots/AsrWindow.png" />
+<img width="520" height="433" alt="Speech to text" src="https://g-helper-linux.elevatech.xyz/ui-screenshots/AsrWindow.png" />
 <img width="683" height="684" alt="Hardware Monitor" src="https://g-helper-linux.elevatech.xyz/ui-screenshots/MonitorWindow.png" />
 
 ### Added
