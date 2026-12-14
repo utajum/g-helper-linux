@@ -283,8 +283,8 @@ public static class Scenarios
         PowerLimitBounds_Sanitize_AboveMax_ClampedDown();
         PowerLimitBounds_Sanitize_AboveTableMax_Dropped();
         PowerLimitBounds_Sanitize_InRange_Unchanged();
-        CpuPowerLimits_NoBackend_NothingOffered();
-        CpuPowerLimits_OnlySupportedLimitsOffered();
+        CpuPowerLimitSupport_NoBackend_NothingOffered();
+        CpuPowerLimitSupport_OnlySupportedLimitsOffered();
 
         Console.WriteLine("\n GPU query gate ");
         Gate_Extend_NeverShortensWindow();
@@ -2659,23 +2659,23 @@ public static class Scenarios
             AssertEqual(65, b.Sanitize(65, TableMin), "in-range untouched");
         });
 
-    static void CpuPowerLimits_NoBackend_NothingOffered()
-        => Scenario(nameof(CpuPowerLimits_NoBackend_NothingOffered), sb =>
+    static void CpuPowerLimitSupport_NoBackend_NothingOffered()
+        => Scenario(nameof(CpuPowerLimitSupport_NoBackend_NothingOffered), sb =>
         {
             // issue #365: FX706HM has asus-armoury but no ppt_* attribute.
-            Assert(!CpuPowerLimits.For(sb.Wmi).Any, "no limit without a backend");
-            Assert(!CpuPowerLimits.For(null).Any, "no limit without hardware control");
+            Assert(!CpuPowerLimitSupport.For(sb.Wmi).Any, "no limit without a backend");
+            Assert(!CpuPowerLimitSupport.For(null).Any, "no limit without hardware control");
         });
 
-    static void CpuPowerLimits_OnlySupportedLimitsOffered()
-        => Scenario(nameof(CpuPowerLimits_OnlySupportedLimitsOffered), sb =>
+    static void CpuPowerLimitSupport_OnlySupportedLimitsOffered()
+        => Scenario(nameof(CpuPowerLimitSupport_OnlySupportedLimitsOffered), sb =>
         {
             sb.Wmi.PptLimits.Add("ppt_pl1_spl");
-            AssertEqual(new CpuPowerLimits(true, false, false), CpuPowerLimits.For(sb.Wmi), "PL1 only");
+            AssertEqual(new CpuPowerLimitSupport(true, false, false), CpuPowerLimitSupport.For(sb.Wmi), "PL1 only");
             sb.Wmi.PptLimits.Add("ppt_pl2_sppt");
-            AssertEqual(new CpuPowerLimits(true, true, false), CpuPowerLimits.For(sb.Wmi), "PL1 and PL2");
+            AssertEqual(new CpuPowerLimitSupport(true, true, false), CpuPowerLimitSupport.For(sb.Wmi), "PL1 and PL2");
             sb.Wmi.PptLimits.Add("ppt_fppt");
-            AssertEqual(new CpuPowerLimits(true, true, true), CpuPowerLimits.For(sb.Wmi), "all three");
+            AssertEqual(new CpuPowerLimitSupport(true, true, true), CpuPowerLimitSupport.For(sb.Wmi), "all three");
         });
 
     //

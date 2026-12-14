@@ -483,6 +483,7 @@ public static class Ukrainian
         ["gpu_fan"] = "Вентилятор GPU",
         ["mid_fan"] = "Середній вентилятор",
         ["power_limits"] = "Ліміти потужності",
+        ["power_limits_unsupported"] = "Ця модель не має керування лімітами потужності процесора",
         ["cpu_pl1"] = "CPU PL1 (SPL)",
         ["cpu_pl2"] = "CPU PL2 (SPPT)",
         ["cpu_fppt"] = "CPU fPPT (Fast)",

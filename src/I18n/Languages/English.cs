@@ -657,6 +657,7 @@ public static class English
         ["gpu_fan"] = "GPU Fan",
         ["mid_fan"] = "Mid Fan",
         ["power_limits"] = "Power Limits",
+        ["power_limits_unsupported"] = "This model has no CPU power limit control",
         ["cpu_pl1"] = "CPU PL1 (SPL)",
         ["cpu_pl2"] = "CPU PL2 (SPPT)",
         ["cpu_fppt"] = "CPU fPPT (Fast)",

@@ -486,6 +486,7 @@ public static class Japanese
         ["gpu_fan"] = "GPU ファン",
         ["mid_fan"] = "中間ファン",
         ["power_limits"] = "電力制限",
+        ["power_limits_unsupported"] = "このモデルには CPU 電力制限の制御がありません",
         ["cpu_pl1"] = "CPU PL1 (SPL)",
         ["cpu_pl2"] = "CPU PL2 (SPPT)",
         ["cpu_fppt"] = "CPU fPPT (Fast)",

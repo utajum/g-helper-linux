@@ -654,6 +654,7 @@ public static class Filipino
         ["gpu_fan"] = "GPU Fan",
         ["mid_fan"] = "Gitnang Fan",
         ["power_limits"] = "Mga Power Limit",
+        ["power_limits_unsupported"] = "Walang kontrol ng CPU power limit ang modelong ito",
         ["cpu_pl1"] = "CPU PL1 (SPL)",
         ["cpu_pl2"] = "CPU PL2 (SPPT)",
         ["cpu_fppt"] = "CPU fPPT (Fast)",

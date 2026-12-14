@@ -486,6 +486,7 @@ public static class Macedonian
         ["gpu_fan"] = "GPU вентилатор",
         ["mid_fan"] = "Среден вентилатор",
         ["power_limits"] = "Ограничувања на моќност",
+        ["power_limits_unsupported"] = "Овој модел нема контрола на ограничувањата на моќност на процесорот",
         ["cpu_pl1"] = "CPU PL1 (SPL)",
         ["cpu_pl2"] = "CPU PL2 (SPPT)",
         ["cpu_fppt"] = "CPU fPPT (Fast)",

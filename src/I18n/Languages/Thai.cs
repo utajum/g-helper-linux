@@ -486,6 +486,7 @@ public static class Thai
         ["gpu_fan"] = "พัดลม GPU",
         ["mid_fan"] = "พัดลมกลาง",
         ["power_limits"] = "ขีดจำกัดพลังงาน",
+        ["power_limits_unsupported"] = "รุ่นนี้ไม่มีการควบคุมขีดจำกัดพลังงาน CPU",
         ["cpu_pl1"] = "CPU PL1 (SPL)",
         ["cpu_pl2"] = "CPU PL2 (SPPT)",
         ["cpu_fppt"] = "CPU fPPT (Fast)",

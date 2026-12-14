@@ -486,6 +486,7 @@ public static class ChineseTraditional
         ["gpu_fan"] = "GPU 風扇",
         ["mid_fan"] = "中間風扇",
         ["power_limits"] = "功率限制",
+        ["power_limits_unsupported"] = "此機型不支援 CPU 功率限制控制",
         ["cpu_pl1"] = "CPU PL1 (SPL)",
         ["cpu_pl2"] = "CPU PL2 (SPPT)",
         ["cpu_fppt"] = "CPU fPPT (Fast)",

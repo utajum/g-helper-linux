@@ -486,6 +486,7 @@ public static class Arabic
         ["gpu_fan"] = "مروحة GPU",
         ["mid_fan"] = "المروحة الوسطى",
         ["power_limits"] = "حدود الطاقة",
+        ["power_limits_unsupported"] = "لا يوفر هذا الطراز التحكم في حدود طاقة المعالج",
         ["cpu_pl1"] = "CPU PL1 (SPL)",
         ["cpu_pl2"] = "CPU PL2 (SPPT)",
         ["cpu_fppt"] = "CPU fPPT (Fast)",

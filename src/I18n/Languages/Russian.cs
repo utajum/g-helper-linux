@@ -483,6 +483,7 @@ public static class Russian
         ["gpu_fan"] = "Вент. GPU",
         ["mid_fan"] = "Средний вент.",
         ["power_limits"] = "Лимиты мощности",
+        ["power_limits_unsupported"] = "У этой модели нет управления лимитами мощности процессора",
         ["cpu_pl1"] = "CPU PL1 (SPL)",
         ["cpu_pl2"] = "CPU PL2 (SPPT)",
         ["cpu_fppt"] = "CPU fPPT (Fast)",

@@ -1221,11 +1221,12 @@ public partial class FansWindow : Window
         _updatingPLSliders = true;
 
         // Show only the limits this device can set (issue #365).
-        var supported = Mode.CpuPowerLimits.For(wmi);
+        var supported = Mode.CpuPowerLimitSupport.For(wmi);
         gridPL1.IsVisible = supported.Pl1;
         gridPL2.IsVisible = supported.Pl2;
         gridFppt.IsVisible = supported.Fppt;
         checkApplyPower.IsVisible = supported.Any;
+        labelPowerLimitsUnsupported.IsVisible = !supported.Any;
 
         int maxTotal = Mode.ModeControl.GetMaxTotal();
         int minTotal = Mode.ModeControl.MinTotal;
@@ -1467,8 +1468,8 @@ public partial class FansWindow : Window
             }
 
             // Mirror to secondary PPT - prevents stale APU/Platform SPPT
-            // from bottlenecking. Value = max(PL1, PL2).
-            int ceiling = Math.Max(pl1, pl2);
+            // from bottlenecking. Value = max of the shown PL1 and PL2.
+            int ceiling = Math.Max(gridPL1.IsVisible ? pl1 : -1, gridPL2.IsVisible ? pl2 : -1);
             if (ceiling > 0)
             {
                 if (wmi.IsFeatureSupported(Platform.Linux.AsusAttributes.PptApuSppt))

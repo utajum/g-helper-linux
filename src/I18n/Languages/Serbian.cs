@@ -486,6 +486,7 @@ public static class Serbian
         ["gpu_fan"] = "GPU вентилатор",
         ["mid_fan"] = "Средњи вентилатор",
         ["power_limits"] = "Ограничења снаге",
+        ["power_limits_unsupported"] = "Овај модел нема контролу ограничења снаге процесора",
         ["cpu_pl1"] = "CPU PL1 (SPL)",
         ["cpu_pl2"] = "CPU PL2 (SPPT)",
         ["cpu_fppt"] = "CPU fPPT (Fast)",

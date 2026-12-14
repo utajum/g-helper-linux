@@ -486,6 +486,7 @@ public static class Korean
         ["gpu_fan"] = "GPU 팬",
         ["mid_fan"] = "중간 팬",
         ["power_limits"] = "전력 제한",
+        ["power_limits_unsupported"] = "이 모델에는 CPU 전력 제한 제어가 없습니다",
         ["cpu_pl1"] = "CPU PL1 (SPL)",
         ["cpu_pl2"] = "CPU PL2 (SPPT)",
         ["cpu_fppt"] = "CPU fPPT (Fast)",

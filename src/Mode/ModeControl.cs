@@ -470,6 +470,8 @@ public class ModeControl
         return safe;
     }
 
+    private bool _noCpuLimitLogged;
+
     /// <summary>Apply saved CPU power limits for the given mode (gated by per-mode auto_apply_power).</summary>
     private void AutoCpuPower(int mode)
     {
@@ -480,10 +482,12 @@ public class ModeControl
         if (wmi == null)
             return;
 
-        var supported = CpuPowerLimits.For(wmi);
+        var supported = CpuPowerLimitSupport.For(wmi);
         if (!supported.Any)
         {
-            Helpers.Logger.WriteLine("AutoPower: this device has no CPU power limit control, skipped");
+            if (!_noCpuLimitLogged)
+                Helpers.Logger.WriteLine("AutoPower: this device has no CPU power limit control, skipped");
+            _noCpuLimitLogged = true;
             return;
         }
 

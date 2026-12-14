@@ -483,6 +483,7 @@ public static class Polish
         ["gpu_fan"] = "Wentylator GPU",
         ["mid_fan"] = "Wentylator środkowy",
         ["power_limits"] = "Limity mocy",
+        ["power_limits_unsupported"] = "Ten model nie ma sterowania limitami mocy CPU",
         ["cpu_pl1"] = "CPU PL1 (SPL)",
         ["cpu_pl2"] = "CPU PL2 (SPPT)",
         ["cpu_fppt"] = "CPU fPPT (Fast)",

@@ -483,6 +483,7 @@ public static class Hungarian
         ["gpu_fan"] = "GPU ventilátor",
         ["mid_fan"] = "Középső ventilátor",
         ["power_limits"] = "Teljesítmény korlátok",
+        ["power_limits_unsupported"] = "Ennél a modellnél nem állíthatók a CPU teljesítménykorlátai",
         ["cpu_pl1"] = "CPU PL1 (SPL)",
         ["cpu_pl2"] = "CPU PL2 (SPPT)",
         ["cpu_fppt"] = "CPU fPPT (Fast)",

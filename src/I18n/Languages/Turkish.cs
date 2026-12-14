@@ -483,6 +483,7 @@ public static class Turkish
         ["gpu_fan"] = "GPU Fan",
         ["mid_fan"] = "Orta Fan",
         ["power_limits"] = "Güç Limitleri",
+        ["power_limits_unsupported"] = "Bu modelde CPU güç limiti kontrolü yok",
         ["cpu_pl1"] = "CPU PL1 (SPL)",
         ["cpu_pl2"] = "CPU PL2 (SPPT)",
         ["cpu_fppt"] = "CPU fPPT (Fast)",
