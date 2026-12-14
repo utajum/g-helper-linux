@@ -203,6 +203,7 @@ internal static class Korean
         ["ExtraWindow.checkBootSound"] = "노트북이 시작될 때 ASUS 소리를 재생합니다. 펌웨어에 기록됩니다.",
         ["ExtraWindow.checkDisableAudio"] = "가상 마이크 기능을 끄고 그 오디오 프로세스를 멈춥니다.",
         ["ExtraWindow.checkDisableAsr"] = "음성을 텍스트로를 끄고, 버튼을 숨기고, 프로세스를 중지합니다.",
+        ["ExtraWindow.checkSpeakerVolumeFix"] = "Cirrus 스피커 앰프가 있는 ASUS 노트북에서는 볼륨이 위쪽 스피커만 바꿀 수 있습니다. 이 설정은 노트북 사운드 카드에 소프트웨어 볼륨을 설정하여 모든 스피커가 볼륨을 따르게 합니다. 홈 폴더에 WirePlumber 규칙을 쓰고 WirePlumber를 다시 시작합니다.",
 
         // Speech to text panel (its window and the Extra window)
         ["AsrPanel.buttonAsrToggle"] = "음성을 텍스트로를 켜거나 끕니다. 켜져 있으면 단축키로 말한 내용이 포커스된 앱에 입력됩니다.",

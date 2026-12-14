@@ -456,6 +456,9 @@ public class App : Application
             if (AppConfig.IsLenovoDevice() && AppConfig.Is("lenovo_mic_boost_fix"))
                 Task.Run(() => Platform.Linux.Lenovo.LenovoFeatures.ApplyMicBoostFix());
 
+            // CS35L56 soft volume: the rule and the codec levels follow the setting.
+            Task.Run(Platform.Linux.Cs35l56SoftVolume.Sync);
+
             Avalonia.Threading.Dispatcher.UIThread.Post(() =>
                 Install.Installer.CheckAndPromptAtStartup(MainWindowInstance));
 
@@ -1329,6 +1332,10 @@ public class App : Application
             try
             { Task.Run(GHelper.Linux.Input.MKeyControl.ApplyAll); }
             catch { }
+
+            // Resume can reset the codec controls.
+            if (AppConfig.Is(Platform.Linux.Cs35l56SoftVolume.ConfigKey))
+                Task.Run(Platform.Linux.Cs35l56SoftVolume.Sync);
 
             if (AppConfig.IsLenovoDevice())
             {

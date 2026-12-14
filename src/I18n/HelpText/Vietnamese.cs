@@ -203,6 +203,7 @@ internal static class Vietnamese
         ["ExtraWindow.checkBootSound"] = "Phát âm thanh ASUS khi laptop khởi động. Được ghi vào firmware.",
         ["ExtraWindow.checkDisableAudio"] = "Tắt tính năng micrô ảo và dừng tiến trình âm thanh của nó.",
         ["ExtraWindow.checkDisableAsr"] = "Tắt chuyển giọng nói thành văn bản, ẩn nút và dừng tiến trình của nó.",
+        ["ExtraWindow.checkSpeakerVolumeFix"] = "Trên laptop ASUS có bộ khuếch đại loa Cirrus, âm lượng có thể chỉ thay đổi loa phía trên. Mục này đặt âm lượng phần mềm cho card âm thanh của laptop, để mọi loa theo âm lượng. Nó ghi một quy tắc WirePlumber trong thư mục home và khởi động lại WirePlumber.",
 
         // Speech to text panel (its window and the Extra window)
         ["AsrPanel.buttonAsrToggle"] = "Bật hoặc tắt chuyển giọng nói thành văn bản. Khi bật, phím tắt gõ những gì bạn nói vào ứng dụng đang được chọn.",

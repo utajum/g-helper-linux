@@ -203,6 +203,7 @@ internal static class Slovenian
         ["ExtraWindow.checkBootSound"] = "Predvaja zvok ASUS ob vklopu prenosnika. Zapiše se v strojno programsko opremo.",
         ["ExtraWindow.checkDisableAudio"] = "Izklopi funkcijo navideznega mikrofona in ustavi njen zvočni proces.",
         ["ExtraWindow.checkDisableAsr"] = "Izklopi govor v besedilo, skrije njegov gumb in ustavi njegov proces.",
+        ["ExtraWindow.checkSpeakerVolumeFix"] = "Na prenosnikih ASUS z ojačevalniki zvočnikov Cirrus lahko glasnost spreminja samo zgornje zvočnike. To nastavi programsko glasnost za zvočno kartico prenosnika, da vsi zvočniki sledijo glasnosti. V domačo mapo zapiše pravilo WirePlumber in znova zažene WirePlumber.",
 
         // Speech to text panel (its window and the Extra window)
         ["AsrPanel.buttonAsrToggle"] = "Vklopi ali izklopi govor v besedilo. Ko je vklopljeno, bližnjica vpiše, kar rečete, v aktivno aplikacijo.",

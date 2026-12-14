@@ -203,6 +203,7 @@ internal static class Arabic
         ["ExtraWindow.checkBootSound"] = "يشغّل صوت ASUS عند بدء تشغيل الحاسوب المحمول. يُكتب في البرنامج الثابت.",
         ["ExtraWindow.checkDisableAudio"] = "يطفئ ميزة الميكروفون الافتراضي ويوقف عملية الصوت الخاصة بها.",
         ["ExtraWindow.checkDisableAsr"] = "يوقف تحويل الكلام إلى نص ويخفي زره ويوقف عمليته.",
+        ["ExtraWindow.checkSpeakerVolumeFix"] = "في حواسيب ASUS ذات مضخمات سماعات Cirrus، قد يغيّر مستوى الصوت السماعات العلوية فقط. يضبط هذا مستوى الصوت برمجيًا لبطاقة صوت الحاسوب، فتتبع كل السماعات مستوى الصوت. يكتب قاعدة WirePlumber في مجلد المنزل ويعيد تشغيل WirePlumber.",
 
         // Speech to text panel (its window and the Extra window)
         ["AsrPanel.buttonAsrToggle"] = "يشغل أو يوقف تحويل الكلام إلى نص. عند التشغيل، يكتب مفتاح الاختصار ما تقوله في التطبيق النشط.",

@@ -203,6 +203,7 @@ internal static class Filipino
         ["ExtraWindow.checkBootSound"] = "Pinapatugtog ang tunog ng ASUS kapag nagsisimula ang laptop. Isinusulat sa firmware.",
         ["ExtraWindow.checkDisableAudio"] = "Pinapatay ang virtual microphone feature at pinapahinto ang audio process nito.",
         ["ExtraWindow.checkDisableAsr"] = "Pinapatay ang speech to text, itinatago ang button nito at itinitigil ang proseso nito.",
+        ["ExtraWindow.checkSpeakerVolumeFix"] = "Sa mga ASUS laptop na may Cirrus speaker amplifier, maaaring ang itaas na mga speaker lang ang binabago ng volume. Nagtatakda ito ng software volume para sa sound card ng laptop, kaya sumusunod ang lahat ng speaker sa volume. Sumusulat ito ng WirePlumber rule sa iyong home folder at nire-restart ang WirePlumber.",
 
         // Speech to text panel (its window and the Extra window)
         ["AsrPanel.buttonAsrToggle"] = "Ino-on o ino-off ang speech to text. Kapag naka-on, tina-type ng hotkey ang sinasabi mo sa app na naka-focus.",

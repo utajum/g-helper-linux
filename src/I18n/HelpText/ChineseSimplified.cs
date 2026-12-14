@@ -203,6 +203,7 @@ internal static class ChineseSimplified
         ["ExtraWindow.checkBootSound"] = "笔记本启动时播放 ASUS 音效。写入固件。",
         ["ExtraWindow.checkDisableAudio"] = "关闭虚拟麦克风功能并停止其音频进程。",
         ["ExtraWindow.checkDisableAsr"] = "关闭语音转文字，隐藏其按钮并停止其进程。",
+        ["ExtraWindow.checkSpeakerVolumeFix"] = "在带 Cirrus 扬声器功放的 ASUS 笔记本上，音量可能只改变上方扬声器。此项为笔记本声卡设置软件音量，使所有扬声器跟随音量。它会在主目录中写入一条 WirePlumber 规则并重启 WirePlumber。",
 
         // Speech to text panel (its window and the Extra window)
         ["AsrPanel.buttonAsrToggle"] = "开启或关闭语音转文字。开启后，快捷键会把你说的话输入到当前焦点应用中。",

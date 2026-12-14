@@ -203,6 +203,7 @@ internal static class Lithuanian
         ["ExtraWindow.checkBootSound"] = "Groja ASUS garsą, kai nešiojamasis kompiuteris paleidžiamas. Įrašoma į programinę aparatinę įrangą.",
         ["ExtraWindow.checkDisableAudio"] = "Išjungia virtualaus mikrofono funkciją ir sustabdo jos garso procesą.",
         ["ExtraWindow.checkDisableAsr"] = "Išjungia kalbą į tekstą, paslepia jos mygtuką ir sustabdo jos procesą.",
+        ["ExtraWindow.checkSpeakerVolumeFix"] = "ASUS nešiojamuosiuose kompiuteriuose su Cirrus garsiakalbių stiprintuvais garsumas gali keisti tik viršutinius garsiakalbius. Tai nustato programinį garsumą nešiojamojo kompiuterio garso plokštei, kad visi garsiakalbiai sektų garsumą. Įrašo WirePlumber taisyklę į jūsų namų aplanką ir paleidžia WirePlumber iš naujo.",
 
         // Speech to text panel (its window and the Extra window)
         ["AsrPanel.buttonAsrToggle"] = "Įjungia arba išjungia kalbą į tekstą. Kai įjungta, spartusis klavišas įrašo tai, ką sakote, į aktyvią programą.",

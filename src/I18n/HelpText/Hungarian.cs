@@ -203,6 +203,7 @@ internal static class Hungarian
         ["ExtraWindow.checkBootSound"] = "Lejátssza az ASUS hangot a laptop indulásakor. A firmware-be íródik.",
         ["ExtraWindow.checkDisableAudio"] = "Kikapcsolja a virtuális mikrofon funkciót, és leállítja annak hangfolyamatát.",
         ["ExtraWindow.checkDisableAsr"] = "Kikapcsolja a beszéd szöveggé alakítását, elrejti a gombját és leállítja a folyamatát.",
+        ["ExtraWindow.checkSpeakerVolumeFix"] = "Cirrus hangszóróerősítős ASUS laptopokon a hangerő csak a felső hangszórókat változtathatja. Ez szoftveres hangerőt állít be a laptop hangkártyájához, így minden hangszóró követi a hangerőt. Egy WirePlumber szabályt ír a saját mappájába, és újraindítja a WirePlumbert.",
 
         // Speech to text panel (its window and the Extra window)
         ["AsrPanel.buttonAsrToggle"] = "Be- vagy kikapcsolja a beszéd szöveggé alakítását. Bekapcsolva a gyorsbillentyű beírja, amit mond, az aktív alkalmazásba.",

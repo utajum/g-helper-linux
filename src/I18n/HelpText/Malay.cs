@@ -203,6 +203,7 @@ internal static class Malay
         ["ExtraWindow.checkBootSound"] = "Memainkan bunyi ASUS apabila komputer riba bermula. Ditulis ke perisian tegar.",
         ["ExtraWindow.checkDisableAudio"] = "Mematikan ciri mikrofon maya dan menghentikan proses audionya.",
         ["ExtraWindow.checkDisableAsr"] = "Mematikan pertuturan ke teks, menyembunyikan butangnya dan menghentikan prosesnya.",
+        ["ExtraWindow.checkSpeakerVolumeFix"] = "Pada komputer riba ASUS dengan penguat pembesar suara Cirrus, kelantangan mungkin hanya menukar pembesar suara atas. Ini menetapkan kelantangan perisian untuk kad bunyi komputer riba, supaya semua pembesar suara mengikut kelantangan. Ia menulis peraturan WirePlumber dalam folder rumah anda dan memulakan semula WirePlumber.",
 
         // Speech to text panel (its window and the Extra window)
         ["AsrPanel.buttonAsrToggle"] = "Menghidupkan atau mematikan pertuturan ke teks. Apabila hidup, kekunci pintas menaip apa yang anda katakan ke dalam aplikasi yang aktif.",

@@ -203,6 +203,7 @@ internal static class Italian
         ["ExtraWindow.checkBootSound"] = "Riproduce il suono ASUS all'avvio del portatile. Scritto nel firmware.",
         ["ExtraWindow.checkDisableAudio"] = "Disattiva la funzione del microfono virtuale e ferma il suo processo audio.",
         ["ExtraWindow.checkDisableAsr"] = "Disattiva voce in testo, nasconde il suo pulsante e ferma il suo processo.",
+        ["ExtraWindow.checkSpeakerVolumeFix"] = "Sui portatili ASUS con amplificatori Cirrus, il volume può cambiare solo gli altoparlanti superiori. Questa opzione imposta il volume software per la scheda audio del portatile, così tutti gli altoparlanti seguono il volume. Scrive una regola WirePlumber nella tua cartella home e riavvia WirePlumber.",
 
         // Speech to text panel (its window and the Extra window)
         ["AsrPanel.buttonAsrToggle"] = "Attiva o disattiva voce in testo. Quando è attivo, la scorciatoia scrive ciò che dici nell'app in primo piano.",

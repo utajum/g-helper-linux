@@ -203,6 +203,7 @@ internal static class Romanian
         ["ExtraWindow.checkBootSound"] = "Redă sunetul ASUS la pornirea laptopului. Se scrie în firmware.",
         ["ExtraWindow.checkDisableAudio"] = "Oprește funcția de microfon virtual și oprește procesul ei audio.",
         ["ExtraWindow.checkDisableAsr"] = "Oprește vorbire în text, ascunde butonul și oprește procesul.",
+        ["ExtraWindow.checkSpeakerVolumeFix"] = "Pe laptopurile ASUS cu amplificatoare de difuzoare Cirrus, volumul poate schimba doar difuzoarele de sus. Aceasta setează volumul software pentru placa de sunet a laptopului, astfel încât toate difuzoarele urmează volumul. Scrie o regulă WirePlumber în dosarul personal și repornește WirePlumber.",
 
         // Speech to text panel (its window and the Extra window)
         ["AsrPanel.buttonAsrToggle"] = "Pornește sau oprește vorbire în text. Când este activ, scurtătura scrie ce spui în aplicația activă.",

@@ -203,6 +203,7 @@ internal static class Finnish
         ["ExtraWindow.checkBootSound"] = "Toistaa ASUS-äänen kannettavan käynnistyessä. Kirjoitetaan laiteohjelmistoon.",
         ["ExtraWindow.checkDisableAudio"] = "Poistaa virtuaalimikrofonitoiminnon käytöstä ja pysäyttää sen ääniprosessin.",
         ["ExtraWindow.checkDisableAsr"] = "Poistaa puhe tekstiksi -toiminnon käytöstä, piilottaa sen painikkeen ja pysäyttää sen prosessin.",
+        ["ExtraWindow.checkSpeakerVolumeFix"] = "ASUS-kannettavissa, joissa on Cirrus-kaiutinvahvistimet, äänenvoimakkuus voi muuttaa vain yläkaiuttimia. Tämä asettaa ohjelmallisen äänenvoimakkuuden kannettavan äänikortille, joten kaikki kaiuttimet seuraavat äänenvoimakkuutta. Se kirjoittaa WirePlumber-säännön kotikansioosi ja käynnistää WirePlumberin uudelleen.",
 
         // Speech to text panel (its window and the Extra window)
         ["AsrPanel.buttonAsrToggle"] = "Kytkee puhe tekstiksi -toiminnon päälle tai pois. Kun se on päällä, pikanäppäin kirjoittaa sanomasi aktiiviseen sovellukseen.",

@@ -46,6 +46,7 @@ public static class Program
             LenovoRgbTests.RunAll();
             LenovoKeyTests.RunAll();
             HotkeyMapTests.RunAll();
+            Cs35l56SoftVolumeTests.RunAll();
         }
         finally
         {

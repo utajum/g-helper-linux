@@ -203,6 +203,7 @@ internal static class French
         ["ExtraWindow.checkBootSound"] = "Joue le son ASUS au démarrage du portable. Écrit dans le firmware.",
         ["ExtraWindow.checkDisableAudio"] = "Désactive la fonction de micro virtuel et arrête son processus audio.",
         ["ExtraWindow.checkDisableAsr"] = "Désactive la reconnaissance vocale, masque son bouton et arrête son processus.",
+        ["ExtraWindow.checkSpeakerVolumeFix"] = "Sur les portables ASUS avec amplificateurs Cirrus, le volume peut ne changer que les haut-parleurs du haut. Ce réglage active le volume logiciel pour la carte son du portable, pour que tous les haut-parleurs suivent le volume. Il écrit une règle WirePlumber dans votre dossier personnel et redémarre WirePlumber.",
 
         // Speech to text panel (its window and the Extra window)
         ["AsrPanel.buttonAsrToggle"] = "Active ou désactive la reconnaissance vocale. Quand elle est active, le raccourci saisit ce que vous dites dans l'application au premier plan.",

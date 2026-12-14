@@ -203,6 +203,7 @@ internal static class ChineseTraditional
         ["ExtraWindow.checkBootSound"] = "筆電啟動時播放 ASUS 音效。寫入韌體。",
         ["ExtraWindow.checkDisableAudio"] = "關閉虛擬麥克風功能並停止其音訊處理程序。",
         ["ExtraWindow.checkDisableAsr"] = "關閉語音轉文字，隱藏其按鈕並停止其程序。",
+        ["ExtraWindow.checkSpeakerVolumeFix"] = "在配備 Cirrus 揚聲器擴大機的 ASUS 筆電上，音量可能只改變上方揚聲器。此項為筆電音效卡設定軟體音量，使所有揚聲器跟隨音量。它會在家目錄中寫入一條 WirePlumber 規則並重新啟動 WirePlumber。",
 
         // Speech to text panel (its window and the Extra window)
         ["AsrPanel.buttonAsrToggle"] = "開啟或關閉語音轉文字。開啟後，快速鍵會把你說的話輸入到目前焦點的應用程式中。",

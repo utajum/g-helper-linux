@@ -203,6 +203,7 @@ internal static class Indonesian
         ["ExtraWindow.checkBootSound"] = "Memutar suara ASUS saat laptop menyala. Ditulis ke firmware.",
         ["ExtraWindow.checkDisableAudio"] = "Mematikan fitur mikrofon virtual dan menghentikan proses audionya.",
         ["ExtraWindow.checkDisableAsr"] = "Mematikan ucapan ke teks, menyembunyikan tombolnya, dan menghentikan prosesnya.",
+        ["ExtraWindow.checkSpeakerVolumeFix"] = "Pada laptop ASUS dengan penguat speaker Cirrus, volume mungkin hanya mengubah speaker atas. Ini mengatur volume perangkat lunak untuk kartu suara laptop, sehingga semua speaker mengikuti volume. Ini menulis aturan WirePlumber di folder home Anda dan memulai ulang WirePlumber.",
 
         // Speech to text panel (its window and the Extra window)
         ["AsrPanel.buttonAsrToggle"] = "Menyalakan atau mematikan ucapan ke teks. Saat aktif, tombol pintas mengetik ucapan Anda ke aplikasi yang sedang aktif.",

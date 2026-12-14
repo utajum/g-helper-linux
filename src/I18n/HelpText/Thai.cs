@@ -203,6 +203,7 @@ internal static class Thai
         ["ExtraWindow.checkBootSound"] = "เล่นเสียง ASUS เมื่อโน้ตบุ๊กเริ่มเครื่อง เขียนลงเฟิร์มแวร์",
         ["ExtraWindow.checkDisableAudio"] = "ปิดฟีเจอร์ไมโครโฟนเสมือนและหยุดโปรเซสเสียงของฟีเจอร์นี้",
         ["ExtraWindow.checkDisableAsr"] = "ปิดแปลงเสียงเป็นข้อความ ซ่อนปุ่มและหยุดกระบวนการของมัน",
+        ["ExtraWindow.checkSpeakerVolumeFix"] = "บนโน้ตบุ๊ก ASUS ที่มีแอมพลิฟายเออร์ลำโพง Cirrus ระดับเสียงอาจเปลี่ยนเฉพาะลำโพงด้านบน ตัวเลือกนี้ตั้งระดับเสียงแบบซอฟต์แวร์ให้การ์ดเสียงของโน้ตบุ๊ก เพื่อให้ลำโพงทั้งหมดตามระดับเสียง โดยจะเขียนกฎ WirePlumber ในโฟลเดอร์โฮมและรีสตาร์ต WirePlumber",
 
         // Speech to text panel (its window and the Extra window)
         ["AsrPanel.buttonAsrToggle"] = "เปิดหรือปิดแปลงเสียงเป็นข้อความ เมื่อเปิดอยู่ ปุ่มลัดจะพิมพ์สิ่งที่คุณพูดลงในแอปที่โฟกัสอยู่",

@@ -203,6 +203,7 @@ internal static class Nepali
         ["ExtraWindow.checkBootSound"] = "ल्यापटप सुरु हुँदा ASUS आवाज बजाउँछ। फर्मवेयरमा लेखिन्छ।",
         ["ExtraWindow.checkDisableAudio"] = "भर्चुअल माइक्रोफोन सुविधा बन्द गर्छ र यसको अडियो प्रक्रिया रोक्छ।",
         ["ExtraWindow.checkDisableAsr"] = "स्पीच टु टेक्स्ट बन्द गर्छ, यसको बटन लुकाउँछ र यसको प्रक्रिया रोक्छ।",
+        ["ExtraWindow.checkSpeakerVolumeFix"] = "Cirrus स्पिकर एम्प्लिफायर भएका ASUS ल्यापटपमा भोल्युमले माथिल्ला स्पिकर मात्र बदल्न सक्छ। यसले ल्यापटपको साउन्ड कार्डका लागि सफ्टवेयर भोल्युम सेट गर्छ, ताकि सबै स्पिकरले भोल्युम पछ्याउँछन्। यसले तपाईंको होम फोल्डरमा WirePlumber नियम लेख्छ र WirePlumber पुनः सुरु गर्छ।",
 
         // Speech to text panel (its window and the Extra window)
         ["AsrPanel.buttonAsrToggle"] = "स्पीच टु टेक्स्ट सक्रिय वा बन्द गर्छ। सक्रिय हुँदा, हटकीले तपाईंले भनेको कुरा फोकस भएको एपमा टाइप गर्छ।",
