@@ -249,6 +249,7 @@ internal static class ChineseSimplified
         ["FansWindow.sliderCpuUV"] = "CPU 降压。负值越大电压越低：更凉、更安静。降得太多可能导致系统崩溃或卡死。从小幅开始；重启后会重置。",
         ["FansWindow.sliderIgpuUV"] = "集成 GPU 的降压。风险与 CPU 降压相同。",
         ["FansWindow.sliderCpuTemp"] = "CPU 目标温度。CPU 会降频以保持在此温度以下。点击应用后生效。",
+        ["FansWindow.buttonApplyIgpuUV"] = "手动发送所选的实验性核显曲线偏移；固件可能拒绝。",
         ["FansWindow.buttonApplyUV"] = "立即将降压和目标温度写入 CPU。",
         ["FansWindow.buttonResetUV"] = "将降压恢复为 0 并写入 CPU。",
         ["FansWindow.checkApplyUV"] = "每次切换到此模式时写入降压。",

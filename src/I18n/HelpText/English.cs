@@ -250,6 +250,7 @@ internal static class English
         ["FansWindow.sliderCpuUV"] = "CPU undervolt. More negative means lower voltage: cooler and quieter. Too far can crash or freeze the system. Start small; resets on reboot.",
         ["FansWindow.sliderIgpuUV"] = "Undervolt of the integrated GPU. Same risks as the CPU undervolt.",
         ["FansWindow.sliderCpuTemp"] = "CPU temperature target. The CPU slows down to stay below it. Applied with Apply.",
+        ["FansWindow.buttonApplyIgpuUV"] = "Send the selected experimental iGPU curve offset once; firmware may reject it.",
         ["FansWindow.buttonApplyUV"] = "Writes the undervolt and temperature target to the CPU now.",
         ["FansWindow.buttonResetUV"] = "Sets the undervolt back to 0 and writes it to the CPU.",
         ["FansWindow.checkApplyUV"] = "Writes the undervolt each time you switch to this mode.",

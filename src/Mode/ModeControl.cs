@@ -717,7 +717,7 @@ public class ModeControl
     // (IntelUndervolt, millivolts). Exactly one backend is available per machine.
 
     // Last offset the app applied (Windows _cpuUV/_igpuUV); auto mode resets only these, so a BIOS offset stays.
-    private static int _cpuUV, _igpuUV;
+    private static int _cpuUV;
 
     /// <summary>Apply or reset CPU undervolt for the current mode (the "auto_uv" flag).</summary>
     public void AutoCpuUndervolt()
@@ -789,20 +789,7 @@ public class ModeControl
     {
         int cpuUV = Helpers.AppConfig.GetMode("cpu_uv", 0);
         SetUV(cpuUV);
-        if (App.Smu?.IsIGpuSupported == true)
-        {
-            int igpuUV = Helpers.AppConfig.GetMode("igpu_uv", 0);
-            if (igpuUV != 0)
-            {
-                if (App.Smu.SetIGpuCoAll(igpuUV))
-                {
-                    _igpuUV = igpuUV;
-                    Helpers.Logger.WriteLine($"Ryzen iGPU UV: igpu_uv={igpuUV} applied");
-                }
-                else
-                    Helpers.Logger.WriteLine($"Ryzen iGPU UV: igpu_uv={igpuUV} apply FAILED");
-            }
-        }
+        // Experimental iGPU CO is never replayed by profile or startup automation.
     }
 
     /// <summary>Reset CPU undervolt to 0 (stock voltage). Without force, only what the app applied.</summary>
@@ -810,8 +797,6 @@ public class ModeControl
     {
         if (force || _cpuUV != 0)
             SetUV(0);
-        if (App.Smu?.IsIGpuSupported == true && (force || _igpuUV != 0) && App.Smu.SetIGpuCoAll(0))
-            _igpuUV = 0;
     }
 
     private static void SetUV(int cpuUV)

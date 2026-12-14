@@ -284,6 +284,13 @@
                                                    VerticalAlignment="Center" />
                                     </Grid>
 
+                                    <StackPanel x:Name="panelIgpuApply" IsVisible="False" Spacing="4" Margin="0,4,0,8">
+                                        <TextBlock Classes="label-dim" TextWrapping="Wrap" Text="{i18n:Label undervolt_igpu_manual}" />
+                                        <Button x:Name="buttonApplyIgpuUV" Classes="ghelper" HorizontalAlignment="Left"
+                                                Content="{i18n:Label undervolt_igpu_apply}" Click="ButtonApplyIgpuUV_Click" />
+                                        <TextBlock x:Name="labelIgpuUVStatus" Classes="label-dim" TextWrapping="Wrap" />
+                                    </StackPanel>
+
                                     <Grid x:Name="rowCpuTemp" ColumnDefinitions="100,*,45" Margin="0,4" IsVisible="False">
                                         <TextBlock Grid.Column="0" x:Name="labelCpuTempLabel" Text="{i18n:Label cpu_temp_target}"
                                                    Classes="label-dim" VerticalAlignment="Center" />
