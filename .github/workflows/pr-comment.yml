@@ -12,8 +12,12 @@ permissions:
 jobs:
   comment:
     if: >
-      github.event.workflow_run.event == 'pull_request' &&
-      github.event.workflow_run.conclusion == 'success'
+      (github.event.workflow_run.event == 'pull_request' ||
+       (github.event.workflow_run.event == 'workflow_dispatch' &&
+        endsWith(github.event.workflow_run.display_title, ' build'))) &&
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      github.event.workflow_run.actor.login == github.repository_owner
     runs-on: ubuntu-latest
     steps:
       - name: Download PR metadata
@@ -28,6 +32,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           RUN_SHA: ${{ github.event.workflow_run.head_sha }}
+          RUN_EVENT: ${{ github.event.workflow_run.event }}
+          RUN_TITLE: ${{ github.event.workflow_run.display_title }}
         run: |
           pr_number=$(sed -n '1p' pr-meta.txt)
           head_sha=$(sed -n '2p' pr-meta.txt)
@@ -38,6 +44,14 @@ jobs:
           if ! [[ "$head_sha" =~ ^[0-9a-f]{40}$ ]]; then
             echo "::error::Invalid SHA: $head_sha"
             exit 1
+          fi
+          # A manual run builds the PR commit named in the run name.
+          if [[ "$RUN_EVENT" == "workflow_dispatch" ]]; then
+            if [[ "$RUN_TITLE" != "PR Build #$pr_number $head_sha build" ]]; then
+              echo "::error::PR metadata #$pr_number $head_sha does not match run: $RUN_TITLE"
+              exit 1
+            fi
+            RUN_SHA=$head_sha
           fi
           pr_sha=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$pr_number" --jq .head.sha)
           if [[ "$head_sha" != "$RUN_SHA" ]]; then
