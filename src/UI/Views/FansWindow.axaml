@@ -52,7 +52,7 @@
                                 <StackPanel x:Name="panelTdpPresets" Orientation="Horizontal"
                                             Spacing="6" Margin="0,0,0,8" IsVisible="False" />
 
-                                <Grid ColumnDefinitions="100,*,35" Margin="0,4">
+                                <Grid x:Name="gridPL1" ColumnDefinitions="100,*,35" Margin="0,4">
                                     <TextBlock Grid.Column="0" x:Name="labelPL1Label" Text="{i18n:Label cpu_pl1}"
                                                Classes="label-dim" VerticalAlignment="Center" />
                                     <Slider Grid.Column="1" x:Name="sliderPL1"
@@ -64,7 +64,7 @@
                                                VerticalAlignment="Center" />
                                 </Grid>
 
-                                <Grid ColumnDefinitions="100,*,45" Margin="0,4">
+                                <Grid x:Name="gridPL2" ColumnDefinitions="100,*,45" Margin="0,4">
                                     <TextBlock Grid.Column="0" x:Name="labelPL2Label" Text="{i18n:Label cpu_pl2}"
                                                Classes="label-dim" VerticalAlignment="Center" />
                                     <Slider Grid.Column="1" x:Name="sliderPL2"

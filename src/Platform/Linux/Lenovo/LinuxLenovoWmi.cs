@@ -420,6 +420,8 @@ public class LinuxLenovoWmi : IHardwareControl
         return path != null ? SysfsHelper.ReadInt(path, -1) : -1;
     }
 
+    public bool IsPptLimitSupported(string attribute) => IsFeatureSupported(attribute);
+
     public AttrRange? GetAttributeRange(AttrDef attr)
     {
         if (attr == null)
