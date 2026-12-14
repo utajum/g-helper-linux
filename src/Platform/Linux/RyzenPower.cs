@@ -516,6 +516,10 @@ public static class RyzenPower
         _ => null,
     };
 
+    /// <summary>True when the SMU can set this PPT attribute.</summary>
+    public static bool CanSetPpt(string attribute)
+        => PptToParam(attribute) is string param && IsSupported(param);
+
     /// <summary>Try to set a PPT attribute via the SMU. Returns true if
     /// handled. Non-interactive: mode auto-apply must never pop an auth
     /// dialog (issue #146).</summary>

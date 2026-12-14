@@ -283,6 +283,8 @@ public static class Scenarios
         PowerLimitBounds_Sanitize_AboveMax_ClampedDown();
         PowerLimitBounds_Sanitize_AboveTableMax_Dropped();
         PowerLimitBounds_Sanitize_InRange_Unchanged();
+        CpuPowerLimits_NoBackend_NothingOffered();
+        CpuPowerLimits_OnlySupportedLimitsOffered();
 
         Console.WriteLine("\n GPU query gate ");
         Gate_Extend_NeverShortensWindow();
@@ -2655,6 +2657,25 @@ public static class Scenarios
             AssertEqual(-1, b.Sanitize(TableMax + 1, TableMin), "above table max dropped, not clamped");
             AssertEqual(TableMax, b.Sanitize(TableMax, TableMin), "at the table ceiling still applied");
             AssertEqual(65, b.Sanitize(65, TableMin), "in-range untouched");
+        });
+
+    static void CpuPowerLimits_NoBackend_NothingOffered()
+        => Scenario(nameof(CpuPowerLimits_NoBackend_NothingOffered), sb =>
+        {
+            // issue #365: FX706HM has asus-armoury but no ppt_* attribute.
+            Assert(!CpuPowerLimits.For(sb.Wmi).Any, "no limit without a backend");
+            Assert(!CpuPowerLimits.For(null).Any, "no limit without hardware control");
+        });
+
+    static void CpuPowerLimits_OnlySupportedLimitsOffered()
+        => Scenario(nameof(CpuPowerLimits_OnlySupportedLimitsOffered), sb =>
+        {
+            sb.Wmi.PptLimits.Add("ppt_pl1_spl");
+            AssertEqual(new CpuPowerLimits(true, false, false), CpuPowerLimits.For(sb.Wmi), "PL1 only");
+            sb.Wmi.PptLimits.Add("ppt_pl2_sppt");
+            AssertEqual(new CpuPowerLimits(true, true, false), CpuPowerLimits.For(sb.Wmi), "PL1 and PL2");
+            sb.Wmi.PptLimits.Add("ppt_fppt");
+            AssertEqual(new CpuPowerLimits(true, true, true), CpuPowerLimits.For(sb.Wmi), "all three");
         });
 
     //

@@ -75,7 +75,7 @@ public sealed class FakeAsusWmi : IHardwareControl
             return DgpuDisableSupported;
         if (feature == "gpu_mux_mode")
             return MuxModeSupported;
-        return false;
+        return PptLimits.Contains(feature);
     }
 
     public bool IsGpuEcoAvailable() => DgpuDisableSupported;
@@ -114,6 +114,8 @@ public sealed class FakeAsusWmi : IHardwareControl
     public void SetScreenAutoBrightness(bool enabled) { }
     public bool SetPptLimit(string attribute, int watts) => false;
     public int GetPptLimit(string attribute) => -1;
+    public readonly HashSet<string> PptLimits = new();
+    public bool IsPptLimitSupported(string attribute) => PptLimits.Contains(attribute);
     public Platform.Linux.AttrRange? GetAttributeRange(Platform.Linux.AttrDef attr) => null;
     public int GetKeyboardBrightness() => 0;
     public void SetKeyboardBrightness(int level) { }
