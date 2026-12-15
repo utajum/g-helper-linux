@@ -483,6 +483,7 @@ public static class Czech
         ["gpu_fan"] = "Ventilátor GPU",
         ["mid_fan"] = "Střední ventilátor",
         ["power_limits"] = "Limity výkonu",
+        ["power_limits_unsupported"] = "Tento model nemá ovládání limitů výkonu CPU",
         ["cpu_pl1"] = "CPU PL1 (SPL)",
         ["cpu_pl2"] = "CPU PL2 (SPPT)",
         ["cpu_fppt"] = "CPU fPPT (Fast)",

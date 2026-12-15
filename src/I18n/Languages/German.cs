@@ -483,6 +483,7 @@ public static class German
         ["gpu_fan"] = "GPU-Lüfter",
         ["mid_fan"] = "Mittlerer Lüfter",
         ["power_limits"] = "Leistungslimits",
+        ["power_limits_unsupported"] = "Dieses Modell hat keine Steuerung der CPU-Leistungslimits",
         ["cpu_pl1"] = "CPU PL1 (SPL)",
         ["cpu_pl2"] = "CPU PL2 (SPPT)",
         ["cpu_fppt"] = "CPU fPPT (Fast)",

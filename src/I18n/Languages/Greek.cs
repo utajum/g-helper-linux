@@ -486,6 +486,7 @@ public static class Greek
         ["gpu_fan"] = "Ανεμιστήρας GPU",
         ["mid_fan"] = "Μεσαίος ανεμιστήρας",
         ["power_limits"] = "Όρια ισχύος",
+        ["power_limits_unsupported"] = "Αυτό το μοντέλο δεν έχει έλεγχο ορίων ισχύος CPU",
         ["cpu_pl1"] = "CPU PL1 (SPL)",
         ["cpu_pl2"] = "CPU PL2 (SPPT)",
         ["cpu_fppt"] = "CPU fPPT (Γρήγορο)",

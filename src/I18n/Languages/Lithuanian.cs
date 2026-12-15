@@ -654,6 +654,7 @@ public static class Lithuanian
         ["gpu_fan"] = "GPU ventiliatorius",
         ["mid_fan"] = "Vidurinis ventiliatorius",
         ["power_limits"] = "Maitinimo ribos",
+        ["power_limits_unsupported"] = "Šis modelis neturi CPU maitinimo ribų valdymo",
         ["cpu_pl1"] = "CPU PL1 (SPL)",
         ["cpu_pl2"] = "CPU PL2 (SPPT)",
         ["cpu_fppt"] = "CPU fPPT (Fast)",

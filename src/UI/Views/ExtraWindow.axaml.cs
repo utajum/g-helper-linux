@@ -2676,7 +2676,7 @@ public partial class ExtraWindow : Window
     {
         // checkRawWmi moved to the GPU Backend panel (RefreshGpuBackend
         // owns its IsChecked state now).
-        checkAutoApplyPower.IsVisible = Mode.CpuPowerLimits.For(App.Wmi).Any;
+        checkAutoApplyPower.IsVisible = Mode.CpuPowerLimitSupport.For(App.Wmi).Any;
         checkAutoApplyPower.IsChecked = Helpers.AppConfig.IsMode("auto_apply_power");
         checkScreenAuto.IsChecked = Helpers.AppConfig.Is("screen_auto");
         RefreshEcoPersistent();

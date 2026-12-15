@@ -654,6 +654,7 @@ public static class Hindi
         ["gpu_fan"] = "GPU पंखा",
         ["mid_fan"] = "मध्य पंखा",
         ["power_limits"] = "पावर सीमाएँ",
+        ["power_limits_unsupported"] = "इस मॉडल में CPU पावर सीमा नियंत्रण नहीं है",
         ["cpu_pl1"] = "CPU PL1 (SPL)",
         ["cpu_pl2"] = "CPU PL2 (SPPT)",
         ["cpu_fppt"] = "CPU fPPT (Fast)",

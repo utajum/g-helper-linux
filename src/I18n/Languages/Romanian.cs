@@ -483,6 +483,7 @@ public static class Romanian
         ["gpu_fan"] = "Ventilator GPU",
         ["mid_fan"] = "Ventilator mijloc",
         ["power_limits"] = "Limite de putere",
+        ["power_limits_unsupported"] = "Acest model nu are control al limitelor de putere ale procesorului",
         ["cpu_pl1"] = "CPU PL1 (SPL)",
         ["cpu_pl2"] = "CPU PL2 (SPPT)",
         ["cpu_fppt"] = "CPU fPPT (Fast)",

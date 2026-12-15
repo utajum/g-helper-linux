@@ -486,6 +486,7 @@ public static class Finnish
         ["gpu_fan"] = "GPU-tuuletin",
         ["mid_fan"] = "Keskituuletin",
         ["power_limits"] = "Tehorajat",
+        ["power_limits_unsupported"] = "Tässä mallissa ei ole CPU-tehorajojen ohjausta",
         ["cpu_pl1"] = "CPU PL1 (SPL)",
         ["cpu_pl2"] = "CPU PL2 (SPPT)",
         ["cpu_fppt"] = "CPU fPPT (Nopea)",

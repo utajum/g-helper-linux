@@ -486,6 +486,7 @@ public static class Swedish
         ["gpu_fan"] = "GPU-fläkt",
         ["mid_fan"] = "Mittfläkt",
         ["power_limits"] = "Effektgränser",
+        ["power_limits_unsupported"] = "Den här modellen saknar styrning av CPU-effektgränser",
         ["cpu_pl1"] = "CPU PL1 (SPL)",
         ["cpu_pl2"] = "CPU PL2 (SPPT)",
         ["cpu_fppt"] = "CPU fPPT (Snabb)",

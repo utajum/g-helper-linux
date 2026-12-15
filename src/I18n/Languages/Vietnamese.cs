@@ -483,6 +483,7 @@ public static class Vietnamese
         ["gpu_fan"] = "Quạt GPU",
         ["mid_fan"] = "Quạt giữa",
         ["power_limits"] = "Giới hạn công suất",
+        ["power_limits_unsupported"] = "Mẫu máy này không có điều khiển giới hạn công suất CPU",
         ["cpu_pl1"] = "CPU PL1 (SPL)",
         ["cpu_pl2"] = "CPU PL2 (SPPT)",
         ["cpu_fppt"] = "CPU fPPT (Fast)",

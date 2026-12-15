@@ -654,6 +654,7 @@ public static class Slovenian
         ["gpu_fan"] = "Ventilator GPU",
         ["mid_fan"] = "Srednji ventilator",
         ["power_limits"] = "Omejitve napajanja",
+        ["power_limits_unsupported"] = "Ta model nima upravljanja omejitev napajanja procesorja",
         ["cpu_pl1"] = "CPU PL1 (SPL)",
         ["cpu_pl2"] = "CPU PL2 (SPPT)",
         ["cpu_fppt"] = "CPU fPPT (Fast)",

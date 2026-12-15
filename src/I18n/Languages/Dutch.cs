@@ -483,6 +483,7 @@ public static class Dutch
         ["gpu_fan"] = "GPU-ventilator",
         ["mid_fan"] = "Middelste ventilator",
         ["power_limits"] = "Vermogenslimieten",
+        ["power_limits_unsupported"] = "Dit model heeft geen besturing van CPU-vermogenslimieten",
         ["cpu_pl1"] = "CPU PL1 (SPL)",
         ["cpu_pl2"] = "CPU PL2 (SPPT)",
         ["cpu_fppt"] = "CPU fPPT (Fast)",

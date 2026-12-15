@@ -654,6 +654,7 @@ public static class Bengali
         ["gpu_fan"] = "GPU ফ্যান",
         ["mid_fan"] = "মধ্য ফ্যান",
         ["power_limits"] = "পাওয়ার সীমা",
+        ["power_limits_unsupported"] = "এই মডেলে CPU পাওয়ার সীমা নিয়ন্ত্রণ নেই",
         ["cpu_pl1"] = "CPU PL1 (SPL)",
         ["cpu_pl2"] = "CPU PL2 (SPPT)",
         ["cpu_fppt"] = "CPU fPPT (Fast)",

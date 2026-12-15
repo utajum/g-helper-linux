@@ -483,6 +483,7 @@ public static class PortugueseBR
         ["gpu_fan"] = "Ventoinha GPU",
         ["mid_fan"] = "Ventoinha central",
         ["power_limits"] = "Limites de potência",
+        ["power_limits_unsupported"] = "Este modelo não tem controle dos limites de potência da CPU",
         ["cpu_pl1"] = "CPU PL1 (SPL)",
         ["cpu_pl2"] = "CPU PL2 (SPPT)",
         ["cpu_fppt"] = "CPU fPPT (Fast)",

@@ -486,6 +486,7 @@ public static class Danish
         ["gpu_fan"] = "GPU-blæser",
         ["mid_fan"] = "Midterblæser",
         ["power_limits"] = "Effektgrænser",
+        ["power_limits_unsupported"] = "Denne model har ingen styring af CPU-effektgrænser",
         ["cpu_pl1"] = "CPU PL1 (SPL)",
         ["cpu_pl2"] = "CPU PL2 (SPPT)",
         ["cpu_fppt"] = "CPU fPPT (Hurtig)",

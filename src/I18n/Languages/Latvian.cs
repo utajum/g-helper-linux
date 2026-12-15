@@ -654,6 +654,7 @@ public static class Latvian
         ["gpu_fan"] = "GPU ventilators",
         ["mid_fan"] = "Vidējais ventilators",
         ["power_limits"] = "Jaudas ierobežojumi",
+        ["power_limits_unsupported"] = "Šim modelim nav CPU jaudas ierobežojumu vadības",
         ["cpu_pl1"] = "CPU PL1 (SPL)",
         ["cpu_pl2"] = "CPU PL2 (SPPT)",
         ["cpu_fppt"] = "CPU fPPT (Fast)",

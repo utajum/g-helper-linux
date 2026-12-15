@@ -483,6 +483,7 @@ public static class Spanish
         ["gpu_fan"] = "Ventilador GPU",
         ["mid_fan"] = "Ventilador central",
         ["power_limits"] = "Límites de potencia",
+        ["power_limits_unsupported"] = "Este modelo no tiene control de los límites de potencia de la CPU",
         ["cpu_pl1"] = "CPU PL1 (SPL)",
         ["cpu_pl2"] = "CPU PL2 (SPPT)",
         ["cpu_fppt"] = "CPU fPPT (Fast)",

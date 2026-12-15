@@ -46,6 +46,8 @@
                         <Border x:Name="panelCpu" Classes="panel" Margin="10,5,10,10">
                             <StackPanel>
                                 <TextBlock x:Name="headerPowerLimits" Classes="header" Text="{i18n:Label power_limits}" Margin="0,0,0,8" />
+                                <TextBlock x:Name="labelPowerLimitsUnsupported" Classes="label-dim" TextWrapping="Wrap"
+                                           Text="{i18n:Label power_limits_unsupported}" Margin="0,0,0,8" IsVisible="False" />
 
                                 <!-- Handheld TDP quick presets (hhd-style), built in code.
                                      One tap sets PL1/PL2/fPPT together via the sliders. -->

@@ -486,6 +486,7 @@ public static class Indonesian
         ["gpu_fan"] = "Kipas GPU",
         ["mid_fan"] = "Kipas Tengah",
         ["power_limits"] = "Batas Daya",
+        ["power_limits_unsupported"] = "Model ini tidak memiliki kontrol batas daya CPU",
         ["cpu_pl1"] = "CPU PL1 (SPL)",
         ["cpu_pl2"] = "CPU PL2 (SPPT)",
         ["cpu_fppt"] = "CPU fPPT (Fast)",

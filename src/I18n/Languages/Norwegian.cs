@@ -486,6 +486,7 @@ public static class Norwegian
         ["gpu_fan"] = "GPU-vifte",
         ["mid_fan"] = "Midtvifte",
         ["power_limits"] = "Effektgrenser",
+        ["power_limits_unsupported"] = "Denne modellen har ingen styring av CPU-effektgrenser",
         ["cpu_pl1"] = "CPU PL1 (SPL)",
         ["cpu_pl2"] = "CPU PL2 (SPPT)",
         ["cpu_fppt"] = "CPU fPPT (Rask)",
