@@ -7,6 +7,7 @@ on:
 permissions:
   contents: read
 
+# Restore no cache: a manual PR Build run of PR code can write the master cache.
 jobs:
   version:
     name: Compute version

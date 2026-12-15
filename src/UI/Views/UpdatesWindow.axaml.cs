@@ -1602,15 +1602,16 @@ public partial class UpdatesWindow : Window
             BorderBrush = new SolidColorBrush(Color.Parse("#8B6914")),
             BorderThickness = new Avalonia.Thickness(1.5),
             VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center,
-            Child = new TextBlock
+            Child = new Avalonia.Controls.Shapes.Path
             {
-                Text = "$",
-                FontSize = 10,
-                FontWeight = FontWeight.Bold,
-                Foreground = new SolidColorBrush(Color.Parse("#FFD700")),
+                Data = Geometry.Parse("M4.8,3 C4.5,2.45 3.8,2.2 3,2.2 C2,2.2 1.2,2.7 1.2,3.55 C1.2,4.4 2,4.7 3,5 C4,5.3 4.8,5.6 4.8,6.45 C4.8,7.3 4,7.8 3,7.8 C2.2,7.8 1.5,7.55 1.2,7 M3,1.3 L3,8.7"),
+                Stroke = new SolidColorBrush(Color.Parse("#FFD700")),
+                StrokeThickness = 1.3,
+                StrokeLineCap = PenLineCap.Round,
+                Width = 6,
+                Height = 10,
                 HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Center,
                 VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center,
-                Margin = new Avalonia.Thickness(1, 0, 0, 1),
             },
         };
         var label = new StackPanel { Orientation = Orientation.Horizontal, Spacing = 6 };
