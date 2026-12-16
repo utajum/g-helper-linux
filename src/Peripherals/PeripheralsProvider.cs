@@ -28,6 +28,17 @@ public static class PeripheralsProvider
     /// <summary>Fires when a peripheral is added or removed.</summary>
     public static event Action? DeviceChanged;
 
+    /// <summary>The devices the main window shows: mice, then headsets. With more
+    /// than 3, ready devices come first.</summary>
+    public static List<IPeripheral> SnapshotDevices()
+    {
+        List<IPeripheral> all;
+        lock (_lock)
+            all = [.. ConnectedMice];
+        all.AddRange(Headset.HeadsetList.Snapshot());
+        return all.Count > 3 ? all.OrderByDescending(p => p.IsDeviceReady).ToList() : all;
+    }
+
     public static bool IsAuraSync
     {
         get => AppConfig.Is("aura_sync_mouse");
@@ -334,7 +345,7 @@ public static class PeripheralsProvider
         }
     }
 
-    /// <summary>Re-reads battery for all mice. Prunes devices with dead
+    /// <summary>Re-reads battery for all mice and headsets. Prunes devices with dead
     /// HID handles and triggers re-detection for reconnect.</summary>
     public static void RefreshBatteryForAllDevices(bool force = false)
     {
@@ -367,6 +378,8 @@ public static class PeripheralsProvider
                 }
             }
         }
+
+        Headset.HeadsetList.RefreshBattery();
 
         if (pruned)
         {
@@ -570,6 +583,7 @@ public static class PeripheralsProvider
     public static void DetectAllMice()
     {
         DetectAllAsusMice();
+        Headset.HeadsetList.DetectAll();
         DetectLogitechMice();
         DetectLogitechReceivers();
     }
@@ -594,6 +608,7 @@ public static class PeripheralsProvider
                 ConnectedMice.RemoveAt(i);
             }
         }
+        Headset.HeadsetList.DropIfDisabled();
 
         // Fire the UI update first so a vendor switching from on -> off
         // empties the panel without waiting for any rediscovery work.
@@ -601,7 +616,7 @@ public static class PeripheralsProvider
         Input.MouseCombos.RegisterKeys();
 
         // Re-detect enabled vendors on a background thread.
-        if (!LogitechDisabled || !AsusPeripheralsDisabled)
+        if (!LogitechDisabled || !AsusPeripheralsDisabled || !Headset.HeadsetList.Disabled)
         {
             Task.Run(() =>
             {
@@ -618,7 +633,7 @@ public static class PeripheralsProvider
     /// <summary>Subscribes to HidSharp device-change events to re-scan on plug/unplug.</summary>
     public static void RegisterForDeviceEvents()
     {
-        // Always subscribe once. Handler short-circuits when both vendors off.
+        // Always subscribe once. Handler short-circuits when all three are off.
         if (_hidEventsRegistered)
             return;
 
@@ -626,7 +641,7 @@ public static class PeripheralsProvider
         {
             DeviceList.Local.Changed += (_, _) =>
             {
-                if (LogitechDisabled && AsusPeripheralsDisabled)
+                if (LogitechDisabled && AsusPeripheralsDisabled && Headset.HeadsetList.Disabled)
                     return;
                 Task.Delay(TimeSpan.FromSeconds(1)).ContinueWith(_ => DetectAllMice());
             };

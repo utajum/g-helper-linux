@@ -1073,6 +1073,8 @@ public static class Danish
         ["peripherals_disable_logitech_hint"] = "Stopper HID++ scanning og skjuler Logitech enhedspaneler.",
         ["peripherals_disable_asus"] = "Deaktivér support for ASUS-mus/tastaturer",
         ["peripherals_disable_asus_hint"] = "Stopper ASUS USB scanning og skjuler dets enhedspaneler. Kræver genstart.",
+        ["peripherals_disable_asus_headset"] = "Deaktivér support for ASUS-headsets",
+        ["peripherals_disable_asus_headset_hint"] = "Stopper scanning efter ASUS-headsets og skjuler deres enhedspaneler.",
         ["receivers_open"] = "Logitech-modtagere...",
         ["receivers_title"] = "Logitech-modtagere",
         ["receivers_none"] = "Ingen Logitech-modtager fundet. Tilslut en Unifying- eller Bolt-modtager.",
@@ -1244,6 +1246,19 @@ public static class Danish
         ["mouse_clockwise"] = "Med uret",
         ["mouse_counter_clockwise"] = "Mod uret",
         ["mouse_sync_aura"] = "Synkroniser med laptop",
+        ["headset_light_music"] = "Musik",
+        ["headset_light_mqa"] = "MQA-indikator",
+        ["headset_mic_boom"] = "Mikrofonarm",
+        ["headset_mic_inline"] = "På kablet",
+        ["headset_mic_external"] = "Ekstern",
+        ["headset_voice_prompt"] = "Talebesked",
+        ["headset_prompt_english"] = "Engelsk",
+        ["headset_prompt_chinese"] = "Kinesisk",
+        ["headset_prompt_sound"] = "Kun lyd",
+        ["headset_anc"] = "Støjreduktion",
+        ["headset_ambient"] = "Omgivende lyd",
+        ["headset_adaptive_anc"] = "Adaptiv støjreduktion",
+        ["headset_anc_level"] = "Styrke",
 
     };
 }

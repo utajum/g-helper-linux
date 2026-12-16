@@ -1125,6 +1125,8 @@ public static class Latvian
         ["peripherals_disable_logitech_hint"] = "Aptur HID++ skenēšanu un slēpj Logitech ierīču paneļus.",
         ["peripherals_disable_asus"] = "Atspējot ASUS peles/tastatūras atbalstu",
         ["peripherals_disable_asus_hint"] = "Aptur ASUS USB skenēšanu un slēpj tās ierīču paneļus. Nepieciešama restartēšana.",
+        ["peripherals_disable_asus_headset"] = "Atspējot ASUS austiņu atbalstu",
+        ["peripherals_disable_asus_headset_hint"] = "Aptur ASUS austiņu skenēšanu un slēpj to ierīču paneļus.",
         ["receivers_open"] = "Logitech uztvērēji...",
         ["receivers_title"] = "Logitech uztvērēji",
         ["receivers_none"] = "Logitech uztvērējs nav atrasts. Pievienojiet Unifying vai Bolt uztvērēju.",
@@ -1296,6 +1298,19 @@ public static class Latvian
         ["mouse_clockwise"] = "Pulksteņrādītāja virzienā",
         ["mouse_counter_clockwise"] = "Pretēji pulksteņrādītājam",
         ["mouse_sync_aura"] = "Sinhronizēt ar klēpjdatoru",
+        ["headset_light_music"] = "Mūzika",
+        ["headset_light_mqa"] = "MQA indikators",
+        ["headset_mic_boom"] = "Uz kāta",
+        ["headset_mic_inline"] = "Uz vada",
+        ["headset_mic_external"] = "Ārējais",
+        ["headset_voice_prompt"] = "Balss paziņojums",
+        ["headset_prompt_english"] = "Angļu",
+        ["headset_prompt_chinese"] = "Ķīniešu",
+        ["headset_prompt_sound"] = "Tikai skaņa",
+        ["headset_anc"] = "Trokšņu slāpēšana",
+        ["headset_ambient"] = "Apkārtnes skaņa",
+        ["headset_adaptive_anc"] = "Adaptīva trokšņu slāpēšana",
+        ["headset_anc_level"] = "Stiprums",
 
     };
 }

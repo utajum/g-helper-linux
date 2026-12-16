@@ -1073,6 +1073,8 @@ public static class Arabic
         ["peripherals_disable_logitech_hint"] = "إيقاف فحص HID++ وإخفاء لوحات أجهزة Logitech.",
         ["peripherals_disable_asus"] = "تعطيل دعم فأرة/لوحة مفاتيح ASUS",
         ["peripherals_disable_asus_hint"] = "إيقاف فحص USB لـ ASUS وإخفاء لوحات أجهزته. يتطلب إعادة التشغيل.",
+        ["peripherals_disable_asus_headset"] = "تعطيل دعم سماعات رأس ASUS",
+        ["peripherals_disable_asus_headset_hint"] = "يوقف فحص سماعات رأس ASUS ويخفي لوحات أجهزتها.",
         ["receivers_open"] = "مستقبلات Logitech...",
         ["receivers_title"] = "مستقبلات Logitech",
         ["receivers_none"] = "لم يتم العثور على مستقبل Logitech. وصّل مستقبل Unifying أو Bolt.",
@@ -1244,6 +1246,19 @@ public static class Arabic
         ["mouse_clockwise"] = "باتجاه عقارب الساعة",
         ["mouse_counter_clockwise"] = "عكس عقارب الساعة",
         ["mouse_sync_aura"] = "مزامنة مع اللاب توب",
+        ["headset_light_music"] = "موسيقى",
+        ["headset_light_mqa"] = "مؤشر MQA",
+        ["headset_mic_boom"] = "ذراع",
+        ["headset_mic_inline"] = "على الكابل",
+        ["headset_mic_external"] = "خارجي",
+        ["headset_voice_prompt"] = "تنبيه صوتي",
+        ["headset_prompt_english"] = "الإنجليزية",
+        ["headset_prompt_chinese"] = "الصينية",
+        ["headset_prompt_sound"] = "صوت فقط",
+        ["headset_anc"] = "إلغاء الضوضاء",
+        ["headset_ambient"] = "صوت المحيط",
+        ["headset_adaptive_anc"] = "إلغاء الضوضاء التكيفي",
+        ["headset_anc_level"] = "القوة",
 
     };
 }

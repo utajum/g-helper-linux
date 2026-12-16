@@ -1073,6 +1073,8 @@ public static class Japanese
         ["peripherals_disable_logitech_hint"] = "HID++スキャンを停止しLogitechデバイスパネルを非表示にします。",
         ["peripherals_disable_asus"] = "ASUSマウス/キーボードのサポートを無効化",
         ["peripherals_disable_asus_hint"] = "ASUS USBスキャンを停止しデバイスパネルを非表示にします。再起動が必要です。",
+        ["peripherals_disable_asus_headset"] = "ASUSヘッドセットのサポートを無効化",
+        ["peripherals_disable_asus_headset_hint"] = "ASUSヘッドセットのスキャンを停止しデバイスパネルを非表示にします。",
         ["receivers_open"] = "Logitech レシーバー...",
         ["receivers_title"] = "Logitech レシーバー",
         ["receivers_none"] = "Logitech レシーバーが見つかりません。Unifying または Bolt レシーバーを接続してください。",
@@ -1244,6 +1246,19 @@ public static class Japanese
         ["mouse_clockwise"] = "時計回り",
         ["mouse_counter_clockwise"] = "反時計回り",
         ["mouse_sync_aura"] = "ノートPCと同期",
+        ["headset_light_music"] = "音楽",
+        ["headset_light_mqa"] = "MQA インジケーター",
+        ["headset_mic_boom"] = "ブーム",
+        ["headset_mic_inline"] = "インライン",
+        ["headset_mic_external"] = "外部",
+        ["headset_voice_prompt"] = "音声ガイダンス",
+        ["headset_prompt_english"] = "英語",
+        ["headset_prompt_chinese"] = "中国語",
+        ["headset_prompt_sound"] = "音のみ",
+        ["headset_anc"] = "ノイズキャンセリング",
+        ["headset_ambient"] = "外音取り込み",
+        ["headset_adaptive_anc"] = "アダプティブ ノイズキャンセリング",
+        ["headset_anc_level"] = "強さ",
 
     };
 }

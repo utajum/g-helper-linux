@@ -1073,6 +1073,8 @@ public static class Indonesian
         ["peripherals_disable_logitech_hint"] = "Menghentikan pemindaian HID++ dan menyembunyikan panel perangkat Logitech.",
         ["peripherals_disable_asus"] = "Nonaktifkan dukungan mouse/keyboard ASUS",
         ["peripherals_disable_asus_hint"] = "Menghentikan pemindaian USB ASUS dan menyembunyikan panel perangkatnya. Perlu restart.",
+        ["peripherals_disable_asus_headset"] = "Nonaktifkan dukungan headset ASUS",
+        ["peripherals_disable_asus_headset_hint"] = "Menghentikan pemindaian headset ASUS dan menyembunyikan panel perangkatnya.",
         ["receivers_open"] = "Penerima Logitech...",
         ["receivers_title"] = "Penerima Logitech",
         ["receivers_none"] = "Penerima Logitech tidak ditemukan. Colokkan penerima Unifying atau Bolt.",
@@ -1244,6 +1246,19 @@ public static class Indonesian
         ["mouse_clockwise"] = "Searah Jarum Jam",
         ["mouse_counter_clockwise"] = "Berlawanan Jarum Jam",
         ["mouse_sync_aura"] = "Sinkronkan dengan laptop",
+        ["headset_light_music"] = "Musik",
+        ["headset_light_mqa"] = "Indikator MQA",
+        ["headset_mic_boom"] = "Batang",
+        ["headset_mic_inline"] = "Di kabel",
+        ["headset_mic_external"] = "Eksternal",
+        ["headset_voice_prompt"] = "Pesan suara",
+        ["headset_prompt_english"] = "Inggris",
+        ["headset_prompt_chinese"] = "Mandarin",
+        ["headset_prompt_sound"] = "Suara saja",
+        ["headset_anc"] = "Peredam bising",
+        ["headset_ambient"] = "Suara sekitar",
+        ["headset_adaptive_anc"] = "Peredam bising adaptif",
+        ["headset_anc_level"] = "Kekuatan",
 
     };
 }

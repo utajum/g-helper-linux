@@ -1125,6 +1125,8 @@ public static class Filipino
         ["peripherals_disable_logitech_hint"] = "Itinitigil ang pag-scan ng HID++ at itinatago ang mga panel ng Logitech device.",
         ["peripherals_disable_asus"] = "I-disable ang suporta sa ASUS mouse/keyboard",
         ["peripherals_disable_asus_hint"] = "Itinitigil ang pag-scan ng ASUS USB at itinatago ang mga device panel nito. Kailangang i-restart.",
+        ["peripherals_disable_asus_headset"] = "I-disable ang suporta sa ASUS headset",
+        ["peripherals_disable_asus_headset_hint"] = "Itinitigil ang pag-scan ng ASUS headset at itinatago ang kanilang mga device panel.",
         ["receivers_open"] = "Mga Logitech receiver...",
         ["receivers_title"] = "Mga Logitech receiver",
         ["receivers_none"] = "Walang nakitang Logitech receiver. Magsaksak ng Unifying o Bolt receiver.",
@@ -1296,6 +1298,19 @@ public static class Filipino
         ["mouse_clockwise"] = "Pakanan",
         ["mouse_counter_clockwise"] = "Pakaliwa",
         ["mouse_sync_aura"] = "I-sync sa laptop",
+        ["headset_light_music"] = "Musika",
+        ["headset_light_mqa"] = "Indicator ng MQA",
+        ["headset_mic_boom"] = "Boom",
+        ["headset_mic_inline"] = "Sa kable",
+        ["headset_mic_external"] = "Panlabas",
+        ["headset_voice_prompt"] = "Voice prompt",
+        ["headset_prompt_english"] = "Ingles",
+        ["headset_prompt_chinese"] = "Tsino",
+        ["headset_prompt_sound"] = "Tunog lang",
+        ["headset_anc"] = "Pag-cancel ng ingay",
+        ["headset_ambient"] = "Tunog sa paligid",
+        ["headset_adaptive_anc"] = "Adaptive na pag-cancel ng ingay",
+        ["headset_anc_level"] = "Lakas",
 
     };
 }

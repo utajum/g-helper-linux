@@ -1132,6 +1132,9 @@ public static class Aura
                 return;  // static diagnostic, no timer
         }
 
+        // Headsets with "Sync with laptop" take this mode and color.
+        Peripherals.Headset.HeadsetList.SyncWithAura();
+
         // Map speed enum to protocol byte values
         int speedByte = Speed switch
         {

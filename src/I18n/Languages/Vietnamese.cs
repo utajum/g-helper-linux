@@ -1070,6 +1070,8 @@ public static class Vietnamese
         ["peripherals_disable_logitech_hint"] = "Dừng quét HID++ và ẩn các bảng thiết bị Logitech.",
         ["peripherals_disable_asus"] = "Tắt hỗ trợ chuột/bàn phím ASUS",
         ["peripherals_disable_asus_hint"] = "Dừng quét USB ASUS và ẩn các bảng thiết bị của hãng. Cần khởi động lại.",
+        ["peripherals_disable_asus_headset"] = "Tắt hỗ trợ tai nghe ASUS",
+        ["peripherals_disable_asus_headset_hint"] = "Dừng quét tai nghe ASUS và ẩn các bảng thiết bị của chúng.",
         ["receivers_open"] = "Bộ thu Logitech...",
         ["receivers_title"] = "Bộ thu Logitech",
         ["receivers_none"] = "Không tìm thấy bộ thu Logitech. Hãy cắm bộ thu Unifying hoặc Bolt.",
@@ -1241,6 +1243,19 @@ public static class Vietnamese
         ["mouse_clockwise"] = "Chiều kim đồng hồ",
         ["mouse_counter_clockwise"] = "Ngược chiều kim đồng hồ",
         ["mouse_sync_aura"] = "Đồng bộ với laptop",
+        ["headset_light_music"] = "Âm nhạc",
+        ["headset_light_mqa"] = "Đèn báo MQA",
+        ["headset_mic_boom"] = "Cần mic",
+        ["headset_mic_inline"] = "Trên dây",
+        ["headset_mic_external"] = "Ngoài",
+        ["headset_voice_prompt"] = "Lời nhắc giọng nói",
+        ["headset_prompt_english"] = "Tiếng Anh",
+        ["headset_prompt_chinese"] = "Tiếng Trung",
+        ["headset_prompt_sound"] = "Chỉ âm báo",
+        ["headset_anc"] = "Khử tiếng ồn",
+        ["headset_ambient"] = "Âm thanh xung quanh",
+        ["headset_adaptive_anc"] = "Khử tiếng ồn thích ứng",
+        ["headset_anc_level"] = "Mức độ",
 
     };
 }

@@ -1125,6 +1125,8 @@ public static class Lithuanian
         ["peripherals_disable_logitech_hint"] = "Sustabdo HID++ nuskaitymą ir paslepia Logitech įrenginių skydus.",
         ["peripherals_disable_asus"] = "Išjungti ASUS pelės/klaviatūros palaikymą",
         ["peripherals_disable_asus_hint"] = "Sustabdo ASUS USB nuskaitymą ir paslepia jo įrenginių skydus. Reikia paleisti iš naujo.",
+        ["peripherals_disable_asus_headset"] = "Išjungti ASUS ausinių palaikymą",
+        ["peripherals_disable_asus_headset_hint"] = "Sustabdo ASUS ausinių nuskaitymą ir paslepia jų įrenginių skydus.",
         ["receivers_open"] = "Logitech imtuvai...",
         ["receivers_title"] = "Logitech imtuvai",
         ["receivers_none"] = "Logitech imtuvas nerastas. Prijunkite Unifying arba Bolt imtuvą.",
@@ -1296,6 +1298,19 @@ public static class Lithuanian
         ["mouse_clockwise"] = "Pagal laikrodžio rodyklę",
         ["mouse_counter_clockwise"] = "Prieš laikrodžio rodyklę",
         ["mouse_sync_aura"] = "Sinchronizuoti su nešiojamuoju",
+        ["headset_light_music"] = "Muzika",
+        ["headset_light_mqa"] = "MQA indikatorius",
+        ["headset_mic_boom"] = "Ant strypo",
+        ["headset_mic_inline"] = "Ant laido",
+        ["headset_mic_external"] = "Išorinis",
+        ["headset_voice_prompt"] = "Balso pranešimas",
+        ["headset_prompt_english"] = "Anglų",
+        ["headset_prompt_chinese"] = "Kinų",
+        ["headset_prompt_sound"] = "Tik garsas",
+        ["headset_anc"] = "Triukšmo slopinimas",
+        ["headset_ambient"] = "Aplinkos garsas",
+        ["headset_adaptive_anc"] = "Prisitaikantis triukšmo slopinimas",
+        ["headset_anc_level"] = "Stiprumas",
 
     };
 }

@@ -1125,6 +1125,8 @@ public static class Malay
         ["peripherals_disable_logitech_hint"] = "Menghentikan imbasan HID++ dan menyembunyikan panel peranti Logitech.",
         ["peripherals_disable_asus"] = "Lumpuhkan sokongan tetikus/papan kekunci ASUS",
         ["peripherals_disable_asus_hint"] = "Menghentikan imbasan USB ASUS dan menyembunyikan panel perantinya. Perlu mulakan semula.",
+        ["peripherals_disable_asus_headset"] = "Lumpuhkan sokongan set kepala ASUS",
+        ["peripherals_disable_asus_headset_hint"] = "Menghentikan imbasan set kepala ASUS dan menyembunyikan panel perantinya.",
         ["receivers_open"] = "Penerima Logitech...",
         ["receivers_title"] = "Penerima Logitech",
         ["receivers_none"] = "Tiada penerima Logitech ditemui. Pasang penerima Unifying atau Bolt.",
@@ -1296,6 +1298,19 @@ public static class Malay
         ["mouse_clockwise"] = "Ikut arah jam",
         ["mouse_counter_clockwise"] = "Lawan arah jam",
         ["mouse_sync_aura"] = "Segerakkan dengan komputer riba",
+        ["headset_light_music"] = "Muzik",
+        ["headset_light_mqa"] = "Penunjuk MQA",
+        ["headset_mic_boom"] = "Lengan",
+        ["headset_mic_inline"] = "Pada kabel",
+        ["headset_mic_external"] = "Luaran",
+        ["headset_voice_prompt"] = "Pemberitahuan suara",
+        ["headset_prompt_english"] = "Inggeris",
+        ["headset_prompt_chinese"] = "Cina",
+        ["headset_prompt_sound"] = "Bunyi sahaja",
+        ["headset_anc"] = "Pembatalan bunyi bising",
+        ["headset_ambient"] = "Bunyi persekitaran",
+        ["headset_adaptive_anc"] = "Pembatalan bunyi bising adaptif",
+        ["headset_anc_level"] = "Kekuatan",
 
     };
 }

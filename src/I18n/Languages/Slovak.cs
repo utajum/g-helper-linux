@@ -1125,6 +1125,8 @@ public static class Slovak
         ["peripherals_disable_logitech_hint"] = "Zastaví HID++ skenovanie a skryje panely zariadení Logitech.",
         ["peripherals_disable_asus"] = "Vypnúť podporu pre myš/klávesnicu ASUS",
         ["peripherals_disable_asus_hint"] = "Zastaví ASUS USB skenovanie a skryje panely jeho zariadení. Vyžaduje reštart.",
+        ["peripherals_disable_asus_headset"] = "Vypnúť podporu pre slúchadlá ASUS",
+        ["peripherals_disable_asus_headset_hint"] = "Zastaví skenovanie slúchadiel ASUS a skryje panely ich zariadení.",
         ["receivers_open"] = "Prijímače Logitech...",
         ["receivers_title"] = "Prijímače Logitech",
         ["receivers_none"] = "Nenašiel sa žiadny prijímač Logitech. Pripojte prijímač Unifying alebo Bolt.",
@@ -1296,6 +1298,19 @@ public static class Slovak
         ["mouse_clockwise"] = "V smere hodinových ručičiek",
         ["mouse_counter_clockwise"] = "Proti smeru hodinových ručičiek",
         ["mouse_sync_aura"] = "Synchronizovať s notebookom",
+        ["headset_light_music"] = "Hudba",
+        ["headset_light_mqa"] = "Indikátor MQA",
+        ["headset_mic_boom"] = "Na ramene",
+        ["headset_mic_inline"] = "Na kábli",
+        ["headset_mic_external"] = "Externý",
+        ["headset_voice_prompt"] = "Hlasové hlásenie",
+        ["headset_prompt_english"] = "Angličtina",
+        ["headset_prompt_chinese"] = "Čínština",
+        ["headset_prompt_sound"] = "Len zvuk",
+        ["headset_anc"] = "Potlačenie hluku",
+        ["headset_ambient"] = "Okolitý zvuk",
+        ["headset_adaptive_anc"] = "Adaptívne potlačenie hluku",
+        ["headset_anc_level"] = "Sila",
 
     };
 }

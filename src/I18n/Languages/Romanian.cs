@@ -1070,6 +1070,8 @@ public static class Romanian
         ["peripherals_disable_logitech_hint"] = "Oprește scanarea HID++ și ascunde panourile dispozitivelor Logitech.",
         ["peripherals_disable_asus"] = "Dezactivează suportul pentru mouse/tastatură ASUS",
         ["peripherals_disable_asus_hint"] = "Oprește scanarea USB ASUS și ascunde panourile dispozitivelor sale. Necesită repornire.",
+        ["peripherals_disable_asus_headset"] = "Dezactivează suportul pentru căști ASUS",
+        ["peripherals_disable_asus_headset_hint"] = "Oprește scanarea căștilor ASUS și ascunde panourile lor.",
         ["receivers_open"] = "Receptoare Logitech...",
         ["receivers_title"] = "Receptoare Logitech",
         ["receivers_none"] = "Nu s-a găsit niciun receptor Logitech. Conectați un receptor Unifying sau Bolt.",
@@ -1241,6 +1243,19 @@ public static class Romanian
         ["mouse_clockwise"] = "În sensul acelor de ceas",
         ["mouse_counter_clockwise"] = "În sens invers acelor de ceas",
         ["mouse_sync_aura"] = "Sincronizează cu laptopul",
+        ["headset_light_music"] = "Muzică",
+        ["headset_light_mqa"] = "Indicator MQA",
+        ["headset_mic_boom"] = "Pe braț",
+        ["headset_mic_inline"] = "Pe cablu",
+        ["headset_mic_external"] = "Extern",
+        ["headset_voice_prompt"] = "Anunț vocal",
+        ["headset_prompt_english"] = "Engleză",
+        ["headset_prompt_chinese"] = "Chineză",
+        ["headset_prompt_sound"] = "Doar sunet",
+        ["headset_anc"] = "Anulare zgomot",
+        ["headset_ambient"] = "Sunet ambiental",
+        ["headset_adaptive_anc"] = "Anulare zgomot adaptivă",
+        ["headset_anc_level"] = "Intensitate",
 
     };
 }

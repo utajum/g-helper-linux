@@ -1073,6 +1073,8 @@ public static class Thai
         ["peripherals_disable_logitech_hint"] = "หยุดการสแกน HID++ และซ่อนแผงอุปกรณ์ Logitech",
         ["peripherals_disable_asus"] = "ปิดการใช้งานเมาส์/คีย์บอร์ด ASUS",
         ["peripherals_disable_asus_hint"] = "หยุดการสแกน USB ของ ASUS และซ่อนแผงอุปกรณ์ ต้องรีสตาร์ท",
+        ["peripherals_disable_asus_headset"] = "ปิดการใช้งานหูฟัง ASUS",
+        ["peripherals_disable_asus_headset_hint"] = "หยุดการสแกนหูฟัง ASUS และซ่อนแผงอุปกรณ์",
         ["receivers_open"] = "ตัวรับสัญญาณ Logitech...",
         ["receivers_title"] = "ตัวรับสัญญาณ Logitech",
         ["receivers_none"] = "ไม่พบตัวรับสัญญาณ Logitech เสียบตัวรับสัญญาณ Unifying หรือ Bolt",
@@ -1244,6 +1246,19 @@ public static class Thai
         ["mouse_clockwise"] = "ตามเข็มนาฬิกา",
         ["mouse_counter_clockwise"] = "ทวนเข็มนาฬิกา",
         ["mouse_sync_aura"] = "ซิงค์กับแล็ปท็อป",
+        ["headset_light_music"] = "เพลง",
+        ["headset_light_mqa"] = "ไฟแสดง MQA",
+        ["headset_mic_boom"] = "ก้านไมค์",
+        ["headset_mic_inline"] = "บนสาย",
+        ["headset_mic_external"] = "ภายนอก",
+        ["headset_voice_prompt"] = "เสียงแจ้งเตือน",
+        ["headset_prompt_english"] = "อังกฤษ",
+        ["headset_prompt_chinese"] = "จีน",
+        ["headset_prompt_sound"] = "เสียงเท่านั้น",
+        ["headset_anc"] = "ตัดเสียงรบกวน",
+        ["headset_ambient"] = "เสียงรอบข้าง",
+        ["headset_adaptive_anc"] = "ตัดเสียงรบกวนแบบปรับตัว",
+        ["headset_anc_level"] = "ความแรง",
 
     };
 }

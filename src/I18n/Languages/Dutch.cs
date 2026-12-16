@@ -1070,6 +1070,8 @@ public static class Dutch
         ["peripherals_disable_logitech_hint"] = "Stopt HID++ scannen en verbergt Logitech apparaatpanelen.",
         ["peripherals_disable_asus"] = "ASUS muis/toetsenbord-ondersteuning uitschakelen",
         ["peripherals_disable_asus_hint"] = "Stopt ASUS USB-scannen en verbergt zijn apparaatpanelen. Herstart nodig.",
+        ["peripherals_disable_asus_headset"] = "ASUS headset-ondersteuning uitschakelen",
+        ["peripherals_disable_asus_headset_hint"] = "Stopt het scannen naar ASUS-headsets en verbergt hun apparaatpanelen.",
         ["receivers_open"] = "Logitech-ontvangers...",
         ["receivers_title"] = "Logitech-ontvangers",
         ["receivers_none"] = "Geen Logitech-ontvanger gevonden. Sluit een Unifying- of Bolt-ontvanger aan.",
@@ -1241,6 +1243,19 @@ public static class Dutch
         ["mouse_clockwise"] = "Met de klok mee",
         ["mouse_counter_clockwise"] = "Tegen de klok in",
         ["mouse_sync_aura"] = "Synchroniseren met laptop",
+        ["headset_light_music"] = "Muziek",
+        ["headset_light_mqa"] = "MQA-indicator",
+        ["headset_mic_boom"] = "Microfoonarm",
+        ["headset_mic_inline"] = "In kabel",
+        ["headset_mic_external"] = "Extern",
+        ["headset_voice_prompt"] = "Gesproken melding",
+        ["headset_prompt_english"] = "Engels",
+        ["headset_prompt_chinese"] = "Chinees",
+        ["headset_prompt_sound"] = "Alleen geluid",
+        ["headset_anc"] = "Ruisonderdrukking",
+        ["headset_ambient"] = "Omgevingsgeluid",
+        ["headset_adaptive_anc"] = "Adaptieve ruisonderdrukking",
+        ["headset_anc_level"] = "Sterkte",
 
     };
 }

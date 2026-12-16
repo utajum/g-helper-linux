@@ -48,6 +48,7 @@ public static class Program
             LenovoKeyTests.RunAll();
             HotkeyMapTests.RunAll();
             Cs35l56SoftVolumeTests.RunAll();
+            HeadsetModelTests.RunAll();
         }
         finally
         {

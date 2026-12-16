@@ -1073,6 +1073,8 @@ public static class ChineseSimplified
         ["peripherals_disable_logitech_hint"] = "停止 HID++ 扫描并隐藏 Logitech 设备面板。",
         ["peripherals_disable_asus"] = "禁用 ASUS 鼠标/键盘支持",
         ["peripherals_disable_asus_hint"] = "停止 ASUS USB 扫描并隐藏其设备面板。需要重启。",
+        ["peripherals_disable_asus_headset"] = "禁用 ASUS 耳机支持",
+        ["peripherals_disable_asus_headset_hint"] = "停止扫描 ASUS 耳机并隐藏其设备面板。",
         ["receivers_open"] = "Logitech 接收器...",
         ["receivers_title"] = "Logitech 接收器",
         ["receivers_none"] = "未找到 Logitech 接收器。请插入 Unifying 或 Bolt 接收器。",
@@ -1244,6 +1246,19 @@ public static class ChineseSimplified
         ["mouse_clockwise"] = "顺时针",
         ["mouse_counter_clockwise"] = "逆时针",
         ["mouse_sync_aura"] = "与笔记本同步",
+        ["headset_light_music"] = "音乐",
+        ["headset_light_mqa"] = "MQA 指示灯",
+        ["headset_mic_boom"] = "麦克风杆",
+        ["headset_mic_inline"] = "线控",
+        ["headset_mic_external"] = "外接",
+        ["headset_voice_prompt"] = "语音提示",
+        ["headset_prompt_english"] = "英语",
+        ["headset_prompt_chinese"] = "中文",
+        ["headset_prompt_sound"] = "仅提示音",
+        ["headset_anc"] = "降噪",
+        ["headset_ambient"] = "环境声",
+        ["headset_adaptive_anc"] = "自适应降噪",
+        ["headset_anc_level"] = "强度",
 
     };
 }

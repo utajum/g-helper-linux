@@ -288,7 +288,7 @@ public class App : Application
                 {
                     Peripherals.PeripheralsProvider.RefreshBatteryForAllDevices();
                     Peripherals.PeripheralsProvider.DetectAllMice();
-                    bool any = Peripherals.PeripheralsProvider.ConnectedMice.Count > 0;
+                    bool any = Peripherals.PeripheralsProvider.SnapshotDevices().Count > 0;
                     emptyScans = any ? 0 : Math.Min(emptyScans + 1, 3);
                     var period = TimeSpan.FromSeconds(emptyScans >= 3 ? 300 : 20);
                     _peripheralPollTimer?.Change(period, period);

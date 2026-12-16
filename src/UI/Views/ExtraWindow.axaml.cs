@@ -1372,6 +1372,7 @@ public partial class ExtraWindow : Window
         checkDisableLogitech.IsChecked = Peripherals.PeripheralsProvider.LogitechDisabled;
         buttonLogitechReceivers.IsVisible = !Peripherals.PeripheralsProvider.LogitechDisabled;
         checkDisableAsusPeripherals.IsChecked = Peripherals.PeripheralsProvider.AsusPeripheralsDisabled;
+        checkDisableAsusHeadsets.IsChecked = Peripherals.Headset.HeadsetList.Disabled;
 
         // NumberPad button: visible when the touchpad hardware exists, even
         // with missing permissions (the window shows the actionable hints).
@@ -2776,6 +2777,15 @@ public partial class ExtraWindow : Window
         bool enabled = checkDisableAsusPeripherals.IsChecked ?? false;
         RunPeripheralsConfigChange(checkDisableAsusPeripherals, "ASUS", enabled,
             () => Peripherals.PeripheralsProvider.AsusPeripheralsDisabled = enabled);
+    }
+
+    private void CheckDisableAsusHeadsets_Changed(object? sender, RoutedEventArgs e)
+    {
+        if (_suppressEvents)
+            return;
+        bool enabled = checkDisableAsusHeadsets.IsChecked ?? false;
+        RunPeripheralsConfigChange(checkDisableAsusHeadsets, "ASUS headset", enabled,
+            () => Peripherals.Headset.HeadsetList.Disabled = enabled);
     }
 
     /// <summary>Runs the config change on a background thread so the UI

@@ -1,6 +1,6 @@
 namespace GHelper.Linux.Peripherals;
 
-public enum PeripheralType { Mouse, Keyboard }
+public enum PeripheralType { Mouse, Keyboard, Headset }
 
 public interface IPeripheral
 {
