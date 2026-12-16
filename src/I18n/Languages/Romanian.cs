@@ -1280,6 +1280,7 @@ public static class Romanian
         ["kbd_oled_animation"] = "Animație",
         ["kbd_oled_animation_fmt"] = "Animația {0}",
         ["kbd_oled_clock"] = "Ceas",
+        ["kbd_layout"] = "Aspect",
 
     };
 }

@@ -1280,6 +1280,7 @@ public static class Czech
         ["kbd_oled_animation"] = "Animace",
         ["kbd_oled_animation_fmt"] = "Animace {0}",
         ["kbd_oled_clock"] = "Hodiny",
+        ["kbd_layout"] = "Rozložení",
 
     };
 }

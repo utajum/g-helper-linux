@@ -52,6 +52,7 @@ public static class Program
             CliTests.RunAll();
             MatrixTextTests.RunAll();
             KeyboardTests.RunAll();
+            LaptopKeysTests.RunAll();
         }
         finally
         {

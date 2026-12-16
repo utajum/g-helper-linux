@@ -1280,6 +1280,7 @@ public static class Italian
         ["kbd_oled_animation"] = "Animazione",
         ["kbd_oled_animation_fmt"] = "Animazione {0}",
         ["kbd_oled_clock"] = "Orologio",
+        ["kbd_layout"] = "Layout",
 
     };
 }

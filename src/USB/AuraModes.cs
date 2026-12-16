@@ -33,6 +33,8 @@ public enum AuraMode : int
     // 8-zone diagnostic rainbow (R/O/Y/G/C/B/M/W) painted across keyboard + lightbar.
     // Used to verify zone wiring on per-key/multi-zone hardware after detection.
     ZoneTest = 25,
+    // Colors painted per key in the laptop keyboard window (aura_keys).
+    Custom = 26,
 }
 
 /// <summary>

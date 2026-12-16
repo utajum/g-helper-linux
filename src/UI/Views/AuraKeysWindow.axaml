@@ -1,0 +1,29 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:i18n="clr-namespace:GHelper.Linux.UI"
+        xmlns:ctrl="using:GHelper.Linux.UI.Controls"
+        x:Class="GHelper.Linux.UI.Views.AuraKeysWindow"
+        Title="{i18n:Label keyboard_header}"
+        SizeToContent="WidthAndHeight"
+        CanResize="False"
+        WindowStartupLocation="CenterScreen"
+        Background="#1C1C1C"
+        Icon="avares://ghelper/UI/Assets/standard.ico">
+
+    <Border Classes="panel" Margin="12">
+        <StackPanel Spacing="8">
+            <StackPanel Orientation="Horizontal" Spacing="6">
+                <Button x:Name="buttonAuraPaint" Classes="ghelper" Height="28" MinWidth="90"
+                        Content="{i18n:Label mouse_color}" Click="ButtonPaint_Click" />
+                <StackPanel x:Name="panelPalette" Orientation="Horizontal" Spacing="4" VerticalAlignment="Center" />
+                <Button x:Name="buttonAuraFill" Classes="ghelper" Height="28"
+                        Content="{i18n:Label kbd_fill_all}" Click="ButtonFill_Click" />
+            </StackPanel>
+            <Grid x:Name="rowLayout" ColumnDefinitions="150,*" IsVisible="False">
+                <TextBlock Grid.Column="0" Classes="label-dim" Text="{i18n:Label kbd_layout}" VerticalAlignment="Center" />
+                <ComboBox Grid.Column="1" x:Name="comboAuraLayout" HorizontalAlignment="Stretch" />
+            </Grid>
+            <ctrl:KeyGrid x:Name="keyGrid" HorizontalAlignment="Left" />
+        </StackPanel>
+    </Border>
+</Window>

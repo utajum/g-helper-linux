@@ -30,7 +30,7 @@ internal static class Latvian
         ["MainWindow.buttonExtra"] = "Atver Papildu iestatījumus: izskats, palaišana, enerģija, GPU, displejs, apgaismojums, taustiņi un ierīces.",
         ["MainWindow.comboAuraMode"] = "Tastatūras gaismas efekts, piemēram, statisks, elpošana, krāsu cikls vai varavīksne. G-Helper to nosūta tastatūras kontrolierim, tāpēc tas paliek arī pēc lietotnes aizvēršanas.",
         ["MainWindow.comboAuraSpeed"] = "Tastatūras gaismas efekta ātrums. Statiskais efekts to neizmanto.",
-        ["MainWindow.buttonColor1"] = "Tastatūras gaismas efekta galvenā krāsa. Noklikšķiniet, lai izvēlētos krāsu.",
+        ["MainWindow.buttonColor1"] = "Tastatūras gaismas efekta galvenā krāsa. Noklikšķiniet, lai izvēlētos krāsu. Režīmā Pielāgots tā atver Klēpjdatora tastatūra, kur iekrāsojat katru taustiņu.",
         ["MainWindow.buttonColor2"] = "Otrā krāsa efektiem, kas sajauc divas krāsas, piemēram, elpošanai. Noklikšķiniet, lai izvēlētos krāsu.",
         ["MainWindow.buttonAudio"] = "Atver mikrofona ķēdi: efektus, kas apstrādā jūsu īsto mikrofonu virtuālajā mikrofonā.",
         ["MainWindow.buttonAudioToggle"] = "Ieslēdz vai izslēdz virtuālo mikrofonu. Kad tas ir ieslēgts, lietotnes var izvēlēties G-Helper mikrofonu un saņem jūsu balsi ar efektiem.",
@@ -703,5 +703,9 @@ internal static class Latvian
         ["KeyboardWindow.sliderKeyboardOledBrightness"] = "OLED ekrāna spilgtums.",
         ["KeyboardWindow.comboKeyboardPowerOff"] = "Tastatūra izslēdzas pēc šī laika bez lietošanas.",
         ["KeyboardWindow.sliderKeyboardLowBattery"] = "Tastatūra brīdina, kad akumulators nokrītas līdz šim līmenim.",
+        ["AuraKeysWindow.keyGrid"] = "Noklikšķiniet uz taustiņa, lai to iekrāsotu ar krāsošanas krāsu.",
+        ["AuraKeysWindow.buttonAuraPaint"] = "Krāsa, ar kuru klikšķis iekrāso taustiņu.",
+        ["AuraKeysWindow.buttonAuraFill"] = "Iekrāso visus taustiņus ar krāsošanas krāsu.",
+        ["AuraKeysWindow.comboAuraLayout"] = "Klēpjdatora tastatūras taustiņu izkārtojums. Auto izmanto klēpjdatora modeļa izkārtojumu.",
     };
 }

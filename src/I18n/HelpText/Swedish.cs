@@ -30,7 +30,7 @@ internal static class Swedish
         ["MainWindow.buttonExtra"] = "Öppnar Extra-inställningarna: utseende, start, ström, GPU, skärm, belysning, tangenter och enheter.",
         ["MainWindow.comboAuraMode"] = "Tangentbordets ljuseffekt, till exempel statisk, andning, färgskifte eller regnbåge. G-Helper skickar den till tangentbordets styrenhet, så den finns kvar när appen stängs.",
         ["MainWindow.comboAuraSpeed"] = "Hastighet för tangentbordets ljuseffekt. Den statiska effekten använder den inte.",
-        ["MainWindow.buttonColor1"] = "Huvudfärg för tangentbordets ljuseffekt. Klicka för att välja en färg.",
+        ["MainWindow.buttonColor1"] = "Huvudfärg för tangentbordets ljuseffekt. Klicka för att välja en färg. I läget Anpassad öppnar den Bärbart tangentbord, där du målar varje tangent.",
         ["MainWindow.buttonColor2"] = "Andra färgen för effekter som blandar två färger, till exempel andning. Klicka för att välja en färg.",
         ["MainWindow.buttonAudio"] = "Öppnar mikrofonkedjan: effekterna som bearbetar din riktiga mikrofon till den virtuella mikrofonen.",
         ["MainWindow.buttonAudioToggle"] = "Slår på eller av den virtuella mikrofonen. När den är på kan appar välja G-Helper-mikrofonen och får din röst med effekterna.",
@@ -703,5 +703,9 @@ internal static class Swedish
         ["KeyboardWindow.sliderKeyboardOledBrightness"] = "Ljusstyrka på OLED-skärmen.",
         ["KeyboardWindow.comboKeyboardPowerOff"] = "Tangentbordet stängs av efter den här tiden utan användning.",
         ["KeyboardWindow.sliderKeyboardLowBattery"] = "Tangentbordet varnar dig när batteriet sjunker till den här nivån.",
+        ["AuraKeysWindow.keyGrid"] = "Klicka på en tangent för att måla den med målarfärgen.",
+        ["AuraKeysWindow.buttonAuraPaint"] = "Färgen som ett klick på en tangent målar.",
+        ["AuraKeysWindow.buttonAuraFill"] = "Målar alla tangenter med målarfärgen.",
+        ["AuraKeysWindow.comboAuraLayout"] = "Tangentlayout för det bärbara tangentbordet. Auto använder layouten för den bärbara modellen.",
     };
 }

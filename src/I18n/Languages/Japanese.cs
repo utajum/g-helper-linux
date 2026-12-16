@@ -1283,6 +1283,7 @@ public static class Japanese
         ["kbd_oled_animation"] = "アニメーション",
         ["kbd_oled_animation_fmt"] = "アニメーション {0}",
         ["kbd_oled_clock"] = "時計",
+        ["kbd_layout"] = "レイアウト",
 
     };
 }

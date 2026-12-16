@@ -290,6 +290,16 @@ public static class CustomRgb
         Aura.ApplyDirectZones(zones);
     }
 
+    /// <summary>Paints the key colors of the laptop keyboard window. Static, no timer.</summary>
+    public static void ApplyKeys()
+    {
+        var colors = Aura.KeyColors();
+        // Init handshake can swallow the first frame on Strix; send the
+        // frame again so the static paint always lands
+        Aura.ApplyKeyColors(colors, true);
+        Aura.ApplyKeyColors(colors);
+    }
+
     /// <summary>
     /// Diagnostic 8-zone rainbow paint: red, orange, yellow, green, cyan, blue,
     /// magenta, white across the keyboard zones, plus the same colors on the

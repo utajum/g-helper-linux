@@ -1339,5 +1339,6 @@ public static class English
         ["kbd_oled_animation"] = "Animation",
         ["kbd_oled_animation_fmt"] = "Animation {0}",
         ["kbd_oled_clock"] = "Clock",
+        ["kbd_layout"] = "Layout",
     };
 }

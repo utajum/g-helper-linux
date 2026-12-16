@@ -1280,6 +1280,7 @@ public static class Dutch
         ["kbd_oled_animation"] = "Animatie",
         ["kbd_oled_animation_fmt"] = "Animatie {0}",
         ["kbd_oled_clock"] = "Klok",
+        ["kbd_layout"] = "Indeling",
 
     };
 }

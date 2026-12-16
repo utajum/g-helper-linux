@@ -30,7 +30,7 @@ internal static class Dutch
         ["MainWindow.buttonExtra"] = "Opent de instellingen Extra: uiterlijk, opstarten, energie, GPU, beeldscherm, verlichting, toetsen en apparaten.",
         ["MainWindow.comboAuraMode"] = "Verlichtingseffect van het toetsenbord, bijvoorbeeld statisch, ademen, kleurwisseling of regenboog. G-Helper stuurt het naar de toetsenbordcontroller, dus het blijft als de app sluit.",
         ["MainWindow.comboAuraSpeed"] = "Snelheid van het verlichtingseffect van het toetsenbord. Het statische effect gebruikt hem niet.",
-        ["MainWindow.buttonColor1"] = "Hoofdkleur van het verlichtingseffect van het toetsenbord. Klik om een kleur te kiezen.",
+        ["MainWindow.buttonColor1"] = "Hoofdkleur van het verlichtingseffect van het toetsenbord. Klik om een kleur te kiezen. In de modus Aangepast opent hij Laptoptoetsenbord, waar je elke toets kleurt.",
         ["MainWindow.buttonColor2"] = "Tweede kleur, voor effecten die twee kleuren mengen, bijvoorbeeld ademen. Klik om een kleur te kiezen.",
         ["MainWindow.buttonAudio"] = "Opent de microfoonketen: de effecten die je echte microfoon verwerken tot de virtuele microfoon.",
         ["MainWindow.buttonAudioToggle"] = "Zet de virtuele microfoon aan of uit. Als hij aan staat, kunnen apps de G-Helper-microfoon kiezen en krijgen ze je stem met de effecten.",
@@ -703,5 +703,9 @@ internal static class Dutch
         ["KeyboardWindow.sliderKeyboardOledBrightness"] = "Helderheid van het OLED-scherm.",
         ["KeyboardWindow.comboKeyboardPowerOff"] = "Het toetsenbord gaat uit na deze tijd zonder gebruik.",
         ["KeyboardWindow.sliderKeyboardLowBattery"] = "Het toetsenbord waarschuwt je als de batterij tot dit niveau zakt.",
+        ["AuraKeysWindow.keyGrid"] = "Klik op een toets om die met de schilderkleur te schilderen.",
+        ["AuraKeysWindow.buttonAuraPaint"] = "Kleur die een klik op een toets schildert.",
+        ["AuraKeysWindow.buttonAuraFill"] = "Schildert alle toetsen met de schilderkleur.",
+        ["AuraKeysWindow.comboAuraLayout"] = "Toetsindeling van het laptoptoetsenbord. Auto neemt de indeling van het laptopmodel.",
     };
 }

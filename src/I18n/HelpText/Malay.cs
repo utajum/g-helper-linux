@@ -30,7 +30,7 @@ internal static class Malay
         ["MainWindow.buttonExtra"] = "Membuka tetapan Tambahan: rupa, permulaan, kuasa, GPU, paparan, lampu, kekunci dan peranti.",
         ["MainWindow.comboAuraMode"] = "Kesan lampu papan kekunci, contohnya statik, bernafas, kitaran warna atau pelangi. G-Helper menghantarnya ke pengawal papan kekunci, jadi ia kekal apabila aplikasi ditutup.",
         ["MainWindow.comboAuraSpeed"] = "Kelajuan kesan lampu papan kekunci. Tidak digunakan oleh kesan statik.",
-        ["MainWindow.buttonColor1"] = "Warna utama kesan lampu papan kekunci. Klik untuk memilih warna.",
+        ["MainWindow.buttonColor1"] = "Warna utama kesan lampu papan kekunci. Klik untuk memilih warna. Dalam mod Tersuai, ia membuka Papan kekunci komputer riba, tempat anda mewarnakan setiap kekunci.",
         ["MainWindow.buttonColor2"] = "Warna kedua, digunakan oleh kesan yang mengadun dua warna, contohnya bernafas. Klik untuk memilih warna.",
         ["MainWindow.buttonAudio"] = "Membuka rantaian mikrofon: kesan yang memproses mikrofon sebenar anda menjadi mikrofon maya.",
         ["MainWindow.buttonAudioToggle"] = "Menghidupkan atau mematikan mikrofon maya. Apabila hidup, aplikasi boleh memilih mikrofon G-Helper dan menerima suara anda dengan kesan digunakan.",
@@ -703,5 +703,9 @@ internal static class Malay
         ["KeyboardWindow.sliderKeyboardOledBrightness"] = "Kecerahan skrin OLED.",
         ["KeyboardWindow.comboKeyboardPowerOff"] = "Papan kekunci dimatikan selepas masa ini tanpa digunakan.",
         ["KeyboardWindow.sliderKeyboardLowBattery"] = "Papan kekunci memberi amaran apabila bateri jatuh ke tahap ini.",
+        ["AuraKeysWindow.keyGrid"] = "Klik kekunci untuk mewarnakannya dengan warna cat.",
+        ["AuraKeysWindow.buttonAuraPaint"] = "Warna yang dicat oleh klik pada kekunci.",
+        ["AuraKeysWindow.buttonAuraFill"] = "Mewarnakan semua kekunci dengan warna cat.",
+        ["AuraKeysWindow.comboAuraLayout"] = "Susun atur kekunci papan kekunci komputer riba. Auto mengambil susun atur model komputer riba.",
     };
 }

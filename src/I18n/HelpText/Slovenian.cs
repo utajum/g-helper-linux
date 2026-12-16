@@ -30,7 +30,7 @@ internal static class Slovenian
         ["MainWindow.buttonExtra"] = "Odpre nastavitve Dodatno: videz, zagon, napajanje, GPU, zaslon, osvetlitev, tipke in naprave.",
         ["MainWindow.comboAuraMode"] = "Učinek osvetlitve tipkovnice, na primer statičen, dihanje, menjava barv ali mavrica. G-Helper ga pošlje krmilniku tipkovnice, zato ostane tudi po zaprtju aplikacije.",
         ["MainWindow.comboAuraSpeed"] = "Hitrost učinka osvetlitve tipkovnice. Statični učinek je ne uporablja.",
-        ["MainWindow.buttonColor1"] = "Glavna barva učinka osvetlitve tipkovnice. Kliknite, da izberete barvo.",
+        ["MainWindow.buttonColor1"] = "Glavna barva učinka osvetlitve tipkovnice. Kliknite, da izberete barvo. V načinu Po meri odpre Tipkovnica prenosnika, kjer pobarvate vsako tipko.",
         ["MainWindow.buttonColor2"] = "Druga barva za učinke, ki mešajo dve barvi, na primer dihanje. Kliknite, da izberete barvo.",
         ["MainWindow.buttonAudio"] = "Odpre verigo mikrofona: učinke, ki vaš pravi mikrofon obdelajo v navidezni mikrofon.",
         ["MainWindow.buttonAudioToggle"] = "Vklopi ali izklopi navidezni mikrofon. Ko je vklopljen, lahko aplikacije izberejo mikrofon G-Helper in dobijo vaš glas z učinki.",
@@ -703,5 +703,9 @@ internal static class Slovenian
         ["KeyboardWindow.sliderKeyboardOledBrightness"] = "Svetlost zaslona OLED.",
         ["KeyboardWindow.comboKeyboardPowerOff"] = "Tipkovnica se izklopi po tem času neuporabe.",
         ["KeyboardWindow.sliderKeyboardLowBattery"] = "Tipkovnica vas opozori, ko baterija pade na to raven.",
+        ["AuraKeysWindow.keyGrid"] = "Kliknite tipko, da jo pobarvate z barvo za barvanje.",
+        ["AuraKeysWindow.buttonAuraPaint"] = "Barva, s katero klik pobarva tipko.",
+        ["AuraKeysWindow.buttonAuraFill"] = "Pobarva vse tipke z barvo za barvanje.",
+        ["AuraKeysWindow.comboAuraLayout"] = "Razporeditev tipk tipkovnice prenosnika. Samodejno uporabi razporeditev modela prenosnika.",
     };
 }

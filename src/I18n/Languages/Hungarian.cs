@@ -1280,6 +1280,7 @@ public static class Hungarian
         ["kbd_oled_animation"] = "Animáció",
         ["kbd_oled_animation_fmt"] = "{0}. animáció",
         ["kbd_oled_clock"] = "Óra",
+        ["kbd_layout"] = "Kiosztás",
 
     };
 }

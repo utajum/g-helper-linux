@@ -1280,6 +1280,7 @@ public static class Vietnamese
         ["kbd_oled_animation"] = "Hoạt ảnh",
         ["kbd_oled_animation_fmt"] = "Hoạt ảnh {0}",
         ["kbd_oled_clock"] = "Đồng hồ",
+        ["kbd_layout"] = "Bố cục",
 
     };
 }

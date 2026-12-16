@@ -1335,6 +1335,7 @@ public static class Filipino
         ["kbd_oled_animation"] = "Animation",
         ["kbd_oled_animation_fmt"] = "Animation {0}",
         ["kbd_oled_clock"] = "Orasan",
+        ["kbd_layout"] = "Layout",
 
     };
 }

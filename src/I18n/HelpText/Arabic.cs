@@ -30,7 +30,7 @@ internal static class Arabic
         ["MainWindow.buttonExtra"] = "يفتح الإعدادات الإضافية: المظهر، وبدء التشغيل، والطاقة، و GPU، والشاشة، والإضاءة، والمفاتيح، والأجهزة.",
         ["MainWindow.comboAuraMode"] = "تأثير إضاءة لوحة المفاتيح، مثل ثابت أو تنفّس أو دورة ألوان أو قوس قزح. يرسله G-Helper إلى وحدة تحكم لوحة المفاتيح، لذا يبقى بعد إغلاق التطبيق.",
         ["MainWindow.comboAuraSpeed"] = "سرعة تأثير إضاءة لوحة المفاتيح. لا يستخدمها التأثير الثابت.",
-        ["MainWindow.buttonColor1"] = "اللون الرئيسي لتأثير إضاءة لوحة المفاتيح. انقر لاختيار لون.",
+        ["MainWindow.buttonColor1"] = "اللون الرئيسي لتأثير إضاءة لوحة المفاتيح. انقر لاختيار لون. في وضع «مخصص» يفتح «لوحة مفاتيح الحاسوب المحمول» حيث تلوّن كل مفتاح.",
         ["MainWindow.buttonColor2"] = "لون ثانٍ للتأثيرات التي تمزج لونين، مثل التنفّس. انقر لاختيار لون.",
         ["MainWindow.buttonAudio"] = "يفتح سلسلة الميكروفون: التأثيرات التي تعالج ميكروفونك الحقيقي إلى ميكروفون افتراضي.",
         ["MainWindow.buttonAudioToggle"] = "يشغّل أو يطفئ الميكروفون الافتراضي. عند تشغيله، يمكن للتطبيقات اختيار ميكروفون G-Helper والحصول على صوتك مع التأثيرات.",
@@ -703,5 +703,9 @@ internal static class Arabic
         ["KeyboardWindow.sliderKeyboardOledBrightness"] = "سطوع شاشة OLED.",
         ["KeyboardWindow.comboKeyboardPowerOff"] = "تنطفئ لوحة المفاتيح بعد هذه المدة دون استخدام.",
         ["KeyboardWindow.sliderKeyboardLowBattery"] = "تنبهك لوحة المفاتيح عندما تنخفض البطارية إلى هذا المستوى.",
+        ["AuraKeysWindow.keyGrid"] = "انقر على مفتاح لتلوينه بلون الرسم.",
+        ["AuraKeysWindow.buttonAuraPaint"] = "اللون الذي يرسمه النقر على المفتاح.",
+        ["AuraKeysWindow.buttonAuraFill"] = "يلوّن كل المفاتيح بلون الرسم.",
+        ["AuraKeysWindow.comboAuraLayout"] = "تخطيط مفاتيح لوحة مفاتيح الحاسوب المحمول. «تلقائي» يأخذ تخطيط طراز الحاسوب.",
     };
 }

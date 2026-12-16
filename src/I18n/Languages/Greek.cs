@@ -1283,6 +1283,7 @@ public static class Greek
         ["kbd_oled_animation"] = "Κίνηση",
         ["kbd_oled_animation_fmt"] = "Κίνηση {0}",
         ["kbd_oled_clock"] = "Ρολόι",
+        ["kbd_layout"] = "Διάταξη",
 
     };
 }

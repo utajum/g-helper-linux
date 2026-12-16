@@ -1335,6 +1335,7 @@ public static class Malay
         ["kbd_oled_animation"] = "Animasi",
         ["kbd_oled_animation_fmt"] = "Animasi {0}",
         ["kbd_oled_clock"] = "Jam",
+        ["kbd_layout"] = "Susun atur",
 
     };
 }

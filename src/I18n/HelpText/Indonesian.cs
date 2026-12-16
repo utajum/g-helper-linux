@@ -30,7 +30,7 @@ internal static class Indonesian
         ["MainWindow.buttonExtra"] = "Membuka pengaturan Ekstra: tampilan, startup, daya, GPU, layar, pencahayaan, tombol, dan perangkat.",
         ["MainWindow.comboAuraMode"] = "Efek lampu keyboard, misalnya statis, bernapas, siklus warna, atau pelangi. G-Helper mengirimnya ke pengontrol keyboard, jadi efek tetap ada saat aplikasi ditutup.",
         ["MainWindow.comboAuraSpeed"] = "Kecepatan efek lampu keyboard. Tidak dipakai oleh efek statis.",
-        ["MainWindow.buttonColor1"] = "Warna utama efek lampu keyboard. Klik untuk memilih warna.",
+        ["MainWindow.buttonColor1"] = "Warna utama efek lampu keyboard. Klik untuk memilih warna. Dalam mode Kustom, tombol ini membuka Keyboard Laptop, tempat Anda mewarnai setiap tombol.",
         ["MainWindow.buttonColor2"] = "Warna kedua, dipakai oleh efek yang memadukan dua warna, misalnya bernapas. Klik untuk memilih warna.",
         ["MainWindow.buttonAudio"] = "Membuka rantai mikrofon: efek yang memproses mikrofon asli Anda menjadi mikrofon virtual.",
         ["MainWindow.buttonAudioToggle"] = "Menyalakan atau mematikan mikrofon virtual. Saat menyala, aplikasi bisa memilih mikrofon G-Helper dan menerima suara Anda dengan efek yang diterapkan.",
@@ -703,5 +703,9 @@ internal static class Indonesian
         ["KeyboardWindow.sliderKeyboardOledBrightness"] = "Kecerahan layar OLED.",
         ["KeyboardWindow.comboKeyboardPowerOff"] = "Keyboard mati setelah tidak dipakai selama waktu ini.",
         ["KeyboardWindow.sliderKeyboardLowBattery"] = "Keyboard memperingatkan Anda saat baterai turun ke tingkat ini.",
+        ["AuraKeysWindow.keyGrid"] = "Klik tombol untuk mewarnainya dengan warna cat.",
+        ["AuraKeysWindow.buttonAuraPaint"] = "Warna yang dilukis oleh klik pada tombol.",
+        ["AuraKeysWindow.buttonAuraFill"] = "Mewarnai semua tombol dengan warna cat.",
+        ["AuraKeysWindow.comboAuraLayout"] = "Tata letak tombol keyboard laptop. Otomatis memakai tata letak model laptop.",
     };
 }

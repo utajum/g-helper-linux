@@ -1283,6 +1283,7 @@ public static class Norwegian
         ["kbd_oled_animation"] = "Animasjon",
         ["kbd_oled_animation_fmt"] = "Animasjon {0}",
         ["kbd_oled_clock"] = "Klokke",
+        ["kbd_layout"] = "Oppsett",
 
     };
 }

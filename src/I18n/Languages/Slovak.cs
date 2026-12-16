@@ -1335,6 +1335,7 @@ public static class Slovak
         ["kbd_oled_animation"] = "Animácia",
         ["kbd_oled_animation_fmt"] = "Animácia {0}",
         ["kbd_oled_clock"] = "Hodiny",
+        ["kbd_layout"] = "Rozloženie",
 
     };
 }

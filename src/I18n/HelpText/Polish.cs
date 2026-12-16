@@ -30,7 +30,7 @@ internal static class Polish
         ["MainWindow.buttonExtra"] = "Otwiera ustawienia Dodatkowe: wygląd, uruchamianie, zasilanie, GPU, ekran, oświetlenie, klawisze i urządzenia.",
         ["MainWindow.comboAuraMode"] = "Efekt podświetlenia klawiatury, na przykład stały, oddychanie, zmiana kolorów lub tęcza. G-Helper wysyła go do kontrolera klawiatury, więc zostaje po zamknięciu aplikacji.",
         ["MainWindow.comboAuraSpeed"] = "Szybkość efektu podświetlenia klawiatury. Efekt stały jej nie używa.",
-        ["MainWindow.buttonColor1"] = "Główny kolor efektu podświetlenia klawiatury. Kliknij, aby wybrać kolor.",
+        ["MainWindow.buttonColor1"] = "Główny kolor efektu podświetlenia klawiatury. Kliknij, aby wybrać kolor. W trybie Własny otwiera okno Klawiatura laptopa, w którym malujesz każdy klawisz.",
         ["MainWindow.buttonColor2"] = "Drugi kolor, dla efektów mieszających dwa kolory, na przykład oddychania. Kliknij, aby wybrać kolor.",
         ["MainWindow.buttonAudio"] = "Otwiera łańcuch mikrofonu: efekty, które przetwarzają twój prawdziwy mikrofon na mikrofon wirtualny.",
         ["MainWindow.buttonAudioToggle"] = "Włącza lub wyłącza mikrofon wirtualny. Gdy jest włączony, aplikacje mogą wybrać mikrofon G-Helper i dostają twój głos z efektami.",
@@ -703,5 +703,9 @@ internal static class Polish
         ["KeyboardWindow.sliderKeyboardOledBrightness"] = "Jasność ekranu OLED.",
         ["KeyboardWindow.comboKeyboardPowerOff"] = "Klawiatura wyłącza się po tym czasie bez użycia.",
         ["KeyboardWindow.sliderKeyboardLowBattery"] = "Klawiatura ostrzega, gdy bateria spadnie do tego poziomu.",
+        ["AuraKeysWindow.keyGrid"] = "Kliknij klawisz, aby pomalować go kolorem malowania.",
+        ["AuraKeysWindow.buttonAuraPaint"] = "Kolor, którym kliknięcie maluje klawisz.",
+        ["AuraKeysWindow.buttonAuraFill"] = "Maluje wszystkie klawisze kolorem malowania.",
+        ["AuraKeysWindow.comboAuraLayout"] = "Układ klawiszy klawiatury laptopa. Auto bierze układ modelu laptopa.",
     };
 }

@@ -1630,6 +1630,10 @@ public partial class MainWindow : Window
         // Gradient/ZoneTest). Cleaner than always showing a non-functional
         // dropdown; diverges from upstream which always shows speed.
         comboAuraSpeed.IsVisible = Aura.UsesSpeed();
+
+        // The key editor belongs to the Custom mode; it closes when the mode changes, also by hotkey.
+        if (Aura.Mode != AuraMode.Custom)
+            _auraKeysWindow?.Close();
     }
 
     /// <summary>Populate the mode/speed combos from the Lenovo RGB backend.</summary>
@@ -1764,6 +1768,13 @@ public partial class MainWindow : Window
             return;
         }
 
+        // Custom mode: the color button opens the key editor.
+        if (Aura.Mode == AuraMode.Custom)
+        {
+            ToggleAuraKeys();
+            return;
+        }
+
         ShowColorPicker("aura_color", Aura.ColorR, Aura.ColorG, Aura.ColorB, (r, g, b) =>
         {
             Aura.ColorR = r;
@@ -1773,6 +1784,23 @@ public partial class MainWindow : Window
             UpdateColorButtons();
             ApplyAuraAsync();
         });
+    }
+
+    private AuraKeysWindow? _auraKeysWindow;
+
+    private void ToggleAuraKeys()
+    {
+        if (_auraKeysWindow is { IsVisible: true })
+        {
+            _auraKeysWindow.Close();
+            _auraKeysWindow = null;
+            return;
+        }
+        _auraKeysWindow = new AuraKeysWindow();
+        if (Helpers.AppConfig.Is("topmost"))
+            _auraKeysWindow.Topmost = true;
+        WindowPositioner.CenterOfMainWindowOrPrimaryMonitor(_auraKeysWindow);
+        _auraKeysWindow.Show();
     }
 
     private void ButtonColor2_Click(object? sender, RoutedEventArgs e)

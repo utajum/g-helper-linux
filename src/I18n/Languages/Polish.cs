@@ -1280,6 +1280,7 @@ public static class Polish
         ["kbd_oled_animation"] = "Animacja",
         ["kbd_oled_animation_fmt"] = "Animacja {0}",
         ["kbd_oled_clock"] = "Zegar",
+        ["kbd_layout"] = "Układ",
 
     };
 }

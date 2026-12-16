@@ -1335,6 +1335,7 @@ public static class Hindi
         ["kbd_oled_animation"] = "एनिमेशन",
         ["kbd_oled_animation_fmt"] = "एनिमेशन {0}",
         ["kbd_oled_clock"] = "घड़ी",
+        ["kbd_layout"] = "लेआउट",
 
     };
 }

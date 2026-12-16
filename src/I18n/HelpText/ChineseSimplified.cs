@@ -30,7 +30,7 @@ internal static class ChineseSimplified
         ["MainWindow.buttonExtra"] = "打开更多设置：外观、启动、电源、GPU、显示、灯光、按键和设备。",
         ["MainWindow.comboAuraMode"] = "键盘灯效，例如常亮、呼吸、色彩循环或彩虹。G-Helper 将其发送到键盘控制器，所以关闭应用后仍会保留。",
         ["MainWindow.comboAuraSpeed"] = "键盘灯效的速度。常亮效果不使用此项。",
-        ["MainWindow.buttonColor1"] = "键盘灯效的主颜色。点击选择颜色。",
+        ["MainWindow.buttonColor1"] = "键盘灯效的主颜色。点击选择颜色。在“自定义”模式下，它会打开“笔记本键盘”，在其中为每个按键上色。",
         ["MainWindow.buttonColor2"] = "第二种颜色，用于混合两种颜色的效果，例如呼吸。点击选择颜色。",
         ["MainWindow.buttonAudio"] = "打开麦克风链：将真实麦克风处理为虚拟麦克风的效果。",
         ["MainWindow.buttonAudioToggle"] = "打开或关闭虚拟麦克风。开启后，应用可以选择 G-Helper 麦克风，并获得应用了效果的声音。",
@@ -703,5 +703,9 @@ internal static class ChineseSimplified
         ["KeyboardWindow.sliderKeyboardOledBrightness"] = "OLED 屏幕的亮度。",
         ["KeyboardWindow.comboKeyboardPowerOff"] = "键盘在闲置此时间后关闭。",
         ["KeyboardWindow.sliderKeyboardLowBattery"] = "电量降到此水平时键盘会提醒你。",
+        ["AuraKeysWindow.keyGrid"] = "点击按键，用涂色颜色为其上色。",
+        ["AuraKeysWindow.buttonAuraPaint"] = "点击按键时涂上的颜色。",
+        ["AuraKeysWindow.buttonAuraFill"] = "用涂色颜色填充所有按键。",
+        ["AuraKeysWindow.comboAuraLayout"] = "笔记本键盘的按键布局。“自动”使用笔记本型号的布局。",
     };
 }

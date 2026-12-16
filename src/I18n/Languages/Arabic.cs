@@ -1283,6 +1283,7 @@ public static class Arabic
         ["kbd_oled_animation"] = "الرسوم المتحركة",
         ["kbd_oled_animation_fmt"] = "رسوم متحركة {0}",
         ["kbd_oled_clock"] = "الساعة",
+        ["kbd_layout"] = "التخطيط",
 
     };
 }
