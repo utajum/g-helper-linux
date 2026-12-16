@@ -110,6 +110,7 @@ public static class Scenarios
         Ebpf_ClickOptimized_OnBattery_ExternalDisplay_StaysVisible();
         Ebpf_Auto_Battery_ExternalDisplay_DoesNotBlock();
         Ebpf_Auto_AmdCpuWithoutIgpu_NoSwitch();
+        Ebpf_Auto_AmdCpuWithoutIgpu_Radeon_NoSwitch();
         Ebpf_Reconcile_DisplayAppears_ReleasesCard();
         Ebpf_Reconcile_DisplayGoneOnBattery_BlocksAgain();
         Ebpf_Reconcile_NotOptimized_NoOp();
@@ -185,6 +186,7 @@ public static class Scenarios
         Pci_MuxLatched_ClickEco_EcoBlocked();
         Pci_MuxLiveZero_ClickEco_EcoBlocked();
         Pci_AmdCpuWithoutIgpu_Nvidia_ClickEco_EcoBlocked();
+        Pci_AmdCpuWithoutIgpu_Radeon_ClickEco_EcoBlocked();
         Pci_FromStandard_ClickEco_DriverActive_ShowsDialog();
 
         Console.WriteLine("\n GPU panel visibility (LinuxAsusWmi direct, no dgpu_disable firmware) ");
@@ -230,6 +232,7 @@ public static class Scenarios
         Topo_AmdCpuWithoutIgpu_Nvidia_NoSecondGpu();
         Topo_AmdCpuWithoutIgpu_EcoFilesOrMux_SecondGpu();
         Topo_LenovoAmdCpuWithoutIgpu_Nvidia_NoGpuPanel();
+        Topo_AmdCpuWithoutIgpu_Radeon_OnlyGpu();
 
         Console.WriteLine("\n eBPF default (new installs, later starts, updates, backend boxes) ");
         NewInstall_GenericIntelIgpuOnly_Pci();
@@ -645,6 +648,18 @@ public static class Scenarios
             sb.WriteBlockArtifacts();
             AssertEqual(GpuSwitchResult.EcoBlocked, sb.Controller.ScheduleModeForReboot(GpuMode.Eco), "After Reboot again");
             Assert(!sb.ModprobePresent() && !sb.UdevPresent(), "old Eco files removed");
+        });
+
+    static void Pci_AmdCpuWithoutIgpu_Radeon_ClickEco_EcoBlocked()
+        => Scenario(nameof(Pci_AmdCpuWithoutIgpu_Radeon_ClickEco_EcoBlocked), sb =>
+        {
+            // TUF A16 FA617NSR: the Radeon card is the only GPU, Eco would blank the panel.
+            AppConfig.Set("gpu_backend", "pci");
+            sb.Wmi.MuxModeSupported = false;
+            sb.WriteFakeAmdOnlyGpu();
+
+            AssertEqual(GpuSwitchResult.EcoBlocked, sb.Controller.RequestModeSwitch(GpuMode.Eco), "click Eco");
+            Assert(!sb.ModprobePresent() && !sb.UdevPresent(), "no driver block, no udev remove rule");
         });
 
     static void Pci_FromStandard_ClickEco_DriverActive_ShowsDialog()
@@ -1789,6 +1804,19 @@ public static class Scenarios
             File.Delete(sb.UdevPath);
             sb.WriteFakeAsusAttr("gpu_mux_mode");
             Assert(GPUModeControl.HasSecondGpu(), "a firmware MUX keeps the switching UI");
+        });
+
+    static void Topo_AmdCpuWithoutIgpu_Radeon_OnlyGpu()
+        => Scenario(nameof(Topo_AmdCpuWithoutIgpu_Radeon_OnlyGpu), sb =>
+        {
+            // TUF A16 FA617NSR / FA617NTR (Ryzen 7 7435HS, RX 7600S / 7700S): the
+            // Radeon card drives the panel alone. Its own PCIe switch tells it
+            // from an AMD iGPU, which hangs off a CPU bridge.
+            sb.WriteFakeAsusPlatform();
+            sb.WriteFakeAmdOnlyGpu();
+
+            Assert(Gpu.DgpuPci.IsOnlyGpu(), "the Radeon card is the only GPU");
+            Assert(!GPUModeControl.HasSecondGpu(), "no second GPU");
         });
 
     static void Topo_LenovoAmdCpuWithoutIgpu_Nvidia_NoGpuPanel()
@@ -3386,6 +3414,22 @@ public static class Scenarios
             sb.Wmi.MuxModeSupported = false;
             sb.WriteFakeNvidiaOnlyGpu();
             sb.BlockOps.HolderList.Add(new Gpu.NVidia.NvidiaHolder(4242, "blender", "user", 2, 0, true));
+
+            AssertEqual(GpuSwitchResult.AlreadySet, sb.Controller.AutoGpuSwitch(), "no switch");
+            AssertEqual(0, sb.BlockOps.Calls.Count, "no filter call");
+        });
+
+    static void Ebpf_Auto_AmdCpuWithoutIgpu_Radeon_NoSwitch()
+        => Scenario(nameof(Ebpf_Auto_AmdCpuWithoutIgpu_Radeon_NoSwitch), sb =>
+        {
+            // An Optimized config on the FA617NSR must not switch on a charger change.
+            AppConfig.Set("gpu_backend", "ebpf");
+            AppConfig.Set("gpu_bpf_optimized", 1);
+            AppConfig.Set("gpu_mode", "optimized");
+            AppConfig.Set("gpu_auto", 1);
+            sb.Power.OnAc = false;
+            sb.Wmi.MuxModeSupported = false;
+            sb.WriteFakeAmdOnlyGpu();
 
             AssertEqual(GpuSwitchResult.AlreadySet, sb.Controller.AutoGpuSwitch(), "no switch");
             AssertEqual(0, sb.BlockOps.Calls.Count, "no filter call");
