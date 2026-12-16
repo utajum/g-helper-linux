@@ -705,6 +705,14 @@ public static class GpuSwitchTests
             Harness.AssertEqual<string?>("suspended", GPUModeControl.DgpuRuntimeStatus(), "status of the non-boot GPU");
         });
 
+        Harness.Scenario("Runtime_UltimateNvidiaDrivesPanel_Active", sb =>
+        {
+            // Ultimate: the NVIDIA card drives the panel, the Intel iGPU sleeps.
+            Device(sb, "0000:00:02.0", "0x8086", "0x030000", bootVga: "0", runtime: "suspended");
+            Device(sb, "0000:01:00.0", "0x10de", "0x030000", bootVga: "1", runtime: "active", panel: true);
+            Harness.AssertEqual<string?>("active", GPUModeControl.DgpuRuntimeStatus(), "status");
+        });
+
         Harness.Scenario("Runtime_OnlyBootGpuAudioAndIntel_Null", sb =>
         {
             Device(sb, "0000:06:00.0", "0x1002", "0x030000", bootVga: "1", runtime: "active");

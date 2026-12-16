@@ -98,8 +98,8 @@ internal static class GpuBackendChoice
         // Switch only from Standard: Eco and Optimized state belongs to the current backend.
         if (AppConfig.GetString("gpu_mode") is not (null or "" or "standard") || AppConfig.Is("gpu_auto"))
             return false;
-        // Some iGPU-only firmwares expose dgpu_disable; the filter needs a real dGPU.
-        if (DgpuPci.Find() == null)
+        // Some iGPU-only firmwares expose dgpu_disable; the filter needs a dGPU it can hide.
+        if (DgpuPci.Find() == null || DgpuPci.IsOnlyGpu())
             return false;
         // A first start keeps a marker another install left; later the marker is our own pick's.
         GpuBackendKind? marker = GpuBootFiles.ReadBackend();
