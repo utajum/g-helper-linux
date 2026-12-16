@@ -30,7 +30,7 @@ internal static class Spanish
         ["MainWindow.buttonExtra"] = "Abre los ajustes Extra: apariencia, inicio, energía, GPU, pantalla, iluminación, teclas y dispositivos.",
         ["MainWindow.comboAuraMode"] = "Efecto de iluminación del teclado, por ejemplo estático, respiración, ciclo de colores o arcoíris. G-Helper lo envía al controlador del teclado, así que se mantiene cuando la app se cierra.",
         ["MainWindow.comboAuraSpeed"] = "Velocidad del efecto de iluminación del teclado. El efecto estático no la usa.",
-        ["MainWindow.buttonColor1"] = "Color principal del efecto de iluminación del teclado. Haz clic para elegir un color.",
+        ["MainWindow.buttonColor1"] = "Color principal del efecto de iluminación del teclado. Haz clic para elegir un color. En el modo Personalizado abre Teclado del portátil, donde pintas cada tecla.",
         ["MainWindow.buttonColor2"] = "Segundo color, para efectos que mezclan dos colores, por ejemplo respiración. Haz clic para elegir un color.",
         ["MainWindow.buttonAudio"] = "Abre la cadena del micrófono: los efectos que convierten tu micrófono real en el micrófono virtual.",
         ["MainWindow.buttonAudioToggle"] = "Activa o desactiva el micrófono virtual. Activado, las apps pueden elegir el micrófono de G-Helper y reciben tu voz con los efectos.",
@@ -703,5 +703,9 @@ internal static class Spanish
         ["KeyboardWindow.sliderKeyboardOledBrightness"] = "Brillo de la pantalla OLED.",
         ["KeyboardWindow.comboKeyboardPowerOff"] = "El teclado se apaga tras este tiempo sin uso.",
         ["KeyboardWindow.sliderKeyboardLowBattery"] = "El teclado te avisa cuando la batería baja a este nivel.",
+        ["AuraKeysWindow.keyGrid"] = "Haz clic en una tecla para pintarla con el color de pintura.",
+        ["AuraKeysWindow.buttonAuraPaint"] = "Color que pinta un clic en una tecla.",
+        ["AuraKeysWindow.buttonAuraFill"] = "Pinta todas las teclas con el color de pintura.",
+        ["AuraKeysWindow.comboAuraLayout"] = "Distribución de teclas del teclado del portátil. Auto usa la distribución del modelo de portátil.",
     };
 }

@@ -30,7 +30,7 @@ internal static class Vietnamese
         ["MainWindow.buttonExtra"] = "Mở cài đặt Thêm: giao diện, khởi động, nguồn, GPU, màn hình, đèn, phím và thiết bị.",
         ["MainWindow.comboAuraMode"] = "Hiệu ứng đèn bàn phím, ví dụ tĩnh, nhịp thở, chuyển màu hoặc cầu vồng. G-Helper gửi nó tới bộ điều khiển bàn phím, nên vẫn giữ khi đóng ứng dụng.",
         ["MainWindow.comboAuraSpeed"] = "Tốc độ hiệu ứng đèn bàn phím. Hiệu ứng tĩnh không dùng giá trị này.",
-        ["MainWindow.buttonColor1"] = "Màu chính của hiệu ứng đèn bàn phím. Nhấp để chọn màu.",
+        ["MainWindow.buttonColor1"] = "Màu chính của hiệu ứng đèn bàn phím. Nhấp để chọn màu. Ở chế độ Tùy chỉnh, nút này mở Bàn phím laptop, nơi bạn tô từng phím.",
         ["MainWindow.buttonColor2"] = "Màu thứ hai, dùng cho hiệu ứng trộn hai màu, ví dụ nhịp thở. Nhấp để chọn màu.",
         ["MainWindow.buttonAudio"] = "Mở chuỗi micrô: các hiệu ứng xử lý micrô thật của bạn thành micrô ảo.",
         ["MainWindow.buttonAudioToggle"] = "Bật hoặc tắt micrô ảo. Khi bật, ứng dụng có thể chọn micrô G-Helper và nhận giọng nói của bạn kèm hiệu ứng.",
@@ -703,5 +703,9 @@ internal static class Vietnamese
         ["KeyboardWindow.sliderKeyboardOledBrightness"] = "Độ sáng màn hình OLED.",
         ["KeyboardWindow.comboKeyboardPowerOff"] = "Bàn phím tắt sau thời gian này không dùng.",
         ["KeyboardWindow.sliderKeyboardLowBattery"] = "Bàn phím cảnh báo khi pin giảm đến mức này.",
+        ["AuraKeysWindow.keyGrid"] = "Nhấp vào một phím để tô nó bằng màu tô.",
+        ["AuraKeysWindow.buttonAuraPaint"] = "Màu mà một cú nhấp vào phím sẽ tô.",
+        ["AuraKeysWindow.buttonAuraFill"] = "Tô tất cả phím bằng màu tô.",
+        ["AuraKeysWindow.comboAuraLayout"] = "Bố cục phím của bàn phím laptop. Tự động dùng bố cục của mẫu laptop.",
     };
 }

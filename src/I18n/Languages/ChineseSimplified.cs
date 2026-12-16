@@ -1283,6 +1283,7 @@ public static class ChineseSimplified
         ["kbd_oled_animation"] = "动画",
         ["kbd_oled_animation_fmt"] = "动画 {0}",
         ["kbd_oled_clock"] = "时钟",
+        ["kbd_layout"] = "布局",
 
     };
 }

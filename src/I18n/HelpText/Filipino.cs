@@ -30,7 +30,7 @@ internal static class Filipino
         ["MainWindow.buttonExtra"] = "Binubuksan ang mga setting ng Extra: itsura, startup, power, GPU, display, ilaw, key at device.",
         ["MainWindow.comboAuraMode"] = "Lighting effect ng keyboard, halimbawa static, breathe, color cycle o rainbow. Ipinapadala ito ng G-Helper sa keyboard controller, kaya nananatili ito kahit isara ang app.",
         ["MainWindow.comboAuraSpeed"] = "Bilis ng lighting effect ng keyboard. Hindi ito ginagamit ng static effect.",
-        ["MainWindow.buttonColor1"] = "Pangunahing kulay ng lighting effect ng keyboard. I-click para pumili ng kulay.",
+        ["MainWindow.buttonColor1"] = "Pangunahing kulay ng lighting effect ng keyboard. I-click para pumili ng kulay. Sa Custom mode, binubuksan nito ang Keyboard ng laptop, kung saan kinukulayan mo ang bawat key.",
         ["MainWindow.buttonColor2"] = "Ikalawang kulay, ginagamit ng mga effect na naghahalo ng dalawang kulay, halimbawa breathe. I-click para pumili ng kulay.",
         ["MainWindow.buttonAudio"] = "Binubuksan ang microphone chain: ang mga effect na nagpoproseso ng tunay mong mikropono papunta sa virtual na mikropono.",
         ["MainWindow.buttonAudioToggle"] = "Ino-on o ino-off ang virtual na mikropono. Kapag naka-on, mapipili ng mga app ang G-Helper microphone at matatanggap ang boses mo na may effect.",
@@ -703,5 +703,9 @@ internal static class Filipino
         ["KeyboardWindow.sliderKeyboardOledBrightness"] = "Liwanag ng OLED screen.",
         ["KeyboardWindow.comboKeyboardPowerOff"] = "Namamatay ang keyboard pagkatapos ng oras na ito nang hindi ginagamit.",
         ["KeyboardWindow.sliderKeyboardLowBattery"] = "Binabalaan ka ng keyboard kapag bumaba ang baterya sa antas na ito.",
+        ["AuraKeysWindow.keyGrid"] = "I-click ang isang key para kulayan ito ng kulay ng pintura.",
+        ["AuraKeysWindow.buttonAuraPaint"] = "Kulay na ipinipinta ng click sa key.",
+        ["AuraKeysWindow.buttonAuraFill"] = "Kinukulayan ang lahat ng key ng kulay ng pintura.",
+        ["AuraKeysWindow.comboAuraLayout"] = "Layout ng mga key ng keyboard ng laptop. Kinukuha ng Auto ang layout ng modelo ng laptop.",
     };
 }

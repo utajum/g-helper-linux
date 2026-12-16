@@ -30,7 +30,7 @@ internal static class ChineseTraditional
         ["MainWindow.buttonExtra"] = "開啟更多設定：外觀、啟動、電源、GPU、顯示、燈光、按鍵和裝置。",
         ["MainWindow.comboAuraMode"] = "鍵盤燈效，例如恆亮、呼吸、色彩循環或彩虹。G-Helper 將其傳送到鍵盤控制器，所以關閉應用程式後仍會保留。",
         ["MainWindow.comboAuraSpeed"] = "鍵盤燈效的速度。恆亮效果不使用此項。",
-        ["MainWindow.buttonColor1"] = "鍵盤燈效的主要顏色。點擊選擇顏色。",
+        ["MainWindow.buttonColor1"] = "鍵盤燈效的主要顏色。點擊選擇顏色。在「自訂」模式下，會開啟「筆電鍵盤」，可在其中為每個按鍵上色。",
         ["MainWindow.buttonColor2"] = "第二種顏色，用於混合兩種顏色的效果，例如呼吸。點擊選擇顏色。",
         ["MainWindow.buttonAudio"] = "開啟麥克風鏈：將真實麥克風處理為虛擬麥克風的效果。",
         ["MainWindow.buttonAudioToggle"] = "開啟或關閉虛擬麥克風。開啟後，應用程式可以選擇 G-Helper 麥克風，並取得套用效果後的聲音。",
@@ -703,5 +703,9 @@ internal static class ChineseTraditional
         ["KeyboardWindow.sliderKeyboardOledBrightness"] = "OLED 螢幕的亮度。",
         ["KeyboardWindow.comboKeyboardPowerOff"] = "鍵盤在閒置此時間後關閉。",
         ["KeyboardWindow.sliderKeyboardLowBattery"] = "電量降到此程度時鍵盤會提醒你。",
+        ["AuraKeysWindow.keyGrid"] = "點按按鍵，用塗色顏色為其上色。",
+        ["AuraKeysWindow.buttonAuraPaint"] = "點按按鍵時塗上的顏色。",
+        ["AuraKeysWindow.buttonAuraFill"] = "用塗色顏色填滿所有按鍵。",
+        ["AuraKeysWindow.comboAuraLayout"] = "筆電鍵盤的按鍵配置。「自動」使用筆電型號的配置。",
     };
 }

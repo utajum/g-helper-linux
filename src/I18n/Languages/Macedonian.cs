@@ -1283,6 +1283,7 @@ public static class Macedonian
         ["kbd_oled_animation"] = "Анимација",
         ["kbd_oled_animation_fmt"] = "Анимација {0}",
         ["kbd_oled_clock"] = "Часовник",
+        ["kbd_layout"] = "Распоред",
 
     };
 }

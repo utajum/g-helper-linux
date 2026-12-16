@@ -30,7 +30,7 @@ internal static class PortugueseBR
         ["MainWindow.buttonExtra"] = "Abre as configurações Extra: aparência, inicialização, energia, GPU, tela, iluminação, teclas e dispositivos.",
         ["MainWindow.comboAuraMode"] = "Efeito de iluminação do teclado, por exemplo estático, respiração, ciclo de cores ou arco-íris. O G-Helper envia ao controlador do teclado, então ele fica quando o app fecha.",
         ["MainWindow.comboAuraSpeed"] = "Velocidade do efeito de iluminação do teclado. O efeito estático não usa.",
-        ["MainWindow.buttonColor1"] = "Cor principal do efeito de iluminação do teclado. Clique para escolher uma cor.",
+        ["MainWindow.buttonColor1"] = "Cor principal do efeito de iluminação do teclado. Clique para escolher uma cor. No modo Personalizado, ele abre Teclado do notebook, onde você pinta cada tecla.",
         ["MainWindow.buttonColor2"] = "Segunda cor, usada por efeitos que misturam duas cores, por exemplo respiração. Clique para escolher uma cor.",
         ["MainWindow.buttonAudio"] = "Abre a cadeia do microfone: os efeitos que transformam seu microfone real no microfone virtual.",
         ["MainWindow.buttonAudioToggle"] = "Liga ou desliga o microfone virtual. Ligado, os apps podem escolher o microfone do G-Helper e recebem sua voz com os efeitos.",
@@ -703,5 +703,9 @@ internal static class PortugueseBR
         ["KeyboardWindow.sliderKeyboardOledBrightness"] = "Brilho da tela OLED.",
         ["KeyboardWindow.comboKeyboardPowerOff"] = "O teclado desliga após este tempo sem uso.",
         ["KeyboardWindow.sliderKeyboardLowBattery"] = "O teclado avisa quando a bateria cai para este nível.",
+        ["AuraKeysWindow.keyGrid"] = "Clique em uma tecla para pintá-la com a cor de pintura.",
+        ["AuraKeysWindow.buttonAuraPaint"] = "Cor que um clique em uma tecla pinta.",
+        ["AuraKeysWindow.buttonAuraFill"] = "Pinta todas as teclas com a cor de pintura.",
+        ["AuraKeysWindow.comboAuraLayout"] = "Layout das teclas do teclado do notebook. Auto usa o layout do modelo do notebook.",
     };
 }

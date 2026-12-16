@@ -30,7 +30,7 @@ internal static class Korean
         ["MainWindow.buttonExtra"] = "추가 설정을 엽니다: 모양, 시작, 전원, GPU, 디스플레이, 조명, 키, 장치.",
         ["MainWindow.comboAuraMode"] = "키보드 조명 효과(예: 고정, 숨쉬기, 색상 순환, 무지개). G-Helper가 키보드 컨트롤러로 보내므로 앱을 닫아도 유지됩니다.",
         ["MainWindow.comboAuraSpeed"] = "키보드 조명 효과의 속도. 고정 효과에서는 사용되지 않습니다.",
-        ["MainWindow.buttonColor1"] = "키보드 조명 효과의 기본 색상. 클릭하여 색상을 고릅니다.",
+        ["MainWindow.buttonColor1"] = "키보드 조명 효과의 기본 색상. 클릭하여 색상을 고릅니다. '사용자 지정' 모드에서는 '노트북 키보드'를 열어 키마다 색을 칠합니다.",
         ["MainWindow.buttonColor2"] = "두 색을 섞는 효과(예: 숨쉬기)에 쓰는 두 번째 색상. 클릭하여 색상을 고릅니다.",
         ["MainWindow.buttonAudio"] = "마이크 체인을 엽니다: 실제 마이크를 처리해 가상 마이크로 만드는 효과입니다.",
         ["MainWindow.buttonAudioToggle"] = "가상 마이크를 켜거나 끕니다. 켜져 있으면 앱에서 G-Helper 마이크를 선택해 효과가 적용된 목소리를 받을 수 있습니다.",
@@ -703,5 +703,9 @@ internal static class Korean
         ["KeyboardWindow.sliderKeyboardOledBrightness"] = "OLED 화면의 밝기입니다.",
         ["KeyboardWindow.comboKeyboardPowerOff"] = "이 시간 동안 사용하지 않으면 키보드가 꺼집니다.",
         ["KeyboardWindow.sliderKeyboardLowBattery"] = "배터리가 이 수준으로 떨어지면 키보드가 알려 줍니다.",
+        ["AuraKeysWindow.keyGrid"] = "키를 클릭하면 칠하기 색상으로 칠합니다.",
+        ["AuraKeysWindow.buttonAuraPaint"] = "키를 클릭할 때 칠하는 색상입니다.",
+        ["AuraKeysWindow.buttonAuraFill"] = "모든 키를 칠하기 색상으로 칠합니다.",
+        ["AuraKeysWindow.comboAuraLayout"] = "노트북 키보드의 키 레이아웃입니다. '자동'는 노트북 모델의 레이아웃을 사용합니다.",
     };
 }

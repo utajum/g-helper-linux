@@ -31,7 +31,7 @@ internal static class English
         ["MainWindow.buttonExtra"] = "Opens Extra settings: appearance, startup, power, GPU, display, lighting, keys and devices.",
         ["MainWindow.comboAuraMode"] = "Keyboard lighting effect, for example static, breathe, color cycle or rainbow. G-Helper sends it to the keyboard controller, so it stays when the app closes.",
         ["MainWindow.comboAuraSpeed"] = "Speed of the keyboard lighting effect. Not used by the static effect.",
-        ["MainWindow.buttonColor1"] = "Main color of the keyboard lighting effect. Click to pick a color.",
+        ["MainWindow.buttonColor1"] = "Main color of the keyboard lighting effect. Click to pick a color. In the Custom mode it opens the Laptop Keyboard window, where you paint each key.",
         ["MainWindow.buttonColor2"] = "Second color, used by effects that blend two colors, for example breathe. Click to pick a color.",
         ["MainWindow.buttonAudio"] = "Opens the microphone chain: the effects that process your real microphone into the virtual microphone.",
         ["MainWindow.buttonAudioToggle"] = "Turns the virtual microphone on or off. When on, apps can pick the G-Helper microphone and get your voice with the effects applied.",
@@ -704,5 +704,9 @@ internal static class English
         ["KeyboardWindow.sliderKeyboardOledBrightness"] = "Brightness of the OLED screen.",
         ["KeyboardWindow.comboKeyboardPowerOff"] = "The keyboard turns off after this time without use.",
         ["KeyboardWindow.sliderKeyboardLowBattery"] = "The keyboard warns you when the battery falls to this level.",
+        ["AuraKeysWindow.keyGrid"] = "Click a key to paint it with the paint color.",
+        ["AuraKeysWindow.buttonAuraPaint"] = "Color that a click on a key paints.",
+        ["AuraKeysWindow.buttonAuraFill"] = "Paints every key with the paint color.",
+        ["AuraKeysWindow.comboAuraLayout"] = "Key layout of the laptop keyboard. Auto takes the layout of the laptop model.",
     };
 }

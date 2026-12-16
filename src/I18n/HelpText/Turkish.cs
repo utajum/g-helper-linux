@@ -30,7 +30,7 @@ internal static class Turkish
         ["MainWindow.buttonExtra"] = "Ekstra ayarlarını açar: görünüm, başlangıç, güç, GPU, ekran, aydınlatma, tuşlar ve cihazlar.",
         ["MainWindow.comboAuraMode"] = "Klavye ışık efekti, örneğin sabit, nefes, renk döngüsü veya gökkuşağı. G-Helper bunu klavye denetleyicisine gönderir, bu yüzden uygulama kapanınca da kalır.",
         ["MainWindow.comboAuraSpeed"] = "Klavye ışık efektinin hızı. Sabit efekt bunu kullanmaz.",
-        ["MainWindow.buttonColor1"] = "Klavye ışık efektinin ana rengi. Renk seçmek için tıkla.",
+        ["MainWindow.buttonColor1"] = "Klavye ışık efektinin ana rengi. Renk seçmek için tıkla. Özel modunda Laptop Klavyesi penceresini açar; orada her tuşu boyarsın.",
         ["MainWindow.buttonColor2"] = "İki rengi karıştıran efektler için ikinci renk, örneğin nefes. Renk seçmek için tıkla.",
         ["MainWindow.buttonAudio"] = "Mikrofon zincirini açar: gerçek mikrofonunu sanal mikrofona dönüştüren efektler.",
         ["MainWindow.buttonAudioToggle"] = "Sanal mikrofonu açar veya kapatır. Açıkken uygulamalar G-Helper mikrofonunu seçebilir ve sesini efektlerle alır.",
@@ -703,5 +703,9 @@ internal static class Turkish
         ["KeyboardWindow.sliderKeyboardOledBrightness"] = "OLED ekranın parlaklığı.",
         ["KeyboardWindow.comboKeyboardPowerOff"] = "Klavye bu süre kullanılmazsa kapanır.",
         ["KeyboardWindow.sliderKeyboardLowBattery"] = "Pil bu seviyeye düştüğünde klavye sizi uyarır.",
+        ["AuraKeysWindow.keyGrid"] = "Bir tuşa tıkla, onu boya rengiyle boya.",
+        ["AuraKeysWindow.buttonAuraPaint"] = "Bir tuşa tıklamanın boyadığı renk.",
+        ["AuraKeysWindow.buttonAuraFill"] = "Tüm tuşları boya rengiyle boyar.",
+        ["AuraKeysWindow.comboAuraLayout"] = "Laptop klavyesinin tuş düzeni. Otomatik, laptop modelinin düzenini alır.",
     };
 }

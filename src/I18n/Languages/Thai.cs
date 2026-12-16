@@ -1283,6 +1283,7 @@ public static class Thai
         ["kbd_oled_animation"] = "แอนิเมชัน",
         ["kbd_oled_animation_fmt"] = "แอนิเมชัน {0}",
         ["kbd_oled_clock"] = "นาฬิกา",
+        ["kbd_layout"] = "เลย์เอาต์",
 
     };
 }

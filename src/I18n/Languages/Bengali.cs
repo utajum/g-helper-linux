@@ -1335,6 +1335,7 @@ public static class Bengali
         ["kbd_oled_animation"] = "অ্যানিমেশন",
         ["kbd_oled_animation_fmt"] = "অ্যানিমেশন {0}",
         ["kbd_oled_clock"] = "ঘড়ি",
+        ["kbd_layout"] = "লেআউট",
 
     };
 }

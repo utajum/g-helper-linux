@@ -26,14 +26,6 @@ public partial class KeyboardWindow : Window
         PowerOffSetting.Minutes5, PowerOffSetting.Minutes10, PowerOffSetting.Never,
     ];
 
-    private static readonly Color[] Palette =
-    [
-        Color.FromRgb(0, 0, 0), Color.FromRgb(255, 255, 255), Color.FromRgb(255, 0, 0), Color.FromRgb(255, 128, 0),
-        Color.FromRgb(255, 255, 0), Color.FromRgb(128, 255, 0), Color.FromRgb(0, 255, 0), Color.FromRgb(0, 255, 255),
-        Color.FromRgb(0, 128, 255), Color.FromRgb(0, 0, 255), Color.FromRgb(128, 0, 255), Color.FromRgb(255, 0, 255),
-        Color.FromRgb(255, 0, 128), Color.FromRgb(128, 128, 128),
-    ];
-
     private readonly AsusKeyboard _kb;
     private readonly KeyboardLightingMode[] _modes;
     private readonly Dictionary<int, ushort> _keyCodes = new();
@@ -50,7 +42,7 @@ public partial class KeyboardWindow : Window
     private readonly KeyboardPreview _preview = new();
 
     // Keyboard commands run one after another, in the order the user made them.
-    private Task _commands = Task.CompletedTask;
+    private readonly OrderedQueue _commands;
 
     /// <summary>One target of the binding list: a key, a media key, a mouse button or a shortcut.</summary>
     private sealed record BindingItem(ushort Code, string Name, ushort[]? Keys);
@@ -66,6 +58,7 @@ public partial class KeyboardWindow : Window
     {
         InitializeComponent();
         _kb = kb;
+        _commands = new OrderedQueue(kb.GetDisplayName());
         _modes = kb.SupportedLightingModes();
 
         Title = kb.GetDisplayName();
@@ -178,21 +171,7 @@ public partial class KeyboardWindow : Window
                 _keyCodes[key.FirstLed] = code;
         }
 
-        foreach (var color in Palette)
-        {
-            var swatch = new Button
-            {
-                Name = "keyboardSwatch",
-                Width = 20,
-                Height = 20,
-                Padding = new Avalonia.Thickness(0),
-                Background = new SolidColorBrush(color),
-                BorderBrush = Brushes.Gray,
-                BorderThickness = new Avalonia.Thickness(1),
-            };
-            swatch.Click += (_, _) => SetPaintColor(color);
-            panelPalette.Children.Add(swatch);
-        }
+        KeyGrid.AddPalette(panelPalette, SetPaintColor);
 
         keyGrid.KeyClick += SelectKey;
         keyGrid.Painted += () =>
@@ -301,9 +280,9 @@ public partial class KeyboardWindow : Window
         rowColors.IsVisible = buttonKeyboardColor.IsVisible || buttonKeyboardColor2.IsVisible || buttonKeyboardColor3.IsVisible;
         rowColors.IsEnabled = manual;
         rowSpeed.IsVisible = _kb.SupportsAnimationSpeed(mode);
-        SetSwatch(buttonKeyboardColor, _color1);
-        SetSwatch(buttonKeyboardColor2, _color2);
-        SetSwatch(buttonKeyboardColor3, _color3);
+        KeyGrid.ShowSwatch(buttonKeyboardColor, ToAvalonia(_color1));
+        KeyGrid.ShowSwatch(buttonKeyboardColor2, ToAvalonia(_color2));
+        KeyGrid.ShowSwatch(buttonKeyboardColor3, ToAvalonia(_color3));
 
         bool paint = manual && mode == KeyboardLightingMode.Direct;
         keyGrid.Paintable = paint;
@@ -330,12 +309,6 @@ public partial class KeyboardWindow : Window
             keyGrid.Display = Enumerable.Repeat(_kb.SupportsColorSetting(mode) ? ToAvalonia(_color1) : Colors.Gray,
                 keyGrid.Colors.Length).ToArray();
         keyGrid.InvalidateVisual();
-    }
-
-    private static void SetSwatch(Button button, DColor color)
-    {
-        button.BorderBrush = new SolidColorBrush(ToAvalonia(color));
-        button.BorderThickness = new Avalonia.Thickness(0, 0, 0, 3);
     }
 
     private void StoreSettings()
@@ -387,15 +360,7 @@ public partial class KeyboardWindow : Window
     }
 
     /// <summary>Queues a keyboard command off the UI thread, after the earlier ones; HID errors are logged.</summary>
-    private void Run(Action<AsusKeyboard> command)
-    {
-        _commands = _commands.ContinueWith(_ =>
-        {
-            try
-            { command(_kb); }
-            catch (Exception ex) { Logger.WriteLine(_kb.GetDisplayName() + ": " + ex.Message); }
-        }, TaskScheduler.Default);
-    }
+    private void Run(Action<AsusKeyboard> command) => _commands.Run(() => command(_kb));
 
     // Handlers
 
@@ -481,7 +446,7 @@ public partial class KeyboardWindow : Window
         ShowPaintColor();
     }
 
-    private void ShowPaintColor() => SetSwatch(buttonKeyboardPaint, ToDrawing(keyGrid.PaintColor));
+    private void ShowPaintColor() => KeyGrid.ShowSwatch(buttonKeyboardPaint, keyGrid.PaintColor);
 
     private void ButtonFill_Click(object? sender, RoutedEventArgs e) => keyGrid.Fill();
 

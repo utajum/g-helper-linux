@@ -30,7 +30,7 @@ internal static class Lithuanian
         ["MainWindow.buttonExtra"] = "Atidaro Papildomi nustatymus: išvaizda, paleidimas, maitinimas, GPU, ekranas, apšvietimas, klavišai ir įrenginiai.",
         ["MainWindow.comboAuraMode"] = "Klaviatūros apšvietimo efektas, pavyzdžiui, statinis, kvėpavimas, spalvų ciklas ar vaivorykštė. G-Helper jį siunčia klaviatūros valdikliui, todėl jis lieka ir uždarius programą.",
         ["MainWindow.comboAuraSpeed"] = "Klaviatūros apšvietimo efekto greitis. Statinis efektas jo nenaudoja.",
-        ["MainWindow.buttonColor1"] = "Pagrindinė klaviatūros apšvietimo efekto spalva. Spustelėkite, kad pasirinktumėte spalvą.",
+        ["MainWindow.buttonColor1"] = "Pagrindinė klaviatūros apšvietimo efekto spalva. Spustelėkite, kad pasirinktumėte spalvą. Režimu Pasirinktinis jis atveria Nešiojamojo kompiuterio klaviatūra, kur nudažote kiekvieną klavišą.",
         ["MainWindow.buttonColor2"] = "Antra spalva efektams, kurie maišo dvi spalvas, pavyzdžiui, kvėpavimui. Spustelėkite, kad pasirinktumėte spalvą.",
         ["MainWindow.buttonAudio"] = "Atidaro mikrofono grandinę: efektus, kurie apdoroja jūsų tikrą mikrofoną į virtualų mikrofoną.",
         ["MainWindow.buttonAudioToggle"] = "Įjungia arba išjungia virtualų mikrofoną. Kai įjungtas, programos gali pasirinkti G-Helper mikrofoną ir gauna jūsų balsą su efektais.",
@@ -703,5 +703,9 @@ internal static class Lithuanian
         ["KeyboardWindow.sliderKeyboardOledBrightness"] = "OLED ekrano ryškumas.",
         ["KeyboardWindow.comboKeyboardPowerOff"] = "Klaviatūra išsijungia po šio laiko nenaudojant.",
         ["KeyboardWindow.sliderKeyboardLowBattery"] = "Klaviatūra įspėja, kai baterija nukrenta iki šio lygio.",
+        ["AuraKeysWindow.keyGrid"] = "Spustelėkite klavišą, kad nudažytumėte jį dažymo spalva.",
+        ["AuraKeysWindow.buttonAuraPaint"] = "Spalva, kuria spustelėjimas nudažo klavišą.",
+        ["AuraKeysWindow.buttonAuraFill"] = "Nudažo visus klavišus dažymo spalva.",
+        ["AuraKeysWindow.comboAuraLayout"] = "Nešiojamojo kompiuterio klaviatūros klavišų išdėstymas. Automatinis naudoja modelio išdėstymą.",
     };
 }

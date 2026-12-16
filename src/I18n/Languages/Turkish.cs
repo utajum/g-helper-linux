@@ -1280,6 +1280,7 @@ public static class Turkish
         ["kbd_oled_animation"] = "Animasyon",
         ["kbd_oled_animation_fmt"] = "Animasyon {0}",
         ["kbd_oled_clock"] = "Saat",
+        ["kbd_layout"] = "Düzen",
 
     };
 }

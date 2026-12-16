@@ -1283,6 +1283,7 @@ public static class Serbian
         ["kbd_oled_animation"] = "Анимација",
         ["kbd_oled_animation_fmt"] = "Анимација {0}",
         ["kbd_oled_clock"] = "Сат",
+        ["kbd_layout"] = "Распоред",
 
     };
 }

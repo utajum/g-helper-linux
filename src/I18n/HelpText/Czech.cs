@@ -30,7 +30,7 @@ internal static class Czech
         ["MainWindow.buttonExtra"] = "Otevře nastavení Další: vzhled, spuštění, napájení, GPU, displej, osvětlení, klávesy a zařízení.",
         ["MainWindow.comboAuraMode"] = "Efekt podsvícení klávesnice, například statický, dýchání, střídání barev nebo duha. G-Helper ho pošle do řadiče klávesnice, takže zůstane i po zavření aplikace.",
         ["MainWindow.comboAuraSpeed"] = "Rychlost efektu podsvícení klávesnice. Statický efekt ji nepoužívá.",
-        ["MainWindow.buttonColor1"] = "Hlavní barva efektu podsvícení klávesnice. Kliknutím vyberete barvu.",
+        ["MainWindow.buttonColor1"] = "Hlavní barva efektu podsvícení klávesnice. Kliknutím vyberete barvu. V režimu Vlastní otevře okno Klávesnice notebooku, kde obarvíte každou klávesu.",
         ["MainWindow.buttonColor2"] = "Druhá barva pro efekty, které míchají dvě barvy, například dýchání. Kliknutím vyberete barvu.",
         ["MainWindow.buttonAudio"] = "Otevře řetězec mikrofonu: efekty, které zpracují váš skutečný mikrofon do virtuálního mikrofonu.",
         ["MainWindow.buttonAudioToggle"] = "Zapne nebo vypne virtuální mikrofon. Když je zapnutý, aplikace mohou vybrat mikrofon G-Helper a dostanou váš hlas s efekty.",
@@ -703,5 +703,9 @@ internal static class Czech
         ["KeyboardWindow.sliderKeyboardOledBrightness"] = "Jas displeje OLED.",
         ["KeyboardWindow.comboKeyboardPowerOff"] = "Klávesnice se vypne po této době nečinnosti.",
         ["KeyboardWindow.sliderKeyboardLowBattery"] = "Klávesnice vás upozorní, když baterie klesne na tuto úroveň.",
+        ["AuraKeysWindow.keyGrid"] = "Kliknutím na klávesu ji obarvíte barvou pro malování.",
+        ["AuraKeysWindow.buttonAuraPaint"] = "Barva, kterou kliknutí obarví klávesu.",
+        ["AuraKeysWindow.buttonAuraFill"] = "Obarví všechny klávesy barvou pro malování.",
+        ["AuraKeysWindow.comboAuraLayout"] = "Rozložení kláves klávesnice notebooku. Auto použije rozložení podle modelu notebooku.",
     };
 }

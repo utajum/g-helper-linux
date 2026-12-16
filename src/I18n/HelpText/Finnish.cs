@@ -30,7 +30,7 @@ internal static class Finnish
         ["MainWindow.buttonExtra"] = "Avaa Lisä-asetukset: ulkoasu, käynnistys, virta, GPU, näyttö, valaistus, näppäimet ja laitteet.",
         ["MainWindow.comboAuraMode"] = "Näppäimistön valoefekti, esimerkiksi staattinen, hengitys, värikierto tai sateenkaari. G-Helper lähettää sen näppäimistön ohjaimelle, joten se säilyy sovelluksen sulkeuduttua.",
         ["MainWindow.comboAuraSpeed"] = "Näppäimistön valoefektin nopeus. Staattinen efekti ei käytä sitä.",
-        ["MainWindow.buttonColor1"] = "Näppäimistön valoefektin pääväri. Valitse väri napsauttamalla.",
+        ["MainWindow.buttonColor1"] = "Näppäimistön valoefektin pääväri. Valitse väri napsauttamalla. Tilassa Oma se avaa ikkunan Kannettavan näppäimistö, jossa värität jokaisen näppäimen.",
         ["MainWindow.buttonColor2"] = "Toinen väri efekteille, jotka sekoittavat kahta väriä, esimerkiksi hengitys. Valitse väri napsauttamalla.",
         ["MainWindow.buttonAudio"] = "Avaa mikrofoniketjun: efektit, jotka käsittelevät oikean mikrofonisi virtuaalimikrofoniksi.",
         ["MainWindow.buttonAudioToggle"] = "Kytkee virtuaalimikrofonin päälle tai pois. Kun se on päällä, sovellukset voivat valita G-Helper-mikrofonin ja saavat äänesi efekteineen.",
@@ -703,5 +703,9 @@ internal static class Finnish
         ["KeyboardWindow.sliderKeyboardOledBrightness"] = "OLED-näytön kirkkaus.",
         ["KeyboardWindow.comboKeyboardPowerOff"] = "Näppäimistö sammuu, kun sitä ei ole käytetty tämän ajan.",
         ["KeyboardWindow.sliderKeyboardLowBattery"] = "Näppäimistö varoittaa, kun akku laskee tälle tasolle.",
+        ["AuraKeysWindow.keyGrid"] = "Napsauta näppäintä, niin se väritetään maalausvärillä.",
+        ["AuraKeysWindow.buttonAuraPaint"] = "Väri, jolla napsautus värittää näppäimen.",
+        ["AuraKeysWindow.buttonAuraFill"] = "Värittää kaikki näppäimet maalausvärillä.",
+        ["AuraKeysWindow.comboAuraLayout"] = "Kannettavan näppäimistön näppäinasettelu. Auto käyttää kannettavan mallin asettelua.",
     };
 }

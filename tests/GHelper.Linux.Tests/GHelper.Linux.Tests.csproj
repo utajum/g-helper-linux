@@ -169,6 +169,7 @@
     <Compile Include="../../src/Helpers/InstanceLock.cs" />
     <Compile Include="../../src/Helpers/LenovoCatalog.cs" />
     <Compile Include="../../src/Helpers/Logger.cs" />
+    <Compile Include="../../src/Helpers/OrderedQueue.cs" />
     <Compile Include="../../src/Helpers/MemoryHelper.cs" />
     <!-- Labels.Get() in LinuxNvidiaGpuControl; pulls all language tables -->
     <Compile Include="../../src/I18n/**/*.cs" />

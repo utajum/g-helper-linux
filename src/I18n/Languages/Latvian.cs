@@ -1335,6 +1335,7 @@ public static class Latvian
         ["kbd_oled_animation"] = "Animācija",
         ["kbd_oled_animation_fmt"] = "Animācija {0}",
         ["kbd_oled_clock"] = "Pulkstenis",
+        ["kbd_layout"] = "Izkārtojums",
 
     };
 }

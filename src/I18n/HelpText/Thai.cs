@@ -30,7 +30,7 @@ internal static class Thai
         ["MainWindow.buttonExtra"] = "เปิดการตั้งค่าเพิ่มเติม: รูปลักษณ์ การเริ่มต้น พลังงาน GPU จอแสดงผล ไฟ ปุ่ม และอุปกรณ์",
         ["MainWindow.comboAuraMode"] = "เอฟเฟกต์ไฟคีย์บอร์ด เช่น คงที่ หายใจ วนสี หรือสายรุ้ง G-Helper ส่งไปยังตัวควบคุมคีย์บอร์ด จึงยังคงอยู่เมื่อปิดแอป",
         ["MainWindow.comboAuraSpeed"] = "ความเร็วของเอฟเฟกต์ไฟคีย์บอร์ด เอฟเฟกต์คงที่ไม่ใช้ค่านี้",
-        ["MainWindow.buttonColor1"] = "สีหลักของเอฟเฟกต์ไฟคีย์บอร์ด คลิกเพื่อเลือกสี",
+        ["MainWindow.buttonColor1"] = "สีหลักของเอฟเฟกต์ไฟคีย์บอร์ด คลิกเพื่อเลือกสี ในโหมด \"กำหนดเอง\" จะเปิด \"แป้นพิมพ์แล็ปท็อป\" ที่คุณระบายสีแต่ละปุ่มได้",
         ["MainWindow.buttonColor2"] = "สีที่สอง สำหรับเอฟเฟกต์ที่ผสมสองสี เช่น หายใจ คลิกเพื่อเลือกสี",
         ["MainWindow.buttonAudio"] = "เปิดสายโซ่ไมโครโฟน: เอฟเฟกต์ที่ประมวลผลไมโครโฟนจริงของคุณเป็นไมโครโฟนเสมือน",
         ["MainWindow.buttonAudioToggle"] = "เปิดหรือปิดไมโครโฟนเสมือน เมื่อเปิด แอปจะเลือกไมโครโฟน G-Helper ได้ และได้รับเสียงของคุณพร้อมเอฟเฟกต์",
@@ -703,5 +703,9 @@ internal static class Thai
         ["KeyboardWindow.sliderKeyboardOledBrightness"] = "ความสว่างของจอ OLED",
         ["KeyboardWindow.comboKeyboardPowerOff"] = "คีย์บอร์ดจะปิดหลังจากไม่ได้ใช้ตามเวลานี้",
         ["KeyboardWindow.sliderKeyboardLowBattery"] = "คีย์บอร์ดจะเตือนเมื่อแบตเตอรี่ลดลงถึงระดับนี้",
+        ["AuraKeysWindow.keyGrid"] = "คลิกปุ่มเพื่อระบายด้วยสีระบาย",
+        ["AuraKeysWindow.buttonAuraPaint"] = "สีที่การคลิกปุ่มจะระบาย",
+        ["AuraKeysWindow.buttonAuraFill"] = "ระบายสีทุกปุ่มด้วยสีระบาย",
+        ["AuraKeysWindow.comboAuraLayout"] = "เลย์เอาต์ปุ่มของแป้นพิมพ์แล็ปท็อป \"อัตโนมัติ\" ใช้เลย์เอาต์ของรุ่นแล็ปท็อป",
     };
 }

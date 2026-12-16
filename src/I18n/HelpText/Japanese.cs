@@ -30,7 +30,7 @@ internal static class Japanese
         ["MainWindow.buttonExtra"] = "その他の設定を開きます: 外観、起動、電源、GPU、ディスプレイ、ライティング、キー、デバイス。",
         ["MainWindow.comboAuraMode"] = "キーボードのライティング効果 (例: 静的、呼吸、カラーサイクル、レインボー)。G-Helper がキーボードコントローラーに送るので、アプリを閉じても残ります。",
         ["MainWindow.comboAuraSpeed"] = "キーボードのライティング効果の速さ。静的効果では使われません。",
-        ["MainWindow.buttonColor1"] = "キーボードのライティング効果のメインカラー。クリックして色を選びます。",
+        ["MainWindow.buttonColor1"] = "キーボードのライティング効果のメインカラー。クリックして色を選びます。「カスタム」モードでは「ノートPCキーボード」を開き、キーごとに色を塗れます。",
         ["MainWindow.buttonColor2"] = "2 色を混ぜる効果 (例: 呼吸) で使う 2 番目の色。クリックして色を選びます。",
         ["MainWindow.buttonAudio"] = "マイクチェーンを開きます: 実際のマイクを処理して仮想マイクにする効果です。",
         ["MainWindow.buttonAudioToggle"] = "仮想マイクをオンまたはオフにします。オンのとき、アプリは G-Helper マイクを選択でき、効果がかかった声を受け取ります。",
@@ -703,5 +703,9 @@ internal static class Japanese
         ["KeyboardWindow.sliderKeyboardOledBrightness"] = "OLED 画面の明るさ。",
         ["KeyboardWindow.comboKeyboardPowerOff"] = "この時間使わないとキーボードがオフになります。",
         ["KeyboardWindow.sliderKeyboardLowBattery"] = "バッテリーがこのレベルまで下がるとキーボードが知らせます。",
+        ["AuraKeysWindow.keyGrid"] = "キーをクリックすると、塗る色で塗ります。",
+        ["AuraKeysWindow.buttonAuraPaint"] = "キーをクリックしたときに塗る色。",
+        ["AuraKeysWindow.buttonAuraFill"] = "すべてのキーを塗る色で塗ります。",
+        ["AuraKeysWindow.comboAuraLayout"] = "ノートPCキーボードのキー配置。「自動」はノートPCの機種の配置を使います。",
     };
 }

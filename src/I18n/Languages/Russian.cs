@@ -1280,6 +1280,7 @@ public static class Russian
         ["kbd_oled_animation"] = "Анимация",
         ["kbd_oled_animation_fmt"] = "Анимация {0}",
         ["kbd_oled_clock"] = "Часы",
+        ["kbd_layout"] = "Раскладка",
 
     };
 }

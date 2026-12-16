@@ -1335,6 +1335,7 @@ public static class Lithuanian
         ["kbd_oled_animation"] = "Animacija",
         ["kbd_oled_animation_fmt"] = "Animacija {0}",
         ["kbd_oled_clock"] = "Laikrodis",
+        ["kbd_layout"] = "Išdėstymas",
 
     };
 }

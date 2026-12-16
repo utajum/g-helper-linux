@@ -30,7 +30,7 @@ internal static class Danish
         ["MainWindow.buttonExtra"] = "Åbner Ekstra-indstillingerne: udseende, opstart, strøm, GPU, skærm, belysning, taster og enheder.",
         ["MainWindow.comboAuraMode"] = "Tastaturets lyseffekt, for eksempel statisk, ånding, farveskift eller regnbue. G-Helper sender den til tastaturcontrolleren, så den bliver, når appen lukker.",
         ["MainWindow.comboAuraSpeed"] = "Hastighed for tastaturets lyseffekt. Den statiske effekt bruger den ikke.",
-        ["MainWindow.buttonColor1"] = "Hovedfarve for tastaturets lyseffekt. Klik for at vælge en farve.",
+        ["MainWindow.buttonColor1"] = "Hovedfarve for tastaturets lyseffekt. Klik for at vælge en farve. I tilstanden Brugerdefineret åbner den Bærbart tastatur, hvor du maler hver tast.",
         ["MainWindow.buttonColor2"] = "Anden farve til effekter, der blander to farver, for eksempel ånding. Klik for at vælge en farve.",
         ["MainWindow.buttonAudio"] = "Åbner mikrofonkæden: de effekter, der behandler din rigtige mikrofon til den virtuelle mikrofon.",
         ["MainWindow.buttonAudioToggle"] = "Slår den virtuelle mikrofon til eller fra. Når den er til, kan apps vælge G-Helper-mikrofonen og får din stemme med effekterne.",
@@ -703,5 +703,9 @@ internal static class Danish
         ["KeyboardWindow.sliderKeyboardOledBrightness"] = "Lysstyrke på OLED-skærmen.",
         ["KeyboardWindow.comboKeyboardPowerOff"] = "Tastaturet slukker efter denne tid uden brug.",
         ["KeyboardWindow.sliderKeyboardLowBattery"] = "Tastaturet advarer dig, når batteriet falder til dette niveau.",
+        ["AuraKeysWindow.keyGrid"] = "Klik på en tast for at male den med malefarven.",
+        ["AuraKeysWindow.buttonAuraPaint"] = "Farven, som et klik på en tast maler.",
+        ["AuraKeysWindow.buttonAuraFill"] = "Maler alle taster med malefarven.",
+        ["AuraKeysWindow.comboAuraLayout"] = "Tastaturlayout for det bærbare tastatur. Auto bruger layoutet for den bærbare model.",
     };
 }

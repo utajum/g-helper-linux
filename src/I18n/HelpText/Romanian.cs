@@ -30,7 +30,7 @@ internal static class Romanian
         ["MainWindow.buttonExtra"] = "Deschide setările Extra: aspect, pornire, alimentare, GPU, afișaj, iluminare, taste și dispozitive.",
         ["MainWindow.comboAuraMode"] = "Efectul de iluminare al tastaturii, de exemplu static, respirație, ciclu de culori sau curcubeu. G-Helper îl trimite controlerului tastaturii, deci rămâne după închiderea aplicației.",
         ["MainWindow.comboAuraSpeed"] = "Viteza efectului de iluminare al tastaturii. Efectul static nu o folosește.",
-        ["MainWindow.buttonColor1"] = "Culoarea principală a efectului de iluminare al tastaturii. Fă clic pentru a alege o culoare.",
+        ["MainWindow.buttonColor1"] = "Culoarea principală a efectului de iluminare al tastaturii. Fă clic pentru a alege o culoare. În modul Personalizat deschide Tastatura laptopului, unde colorezi fiecare tastă.",
         ["MainWindow.buttonColor2"] = "A doua culoare, pentru efecte care amestecă două culori, de exemplu respirație. Fă clic pentru a alege o culoare.",
         ["MainWindow.buttonAudio"] = "Deschide lanțul microfonului: efectele care transformă microfonul real în microfonul virtual.",
         ["MainWindow.buttonAudioToggle"] = "Pornește sau oprește microfonul virtual. Când e pornit, aplicațiile pot alege microfonul G-Helper și primesc vocea ta cu efectele.",
@@ -703,5 +703,9 @@ internal static class Romanian
         ["KeyboardWindow.sliderKeyboardOledBrightness"] = "Luminozitatea ecranului OLED.",
         ["KeyboardWindow.comboKeyboardPowerOff"] = "Tastatura se oprește după acest timp fără utilizare.",
         ["KeyboardWindow.sliderKeyboardLowBattery"] = "Tastatura te avertizează când bateria scade la acest nivel.",
+        ["AuraKeysWindow.keyGrid"] = "Fă clic pe o tastă ca să o colorezi cu culoarea de pictură.",
+        ["AuraKeysWindow.buttonAuraPaint"] = "Culoarea pe care o pictează un clic pe o tastă.",
+        ["AuraKeysWindow.buttonAuraFill"] = "Colorează toate tastele cu culoarea de pictură.",
+        ["AuraKeysWindow.comboAuraLayout"] = "Aspectul tastelor tastaturii laptopului. Auto ia aspectul modelului de laptop.",
     };
 }

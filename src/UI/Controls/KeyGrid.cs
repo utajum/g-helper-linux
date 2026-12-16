@@ -9,10 +9,20 @@ namespace GHelper.Linux.UI.Controls;
 /// <summary>
 /// Draws a keyboard layout as keys with a colored border. A click selects a key
 /// and, when <see cref="Paintable"/> is set, paints it with <see cref="PaintColor"/>.
-/// Keys next to each other with the same legend are one key over several LEDs.
+/// Keys next to each other with the same legend are one key over several LEDs;
+/// lightbar parts stay apart.
 /// </summary>
 public sealed class KeyGrid : Control
 {
+    /// <summary>The paint palette of the keyboard windows.</summary>
+    private static readonly Color[] Palette =
+    [
+        Color.FromRgb(0, 0, 0), Color.FromRgb(255, 255, 255), Color.FromRgb(255, 0, 0), Color.FromRgb(255, 128, 0),
+        Color.FromRgb(255, 255, 0), Color.FromRgb(128, 255, 0), Color.FromRgb(0, 255, 0), Color.FromRgb(0, 255, 255),
+        Color.FromRgb(0, 128, 255), Color.FromRgb(0, 0, 255), Color.FromRgb(128, 0, 255), Color.FromRgb(255, 0, 255),
+        Color.FromRgb(255, 0, 128), Color.FromRgb(128, 128, 128),
+    ];
+
     /// <summary>One drawn key: its place in units, legend, and the LEDs it covers.</summary>
     public sealed record Key(Rect Bounds, string Name, string Legend, int FirstLed, int LedCount);
 
@@ -22,8 +32,11 @@ public sealed class KeyGrid : Control
     private readonly List<Key> _keys = new();
     private Size _size;
 
-    /// <summary>Color of each LED that painting changes.</summary>
+    /// <summary>Colors that painting changes, indexed by <see cref="Targets"/>.</summary>
     public Color[] Colors { get; set; } = [];
+
+    /// <summary>For each LED of the grid, its index in <see cref="Colors"/>; null keeps the LED order.</summary>
+    public int[]? Targets { get; set; }
 
     /// <summary>Colors to show instead of <see cref="Colors"/>, for the effect preview; null shows the painted colors.</summary>
     public Color[]? Display { get; set; }
@@ -62,8 +75,8 @@ public sealed class KeyGrid : Control
                 string legend = AuraKeyboardLayouts.Legend(def.Name, multiLayout);
                 var prev = _keys.Count > 0 ? _keys[^1] : null;
 
-                // Split keys (space, right shift) are one key over several LEDs.
-                if (prev is not null && def.Gap == 0 && prev.Legend != "" && prev.Legend == legend
+                // Split keys (space, right shift) are one key over several LEDs; lightbar parts stay apart.
+                if (prev is not null && def.Gap == 0 && prev.Legend != "" && def.Name != "Lightbar" && prev.Legend == legend
                     && prev.Bounds.Y == y + def.Top && prev.FirstLed + prev.LedCount == led)
                 {
                     _keys[^1] = prev with { Bounds = prev.Bounds.WithWidth(x + def.Width - prev.Bounds.X), LedCount = prev.LedCount + 1 };
@@ -95,6 +108,35 @@ public sealed class KeyGrid : Control
         Painted?.Invoke();
     }
 
+    /// <summary>Adds the palette swatches to <paramref name="panel"/>; a click picks the color.</summary>
+    public static void AddPalette(Panel panel, Action<Color> pick)
+    {
+        foreach (var color in Palette)
+        {
+            var swatch = new Button
+            {
+                Name = "keyboardSwatch",
+                Width = 20,
+                Height = 20,
+                Padding = new Thickness(0),
+                Background = new SolidColorBrush(color),
+                BorderBrush = Brushes.Gray,
+                BorderThickness = new Thickness(1),
+            };
+            swatch.Click += (_, _) => pick(color);
+            panel.Children.Add(swatch);
+        }
+    }
+
+    /// <summary>Shows a color as the bottom border of a color button.</summary>
+    public static void ShowSwatch(Button button, Color color)
+    {
+        button.BorderBrush = new SolidColorBrush(color);
+        button.BorderThickness = new Thickness(0, 0, 0, 3);
+    }
+
+    private int Target(int led) => Targets is { } targets ? (led < targets.Length ? targets[led] : int.MaxValue) : led;
+
     /// <summary>The key at a point of the control, or null.</summary>
     public Key? KeyAt(Point point) =>
         _keys.FirstOrDefault(k => Scaled(k.Bounds).Contains(point));
@@ -104,20 +146,25 @@ public sealed class KeyGrid : Control
     protected override void OnPointerPressed(PointerPressedEventArgs e)
     {
         base.OnPointerPressed(e);
-        if (KeyAt(e.GetPosition(this)) is not { } key)
-            return;
+        if (KeyAt(e.GetPosition(this)) is { } key)
+            Click(key);
+    }
 
+    /// <summary>Selects a key and, when <see cref="Paintable"/> is set, paints it.</summary>
+    public void Click(Key key)
+    {
         SelectedLed = key.FirstLed;
         KeyClick?.Invoke(key);
 
         bool changed = false;
         if (Paintable)
         {
-            for (int i = key.FirstLed; i < key.FirstLed + key.LedCount && i < Colors.Length; i++)
+            for (int led = key.FirstLed; led < key.FirstLed + key.LedCount; led++)
             {
-                if (Colors[i] != PaintColor)
+                int target = Target(led);
+                if (target < Colors.Length && Colors[target] != PaintColor)
                 {
-                    Colors[i] = PaintColor;
+                    Colors[target] = PaintColor;
                     changed = true;
                 }
             }
@@ -132,17 +179,17 @@ public sealed class KeyGrid : Control
     {
         var face = new SolidColorBrush(Color.FromRgb(0x2A, 0x2A, 0x2A));
         var text = new SolidColorBrush(Color.FromRgb(0xDD, 0xDD, 0xDD));
-        var colors = Display ?? Colors;
-
         foreach (var key in _keys)
         {
             var rect = Scaled(key.Bounds);
-            var color = key.FirstLed < colors.Length ? colors[key.FirstLed] : Avalonia.Media.Colors.Gray;
+            int index = Display is null ? Target(key.FirstLed) : key.FirstLed;
+            var colors = Display ?? Colors;
+            var color = index < colors.Length ? colors[index] : Avalonia.Media.Colors.Gray;
             bool selected = key.FirstLed == SelectedLed;
             var pen = new Pen(new SolidColorBrush(color), selected ? 4 : 2);
             context.DrawRectangle(face, pen, rect.Deflate(selected ? 2 : 1), 4, 4);
 
-            if (key.Legend.Length == 0)
+            if (key.Legend.Length == 0 || key.Legend == "Lightbar")
                 continue;
 
             var label = Legend(AuraKeyboardLayouts.ShortLabel(key.Legend), rect, text);
@@ -155,7 +202,7 @@ public sealed class KeyGrid : Control
     // The legend shrinks until it fits the key.
     private static FormattedText Legend(string legend, Rect rect, IBrush brush)
     {
-        double size = Math.Min(10, rect.Height * 0.4);
+        double size = Math.Min(10, rect.Height * 0.6);
         while (true)
         {
             var label = new FormattedText(legend, System.Globalization.CultureInfo.CurrentCulture,

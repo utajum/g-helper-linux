@@ -30,7 +30,7 @@ internal static class French
         ["MainWindow.buttonExtra"] = "Ouvre les réglages Supplémentaire : apparence, démarrage, énergie, GPU, affichage, éclairage, touches et périphériques.",
         ["MainWindow.comboAuraMode"] = "Effet d'éclairage du clavier, par exemple statique, respiration, cycle de couleurs ou arc-en-ciel. G-Helper l'envoie au contrôleur du clavier, il reste donc quand l'application se ferme.",
         ["MainWindow.comboAuraSpeed"] = "Vitesse de l'effet d'éclairage du clavier. Non utilisée par l'effet statique.",
-        ["MainWindow.buttonColor1"] = "Couleur principale de l'effet d'éclairage du clavier. Cliquez pour choisir une couleur.",
+        ["MainWindow.buttonColor1"] = "Couleur principale de l'effet d'éclairage du clavier. Cliquez pour choisir une couleur. En mode Personnalisé, il ouvre Clavier du portable, où vous peignez chaque touche.",
         ["MainWindow.buttonColor2"] = "Deuxième couleur, pour les effets qui mélangent deux couleurs, par exemple respiration. Cliquez pour choisir une couleur.",
         ["MainWindow.buttonAudio"] = "Ouvre la chaîne micro : les effets qui transforment votre vrai micro en micro virtuel.",
         ["MainWindow.buttonAudioToggle"] = "Active ou désactive le micro virtuel. Activé, les applications peuvent choisir le micro G-Helper et reçoivent votre voix avec les effets.",
@@ -703,5 +703,9 @@ internal static class French
         ["KeyboardWindow.sliderKeyboardOledBrightness"] = "Luminosité de l'écran OLED.",
         ["KeyboardWindow.comboKeyboardPowerOff"] = "Le clavier s'éteint après ce temps sans utilisation.",
         ["KeyboardWindow.sliderKeyboardLowBattery"] = "Le clavier vous avertit quand la batterie descend à ce niveau.",
+        ["AuraKeysWindow.keyGrid"] = "Cliquez sur une touche pour la colorer avec la couleur de peinture.",
+        ["AuraKeysWindow.buttonAuraPaint"] = "Couleur qu'un clic sur une touche applique.",
+        ["AuraKeysWindow.buttonAuraFill"] = "Colore toutes les touches avec la couleur de peinture.",
+        ["AuraKeysWindow.comboAuraLayout"] = "Disposition des touches du clavier du portable. Auto prend la disposition du modèle de portable.",
     };
 }

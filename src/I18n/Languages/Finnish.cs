@@ -1283,6 +1283,7 @@ public static class Finnish
         ["kbd_oled_animation"] = "Animaatio",
         ["kbd_oled_animation_fmt"] = "Animaatio {0}",
         ["kbd_oled_clock"] = "Kello",
+        ["kbd_layout"] = "Asettelu",
 
     };
 }

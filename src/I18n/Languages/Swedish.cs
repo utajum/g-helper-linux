@@ -1283,6 +1283,7 @@ public static class Swedish
         ["kbd_oled_animation"] = "Animering",
         ["kbd_oled_animation_fmt"] = "Animering {0}",
         ["kbd_oled_clock"] = "Klocka",
+        ["kbd_layout"] = "Layout",
 
     };
 }

@@ -1335,6 +1335,7 @@ public static class Nepali
         ["kbd_oled_animation"] = "एनिमेसन",
         ["kbd_oled_animation_fmt"] = "एनिमेसन {0}",
         ["kbd_oled_clock"] = "घडी",
+        ["kbd_layout"] = "लेआउट",
 
     };
 }

@@ -1283,6 +1283,7 @@ public static class ChineseTraditional
         ["kbd_oled_animation"] = "動畫",
         ["kbd_oled_animation_fmt"] = "動畫 {0}",
         ["kbd_oled_clock"] = "時鐘",
+        ["kbd_layout"] = "配置",
 
     };
 }

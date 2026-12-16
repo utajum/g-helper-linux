@@ -30,7 +30,7 @@ internal static class German
         ["MainWindow.buttonExtra"] = "Öffnet die Extras: Aussehen, Start, Energie, GPU, Anzeige, Beleuchtung, Tasten und Geräte.",
         ["MainWindow.comboAuraMode"] = "Beleuchtungseffekt der Tastatur, zum Beispiel statisch, atmen, Farbwechsel oder Regenbogen. G-Helper sendet ihn an den Tastatur-Controller, daher bleibt er, wenn die App schließt.",
         ["MainWindow.comboAuraSpeed"] = "Geschwindigkeit des Tastatur-Beleuchtungseffekts. Der statische Effekt nutzt sie nicht.",
-        ["MainWindow.buttonColor1"] = "Hauptfarbe des Tastatur-Beleuchtungseffekts. Klicke, um eine Farbe zu wählen.",
+        ["MainWindow.buttonColor1"] = "Hauptfarbe des Tastatur-Beleuchtungseffekts. Klicke, um eine Farbe zu wählen. Im Modus Benutzerdefiniert öffnet er Laptop-Tastatur, wo du jede Taste färbst.",
         ["MainWindow.buttonColor2"] = "Zweite Farbe, für Effekte, die zwei Farben mischen, zum Beispiel atmen. Klicke, um eine Farbe zu wählen.",
         ["MainWindow.buttonAudio"] = "Öffnet die Mikrofonkette: die Effekte, die dein echtes Mikrofon zum virtuellen Mikrofon verarbeiten.",
         ["MainWindow.buttonAudioToggle"] = "Schaltet das virtuelle Mikrofon ein oder aus. Wenn an, können Apps das G-Helper-Mikrofon wählen und bekommen deine Stimme mit den Effekten.",
@@ -703,5 +703,9 @@ internal static class German
         ["KeyboardWindow.sliderKeyboardOledBrightness"] = "Helligkeit des OLED-Displays.",
         ["KeyboardWindow.comboKeyboardPowerOff"] = "Die Tastatur schaltet sich nach dieser Zeit ohne Nutzung aus.",
         ["KeyboardWindow.sliderKeyboardLowBattery"] = "Die Tastatur warnt dich, wenn der Akku auf diesen Stand fällt.",
+        ["AuraKeysWindow.keyGrid"] = "Klicke auf eine Taste, um sie mit der Malfarbe zu färben.",
+        ["AuraKeysWindow.buttonAuraPaint"] = "Farbe, die ein Klick auf eine Taste malt.",
+        ["AuraKeysWindow.buttonAuraFill"] = "Färbt alle Tasten mit der Malfarbe.",
+        ["AuraKeysWindow.comboAuraLayout"] = "Tastenlayout der Laptop-Tastatur. Auto nimmt das Layout des Laptop-Modells.",
     };
 }

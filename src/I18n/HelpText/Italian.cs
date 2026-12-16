@@ -30,7 +30,7 @@ internal static class Italian
         ["MainWindow.buttonExtra"] = "Apre le impostazioni Extra: aspetto, avvio, energia, GPU, display, illuminazione, tasti e dispositivi.",
         ["MainWindow.comboAuraMode"] = "Effetto di illuminazione della tastiera, per esempio statico, respiro, ciclo di colori o arcobaleno. G-Helper lo invia al controller della tastiera, quindi resta quando l'app si chiude.",
         ["MainWindow.comboAuraSpeed"] = "Velocità dell'effetto di illuminazione della tastiera. L'effetto statico non la usa.",
-        ["MainWindow.buttonColor1"] = "Colore principale dell'effetto di illuminazione della tastiera. Fai clic per scegliere un colore.",
+        ["MainWindow.buttonColor1"] = "Colore principale dell'effetto di illuminazione della tastiera. Fai clic per scegliere un colore. Nella modalità Personalizzato apre Tastiera del portatile, dove colori ogni tasto.",
         ["MainWindow.buttonColor2"] = "Secondo colore, per gli effetti che mescolano due colori, per esempio respiro. Fai clic per scegliere un colore.",
         ["MainWindow.buttonAudio"] = "Apre la catena del microfono: gli effetti che trasformano il tuo microfono reale nel microfono virtuale.",
         ["MainWindow.buttonAudioToggle"] = "Attiva o disattiva il microfono virtuale. Se attivo, le app possono scegliere il microfono di G-Helper e ricevono la tua voce con gli effetti.",
@@ -703,5 +703,9 @@ internal static class Italian
         ["KeyboardWindow.sliderKeyboardOledBrightness"] = "Luminosità dello schermo OLED.",
         ["KeyboardWindow.comboKeyboardPowerOff"] = "La tastiera si spegne dopo questo tempo senza uso.",
         ["KeyboardWindow.sliderKeyboardLowBattery"] = "La tastiera ti avvisa quando la batteria scende a questo livello.",
+        ["AuraKeysWindow.keyGrid"] = "Fai clic su un tasto per colorarlo con il colore di pittura.",
+        ["AuraKeysWindow.buttonAuraPaint"] = "Colore che un clic su un tasto dipinge.",
+        ["AuraKeysWindow.buttonAuraFill"] = "Colora tutti i tasti con il colore di pittura.",
+        ["AuraKeysWindow.comboAuraLayout"] = "Layout dei tasti della tastiera del portatile. Auto usa il layout del modello di portatile.",
     };
 }

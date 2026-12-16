@@ -1280,6 +1280,7 @@ public static class Ukrainian
         ["kbd_oled_animation"] = "Анімація",
         ["kbd_oled_animation_fmt"] = "Анімація {0}",
         ["kbd_oled_clock"] = "Годинник",
+        ["kbd_layout"] = "Розкладка",
 
     };
 }

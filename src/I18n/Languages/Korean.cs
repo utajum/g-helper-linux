@@ -1283,6 +1283,7 @@ public static class Korean
         ["kbd_oled_animation"] = "애니메이션",
         ["kbd_oled_animation_fmt"] = "애니메이션 {0}",
         ["kbd_oled_clock"] = "시계",
+        ["kbd_layout"] = "레이아웃",
 
     };
 }

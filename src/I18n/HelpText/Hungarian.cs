@@ -30,7 +30,7 @@ internal static class Hungarian
         ["MainWindow.buttonExtra"] = "Megnyitja az Extra beállításokat: megjelenés, indítás, energia, GPU, kijelző, világítás, billentyűk és eszközök.",
         ["MainWindow.comboAuraMode"] = "A billentyűzet fényeffektusa, például statikus, lélegzés, színváltás vagy szivárvány. A G-Helper a billentyűzet vezérlőjének küldi, így megmarad az alkalmazás bezárása után is.",
         ["MainWindow.comboAuraSpeed"] = "A billentyűzet fényeffektusának sebessége. A statikus effektus nem használja.",
-        ["MainWindow.buttonColor1"] = "A billentyűzet fényeffektusának fő színe. Kattints a szín kiválasztásához.",
+        ["MainWindow.buttonColor1"] = "A billentyűzet fényeffektusának fő színe. Kattints a szín kiválasztásához. Egyéni módban megnyitja a(z) Laptop billentyűzet ablakot, ahol minden billentyűt kiszínezhetsz.",
         ["MainWindow.buttonColor2"] = "Második szín két színt keverő effektusokhoz, például lélegzéshez. Kattints a szín kiválasztásához.",
         ["MainWindow.buttonAudio"] = "Megnyitja a mikrofonláncot: az effektusokat, amelyek a valódi mikrofonodat virtuális mikrofonná alakítják.",
         ["MainWindow.buttonAudioToggle"] = "Be- vagy kikapcsolja a virtuális mikrofont. Bekapcsolva az alkalmazások kiválaszthatják a G-Helper mikrofont, és effektusokkal kapják a hangodat.",
@@ -703,5 +703,9 @@ internal static class Hungarian
         ["KeyboardWindow.sliderKeyboardOledBrightness"] = "Az OLED-kijelző fényereje.",
         ["KeyboardWindow.comboKeyboardPowerOff"] = "A billentyűzet ennyi használaton kívüli idő után kikapcsol.",
         ["KeyboardWindow.sliderKeyboardLowBattery"] = "A billentyűzet figyelmeztet, ha az akku erre a szintre esik.",
+        ["AuraKeysWindow.keyGrid"] = "Kattints egy billentyűre, hogy kiszínezd a festőszínnel.",
+        ["AuraKeysWindow.buttonAuraPaint"] = "A szín, amellyel a kattintás színez.",
+        ["AuraKeysWindow.buttonAuraFill"] = "Minden billentyűt kiszínez a festőszínnel.",
+        ["AuraKeysWindow.comboAuraLayout"] = "A laptop billentyűzetének kiosztása. Az Auto a laptopmodell kiosztását használja.",
     };
 }

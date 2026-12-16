@@ -591,6 +591,7 @@ g-helper-linux/
         MouseWindow.axaml / .cs           # Mouse/peripheral settings
         HeadsetWindow.axaml / .cs         # ASUS headset settings
         KeyboardWindow.axaml / .cs        # ASUS keyboard settings
+        AuraKeysWindow.axaml / .cs        # Laptop keyboard per-key colors
         NvidiaProcessesWindow.axaml / .cs # dGPU process viewer
         OnScreenKeyboardWindow.axaml / .cs # On-screen keyboard
         UpdatesWindow.axaml / .cs         # Self-updater

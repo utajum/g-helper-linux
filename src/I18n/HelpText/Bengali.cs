@@ -30,7 +30,7 @@ internal static class Bengali
         ["MainWindow.buttonExtra"] = "অতিরিক্ত সেটিংস খোলে: চেহারা, স্টার্টআপ, পাওয়ার, GPU, ডিসপ্লে, লাইটিং, কী এবং ডিভাইস।",
         ["MainWindow.comboAuraMode"] = "কীবোর্ড লাইটিং ইফেক্ট, যেমন স্থির, শ্বাস, রঙ চক্র বা রংধনু। G-Helper এটি কীবোর্ড কন্ট্রোলারে পাঠায়, তাই অ্যাপ বন্ধ হলেও এটি থাকে।",
         ["MainWindow.comboAuraSpeed"] = "কীবোর্ড লাইটিং ইফেক্টের গতি। স্থির ইফেক্ট এটি ব্যবহার করে না।",
-        ["MainWindow.buttonColor1"] = "কীবোর্ড লাইটিং ইফেক্টের প্রধান রঙ। রঙ বাছতে ক্লিক করুন।",
+        ["MainWindow.buttonColor1"] = "কীবোর্ড লাইটিং ইফেক্টের প্রধান রঙ। রঙ বাছতে ক্লিক করুন। \"কাস্টম\" মোডে এটি \"ল্যাপটপ কীবোর্ড\" খোলে, যেখানে প্রতিটি কী রঙ করা যায়।",
         ["MainWindow.buttonColor2"] = "দ্বিতীয় রঙ, যেসব ইফেক্ট দুটি রঙ মেশায় তাদের জন্য, যেমন শ্বাস। রঙ বাছতে ক্লিক করুন।",
         ["MainWindow.buttonAudio"] = "মাইক্রোফোন চেইন খোলে: যে ইফেক্টগুলো আপনার আসল মাইক্রোফোনকে ভার্চুয়াল মাইক্রোফোনে প্রসেস করে।",
         ["MainWindow.buttonAudioToggle"] = "ভার্চুয়াল মাইক্রোফোন চালু বা বন্ধ করে। চালু থাকলে অ্যাপ G-Helper মাইক্রোফোন বাছতে পারে এবং ইফেক্টসহ আপনার কণ্ঠ পায়।",
@@ -703,5 +703,9 @@ internal static class Bengali
         ["KeyboardWindow.sliderKeyboardOledBrightness"] = "OLED স্ক্রিনের উজ্জ্বলতা।",
         ["KeyboardWindow.comboKeyboardPowerOff"] = "ব্যবহার না হলে এই সময় পরে কীবোর্ড বন্ধ হয়।",
         ["KeyboardWindow.sliderKeyboardLowBattery"] = "ব্যাটারি এই স্তরে নামলে কীবোর্ড আপনাকে সতর্ক করে।",
+        ["AuraKeysWindow.keyGrid"] = "কোনো কী-তে ক্লিক করলে সেটি রঙ করার রঙে রঙ হয়।",
+        ["AuraKeysWindow.buttonAuraPaint"] = "কী-তে ক্লিক করলে যে রঙ লাগে।",
+        ["AuraKeysWindow.buttonAuraFill"] = "সব কী রঙ করার রঙে রঙ করে।",
+        ["AuraKeysWindow.comboAuraLayout"] = "ল্যাপটপ কীবোর্ডের কী লেআউট। \"অটো\" ল্যাপটপ মডেলের লেআউট নেয়।",
     };
 }
