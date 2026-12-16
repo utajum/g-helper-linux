@@ -1310,7 +1310,6 @@ public static class Slovak
         ["headset_anc"] = "Potlačenie hluku",
         ["headset_ambient"] = "Okolitý zvuk",
         ["headset_adaptive_anc"] = "Adaptívne potlačenie hluku",
-        ["headset_anc_level"] = "Sila",
         ["matrix_text"] = "Text",
         ["matrix_text_line1"] = "Riadok 1",
         ["matrix_text_line2"] = "Riadok 2",

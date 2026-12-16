@@ -1255,7 +1255,6 @@ public static class Polish
         ["headset_anc"] = "Redukcja hałasu",
         ["headset_ambient"] = "Dźwięk otoczenia",
         ["headset_adaptive_anc"] = "Adaptacyjna redukcja hałasu",
-        ["headset_anc_level"] = "Siła",
         ["matrix_text"] = "Tekst",
         ["matrix_text_line1"] = "Wiersz 1",
         ["matrix_text_line2"] = "Wiersz 2",

@@ -1255,7 +1255,6 @@ public static class Ukrainian
         ["headset_anc"] = "Шумозаглушення",
         ["headset_ambient"] = "Звук довкілля",
         ["headset_adaptive_anc"] = "Адаптивне шумозаглушення",
-        ["headset_anc_level"] = "Сила",
         ["matrix_text"] = "Текст",
         ["matrix_text_line1"] = "Рядок 1",
         ["matrix_text_line2"] = "Рядок 2",

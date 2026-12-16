@@ -1255,7 +1255,6 @@ public static class Italian
         ["headset_anc"] = "Cancellazione del rumore",
         ["headset_ambient"] = "Suono ambientale",
         ["headset_adaptive_anc"] = "Cancellazione del rumore adattiva",
-        ["headset_anc_level"] = "Intensità",
         ["matrix_text"] = "Testo",
         ["matrix_text_line1"] = "Riga 1",
         ["matrix_text_line2"] = "Riga 2",

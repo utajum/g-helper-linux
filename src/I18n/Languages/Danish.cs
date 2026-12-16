@@ -1258,7 +1258,6 @@ public static class Danish
         ["headset_anc"] = "Støjreduktion",
         ["headset_ambient"] = "Omgivende lyd",
         ["headset_adaptive_anc"] = "Adaptiv støjreduktion",
-        ["headset_anc_level"] = "Styrke",
         ["matrix_text"] = "Tekst",
         ["matrix_text_line1"] = "Linje 1",
         ["matrix_text_line2"] = "Linje 2",

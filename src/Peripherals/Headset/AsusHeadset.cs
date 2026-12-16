@@ -41,8 +41,6 @@ public abstract partial class AsusHeadset : Device, IPeripheral
     private string? path;
     protected byte reportId = 0xCC;
 
-    public bool TestMode;
-
     public bool IsDeviceReady { get; protected set; }
     public int Battery { get; protected set; }
     public bool Charging { get; protected set; }
@@ -262,8 +260,6 @@ public abstract partial class AsusHeadset : Device, IPeripheral
 
     public bool IsDeviceConnected()
     {
-        if (TestMode)
-            return true;
         try
         {
             foreach (var device in DeviceList.Local.GetHidDevices(VendorID(), ProductID()))
@@ -287,8 +283,6 @@ public abstract partial class AsusHeadset : Device, IPeripheral
 
     public void Connect()
     {
-        if (TestMode)
-            return;
         SetProvider();
         DeviceList.Local.Changed += Device_Changed;
     }
@@ -348,9 +342,6 @@ public abstract partial class AsusHeadset : Device, IPeripheral
     {
         Array.Resize(ref packet, USBPacketSize());
 
-        if (TestMode)
-            return FakeResponse(packet);
-
         try
         { Drain(USBPacketSize()); }
         catch { }
@@ -386,51 +377,6 @@ public abstract partial class AsusHeadset : Device, IPeripheral
             return null;
 
         return response;
-    }
-
-    private byte[] FakeResponse(byte[] packet)
-    {
-        Logger.WriteLine(GetDisplayName() + " (Test): " + BitConverter.ToString(packet, 0, 16));
-
-        byte[] fake = new byte[USBPacketSize()];
-        Array.Copy(packet, fake, 5);
-
-        switch (packet[1], packet[2])
-        {
-            case (0x12, 0x07):
-                fake[5] = 5;
-                fake[6] = 77;
-                fake[7] = 20;
-                fake[8] = 1;
-                break;
-            case (0x12, 0x08):
-                fake[5] = 1;
-                break;
-            case (0x12, 0x13):
-                fake[5] = 1;
-                break;
-            case (0x12, 0x03):
-                fake[5] = 1;
-                fake[6] = 100;
-                fake[7] = 255;
-                break;
-            case (0x12, 0x21):
-                fake[5] = 1;
-                Array.Fill(fake, (byte)50, 6, 10);
-                break;
-            case (0x12, 0x24):
-                fake[5] = 1;
-                break;
-            case (0x12, 0x19):
-                fake[5] = 10;
-                break;
-            case (0x41, 0x20):
-                fake[5] = 1;
-                fake[6] = 1;
-                break;
-        }
-
-        return fake;
     }
 
     public virtual void ReadBattery()

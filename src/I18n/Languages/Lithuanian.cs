@@ -1310,7 +1310,6 @@ public static class Lithuanian
         ["headset_anc"] = "Triukšmo slopinimas",
         ["headset_ambient"] = "Aplinkos garsas",
         ["headset_adaptive_anc"] = "Prisitaikantis triukšmo slopinimas",
-        ["headset_anc_level"] = "Stiprumas",
         ["matrix_text"] = "Tekstas",
         ["matrix_text_line1"] = "1 eilutė",
         ["matrix_text_line2"] = "2 eilutė",

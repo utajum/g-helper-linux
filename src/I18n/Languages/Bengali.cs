@@ -1310,7 +1310,6 @@ public static class Bengali
         ["headset_anc"] = "শব্দ বাতিল",
         ["headset_ambient"] = "পারিপার্শ্বিক শব্দ",
         ["headset_adaptive_anc"] = "অভিযোজিত শব্দ বাতিল",
-        ["headset_anc_level"] = "তীব্রতা",
         ["matrix_text"] = "টেক্সট",
         ["matrix_text_line1"] = "লাইন 1",
         ["matrix_text_line2"] = "লাইন 2",

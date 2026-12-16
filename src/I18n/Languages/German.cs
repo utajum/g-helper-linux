@@ -1255,7 +1255,6 @@ public static class German
         ["headset_anc"] = "Geräuschunterdrückung",
         ["headset_ambient"] = "Umgebungston",
         ["headset_adaptive_anc"] = "Adaptive Geräuschunterdrückung",
-        ["headset_anc_level"] = "Stärke",
         ["matrix_text"] = "Text",
         ["matrix_text_line1"] = "Zeile 1",
         ["matrix_text_line2"] = "Zeile 2",

@@ -1255,7 +1255,6 @@ public static class Vietnamese
         ["headset_anc"] = "Khử tiếng ồn",
         ["headset_ambient"] = "Âm thanh xung quanh",
         ["headset_adaptive_anc"] = "Khử tiếng ồn thích ứng",
-        ["headset_anc_level"] = "Mức độ",
         ["matrix_text"] = "Văn bản",
         ["matrix_text_line1"] = "Dòng 1",
         ["matrix_text_line2"] = "Dòng 2",

@@ -1258,7 +1258,6 @@ public static class Finnish
         ["headset_anc"] = "Melunvaimennus",
         ["headset_ambient"] = "Ympäristön ääni",
         ["headset_adaptive_anc"] = "Mukautuva melunvaimennus",
-        ["headset_anc_level"] = "Voimakkuus",
         ["matrix_text"] = "Teksti",
         ["matrix_text_line1"] = "Rivi 1",
         ["matrix_text_line2"] = "Rivi 2",

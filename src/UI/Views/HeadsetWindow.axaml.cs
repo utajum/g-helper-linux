@@ -20,29 +20,28 @@ public partial class HeadsetWindow : Window
     private static readonly int[] VoicePrompts = [1, 2, 0];
     private static readonly string[] BandLabels = ["32", "64", "125", "250", "500", "1K", "2K", "4K", "8K", "16K"];
 
-    private readonly AsusHeadset? _headset;
+    private readonly AsusHeadset _headset;
     private readonly List<HeadsetLightingMode> _lightingModes = [HeadsetLightingMode.Off];
-    private readonly (string Name, byte[] Gains)[] _presets = [];
-    private readonly int[] _sleepTimers = [];
+    private readonly (string Name, byte[] Gains)[] _presets;
+    private readonly int[] _sleepTimers;
     private readonly List<Slider> _bands = [];
     private readonly Dictionary<string, DispatcherTimer> _debounce = [];
     private readonly Dictionary<string, Action> _pending = [];
     private Task _queue = Task.CompletedTask;
     private bool _loading = true;
 
-    public HeadsetWindow() : this(null)
+    /// <summary>Opens the first connected headset; the XAML loader needs this constructor.</summary>
+    public HeadsetWindow()
+        : this(HeadsetList.Snapshot().FirstOrDefault() ?? throw new InvalidOperationException("No ASUS headset is connected."))
     {
     }
 
-    public HeadsetWindow(AsusHeadset? headset)
+    public HeadsetWindow(AsusHeadset headset)
     {
         _headset = headset;
         InitializeComponent();
-        if (headset == null)
-            return;
 
         Title = headset.GetDisplayName();
-        labelDevice.Text = headset.GetDisplayName();
 
         _lightingModes.AddRange(headset.SupportedLightingModes());
         comboHeadsetLightingMode.ItemsSource = _lightingModes.Select(LightingModeName).ToList();
@@ -63,11 +62,11 @@ public partial class HeadsetWindow : Window
         comboHeadsetPowerOff.ItemsSource = _sleepTimers
             .Select(m => m == 0 ? Labels.Get("mouse_never") : Labels.Format("mouse_minutes_fmt", m)).ToList();
 
-        rowBattery.IsVisible = headset.HasBattery();
+        panelBattery.IsVisible = headset.HasBattery();
         panelLighting.IsVisible = headset.HasRGB();
-        rowBrightness.IsVisible = headset.HasBrightness();
+        sliderHeadsetBrightness.IsVisible = headset.HasBrightness();
         sliderHeadsetSidetone.Maximum = headset.MaxSidetone();
-        panelEqualizer.IsVisible = headset.HasEqualizer();
+        rowEqualizer.IsVisible = gridBands.IsVisible = headset.HasEqualizer();
         rowSidetone.IsVisible = headset.HasSidetone();
         rowNoise.IsVisible = headset.HasNoiseReduction();
         comboHeadsetNoise.IsVisible = headset.HasNoiseReductionLevel();
@@ -76,7 +75,7 @@ public partial class HeadsetWindow : Window
         panelAudio.IsVisible = headset.HasEqualizer() || headset.HasSidetone() || headset.HasNoiseReduction()
             || headset.HasVoicePrompt() || headset.HasMicrophoneType();
         panelAnc.IsVisible = headset.HasAnc();
-        panelDirac.IsVisible = headset.HasDirac();
+        checkHeadsetDirac.IsVisible = headset.HasDirac();
         panelPower.IsVisible = headset.HasPowerSettings();
         rowLowBattery.IsVisible = headset.HasLowBatteryWarning();
         buttonHeadsetReset.IsVisible = headset.HasReset();
@@ -150,8 +149,6 @@ public partial class HeadsetWindow : Window
     private void Enqueue(Action<AsusHeadset> write, bool refresh = false)
     {
         var headset = _headset;
-        if (headset == null)
-            return;
         _queue = _queue.ContinueWith(_ =>
         {
             try
@@ -207,8 +204,6 @@ public partial class HeadsetWindow : Window
     private void Visualize()
     {
         var h = _headset;
-        if (h == null)
-            return;
         if (!h.IsDeviceReady)
         {
             Logger.WriteLine(h.GetDisplayName() + " (GUI): Headset is not ready. Closing view.");
@@ -226,14 +221,16 @@ public partial class HeadsetWindow : Window
     private void VisualizeBattery()
     {
         var h = _headset;
-        if (h == null || !h.HasBattery())
+        if (!h.HasBattery())
             return;
-        labelBattery.Text = h.Charging ? $"{h.BatteryText()} ({Labels.Get("charging")})" : h.BatteryText();
+        labelBattery.Text = h.BatteryText();
+        labelCharging.Text = $"({Labels.Get("mouse_charging")})";
+        labelCharging.IsVisible = h.Charging;
     }
 
     private void VisualizeLighting()
     {
-        var h = _headset!;
+        var h = _headset;
         if (!h.HasRGB())
             return;
         checkHeadsetSyncAura.IsChecked = HeadsetList.AuraSync;
@@ -245,7 +242,7 @@ public partial class HeadsetWindow : Window
 
     private void VisualizeAudio()
     {
-        var h = _headset!;
+        var h = _headset;
         checkHeadsetEqualizer.IsChecked = h.EqualizerEnabled;
         comboHeadsetEqPreset.SelectedIndex = FindPreset();
         for (int i = 0; i < _bands.Count; i++)
@@ -263,25 +260,25 @@ public partial class HeadsetWindow : Window
         comboHeadsetAnc.SelectedIndex = h.AncMode;
         checkHeadsetAdaptiveAnc.IsChecked = h.AdaptiveAnc;
         comboHeadsetAncLevel.SelectedIndex = h.AncLevel;
-        panelAncLevel.IsEnabled = h.AncMode == 1;
+        rowAncLevel.IsEnabled = h.AncMode == 1;
         checkHeadsetDirac.IsChecked = h.Dirac;
     }
 
     private void VisualizeEnergy()
     {
-        var h = _headset!;
+        var h = _headset;
         comboHeadsetPowerOff.SelectedIndex = Math.Max(0, Array.IndexOf(_sleepTimers, h.SleepTimer));
         sliderHeadsetLowBattery.Value = Math.Min(h.LowBatteryWarning, sliderHeadsetLowBattery.Maximum);
         labelLowBatteryValue.Text = (int)sliderHeadsetLowBattery.Value + "%";
     }
 
     private byte[] PresetGains(int index) =>
-        index < _presets.Length ? _presets[index].Gains : _headset!.GetCustomPreset(index - _presets.Length + 1);
+        index < _presets.Length ? _presets[index].Gains : _headset.GetCustomPreset(index - _presets.Length + 1);
 
     private int FindPreset()
     {
         for (int i = 0; i < _presets.Length + AsusHeadset.CustomPresets; i++)
-            if (PresetGains(i).SequenceEqual(_headset!.EqualizerGains))
+            if (PresetGains(i).SequenceEqual(_headset.EqualizerGains))
                 return i;
         return -1;
     }
@@ -314,8 +311,6 @@ public partial class HeadsetWindow : Window
     private void ButtonColor_Click(object? sender, RoutedEventArgs e)
     {
         var h = _headset;
-        if (h == null)
-            return;
         ColorPicker.Show(this, h.LightingColor.R, h.LightingColor.G, h.LightingColor.B, (r, g, b) =>
         {
             int brightness = (int)sliderHeadsetBrightness.Value;
@@ -431,7 +426,7 @@ public partial class HeadsetWindow : Window
         if (_loading || comboHeadsetAnc.SelectedIndex < 0)
             return;
         int mode = comboHeadsetAnc.SelectedIndex;
-        panelAncLevel.IsEnabled = mode == 1;
+        rowAncLevel.IsEnabled = mode == 1;
         Enqueue(h => h.SetAnc(mode));
     }
 
