@@ -97,12 +97,16 @@ public partial class MainWindow : Window
 
         // ASUS mice: show a button per connected mouse, update on hot-plug,
         // refresh battery readings whenever the window regains focus.
-        // Headsets also update when they get ready or read their battery.
+        // Headsets and keyboards also update when they get ready or read their battery.
         Peripherals.PeripheralsProvider.DeviceChanged += () =>
             Avalonia.Threading.Dispatcher.UIThread.Post(VisualizePeripherals);
         Peripherals.Headset.HeadsetList.Changed += () =>
             Avalonia.Threading.Dispatcher.UIThread.Post(VisualizePeripherals);
         Peripherals.Headset.HeadsetList.Updated += () =>
+            Avalonia.Threading.Dispatcher.UIThread.Post(VisualizePeripherals);
+        Peripherals.Keyboard.KeyboardList.Changed += () =>
+            Avalonia.Threading.Dispatcher.UIThread.Post(VisualizePeripherals);
+        Peripherals.Keyboard.KeyboardList.Updated += () =>
             Avalonia.Threading.Dispatcher.UIThread.Post(VisualizePeripherals);
         Activated += (_, _) => Task.Run(() =>
         {
@@ -171,9 +175,9 @@ public partial class MainWindow : Window
         buttonDevPanels.IsVisible = devMode;
     }
 
-    // Peripherals (ASUS + Logitech mice, ASUS headsets)
+    // Peripherals (ASUS + Logitech mice, ASUS headsets and keyboards)
 
-    /// <summary>One button per connected mouse or headset (up to 3). Text only:
+    /// <summary>One button per connected mouse, headset or keyboard (up to 3). Text only:
     /// display name plus battery state. The whole panel is hidden when
     /// no device is connected so the main window stays compact.</summary>
     public void VisualizePeripherals()
@@ -225,6 +229,7 @@ public partial class MainWindow : Window
 
     private MouseWindow? _mouseWindow;
     private HeadsetWindow? _headsetWindow;
+    private KeyboardWindow? _keyboardWindow;
 
     private void ButtonReceivers_Click(object? sender, RoutedEventArgs e) => ReceiverWindow.ShowOrActivate();
 
@@ -254,8 +259,25 @@ public partial class MainWindow : Window
             _headsetWindow.Show();
             return;
         }
-        var mouse = index < devices.Count ? devices[index] as Peripherals.IMousePeripheral : null;
+        var device = index < devices.Count ? devices[index] : null;
 
+        if (device is Peripherals.Keyboard.AsusKeyboard keyboard)
+        {
+            if (_keyboardWindow != null && _keyboardWindow.IsVisible)
+            {
+                _keyboardWindow.Close();
+                _keyboardWindow = null;
+                return;
+            }
+            _keyboardWindow = new KeyboardWindow(keyboard);
+            if (Helpers.AppConfig.Is("topmost"))
+                _keyboardWindow.Topmost = true;
+            WindowPositioner.CenterOfMainWindowOrPrimaryMonitor(_keyboardWindow);
+            _keyboardWindow.Show();
+            return;
+        }
+
+        var mouse = device as Peripherals.IMousePeripheral;
         if (_mouseWindow != null && _mouseWindow.IsVisible)
         {
             _mouseWindow.Close();

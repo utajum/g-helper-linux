@@ -150,6 +150,14 @@
     <Compile Include="../../src/AnimeMatrix/AnimeMatrixDevice.cs" />
     <Compile Include="../../src/AnimeMatrix/MatrixText.cs" />
     <Compile Include="../../src/UI/LedPreview.cs" />
+    <!-- ASUS keyboard port: KeyboardTests check packets, layouts and the key grid. -->
+    <Compile Include="../../src/USB/AuraModes.cs" />
+    <Compile Include="../../src/Peripherals/Keyboard/AsusKeyboard.cs" />
+    <Compile Include="../../src/Peripherals/Keyboard/AuraKeyboardLayouts.cs" />
+    <Compile Include="../../src/Peripherals/Keyboard/KeyboardShortcuts.cs" />
+    <Compile Include="../../src/Peripherals/Keyboard/Models/*.cs" />
+    <Compile Include="../../src/UI/Controls/KeyGrid.cs" />
+    <Compile Include="../../src/UI/KeyboardPreview.cs" />
     <Compile Include="../../src/AnimeMatrix/Communication/Device.cs" />
     <Compile Include="../../src/AnimeMatrix/Communication/Packet.cs" />
     <Compile Include="../../src/AnimeMatrix/Communication/Platform/UsbProvider.cs" />

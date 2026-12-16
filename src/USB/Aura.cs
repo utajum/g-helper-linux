@@ -5,41 +5,6 @@ using GHelper.Linux.I18n;
 namespace GHelper.Linux.USB;
 
 /// <summary>
-/// AURA keyboard RGB modes.
-/// Values 0-12 match the AURA HID protocol byte values.
-/// Values 20+ are software-driven "custom RGB" modes that don't use
-/// the firmware mode bytes - they timer-paint via ApplyDirect.
-/// </summary>
-public enum AuraMode : int
-{
-    AuraStatic = 0,
-    AuraBreathe = 1,
-    AuraColorCycle = 2,
-    AuraRainbow = 3,
-    Star = 4,
-    Rain = 5,
-    Highlight = 6,
-    Laser = 7,
-    Ripple = 8,
-    AuraStrobe = 10,
-    Comet = 11,
-    Flash = 12,
-    // CPU temp → keyboard color. Blue idle, red hot. Run a load (e.g. stress-ng --cpu 4) to warm it up.
-    Heatmap = 20,
-    // GPU mode → keyboard color. Eco=green, Std=yellow, Ultimate=red. Refreshes when you switch via tray menu.
-    GpuMode = 21,
-    // Screen colors -> keyboard (+ lightbar on Strix). Captured via X11 or the Wayland portal.
-    Ambient = 22,
-    // Battery % → keyboard color. Red low, yellow mid, lime full. Unplug AC to watch it drift.
-    Battery = 23,
-    // Two-color gradient across keyboard + lightbar zones (Strix only). Pick Color1 + Color2; blends left→right.
-    Gradient = 24,
-    // 8-zone diagnostic rainbow (R/O/Y/G/C/B/M/W) painted across keyboard + lightbar.
-    // Used to verify zone wiring on per-key/multi-zone hardware after detection.
-    ZoneTest = 25,
-}
-
-/// <summary>
 /// Backlight type byte returned in <c>response[9]</c> from the AURA capability
 /// query (see <see cref="HidrawHelper.QueryAuraCapabilities"/>).
 /// </summary>
@@ -52,16 +17,6 @@ public enum AuraBacklightType : byte
     PerKey = 0x03,
     /// <summary>Single-zone (whole keyboard one color). Used by some lower-end Strix and dynamic-lighting models.</summary>
     SingleZone = 0x04,
-}
-
-/// <summary>
-/// AURA animation speed.
-/// </summary>
-public enum AuraSpeed : int
-{
-    Slow = 0,
-    Normal = 1,
-    Fast = 2,
 }
 
 /// <summary>
@@ -1098,6 +1053,9 @@ public static class Aura
         AsusLampArray.SetMode(Mode);
         if (AsusLampArray.Probing)
             return;
+
+        // Keyboards with "Sync with laptop" take this mode and color; software modes show as static.
+        Peripherals.Keyboard.KeyboardList.SyncWithAura();
 
         // Custom RGB modes - software-driven, dispatched to CustomRgb.
         // Stop the timer first so a previous mode's tick can't race a new selection.

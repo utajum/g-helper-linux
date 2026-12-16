@@ -2032,10 +2032,6 @@ public class LogitechMouse : IMousePeripheral
         catch (Exception ex) { Logger.WriteLine($"LogitechMouse({GetDisplayName()}): PerZoneLighting write failed - {ex.Message}"); }
     }
 
-    public bool CanExport() => false;
-    public byte[] Export() => [];
-    public bool Import(byte[] blob) => false;
-
     public PeripheralType DeviceType() => PeripheralType.Mouse;
 
     public void Dispose()
