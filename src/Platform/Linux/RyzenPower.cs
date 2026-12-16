@@ -23,6 +23,14 @@ public static class RyzenPower
     // flows (ResetToStock -> Apply) nest fine.
     private static readonly object _sync = new();
 
+    // Share this lock with the iGPU helper so its query/write/query sequence
+    // cannot overlap this process's own RyzenAdj probe or power changes.
+    internal static T WithSmuLock<T>(Func<T> operation)
+    {
+        lock (_sync)
+            return operation();
+    }
+
     // Params ryzenadj reported as unsupported on this family/SMU. Learned
     // from apply output; survives re-probes so rejected params stay hidden.
     private static readonly HashSet<string> _confirmedUnsupported = new();

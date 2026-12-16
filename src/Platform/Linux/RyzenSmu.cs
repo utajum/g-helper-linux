@@ -37,7 +37,7 @@ namespace GHelper.Linux.Platform.Linux;
 ///   - All SMU interactions logged
 ///   - Application-level lock (defense-in-depth over kernel mutex)
 /// </summary>
-public sealed class RyzenSmu
+public sealed class RyzenSmu : IGpuCurveOptimizer
 {
     private const string DriverPath = "/sys/kernel/ryzen_smu_drv";
     private const string RsmuCmdPath = DriverPath + "/rsmu_cmd";
@@ -109,6 +109,7 @@ public sealed class RyzenSmu
     private string CmdPath => _commands?.Mp1 == true ? Mp1CmdPath : RsmuCmdPath;
     private int _codename = -1;
     private readonly object _smuLock = new();  // Defense-in-depth over kernel mutex
+    private RyzenIGpuCurveOptimizer? _igpuCurveOptimizer;
 
     /// <summary>Whether the driver is present, the CPU is supported, and validation passed.</summary>
     public bool IsAvailable { get; private set; }
@@ -186,6 +187,8 @@ public sealed class RyzenSmu
 
             Helpers.Logger.WriteLine("RyzenSmu: validation passed, Curve Optimizer available");
             IsAvailable = true;
+            _igpuCurveOptimizer = new RyzenIGpuCurveOptimizer(
+                () => IsAvailable && _codename == CODENAME_STRIX_HALO, SendRsmuCommandRaw);
         }
         catch (Exception ex)
         {
@@ -355,13 +358,21 @@ public sealed class RyzenSmu
         return SetCoAll(0);
     }
 
-    public bool IsIGpuSupported => false;
+    // Capability only determines UI visibility; firmware still decides whether the request is accepted.
+    public bool IsIGpuSupported => IsAvailable && _codename == CODENAME_STRIX_HALO;
+    public bool IsSupported => _igpuCurveOptimizer?.IsSupported == true;
+    public int MinimumOffset => _igpuCurveOptimizer?.MinimumOffset ?? -30;
+    public int MaximumOffset => _igpuCurveOptimizer?.MaximumOffset ?? 0;
 
-    public bool SetIGpuCoAll(int offset)
+    public CurveOptimizerApplyResult Apply(int offset)
     {
-        if (!IsIGpuSupported)
-            return false;
-        return false;
+        if (_igpuCurveOptimizer == null)
+            return new(CurveOptimizerApplyStatus.Unsupported, offset, Detail: "Backend unavailable");
+        return RyzenPower.WithSmuLock(() =>
+        {
+            lock (_smuLock)
+                return _igpuCurveOptimizer.Apply(offset);
+        });
     }
 
     /// <summary>

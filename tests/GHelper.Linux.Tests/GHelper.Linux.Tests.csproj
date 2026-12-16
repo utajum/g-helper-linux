@@ -98,6 +98,8 @@
     <!-- NixOS (gpu-helper resolve) + RyzenPower (PPT); SysfsHelper-only helpers -->
     <Compile Include="../../src/Platform/Linux/NixOS.cs" />
     <Compile Include="../../src/Platform/Linux/RyzenPower.cs" />
+    <Compile Include="../../src/Platform/IGpuCurveOptimizer.cs" />
+    <Compile Include="../../src/Platform/Linux/RyzenIGpuCurveOptimizer.cs" />
     <!-- ImmutableOs: SysfsHelper.DefaultGpuHelperInstallPath (SteamOS sealed root) -->
     <Compile Include="../../src/Platform/Linux/ImmutableOs.cs" />
     <!-- LinuxAsusWmi + AsusWmiDebugfs: needed by the direct unit tests for

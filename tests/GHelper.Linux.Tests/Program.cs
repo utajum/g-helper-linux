@@ -46,6 +46,7 @@ public static class Program
             SpeechTests.RunAll();
             LenovoRgbTests.RunAll();
             LenovoKeyTests.RunAll();
+            RyzenIGpuCurveOptimizerTests.RunAll();
             HotkeyMapTests.RunAll();
             Cs35l56SoftVolumeTests.RunAll();
             HeadsetModelTests.RunAll();

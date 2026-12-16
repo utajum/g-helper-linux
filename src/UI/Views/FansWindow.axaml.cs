@@ -1835,6 +1835,7 @@ public partial class FansWindow : Window
                 sliderCpuUV.Value = -mv;
                 labelCpuUV.Text = $"{mv} mV";
                 rowIgpuUV.IsVisible = false;
+                panelIgpuApply.IsVisible = false;
             }
             else
             {
@@ -1847,12 +1848,16 @@ public partial class FansWindow : Window
                 labelCpuUV.Text = cpuUV.ToString();
 
                 rowIgpuUV.IsVisible = App.Smu?.IsIGpuSupported == true;
+                panelIgpuApply.IsVisible = rowIgpuUV.IsVisible;
                 if (App.Smu?.IsIGpuSupported == true)
                 {
+                    sliderIgpuUV.Minimum = -App.Smu.MaximumOffset;
+                    sliderIgpuUV.Maximum = -App.Smu.MinimumOffset;
                     int igpuUV = Helpers.AppConfig.GetMode("igpu_uv", 0);
-                    igpuUV = Math.Clamp(igpuUV, Platform.Linux.RyzenSmu.MinCPUUV, Platform.Linux.RyzenSmu.MaxCPUUV);
+                    igpuUV = Math.Clamp(igpuUV, App.Smu.MinimumOffset, App.Smu.MaximumOffset);
                     sliderIgpuUV.Value = -igpuUV;
                     labelIgpuUV.Text = igpuUV.ToString();
+                    labelIgpuUVStatus.Text = Labels.Get("undervolt_igpu_draft");
                 }
             }
             checkApplyUV.IsChecked = Helpers.AppConfig.IsMode("auto_uv");
@@ -2253,14 +2258,53 @@ public partial class FansWindow : Window
         });
     }
 
+    private async void ButtonApplyIgpuUV_Click(object? sender, RoutedEventArgs e)
+    {
+        var smu = App.Smu;
+        if (smu == null || !smu.IsIGpuSupported) return;
+        int value = Math.Clamp(-(int)sliderIgpuUV.Value, smu.MinimumOffset, smu.MaximumOffset);
+        buttonApplyIgpuUV.IsEnabled = false;
+        labelIgpuUVStatus.Text = Labels.Get("undervolt_igpu_sending");
+        try
+        {
+            var result = await Task.Run(() => smu.Apply(value));
+            string key = result.Status switch
+            {
+                Platform.CurveOptimizerApplyStatus.Accepted => "undervolt_igpu_accepted",
+                Platform.CurveOptimizerApplyStatus.Unsupported => "undervolt_igpu_unsupported",
+                Platform.CurveOptimizerApplyStatus.Rejected => "undervolt_igpu_rejected",
+                Platform.CurveOptimizerApplyStatus.Busy => "undervolt_igpu_busy",
+                Platform.CurveOptimizerApplyStatus.ReadFailed => "undervolt_igpu_pre_read_failed",
+                Platform.CurveOptimizerApplyStatus.WriteFailed => "undervolt_igpu_write_failed",
+                Platform.CurveOptimizerApplyStatus.ReadbackFailed => "undervolt_igpu_post_read_failed",
+                Platform.CurveOptimizerApplyStatus.Mismatch => "undervolt_igpu_mismatch",
+                _ => "undervolt_igpu_failed"
+            };
+            labelIgpuUVStatus.Text = Labels.Get(key) + " " + (result.Detail ?? string.Empty);
+        }
+        catch (Exception ex)
+        {
+            labelIgpuUVStatus.Text = Labels.Get("undervolt_igpu_failed") + " " + ex.Message;
+        }
+        finally
+        {
+            buttonApplyIgpuUV.IsEnabled = true;
+            int selected = Math.Clamp(-(int)sliderIgpuUV.Value, smu.MinimumOffset, smu.MaximumOffset);
+            if (selected != value)
+                labelIgpuUVStatus.Text += " " + Labels.Get("undervolt_igpu_draft");
+        }
+    }
+
     private void SliderIgpuUV_ValueChanged(object? sender,
         Avalonia.Controls.Primitives.RangeBaseValueChangedEventArgs e)
     {
         if (_updatingUV)
             return;
-        int intensity = Math.Clamp((int)e.NewValue, 0, -Platform.Linux.RyzenSmu.MinCPUUV);
-        int igpuUV = -intensity;
+        int minimum = App.Smu?.MinimumOffset ?? -30;
+        int maximum = App.Smu?.MaximumOffset ?? 0;
+        int igpuUV = Math.Clamp(-(int)e.NewValue, minimum, maximum);
         labelIgpuUV.Text = igpuUV.ToString();
+        labelIgpuUVStatus.Text = Labels.Get("undervolt_igpu_draft");
         Helpers.AppConfig.SetMode("igpu_uv", igpuUV);
     }
 
