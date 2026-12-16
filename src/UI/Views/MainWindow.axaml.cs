@@ -833,14 +833,13 @@ public partial class MainWindow : Window
     /// </summary>
     public void ShowDriverBlockingDialog(GpuMode target)
     {
-        bool dgpuSoleDisplay = (App.Wmi?.GetGpuMuxMode() ?? -1) == 0;
         // X11: Xorg holds nvidia_drm for PRIME offload, rmmod always fails
         bool x11Session = !Display.DisplayBackendFactory.IsWaylandSession();
         // eBPF: nothing is unloaded and no reboot is needed; the dialog is about the apps.
         bool bpf = Helpers.AppConfig.IsBpfGpuBackend();
         // eBPF Optimized picks Eco or Standard by itself: no reboot step, nothing to ask on AC.
         bool bpfOptimized = bpf && target == GpuMode.Optimized;
-        bool canSwitchNow = !dgpuSoleDisplay && (bpf || !x11Session);
+        bool canSwitchNow = GpuSwitchNow.Possible(App.Wmi?.GetGpuMuxMode() ?? -1, bpf, !x11Session);
         string title = Labels.Get(bpf ? "gpu_dgpu_processes_title" : "gpu_driver_title");
 
         var dialog = new Window
@@ -1128,27 +1127,13 @@ public partial class MainWindow : Window
             return;
         }
 
+        var gpu = App.GpuModeCtrl;
+        if (gpu == null)
+            return;
         LockGpuButtons(Labels.Get("gpu_switching_eco"));
         Task.Run(() =>
         {
-            // Fresh scan at click time (the privileged scan caches up to 5s -
-            // drop it so holders started after the dialog appeared are included).
-            // eBPF: allowed apps keep the dGPU, so they are not closed.
-            bool bpf = Helpers.AppConfig.IsBpfGpuBackend();
-            Gpu.NVidia.NvidiaProcessScanner.InvalidateScanCache();
-            IReadOnlyList<NvidiaHolder> snapshot = bpf
-                ? Gpu.Block.GpuBlockControl.HoldersToClose()
-                : Gpu.NVidia.NvidiaProcessScanner.ScanHolders();
-            Logger.WriteLine($"RunSwitchNowKillFlow: snapshot={snapshot.Count}");
-            Gpu.NVidia.NvidiaProcessScanner.KillHoldersGracefulThenForce(snapshot, out var survivors);
-            Logger.WriteLine($"RunSwitchNowKillFlow: snapshot-accounting survivors={survivors.Count}");
-
-            System.Threading.Thread.Sleep(300);
-            IReadOnlyList<NvidiaHolder> stillAlive = bpf
-                ? Gpu.Block.GpuBlockControl.HoldersToClose()
-                : Gpu.NVidia.NvidiaProcessScanner.ScanHolders();
-            Logger.WriteLine($"RunSwitchNowKillFlow: verify-scan stillAlive={stillAlive.Count}");
-
+            var (result, stillAlive) = GpuSwitchNow.Run(gpu, target);
             if (stillAlive.Count > 0)
             {
                 var stillAliveList = new List<NvidiaHolder>(stillAlive);
@@ -1161,7 +1146,6 @@ public partial class MainWindow : Window
                 return;
             }
 
-            var result = App.GpuModeCtrl?.TryReleaseAndSwitch(target) ?? GpuSwitchResult.Failed;
             Dispatcher.UIThread.Post(() =>
             {
                 UnlockGpuButtons();
@@ -2856,6 +2840,37 @@ public partial class MainWindow : Window
     {
         ButtonUpdates_Click(null, new RoutedEventArgs());
         _updatesWindow?.FocusEbpfRows();
+    }
+
+    // Windows "ghelper --open" opens: name, the button that opens it, its handler.
+    private (string Name, Control Button, Action<object?, RoutedEventArgs> Click)[] CliWindowTable() =>
+    [
+        ("fans", buttonFans, ButtonFans_Click),
+        ("extra", buttonExtra, ButtonExtra_Click),
+        ("updates", buttonUpdates, ButtonUpdates_Click),
+        ("matrix", buttonMatrixSettings, ButtonMatrixSettings_Click),
+        ("speech", buttonAsr, ButtonAsr_Click),
+        ("audio", buttonAudio, ButtonAudio_Click),
+        ("handheld", buttonOpenHandheld, ButtonOpenHandheld_Click),
+    ];
+
+    /// <summary>The windows this laptop shows a button for, and "main".</summary>
+    public IReadOnlyList<string> CliWindows() =>
+        ["main", .. CliWindowTable().Where(w => ShownInWindow(w.Button)).Select(w => w.Name)];
+
+    public void OpenCliWindow(string name)
+    {
+        var window = Array.Find(CliWindowTable(), w => w.Name == name);
+        window.Click?.Invoke(null, new RoutedEventArgs());
+    }
+
+    // Visible when the control and its panels are, whether this window is shown or not.
+    private static bool ShownInWindow(Control control)
+    {
+        for (Control? c = control; c != null && c is not Window; c = c.Parent as Control)
+            if (!c.IsVisible)
+                return false;
+        return true;
     }
 
     private void ButtonQuit_Click(object? sender, RoutedEventArgs e)

@@ -103,11 +103,7 @@ public partial class UpdatesWindow : Window
             Installer.PopulateIntegrityPanel(panelSystemFiles, results,
                 OnRepairOneAsync, OnRemoveOneAsync, OnShowDiffAsync, _repairTried);
             AppendSteamRow();
-            _sysFilesExpanded = _focusEbpf || results.Any(r =>
-                r.State != Installer.FileState.Ok &&
-                r.State != Installer.FileState.Unknown &&
-                r.State != Installer.FileState.NotApplicable &&
-                r.State != Installer.FileState.Unavailable);
+            _sysFilesExpanded = _focusEbpf || results.Any(r => Installer.IsProblem(r.State));
             ApplySysFilesExpanded();
             if (_focusEbpf)
             {

@@ -25,6 +25,17 @@ internal static class InstanceLock
         }
     }
 
+    /// <summary>The lock file of this user's G-Helper.</summary>
+    internal static string UserPath =>
+        Path.Combine(Environment.GetEnvironmentVariable("XDG_RUNTIME_DIR") ?? "/tmp", "ghelper.lock");
+
+    /// <summary>True while an instance holds the lock, for example while it starts.</summary>
+    internal static bool IsHeld(string path)
+    {
+        using var file = Take(path, TimeSpan.Zero);
+        return file == null;
+    }
+
     /// <summary>How long a new instance waits for the lock. Restart to apply starts the new version
     /// as a child of the old one, which holds the lock while it shuts down: a child of a process
     /// with the same name waits up to 10 s. A second launch waits 500 ms.</summary>
