@@ -50,6 +50,7 @@ public static class Program
             Cs35l56SoftVolumeTests.RunAll();
             HeadsetModelTests.RunAll();
             CliTests.RunAll();
+            MatrixTextTests.RunAll();
         }
         finally
         {

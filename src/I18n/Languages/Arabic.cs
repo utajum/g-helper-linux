@@ -1259,6 +1259,11 @@ public static class Arabic
         ["headset_ambient"] = "صوت المحيط",
         ["headset_adaptive_anc"] = "إلغاء الضوضاء التكيفي",
         ["headset_anc_level"] = "القوة",
+        ["matrix_text"] = "نص",
+        ["matrix_text_line1"] = "السطر 1",
+        ["matrix_text_line2"] = "السطر 2",
+        ["matrix_text_running"] = "نص متحرك",
+        ["matrix_flip"] = "تدوير 180°",
 
     };
 }

@@ -526,6 +526,7 @@ g-helper-linux/
     AnimeMatrix/
       AniMatrixControl.cs                 # Anime Matrix LED display
       AnimeMatrixDevice.cs                # HID protocol
+      MatrixText.cs                       # Text and clock drawing, 180 degree rotation
       SlashDevice.cs                      # Slash LED display
     Peripherals/
       PeripheralsProvider.cs              # Device discovery

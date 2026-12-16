@@ -1259,6 +1259,11 @@ public static class Norwegian
         ["headset_ambient"] = "Omgivelseslyd",
         ["headset_adaptive_anc"] = "Adaptiv støyreduksjon",
         ["headset_anc_level"] = "Styrke",
+        ["matrix_text"] = "Tekst",
+        ["matrix_text_line1"] = "Linje 1",
+        ["matrix_text_line2"] = "Linje 2",
+        ["matrix_text_running"] = "Rullende tekst",
+        ["matrix_flip"] = "Roter 180°",
 
     };
 }

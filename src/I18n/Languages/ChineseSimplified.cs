@@ -1259,6 +1259,11 @@ public static class ChineseSimplified
         ["headset_ambient"] = "环境声",
         ["headset_adaptive_anc"] = "自适应降噪",
         ["headset_anc_level"] = "强度",
+        ["matrix_text"] = "文本",
+        ["matrix_text_line1"] = "第 1 行",
+        ["matrix_text_line2"] = "第 2 行",
+        ["matrix_text_running"] = "滚动文本",
+        ["matrix_flip"] = "旋转 180°",
 
     };
 }

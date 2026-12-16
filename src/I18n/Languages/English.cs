@@ -1315,5 +1315,10 @@ public static class English
         ["headset_ambient"] = "Ambient sound",
         ["headset_adaptive_anc"] = "Adaptive noise cancelling",
         ["headset_anc_level"] = "Strength",
+        ["matrix_text"] = "Text",
+        ["matrix_text_line1"] = "Line 1",
+        ["matrix_text_line2"] = "Line 2",
+        ["matrix_text_running"] = "Scrolling Text",
+        ["matrix_flip"] = "Rotate 180°",
     };
 }

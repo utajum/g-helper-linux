@@ -1259,6 +1259,11 @@ public static class Greek
         ["headset_ambient"] = "Ήχος περιβάλλοντος",
         ["headset_adaptive_anc"] = "Προσαρμοστική ακύρωση θορύβου",
         ["headset_anc_level"] = "Ένταση",
+        ["matrix_text"] = "Κείμενο",
+        ["matrix_text_line1"] = "Γραμμή 1",
+        ["matrix_text_line2"] = "Γραμμή 2",
+        ["matrix_text_running"] = "Κυλιόμενο κείμενο",
+        ["matrix_flip"] = "Περιστροφή 180°",
 
     };
 }

@@ -1,6 +1,7 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:controls="using:GHelper.Linux.UI.Controls"
+        xmlns:i18n="clr-namespace:GHelper.Linux.UI"
         x:Class="GHelper.Linux.UI.Views.MatrixWindow"
         Title="AnimeMatrix"
         Width="500"
@@ -21,8 +22,39 @@
         <TextBlock x:Name="labelImageInfo" Classes="label-dim" FontSize="11"
                    Text="" HorizontalAlignment="Center" />
 
+        <!-- Text controls, shown in Text mode -->
+        <Border x:Name="panelText" Classes="panel" IsVisible="False">
+            <Grid ColumnDefinitions="120,*,Auto" RowDefinitions="Auto,Auto,Auto"
+                  RowSpacing="8" ColumnSpacing="12">
+
+                <TextBlock Grid.Row="0" Grid.Column="0" Text="{i18n:Label matrix_text_line1}"
+                           Classes="label-dim" VerticalAlignment="Center" />
+                <TextBox Grid.Row="0" Grid.Column="1" x:Name="textMatrixLine1" MaxLength="100"
+                         TextChanged="TextMatrix_Changed" />
+                <NumericUpDown Grid.Row="0" Grid.Column="2" x:Name="numTextSize1"
+                               Increment="1" FormatString="0" Width="110"
+                               ValueChanged="TextSize_Changed" />
+
+                <TextBlock Grid.Row="1" Grid.Column="0" Text="{i18n:Label matrix_text_line2}"
+                           Classes="label-dim" VerticalAlignment="Center" />
+                <TextBox Grid.Row="1" Grid.Column="1" x:Name="textMatrixLine2" MaxLength="100"
+                         TextChanged="TextMatrix_Changed" />
+                <NumericUpDown Grid.Row="1" Grid.Column="2" x:Name="numTextSize2"
+                               Increment="1" FormatString="0" Width="110"
+                               ValueChanged="TextSize_Changed" />
+
+                <CheckBox Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="3" x:Name="checkTextRunning"
+                          Content="{i18n:Label matrix_text_running}"
+                          IsCheckedChanged="CheckTextRunning_Changed" />
+            </Grid>
+        </Border>
+
+        <!-- Rotation of text and clock, shown in Text and Clock modes -->
+        <CheckBox x:Name="checkMatrixFlip" Content="{i18n:Label matrix_flip}" IsVisible="False"
+                  IsCheckedChanged="CheckMatrixFlip_Changed" />
+
         <!-- Image controls -->
-        <Border Classes="panel">
+        <Border x:Name="panelPicture" Classes="panel">
             <Grid ColumnDefinitions="120,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto"
                   RowSpacing="8" ColumnSpacing="12">
 
@@ -73,7 +105,7 @@
         </Border>
 
         <!-- Buttons -->
-        <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
+        <StackPanel x:Name="panelButtons" Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
             <Button x:Name="buttonPicture" Content="Picture / GIF"
                     Click="ButtonPicture_Click" />
             <Button x:Name="buttonReset" Content="Reset"

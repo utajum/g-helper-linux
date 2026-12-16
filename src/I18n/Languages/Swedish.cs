@@ -1259,6 +1259,11 @@ public static class Swedish
         ["headset_ambient"] = "Omgivningsljud",
         ["headset_adaptive_anc"] = "Adaptiv brusreducering",
         ["headset_anc_level"] = "Styrka",
+        ["matrix_text"] = "Text",
+        ["matrix_text_line1"] = "Rad 1",
+        ["matrix_text_line2"] = "Rad 2",
+        ["matrix_text_running"] = "Rullande text",
+        ["matrix_flip"] = "Rotera 180°",
 
     };
 }

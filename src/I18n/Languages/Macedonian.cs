@@ -1259,6 +1259,11 @@ public static class Macedonian
         ["headset_ambient"] = "Звук од околината",
         ["headset_adaptive_anc"] = "Прилагодливо поништување бучава",
         ["headset_anc_level"] = "Јачина",
+        ["matrix_text"] = "Текст",
+        ["matrix_text_line1"] = "Ред 1",
+        ["matrix_text_line2"] = "Ред 2",
+        ["matrix_text_running"] = "Подвижен текст",
+        ["matrix_flip"] = "Ротирај 180°",
 
     };
 }

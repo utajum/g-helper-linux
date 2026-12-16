@@ -1311,6 +1311,11 @@ public static class Malay
         ["headset_ambient"] = "Bunyi persekitaran",
         ["headset_adaptive_anc"] = "Pembatalan bunyi bising adaptif",
         ["headset_anc_level"] = "Kekuatan",
+        ["matrix_text"] = "Teks",
+        ["matrix_text_line1"] = "Baris 1",
+        ["matrix_text_line2"] = "Baris 2",
+        ["matrix_text_running"] = "Teks bergerak",
+        ["matrix_flip"] = "Putar 180°",
 
     };
 }

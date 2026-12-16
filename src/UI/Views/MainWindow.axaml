@@ -386,6 +386,7 @@
                         <ComboBoxItem Content="Picture/GIF" />
                         <ComboBoxItem Content="Clock" />
                         <ComboBoxItem Content="Audio" />
+                        <ComboBoxItem Content="{i18n:Label matrix_text}" />
                     </ComboBox>
                     <ComboBox Grid.Column="3" x:Name="comboMatrixBrightness"
                               MinWidth="90" SelectedIndex="2" Margin="0,0,4,0"
