@@ -203,6 +203,7 @@ internal static class Ukrainian
         ["ExtraWindow.checkBootSound"] = "Відтворює звук ASUS під час увімкнення ноутбука. Записується в прошивку.",
         ["ExtraWindow.checkDisableAudio"] = "Вимикає функцію віртуального мікрофона й зупиняє її звуковий процес.",
         ["ExtraWindow.checkDisableAsr"] = "Вимикає мовлення в текст, приховує його кнопку і зупиняє його процес.",
+        ["ExtraWindow.checkSpeakerVolumeFix"] = "На ноутбуках ASUS з підсилювачами динаміків Cirrus гучність може змінювати лише верхні динаміки. Це вмикає програмну гучність для звукової карти ноутбука, щоб усі динаміки слідували гучності. Записує правило WirePlumber у домашню теку й перезапускає WirePlumber.",
 
         // Speech to text panel (its window and the Extra window)
         ["AsrPanel.buttonAsrToggle"] = "Вмикає або вимикає мовлення в текст. Коли увімкнено, комбінація клавіш друкує сказане в активній програмі.",

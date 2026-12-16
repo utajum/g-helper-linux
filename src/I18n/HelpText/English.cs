@@ -204,6 +204,7 @@ internal static class English
         ["ExtraWindow.checkBootSound"] = "Plays the ASUS sound when the laptop starts. Written to the firmware.",
         ["ExtraWindow.checkDisableAudio"] = "Turns off the virtual microphone feature and stops its audio process.",
         ["ExtraWindow.checkDisableAsr"] = "Turns off speech to text, hides its button and stops its process.",
+        ["ExtraWindow.checkSpeakerVolumeFix"] = "On ASUS laptops with Cirrus speaker amplifiers, the volume can change only the top speakers. This sets software volume for the laptop sound card, so all speakers follow the volume. It writes a WirePlumber rule in your home folder and restarts WirePlumber.",
 
         // Speech to text panel (its window and the Extra window)
         ["AsrPanel.buttonAsrToggle"] = "Turns speech to text on or off. When on, the hotkey types what you say into the focused app.",

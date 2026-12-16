@@ -203,6 +203,7 @@ internal static class Danish
         ["ExtraWindow.checkBootSound"] = "Afspiller ASUS-lyden, når den bærbare starter. Skrives til firmwaren.",
         ["ExtraWindow.checkDisableAudio"] = "Slår funktionen med den virtuelle mikrofon fra og stopper dens lydproces.",
         ["ExtraWindow.checkDisableAsr"] = "Slår tale til tekst fra, skjuler dens knap og stopper dens proces.",
+        ["ExtraWindow.checkSpeakerVolumeFix"] = "På ASUS-laptops med Cirrus-højttalerforstærkere kan lydstyrken kun ændre de øverste højttalere. Dette indstiller softwarelydstyrke for laptoppens lydkort, så alle højttalere følger lydstyrken. Det skriver en WirePlumber-regel i din hjemmemappe og genstarter WirePlumber.",
 
         // Speech to text panel (its window and the Extra window)
         ["AsrPanel.buttonAsrToggle"] = "Slår tale til tekst til eller fra. Når den er slået til, skriver genvejstasten det, du siger, i den aktive app.",

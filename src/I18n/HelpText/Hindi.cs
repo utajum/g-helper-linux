@@ -203,6 +203,7 @@ internal static class Hindi
         ["ExtraWindow.checkBootSound"] = "लैपटॉप शुरू होने पर ASUS ध्वनि बजाता है। फ़र्मवेयर में लिखा जाता है।",
         ["ExtraWindow.checkDisableAudio"] = "वर्चुअल माइक्रोफ़ोन सुविधा बंद करता है और उसकी ऑडियो प्रक्रिया रोकता है।",
         ["ExtraWindow.checkDisableAsr"] = "स्पीच टू टेक्स्ट बंद करता है, इसका बटन छिपाता है और इसकी प्रक्रिया रोकता है।",
+        ["ExtraWindow.checkSpeakerVolumeFix"] = "Cirrus स्पीकर एम्पलीफ़ायर वाले ASUS लैपटॉप पर वॉल्यूम केवल ऊपरी स्पीकर बदल सकता है। यह लैपटॉप साउंड कार्ड के लिए सॉफ़्टवेयर वॉल्यूम सेट करता है, ताकि सभी स्पीकर वॉल्यूम का पालन करें। यह आपके होम फ़ोल्डर में एक WirePlumber नियम लिखता है और WirePlumber को फिर से चालू करता है।",
 
         // Speech to text panel (its window and the Extra window)
         ["AsrPanel.buttonAsrToggle"] = "स्पीच टू टेक्स्ट चालू या बंद करता है। चालू होने पर, हॉटकी आपकी कही बात फ़ोकस वाले ऐप में टाइप करती है।",

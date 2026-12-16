@@ -203,6 +203,7 @@ internal static class Slovak
         ["ExtraWindow.checkBootSound"] = "Prehrá zvuk ASUS pri zapnutí notebooku. Zapisuje sa do firmvéru.",
         ["ExtraWindow.checkDisableAudio"] = "Vypne funkciu virtuálneho mikrofónu a zastaví jej zvukový proces.",
         ["ExtraWindow.checkDisableAsr"] = "Vypne prevod reči na text, skryje jeho tlačidlo a zastaví jeho proces.",
+        ["ExtraWindow.checkSpeakerVolumeFix"] = "Na notebookoch ASUS so zosilňovačmi Cirrus môže hlasitosť meniť len horné reproduktory. Toto nastaví softvérovú hlasitosť pre zvukovú kartu notebooku, aby všetky reproduktory sledovali hlasitosť. Zapíše pravidlo WirePlumber do domovského priečinka a reštartuje WirePlumber.",
 
         // Speech to text panel (its window and the Extra window)
         ["AsrPanel.buttonAsrToggle"] = "Zapne alebo vypne prevod reči na text. Keď je zapnutý, klávesová skratka píše, čo hovoríte, do aktívnej aplikácie.",

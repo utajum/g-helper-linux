@@ -203,6 +203,7 @@ internal static class Polish
         ["ExtraWindow.checkBootSound"] = "Odtwarza dźwięk ASUS przy starcie laptopa. Zapisywane w firmware.",
         ["ExtraWindow.checkDisableAudio"] = "Wyłącza funkcję mikrofonu wirtualnego i zatrzymuje jej proces dźwiękowy.",
         ["ExtraWindow.checkDisableAsr"] = "Wyłącza zamianę mowy na tekst, ukrywa jej przycisk i zatrzymuje jej proces.",
+        ["ExtraWindow.checkSpeakerVolumeFix"] = "W laptopach ASUS ze wzmacniaczami głośników Cirrus głośność może zmieniać tylko górne głośniki. Ta opcja ustawia programową głośność dla karty dźwiękowej laptopa, aby wszystkie głośniki podążały za głośnością. Zapisuje regułę WirePlumber w folderze domowym i uruchamia ponownie WirePlumber.",
 
         // Speech to text panel (its window and the Extra window)
         ["AsrPanel.buttonAsrToggle"] = "Włącza lub wyłącza zamianę mowy na tekst. Gdy jest włączona, skrót wpisuje to, co mówisz, w aktywnej aplikacji.",

@@ -203,6 +203,7 @@ internal static class Serbian
         ["ExtraWindow.checkBootSound"] = "Пушта ASUS звук при укључењу лаптопа. Уписује се у фирмвер.",
         ["ExtraWindow.checkDisableAudio"] = "Искључује функцију виртуелног микрофона и зауставља њен звучни процес.",
         ["ExtraWindow.checkDisableAsr"] = "Искључује говор у текст, сакрива његово дугме и зауставља његов процес.",
+        ["ExtraWindow.checkSpeakerVolumeFix"] = "На ASUS лаптоповима са Cirrus појачалима звучника, јачина звука може да мења само горње звучнике. Ово подешава софтверску јачину звука за звучну картицу лаптопа, да би сви звучници пратили јачину. Уписује WirePlumber правило у вашу кућну фасциклу и поново покреће WirePlumber.",
 
         // Speech to text panel (its window and the Extra window)
         ["AsrPanel.buttonAsrToggle"] = "Укључује или искључује говор у текст. Када је укључено, пречица куца оно што кажете у активну апликацију.",

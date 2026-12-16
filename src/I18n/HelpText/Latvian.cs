@@ -203,6 +203,7 @@ internal static class Latvian
         ["ExtraWindow.checkBootSound"] = "Atskaņo ASUS skaņu, kad klēpjdators startē. Ierakstīts aparātprogrammatūrā.",
         ["ExtraWindow.checkDisableAudio"] = "Izslēdz virtuālā mikrofona funkciju un aptur tās audio procesu.",
         ["ExtraWindow.checkDisableAsr"] = "Izslēdz runu tekstā, paslēpj tās pogu un aptur tās procesu.",
+        ["ExtraWindow.checkSpeakerVolumeFix"] = "ASUS klēpjdatoros ar Cirrus skaļruņu pastiprinātājiem skaļums var mainīt tikai augšējos skaļruņus. Šis iestata programmatūras skaļumu klēpjdatora skaņas kartei, lai visi skaļruņi sekotu skaļumam. Tas ieraksta WirePlumber kārtulu jūsu mājas mapē un restartē WirePlumber.",
 
         // Speech to text panel (its window and the Extra window)
         ["AsrPanel.buttonAsrToggle"] = "Ieslēdz vai izslēdz runu tekstā. Kad ieslēgts, īsinājumtaustiņš ieraksta jūsu teikto aktīvajā lietotnē.",

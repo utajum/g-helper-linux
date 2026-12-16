@@ -203,6 +203,7 @@ internal static class Bengali
         ["ExtraWindow.checkBootSound"] = "ল্যাপটপ চালু হলে ASUS শব্দ বাজায়। ফার্মওয়্যারে লেখা হয়।",
         ["ExtraWindow.checkDisableAudio"] = "ভার্চুয়াল মাইক্রোফোন ফিচার বন্ধ করে এবং এর অডিও প্রসেস থামায়।",
         ["ExtraWindow.checkDisableAsr"] = "স্পিচ টু টেক্সট বন্ধ করে, এর বোতাম লুকায় এবং এর প্রক্রিয়া থামায়।",
+        ["ExtraWindow.checkSpeakerVolumeFix"] = "Cirrus স্পিকার অ্যামপ্লিফায়ারযুক্ত ASUS ল্যাপটপে ভলিউম শুধু উপরের স্পিকার বদলাতে পারে। এটি ল্যাপটপের সাউন্ড কার্ডের জন্য সফটওয়্যার ভলিউম সেট করে, তাই সব স্পিকার ভলিউম অনুসরণ করে। এটি আপনার হোম ফোল্ডারে একটি WirePlumber নিয়ম লেখে এবং WirePlumber আবার চালু করে।",
 
         // Speech to text panel (its window and the Extra window)
         ["AsrPanel.buttonAsrToggle"] = "স্পিচ টু টেক্সট চালু বা বন্ধ করে। চালু থাকলে, হটকি আপনার কথা ফোকাস করা অ্যাপে টাইপ করে।",

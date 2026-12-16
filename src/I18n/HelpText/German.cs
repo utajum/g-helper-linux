@@ -203,6 +203,7 @@ internal static class German
         ["ExtraWindow.checkBootSound"] = "Spielt den ASUS-Ton beim Start des Laptops. Wird in die Firmware geschrieben.",
         ["ExtraWindow.checkDisableAudio"] = "Schaltet die Funktion des virtuellen Mikrofons aus und stoppt ihren Audioprozess.",
         ["ExtraWindow.checkDisableAsr"] = "Schaltet Sprache zu Text aus, blendet die Schaltfläche aus und beendet den Prozess.",
+        ["ExtraWindow.checkSpeakerVolumeFix"] = "Auf ASUS-Laptops mit Cirrus-Lautsprecherverstärkern ändert die Lautstärke eventuell nur die oberen Lautsprecher. Dies setzt Software-Lautstärke für die Soundkarte des Laptops, damit alle Lautsprecher der Lautstärke folgen. Es schreibt eine WirePlumber-Regel in Ihren Home-Ordner und startet WirePlumber neu.",
 
         // Speech to text panel (its window and the Extra window)
         ["AsrPanel.buttonAsrToggle"] = "Schaltet Sprache zu Text ein oder aus. Wenn an, schreibt der Kurzbefehl das Gesagte in die aktive App.",

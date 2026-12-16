@@ -203,6 +203,7 @@ internal static class Dutch
         ["ExtraWindow.checkBootSound"] = "Speelt het ASUS-geluid als de laptop start. Wordt in de firmware geschreven.",
         ["ExtraWindow.checkDisableAudio"] = "Zet de functie van de virtuele microfoon uit en stopt het audioproces ervan.",
         ["ExtraWindow.checkDisableAsr"] = "Schakelt spraak naar tekst uit, verbergt de knop en stopt het proces.",
+        ["ExtraWindow.checkSpeakerVolumeFix"] = "Op ASUS-laptops met Cirrus-luidsprekerversterkers kan het volume alleen de bovenste luidsprekers veranderen. Dit stelt softwarevolume in voor de geluidskaart van de laptop, zodat alle luidsprekers het volume volgen. Het schrijft een WirePlumber-regel in je thuismap en herstart WirePlumber.",
 
         // Speech to text panel (its window and the Extra window)
         ["AsrPanel.buttonAsrToggle"] = "Zet spraak naar tekst aan of uit. Als het aan staat, typt de sneltoets wat je zegt in de actieve app.",

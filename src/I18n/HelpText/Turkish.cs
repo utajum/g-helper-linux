@@ -203,6 +203,7 @@ internal static class Turkish
         ["ExtraWindow.checkBootSound"] = "Dizüstü açılırken ASUS sesini çalar. Donanım yazılımına yazılır.",
         ["ExtraWindow.checkDisableAudio"] = "Sanal mikrofon özelliğini kapatır ve ses işlemini durdurur.",
         ["ExtraWindow.checkDisableAsr"] = "Konuşmayı metne çevirmeyi kapatır, düğmesini gizler ve işlemini durdurur.",
+        ["ExtraWindow.checkSpeakerVolumeFix"] = "Cirrus hoparlör amplifikatörlü ASUS dizüstülerde ses düzeyi yalnızca üst hoparlörleri değiştirebilir. Bu, dizüstünün ses kartı için yazılım ses düzeyi ayarlar, böylece tüm hoparlörler ses düzeyini izler. Ev klasörünüze bir WirePlumber kuralı yazar ve WirePlumber'ı yeniden başlatır.",
 
         // Speech to text panel (its window and the Extra window)
         ["AsrPanel.buttonAsrToggle"] = "Konuşmayı metne çevirmeyi açar veya kapatır. Açıkken kısayol tuşu söylediklerinizi etkin uygulamaya yazar.",

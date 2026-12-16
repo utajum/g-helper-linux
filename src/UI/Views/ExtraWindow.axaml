@@ -1192,6 +1192,14 @@
                                       Margin="0,4"
                                       IsCheckedChanged="CheckDisableAsr_Changed" />
 
+                            <StackPanel x:Name="panelSpeakerVolumeFix" IsVisible="False">
+                                <CheckBox x:Name="checkSpeakerVolumeFix" Content="{i18n:Label speaker_volume_fix}"
+                                          Margin="0,4"
+                                          IsCheckedChanged="CheckSpeakerVolumeFix_Changed" />
+                                <TextBlock x:Name="labelSpeakerVolumeFixHint" Classes="label-dim" FontSize="11"
+                                           TextWrapping="Wrap" Margin="22,0,0,4" />
+                            </StackPanel>
+
                             <StackPanel>
                                 <CheckBox x:Name="checkLenovoMicFix"
                                           Content="Fix internal microphone distortion (limit mic boost)"

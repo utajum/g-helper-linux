@@ -203,6 +203,7 @@ internal static class Japanese
         ["ExtraWindow.checkBootSound"] = "ノート PC の起動時に ASUS のサウンドを鳴らします。ファームウェアに書き込まれます。",
         ["ExtraWindow.checkDisableAudio"] = "仮想マイク機能をオフにし、そのオーディオプロセスを止めます。",
         ["ExtraWindow.checkDisableAsr"] = "音声のテキスト化をオフにし、ボタンを隠してプロセスを停止します。",
+        ["ExtraWindow.checkSpeakerVolumeFix"] = "Cirrus スピーカーアンプ搭載の ASUS ノートPCでは、音量が上側のスピーカーしか変えない場合があります。これはノートPCのサウンドカードにソフトウェア音量を設定し、すべてのスピーカーが音量に従うようにします。ホームフォルダーに WirePlumber のルールを書き込み、WirePlumber を再起動します。",
 
         // Speech to text panel (its window and the Extra window)
         ["AsrPanel.buttonAsrToggle"] = "音声のテキスト化をオンまたはオフにします。オンのとき、ホットキーで話した内容がフォーカス中のアプリに入力されます。",
