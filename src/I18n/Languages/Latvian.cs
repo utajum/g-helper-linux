@@ -1310,7 +1310,6 @@ public static class Latvian
         ["headset_anc"] = "Trokšņu slāpēšana",
         ["headset_ambient"] = "Apkārtnes skaņa",
         ["headset_adaptive_anc"] = "Adaptīva trokšņu slāpēšana",
-        ["headset_anc_level"] = "Stiprums",
         ["matrix_text"] = "Teksts",
         ["matrix_text_line1"] = "1. rinda",
         ["matrix_text_line2"] = "2. rinda",

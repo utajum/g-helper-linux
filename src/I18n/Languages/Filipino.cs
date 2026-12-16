@@ -1310,7 +1310,6 @@ public static class Filipino
         ["headset_anc"] = "Pag-cancel ng ingay",
         ["headset_ambient"] = "Tunog sa paligid",
         ["headset_adaptive_anc"] = "Adaptive na pag-cancel ng ingay",
-        ["headset_anc_level"] = "Lakas",
         ["matrix_text"] = "Teksto",
         ["matrix_text_line1"] = "Linya 1",
         ["matrix_text_line2"] = "Linya 2",

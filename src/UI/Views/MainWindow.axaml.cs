@@ -255,7 +255,7 @@ public partial class MainWindow : Window
             _headsetWindow = new HeadsetWindow(headset);
             if (Helpers.AppConfig.Is("topmost"))
                 _headsetWindow.Topmost = true;
-            WindowPositioner.CenterOfMainWindowOrPrimaryMonitor(_headsetWindow);
+            WindowPositioner.LeftOf(_headsetWindow, this);
             _headsetWindow.Show();
             return;
         }

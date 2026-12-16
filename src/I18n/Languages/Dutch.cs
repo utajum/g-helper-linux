@@ -1255,7 +1255,6 @@ public static class Dutch
         ["headset_anc"] = "Ruisonderdrukking",
         ["headset_ambient"] = "Omgevingsgeluid",
         ["headset_adaptive_anc"] = "Adaptieve ruisonderdrukking",
-        ["headset_anc_level"] = "Sterkte",
         ["matrix_text"] = "Tekst",
         ["matrix_text_line1"] = "Regel 1",
         ["matrix_text_line2"] = "Regel 2",

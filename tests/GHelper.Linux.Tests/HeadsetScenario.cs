@@ -26,8 +26,7 @@ public static class HeadsetScenario
         var sb = new StringBuilder();
         sb.Append('[').Append(model.Name).Append("]\n");
         var hs = (AsusHeadset)Activator.CreateInstance(model)!;
-        var usb = new FakeUsb(sb);
-        typeof(Device).GetField("_usbProvider", BindingFlags.NonPublic | BindingFlags.Instance)!.SetValue(hs, usb);
+        UseFakeUsb(hs, sb);
 
         Step(sb, "caps", () => Caps(sb, hs));
         Step(sb, "sync", () => hs.SynchronizeDevice());
@@ -134,6 +133,10 @@ public static class HeadsetScenario
             hex = hex[..^2];
         return hex;
     }
+
+    /// <summary>Connects a headset to the fake HID transport; packets go to the log.</summary>
+    public static void UseFakeUsb(AsusHeadset hs, StringBuilder log) =>
+        typeof(Device).GetField("_usbProvider", BindingFlags.NonPublic | BindingFlags.Instance)!.SetValue(hs, new FakeUsb(log));
 
     /// <summary>
     /// Records each write. A read echoes the first 5 bytes of the last write, then fixed

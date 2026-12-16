@@ -53,26 +53,30 @@ public static class HeadsetList
             });
     }
 
+    /// <summary>Every ASUS headset model, in probe order.</summary>
+    internal static readonly Func<AsusHeadset>[] KnownModels =
+    [
+        () => new Models.DeltaII(),
+        () => new Models.DeltaIIKjp(),
+        () => new Models.Pelta(),
+        () => new Models.CetraSpeedNova(),
+        () => new Models.Clavis(),
+        () => new Models.DeltaS(),
+        () => new Models.CetraRgb(),
+        () => new Models.StrixGo24(),
+    ];
+
     /// <summary>Probes for all known ASUS headset models.</summary>
     [MethodImpl(MethodImplOptions.Synchronized)]
     public static void DetectAll()
     {
         if (Disabled)
             return;
-        if (AppConfig.Is("headset_test"))
-            Detect(new Models.DeltaII() { TestMode = true });
-
-        Detect(new Models.DeltaII());
-        Detect(new Models.DeltaIIKjp());
-        Detect(new Models.Pelta());
-        Detect(new Models.CetraSpeedNova());
-        Detect(new Models.Clavis());
-        Detect(new Models.DeltaS());
-        Detect(new Models.CetraRgb());
-        Detect(new Models.StrixGo24());
+        foreach (var model in KnownModels)
+            Detect(model());
     }
 
-    /// <summary>Connects a found headset, syncs it up to 3 times and drops it on disconnect.</summary>
+    /// <summary>Connects a found headset and adds it.</summary>
     private static void Detect(AsusHeadset hs)
     {
         if (!hs.IsDeviceConnected())
@@ -83,7 +87,7 @@ public static class HeadsetList
                 return;
         }
 
-        Logger.WriteLine("Detected a new " + hs.GetDisplayName() + (hs.TestMode ? " (Test)" : "") + " . Connecting...");
+        Logger.WriteLine("Detected a new " + hs.GetDisplayName() + " . Connecting...");
         try
         {
             hs.Connect();
@@ -93,7 +97,12 @@ public static class HeadsetList
             Logger.WriteLine(hs.GetDisplayName() + " failed to connect to device: " + e.Message);
             return;
         }
+        Add(hs);
+    }
 
+    /// <summary>Syncs a connected headset up to 3 times, adds it and drops it on disconnect.</summary>
+    internal static void Add(AsusHeadset hs)
+    {
         int tries = 0;
         while (!hs.IsDeviceReady && tries < 3)
         {

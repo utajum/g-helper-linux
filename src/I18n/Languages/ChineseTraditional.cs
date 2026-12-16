@@ -1258,7 +1258,6 @@ public static class ChineseTraditional
         ["headset_anc"] = "降噪",
         ["headset_ambient"] = "環境音",
         ["headset_adaptive_anc"] = "自適應降噪",
-        ["headset_anc_level"] = "強度",
         ["matrix_text"] = "文字",
         ["matrix_text_line1"] = "第 1 行",
         ["matrix_text_line2"] = "第 2 行",

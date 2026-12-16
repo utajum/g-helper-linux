@@ -1255,7 +1255,6 @@ public static class Hungarian
         ["headset_anc"] = "Zajszűrés",
         ["headset_ambient"] = "Környezeti hang",
         ["headset_adaptive_anc"] = "Adaptív zajszűrés",
-        ["headset_anc_level"] = "Erősség",
         ["matrix_text"] = "Szöveg",
         ["matrix_text_line1"] = "1. sor",
         ["matrix_text_line2"] = "2. sor",

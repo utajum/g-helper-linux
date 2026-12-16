@@ -1255,7 +1255,6 @@ public static class Czech
         ["headset_anc"] = "Potlačení hluku",
         ["headset_ambient"] = "Okolní zvuk",
         ["headset_adaptive_anc"] = "Adaptivní potlačení hluku",
-        ["headset_anc_level"] = "Síla",
         ["matrix_text"] = "Text",
         ["matrix_text_line1"] = "Řádek 1",
         ["matrix_text_line2"] = "Řádek 2",

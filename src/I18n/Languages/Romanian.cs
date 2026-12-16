@@ -1255,7 +1255,6 @@ public static class Romanian
         ["headset_anc"] = "Anulare zgomot",
         ["headset_ambient"] = "Sunet ambiental",
         ["headset_adaptive_anc"] = "Anulare zgomot adaptivă",
-        ["headset_anc_level"] = "Intensitate",
         ["matrix_text"] = "Text",
         ["matrix_text_line1"] = "Rândul 1",
         ["matrix_text_line2"] = "Rândul 2",

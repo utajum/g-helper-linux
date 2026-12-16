@@ -26,6 +26,14 @@ public static class HeadsetModelTests
                 $"golden text without a model: {string.Join(", ", missing)}; model without golden text: {string.Join(", ", extra)}");
         });
 
+        // A model class that DetectAll does not probe is never found.
+        Harness.Scenario("Headset_EveryModelIsDetected", _ =>
+        {
+            var probed = HeadsetList.KnownModels.Select(m => m().GetType().Name).Order(StringComparer.Ordinal);
+            Harness.Assert(probed.SequenceEqual(models.Select(m => m.Name)),
+                "probed: " + string.Join(", ", probed) + "; models: " + string.Join(", ", models.Select(m => m.Name)));
+        });
+
         foreach (var model in models)
         {
             Harness.Scenario($"Headset_{model.Name}_Packets", _ =>
@@ -68,22 +76,21 @@ public static class HeadsetModelTests
             Harness.Assert(color.R + color.G + color.B > 0, "the music color is not black");
         });
 
-        // The headset_test device: a test headset that FakeResponse answers.
+        // A Delta II on the fake HID transport goes through the list.
         Harness.Scenario("Headset_List", _ =>
         {
-            AppConfig.Set("headset_test", 1);
             int changed = 0, updated = 0;
             Action onChanged = () => changed++, onUpdated = () => updated++;
             HeadsetList.Changed += onChanged;
             HeadsetList.Updated += onUpdated;
             try
             {
-                HeadsetList.DetectAll();
-                var hs = HeadsetList.Snapshot().Single(h => h.TestMode);
+                HeadsetList.Add(Connected());
+                var hs = HeadsetList.Snapshot().Single();
                 Harness.Assert(hs.IsDeviceReady, "synced at connect");
                 Harness.AssertEqual(1, changed, "added");
-                HeadsetList.DetectAll();
-                Harness.AssertEqual(1, HeadsetList.Snapshot().Count(h => h.TestMode), "a second scan does not add it again");
+                HeadsetList.Add(Connected());
+                Harness.AssertEqual(1, HeadsetList.Snapshot().Count, "the same headset again is not added again");
 
                 updated = 0;
                 HeadsetList.RefreshBattery();
@@ -104,6 +111,13 @@ public static class HeadsetModelTests
                 HeadsetList.DropIfDisabled();
             }
         });
+    }
+
+    private static AsusHeadset Connected()
+    {
+        var hs = new GHelper.Linux.Peripherals.Headset.Models.DeltaII();
+        HeadsetScenario.UseFakeUsb(hs, new System.Text.StringBuilder());
+        return hs;
     }
 
     private sealed class RecordingUsb : UsbProvider

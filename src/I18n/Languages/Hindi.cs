@@ -1310,7 +1310,6 @@ public static class Hindi
         ["headset_anc"] = "शोर रद्दीकरण",
         ["headset_ambient"] = "आसपास की ध्वनि",
         ["headset_adaptive_anc"] = "अनुकूली शोर रद्दीकरण",
-        ["headset_anc_level"] = "तीव्रता",
         ["matrix_text"] = "टेक्स्ट",
         ["matrix_text_line1"] = "पंक्ति 1",
         ["matrix_text_line2"] = "पंक्ति 2",

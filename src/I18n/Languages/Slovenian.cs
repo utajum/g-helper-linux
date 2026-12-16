@@ -1310,7 +1310,6 @@ public static class Slovenian
         ["headset_anc"] = "Odpravljanje hrupa",
         ["headset_ambient"] = "Zvok okolice",
         ["headset_adaptive_anc"] = "Prilagodljivo odpravljanje hrupa",
-        ["headset_anc_level"] = "Moč",
         ["matrix_text"] = "Besedilo",
         ["matrix_text_line1"] = "Vrstica 1",
         ["matrix_text_line2"] = "Vrstica 2",
