@@ -74,6 +74,12 @@
     <Compile Include="../../src/Gpu/Block/GpuProcessList.cs" />
     <Compile Include="../../src/Gpu/Block/GpuAppCatalog.cs" />
     <Compile Include="../../src/Cli/DgpuLauncher.cs" />
+    <Compile Include="../../src/Cli/CommandLine.cs" />
+    <Compile Include="../../src/Cli/ICliTarget.cs" />
+    <Compile Include="../../src/Cli/CliDispatcher.cs" />
+    <Compile Include="../../src/Helpers/CommandIpc.cs" />
+    <Compile Include="../../src/Cli/CliClient.cs" />
+    <Compile Include="../../src/Gpu/GpuSwitchNow.cs" />
     <Compile Include="../../src/Gpu/NVidia/NvidiaProcessScanner.cs" />
     <!-- LinuxNvidiaGpuControl.GetTempViaNvml() NVML temp fallback + its interface -->
     <Compile Include="../../src/Gpu/NVidia/LinuxNvidiaGpuControl.cs" />

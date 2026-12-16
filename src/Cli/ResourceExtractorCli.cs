@@ -13,13 +13,13 @@ public static class ResourceExtractorCli
     /// </summary>
     public static int? TryDispatch(string[] args)
     {
-        if (args.Length >= 1 && args[0] == "--extract-helper")
+        if (args.Length >= 1 && args[0] == CommandLine.ExtractHelper)
             return ExtractHelper(args);
-        if (args.Length >= 1 && args[0] == "--install-gpu-helper")
+        if (args.Length >= 1 && args[0] == CommandLine.InstallGpuHelper)
             return InstallHelperResource("gpu-helper", args);
-        if (args.Length >= 1 && args[0] == "--apply-system-files")
+        if (args.Length >= 1 && args[0] == CommandLine.ApplySystemFiles)
             return GHelper.Linux.Install.Installer.ApplyAsRoot(args);
-        if (args.Length >= 1 && args[0] == "--remove-system-files")
+        if (args.Length >= 1 && args[0] == CommandLine.RemoveSystemFiles)
             return GHelper.Linux.Install.Installer.RemoveAsRoot(args);
         return null;
     }

@@ -95,6 +95,7 @@ G-Helper Linux is maintained by one developer. Donations pay for development tim
 │  Anime Matrix / Slash      LED matrix display control           │
 │  ROG Ally                  Controller mode, handheld config     │
 │  On-screen keyboard        Toggle with ghelper --osk            │
+│  Command line              ghelper --help: modes, GPU, battery  │
 │  XG Mobile dock            Dock lights + dock GPU fan curve     │
 │  Steam integration         Add to Steam, gamescope game mode    │
 │  FnLock remapping          Custom Fn key bindings               │

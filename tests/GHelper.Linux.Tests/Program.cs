@@ -49,6 +49,7 @@ public static class Program
             HotkeyMapTests.RunAll();
             Cs35l56SoftVolumeTests.RunAll();
             HeadsetModelTests.RunAll();
+            CliTests.RunAll();
         }
         finally
         {

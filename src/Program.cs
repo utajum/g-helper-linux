@@ -16,13 +16,13 @@ class Program
         UseInvariantGlobalizationWithoutIcu();
 
         // Before anything touches the environment the program inherits.
-        if (args.Length > 0 && args[0] == "--dgpu")
+        if (args.Length > 0 && args[0] == CommandLine.Dgpu)
         {
             Environment.Exit(DgpuLauncher.Run(args[1..]));
             return;
         }
 
-        if (args.Length > 0 && args[0] == "--asr-worker")
+        if (args.Length > 0 && args[0] == CommandLine.AsrWorker)
         {
             Environment.Exit(GHelper.Linux.Speech.AsrWorker.Run());
             return;
@@ -42,10 +42,18 @@ class Program
             return;
         }
 
+        // Commands, help and version: answered without starting a second instance.
+        // At a terminal, a warning follows when the Updates window marks system files for a fix.
+        if (CliClient.TryRun(args, Console.IsErrorRedirected ? null : GHelper.Linux.Install.Installer.ProblemLines) is int cliExit)
+        {
+            Environment.Exit(cliExit);
+            return;
+        }
+
         // "ghelper --osk" toggles the on-screen keyboard of a running
         // instance (hotkey/controller-chord friendly). When no instance is
         // running, normal startup continues and App opens the keyboard.
-        if (args.Contains("--osk") && CommandIpc.TrySend("toggle-osk"))
+        if (args.Contains(CommandLine.Osk) && CommandIpc.TrySend("toggle-osk"))
             return;
 
         // Last-resort logging: capture fatal exceptions to the log file before
@@ -62,7 +70,9 @@ class Program
         if (!App.TryAcquireSingleInstanceLock())
         {
             Console.Error.WriteLine("g-helper: another instance is already running - exiting");
-            CommandIpc.TrySend("show");
+            // A command started this one: the window stays in the tray.
+            if (!args.Contains(CommandLine.Tray))
+                CommandIpc.TrySend("show");
             Environment.Exit(0);
             return;
         }
