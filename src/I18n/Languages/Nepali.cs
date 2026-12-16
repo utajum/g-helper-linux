@@ -1311,6 +1311,11 @@ public static class Nepali
         ["headset_ambient"] = "वरपरको आवाज",
         ["headset_adaptive_anc"] = "अनुकूली शोर रद्द",
         ["headset_anc_level"] = "तीव्रता",
+        ["matrix_text"] = "पाठ",
+        ["matrix_text_line1"] = "पङ्क्ति 1",
+        ["matrix_text_line2"] = "पङ्क्ति 2",
+        ["matrix_text_running"] = "चल्ने पाठ",
+        ["matrix_flip"] = "180° घुमाउनुहोस्",
 
     };
 }

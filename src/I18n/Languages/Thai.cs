@@ -1259,6 +1259,11 @@ public static class Thai
         ["headset_ambient"] = "เสียงรอบข้าง",
         ["headset_adaptive_anc"] = "ตัดเสียงรบกวนแบบปรับตัว",
         ["headset_anc_level"] = "ความแรง",
+        ["matrix_text"] = "ข้อความ",
+        ["matrix_text_line1"] = "บรรทัด 1",
+        ["matrix_text_line2"] = "บรรทัด 2",
+        ["matrix_text_running"] = "ข้อความเลื่อน",
+        ["matrix_flip"] = "หมุน 180°",
 
     };
 }

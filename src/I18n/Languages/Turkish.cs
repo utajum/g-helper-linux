@@ -1256,6 +1256,11 @@ public static class Turkish
         ["headset_ambient"] = "Ortam sesi",
         ["headset_adaptive_anc"] = "Uyarlanabilir gürültü engelleme",
         ["headset_anc_level"] = "Güç",
+        ["matrix_text"] = "Metin",
+        ["matrix_text_line1"] = "Satır 1",
+        ["matrix_text_line2"] = "Satır 2",
+        ["matrix_text_running"] = "Kayan metin",
+        ["matrix_flip"] = "180° döndür",
 
     };
 }

@@ -1259,6 +1259,11 @@ public static class Korean
         ["headset_ambient"] = "주변 소리",
         ["headset_adaptive_anc"] = "적응형 노이즈 캔슬링",
         ["headset_anc_level"] = "강도",
+        ["matrix_text"] = "텍스트",
+        ["matrix_text_line1"] = "1행",
+        ["matrix_text_line2"] = "2행",
+        ["matrix_text_running"] = "스크롤 텍스트",
+        ["matrix_flip"] = "180° 회전",
 
     };
 }

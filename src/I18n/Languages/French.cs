@@ -1256,6 +1256,11 @@ public static class French
         ["headset_ambient"] = "Son ambiant",
         ["headset_adaptive_anc"] = "Réduction de bruit adaptative",
         ["headset_anc_level"] = "Intensité",
+        ["matrix_text"] = "Texte",
+        ["matrix_text_line1"] = "Ligne 1",
+        ["matrix_text_line2"] = "Ligne 2",
+        ["matrix_text_running"] = "Texte défilant",
+        ["matrix_flip"] = "Rotation de 180°",
 
     };
 }

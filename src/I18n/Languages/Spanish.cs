@@ -1256,6 +1256,11 @@ public static class Spanish
         ["headset_ambient"] = "Sonido ambiente",
         ["headset_adaptive_anc"] = "Cancelación de ruido adaptativa",
         ["headset_anc_level"] = "Intensidad",
+        ["matrix_text"] = "Texto",
+        ["matrix_text_line1"] = "Línea 1",
+        ["matrix_text_line2"] = "Línea 2",
+        ["matrix_text_running"] = "Texto desplazable",
+        ["matrix_flip"] = "Girar 180°",
 
     };
 }

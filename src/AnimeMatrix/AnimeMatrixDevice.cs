@@ -136,17 +136,35 @@ public class AnimeMatrixDevice : Device
 
     private int frameIndex;
 
-    private static AnimeType _model = AnimeType.GA402;
+    private readonly AnimeType _model;
+
+    /// <summary>Matrix model of this laptop, from <see cref="DetectModel"/>.</summary>
+    public AnimeType Model => _model;
 
     /// <inheritdoc />
     protected override string LogName => "Matrix";
 
+    private readonly int _textDeltaX;
+    private readonly int _textDeltaY;
+
+    // The matrix timer shows frames on a pool thread while SetMatrix builds new ones.
+    private readonly object _framesLock = new();
+
     /// <summary>Initialises the device, detecting the model and LED geometry.</summary>
-    public AnimeMatrixDevice() : base(0x0B05, 0x193B, 640)
+    public AnimeMatrixDevice() : this(true)
     {
-        if (AppConfig.ContainsModel("401"))
+    }
+
+    /// <summary>A device with the LED geometry of this laptop that sends nothing, for previews.</summary>
+    public static AnimeMatrixDevice ForPreview() => new(false);
+
+    private AnimeMatrixDevice(bool open) : base(0x0B05, 0x193B)
+    {
+        _maxFeatureReportLength = 640;
+        _model = DetectModel();
+
+        if (_model == AnimeType.GA401)
         {
-            _model = AnimeType.GA401;
             MaxColumns = 33;
             MaxRows = 55;
             LedCount = 1245;
@@ -155,9 +173,8 @@ public class AnimeMatrixDevice : Device
             LedStart = 1;
         }
 
-        if (AppConfig.ContainsModel("GU604"))
+        if (_model == AnimeType.GU604)
         {
-            _model = AnimeType.GU604;
             MaxColumns = 39;
             MaxRows = 92;
             LedCount = 1711;
@@ -165,10 +182,8 @@ public class AnimeMatrixDevice : Device
             FullRows = 9;
         }
 
-        if (AppConfig.ContainsModel("G635") || AppConfig.ContainsModel("G615") ||
-            AppConfig.ContainsModel("G835") || AppConfig.ContainsModel("G815"))
+        if (_model == AnimeType.STRIX)
         {
-            _model = AnimeType.STRIX;
             MaxColumns = 34;
             MaxRows = 68;
             LedCount = 810;
@@ -177,7 +192,16 @@ public class AnimeMatrixDevice : Device
         }
 
         _displayBuffer = new byte[LedCount];
+
+        _textDeltaX = 5 + (_model == AnimeType.STRIX ? 4 : 7 - FullRows / 2);
+        _textDeltaY = TextHeight - FullRows / 2 - 1;
+
+        if (open)
+            SetProvider();
     }
+
+    /// <summary>Height of the bitmap that text is drawn into.</summary>
+    public int TextHeight => MaxRows - FullRows;
 
     /// <summary>Creates an AnimeMatrixPacket (AOT-safe).</summary>
     private static AnimeMatrixPacket CreatePacket(params byte[] command) => new(command);
@@ -298,6 +322,13 @@ public class AnimeMatrixDevice : Device
     /// <summary>Sets a single LED by diagonal coordinates, converting to planar space.</summary>
     public void SetLedDiagonal(int x, int y, byte color, int deltaX = 0, int deltaY = 0)
     {
+        var (plX, plY) = Planar(x, y, deltaX, deltaY);
+        SetLedPlanar(plX, plY, color);
+    }
+
+    /// <summary>Converts diagonal coordinates, moved by deltaX and deltaY, to planar ones.</summary>
+    private static (int plX, int plY) Planar(int x, int y, int deltaX, int deltaY)
+    {
         x += deltaX;
         y -= deltaY;
 
@@ -307,7 +338,7 @@ public class AnimeMatrixDevice : Device
         if (x - y == -1)
             plX = -1;
 
-        SetLedPlanar(plX, plY, color);
+        return (plX, plY);
     }
 
     /// <summary>Clears the display buffer. If present is true, flushes to hardware.</summary>
@@ -345,24 +376,121 @@ public class AnimeMatrixDevice : Device
     /// <summary>Clears all stored animation frames and resets the frame index.</summary>
     public void ClearFrames()
     {
-        frames.Clear();
-        frameIndex = 0;
+        lock (_framesLock)
+        {
+            frames.Clear();
+            frameIndex = 0;
+        }
     }
 
     /// <summary>Takes a snapshot of the current display buffer as a new animation frame.</summary>
     public void AddFrame()
     {
-        frames.Add(_displayBuffer.ToArray());
+        lock (_framesLock)
+            frames.Add(_displayBuffer.ToArray());
     }
 
     /// <summary>Loads the next frame into the display buffer and flushes. Wraps at the end.</summary>
     public void PresentNextFrame()
     {
-        if (frameIndex >= frames.Count)
-            frameIndex = 0;
-        _displayBuffer = frames[frameIndex];
-        Present();
-        frameIndex++;
+        lock (_framesLock)
+        {
+            if (frames.Count == 0)
+                return;
+            if (frameIndex >= frames.Count)
+                frameIndex = 0;
+            _displayBuffer = frames[frameIndex];
+            Present();
+            frameIndex++;
+        }
+    }
+
+    /// <summary>
+    /// Writes lit text pixels to the display buffer, moved right by deltaX, then
+    /// by offsetX and offsetY LEDs on the planar grid.
+    /// </summary>
+    public void PlotText(IEnumerable<(int x, int y, byte v)> lit, int deltaX, int offsetX = 0, int offsetY = 0)
+    {
+        foreach (var (x, y, v) in lit)
+        {
+            var (plX, plY) = Planar(x, y, deltaX, _textDeltaY);
+            SetLedPlanar(plX + offsetX, plY + offsetY, v);
+        }
+    }
+
+    /// <summary>Clears the display buffer and draws the text lines at their rest position.</summary>
+    public void DrawText(IEnumerable<TextLine> lines)
+    {
+        Clear();
+        foreach (var line in lines)
+            PlotText(line.Lit, _textDeltaX, line.Offset.X, line.Offset.Y);
+    }
+
+    /// <summary>
+    /// Builds the frames of text that scrolls in from the right and out to the left.
+    /// Reversed frames scroll the other way, for text rotated by 180 degrees.
+    /// The scroll position stays where it was.
+    /// </summary>
+    public void BuildScrollFrames(IReadOnlyList<TextLine> lines, bool reverse)
+    {
+        lock (_framesLock)
+        {
+            int index = frameIndex;
+            ClearFrames();
+
+            int width = lines.Select(line => line.Width).DefaultIfEmpty(0).Max();
+            int pad = lines.Select(line => Math.Abs(line.Offset.Y) + 2 * Math.Abs(line.Offset.X)).DefaultIfEmpty(0).Max();
+
+            for (int shift = -pad; shift <= MaxRows + width + FullRows / 2 + 6 + pad; shift++)
+            {
+                Clear();
+                foreach (var line in lines)
+                    PlotText(line.Lit, 5 + MaxRows - shift, line.Offset.X, line.Offset.Y);
+                AddFrame();
+            }
+
+            if (reverse)
+                frames.Reverse();
+
+            frameIndex = index % frames.Count;
+        }
+    }
+
+    /// <summary>
+    /// Index of the text line with a lit pixel nearest to planar (x, y) at the
+    /// rest position, or -1 when no line has pixels.
+    /// </summary>
+    public int NearestLineIndex(IReadOnlyList<TextLine> lines, int x, int y)
+    {
+        int nearest = -1;
+        long best = long.MaxValue;
+
+        for (int i = 0; i < lines.Count; i++)
+        {
+            foreach (var (px, py, _) in lines[i].Lit)
+            {
+                var (plX, plY) = Planar(px, py, _textDeltaX, _textDeltaY);
+                long dx = x - plX - lines[i].Offset.X;
+                long dy = y - plY - lines[i].Offset.Y;
+                if (dx * dx + dy * dy < best)
+                {
+                    best = dx * dx + dy * dy;
+                    nearest = i;
+                }
+            }
+        }
+
+        return nearest;
+    }
+
+    /// <summary>Brightness of the LED at planar (x, y), or 0 where there is no LED.</summary>
+    public byte LedAt(int x, int y)
+    {
+        if (!IsRowInRange(y) || x < FirstX(y) || x >= Width(y))
+            return 0;
+
+        int address = RowToLinearAddress(y) - FirstX(y) + x;
+        return IsAddressableLed(address) ? _displayBuffer[address] : (byte)0;
     }
 
     /// <summary>Draws one bar of a 20-bar audio visualiser, using planar or diagonal layout.</summary>

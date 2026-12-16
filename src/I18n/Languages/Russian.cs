@@ -1256,6 +1256,11 @@ public static class Russian
         ["headset_ambient"] = "Звук окружения",
         ["headset_adaptive_anc"] = "Адаптивное шумоподавление",
         ["headset_anc_level"] = "Сила",
+        ["matrix_text"] = "Текст",
+        ["matrix_text_line1"] = "Строка 1",
+        ["matrix_text_line2"] = "Строка 2",
+        ["matrix_text_running"] = "Бегущая строка",
+        ["matrix_flip"] = "Повернуть на 180°",
 
     };
 }

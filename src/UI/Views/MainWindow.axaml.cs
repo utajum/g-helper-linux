@@ -1903,6 +1903,10 @@ public partial class MainWindow : Window
         App.AnimeMatrix?.SetDevice();
         if (sender == comboSlashMode)
             comboSlashBrightness.IsEnabled = mode != 0;
+        else if (_matrixWindow?.IsVisible == true)
+            _matrixWindow.RefreshMode();
+        else if (mode == AnimeMatrix.AniMatrixControl.ModeText)
+            ButtonMatrixSettings_Click(sender, new RoutedEventArgs());
     }
 
     private void ComboMatrixBrightness_SelectionChanged(object? sender, Avalonia.Controls.SelectionChangedEventArgs e)

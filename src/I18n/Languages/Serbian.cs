@@ -1259,6 +1259,11 @@ public static class Serbian
         ["headset_ambient"] = "Звук околине",
         ["headset_adaptive_anc"] = "Прилагодљиво поништавање буке",
         ["headset_anc_level"] = "Јачина",
+        ["matrix_text"] = "Текст",
+        ["matrix_text_line1"] = "Ред 1",
+        ["matrix_text_line2"] = "Ред 2",
+        ["matrix_text_running"] = "Покретни текст",
+        ["matrix_flip"] = "Ротирај за 180°",
 
     };
 }

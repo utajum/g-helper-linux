@@ -1259,6 +1259,11 @@ public static class Japanese
         ["headset_ambient"] = "外音取り込み",
         ["headset_adaptive_anc"] = "アダプティブ ノイズキャンセリング",
         ["headset_anc_level"] = "強さ",
+        ["matrix_text"] = "テキスト",
+        ["matrix_text_line1"] = "1 行目",
+        ["matrix_text_line2"] = "2 行目",
+        ["matrix_text_running"] = "スクロールテキスト",
+        ["matrix_flip"] = "180° 回転",
 
     };
 }
