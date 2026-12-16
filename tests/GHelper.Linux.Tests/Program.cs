@@ -26,6 +26,7 @@ public static class Program
         {
             Scenarios.RunAll();
             GpuSwitchTests.RunAll();
+            GpuTopologyTable.RunAll();
             GpuModuleTests.RunAll();
             ManualFanTests.RunAll();
             XrandrPanelTests.RunAll();
