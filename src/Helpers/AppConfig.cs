@@ -216,6 +216,21 @@ public static class AppConfig
         ScheduleWrite();
     }
 
+    /// <summary>Stores colors as a comma list of ARGB hex values.</summary>
+    public static void Set(string name, System.Drawing.Color[] colors) =>
+        Set(name, string.Join(",", colors.Select(c => c.ToArgb().ToString("x8"))));
+
+    /// <summary>The stored colors, filled up to <paramref name="count"/> with <paramref name="fill"/>.</summary>
+    public static System.Drawing.Color[] GetColors(string name, int count, System.Drawing.Color fill)
+    {
+        var colors = Enumerable.Repeat(fill, count).ToArray();
+        string[] stored = GetString(name)?.Split(',') ?? [];
+        for (int i = 0; i < count && i < stored.Length; i++)
+            if (int.TryParse(stored[i], System.Globalization.NumberStyles.HexNumber, null, out int argb))
+                colors[i] = System.Drawing.Color.FromArgb(argb);
+        return colors;
+    }
+
     public static void Remove(string name)
     {
         lock (_lock)

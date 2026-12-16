@@ -1359,6 +1359,7 @@ public class App : Application
             }
 
             ReapplyMousePeripheralState();
+            Peripherals.Keyboard.KeyboardList.RestoreLighting();
         }
         catch (Exception ex)
         {

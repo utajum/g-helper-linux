@@ -1,0 +1,907 @@
+using System.Drawing;
+using System.Runtime.CompilerServices;
+using GHelper.Linux.AnimeMatrix.Communication;
+using GHelper.Linux.AnimeMatrix.Communication.Platform;
+using GHelper.Linux.Helpers;
+using GHelper.Linux.USB;
+using HidSharp;
+using Device = GHelper.Linux.AnimeMatrix.Communication.Device;
+
+namespace GHelper.Linux.Peripherals.Keyboard;
+
+/// <summary>The lighting the user set for one profile of a keyboard.</summary>
+public readonly record struct KeyboardLighting(KeyboardLightingMode Mode, Color Color, Color Color2, Color Color3, AuraSpeed Speed, int Brightness);
+
+public enum KeyboardLightingMode : byte
+{
+    Static = 0,
+    Breathing = 1,
+    ColorCycle = 2,
+    Reactive = 3,
+    Wave = 4,
+    Ripple = 5,
+    StarryNight = 6,
+    Quicksand = 7,
+    Current = 8,
+    RainDrop = 9,
+    Direct = 15,
+}
+
+// External ROG/TUF keyboards on the vendor usage page 0xFF00 interface:
+// 64-byte output reports, device acks every packet
+public abstract class AsusKeyboard : Device, IPeripheral
+{
+    public event EventHandler? Disconnect;
+    public event EventHandler? BatteryUpdated;
+    public event EventHandler? KeyboardReadyChanged;
+    public event EventHandler? ProfileChanged;
+
+    private string? path;
+
+    protected byte reportId = 0x00;
+
+    public bool IsDeviceReady { get; protected set; }
+    public int Battery { get; protected set; }
+    public bool Charging { get; protected set; }
+
+    public AsusKeyboard(ushort vendorId, ushort productId) : base(vendorId, productId)
+    {
+    }
+
+    protected AsusKeyboard(ushort vendorId, ushort productId, string path, byte reportId) : base(vendorId, productId)
+    {
+        this.path = path;
+        this.reportId = reportId;
+    }
+
+    public void SetPath(string path)
+    {
+        this.path = path;
+    }
+
+    public PeripheralType DeviceType()
+    {
+        return PeripheralType.Keyboard;
+    }
+
+    public abstract string GetDisplayName();
+
+    public virtual bool HasBattery()
+    {
+        return false;
+    }
+
+    /// <summary>The keyboard has a battery when it is wireless.</summary>
+    public bool Wireless => HasBattery();
+
+    public virtual bool HasRGB()
+    {
+        return true;
+    }
+
+    public override bool Equals(object? obj)
+    {
+        return obj is AsusKeyboard item
+            && GetType() == item.GetType()
+            && VendorID().Equals(item.VendorID())
+            && ProductID().Equals(item.ProductID());
+    }
+
+    public override int GetHashCode()
+    {
+        return HashCode.Combine(GetType(), VendorID(), ProductID());
+    }
+
+    // candidate write interfaces for this device, vendor-page (0xFF00) ones first, then any
+    // other 64-byte-output collection as a fallback (some models expose it elsewhere)
+    protected virtual List<HidDevice> FindVendorDevices()
+    {
+        var vendor = new List<HidDevice>();
+        var others = new List<HidDevice>();
+        try
+        {
+            foreach (var device in DeviceList.Local.GetHidDevices(VendorID(), ProductID()))
+            {
+                if (path is not null)
+                {
+                    if (LinuxUsbProvider.PathMatches(device, path))
+                        vendor.Add(device);
+                    continue;
+                }
+                try
+                {
+                    if (device.GetMaxOutputReportLength() < 64)
+                        continue;
+                    if (device.GetReportDescriptor().DeviceItems.Any(item => item.Usages.GetAllValues().Any(usage => usage >> 16 == 0xFF00)))
+                        vendor.Add(device);
+                    else
+                        others.Add(device);
+                }
+                catch { }
+            }
+        }
+        catch { }
+        vendor.AddRange(others);
+        return vendor;
+    }
+
+    // existence only, no report-descriptor parsing: runs on every USB device-change event
+    public virtual bool IsDeviceConnected()
+    {
+        try
+        {
+            foreach (var device in DeviceList.Local.GetHidDevices(VendorID(), ProductID()))
+                if (path is null || LinuxUsbProvider.PathMatches(device, path))
+                    return true;
+        }
+        catch { }
+        return false;
+    }
+
+    public bool IsDeviceConnected(IEnumerable<HidDevice> devices)
+    {
+        foreach (var device in devices)
+            if (device.VendorID == VendorID() && device.ProductID == ProductID() && (path is null || LinuxUsbProvider.PathMatches(device, path)))
+                return true;
+        return false;
+    }
+
+    public override void SetProvider()
+    {
+        var candidates = FindVendorDevices();
+        if (candidates.Count == 0)
+            throw new IOException(GetDisplayName() + " HID device was not found on your machine.");
+
+        foreach (var device in candidates)
+        {
+            _usbProvider?.Dispose();
+            _usbProvider = new LinuxUsbProvider(_vendorId, _productId, device.DevicePath, USBTimeout());
+            if (candidates.Count == 1)
+            {
+                path = device.DevicePath;
+                Logger.WriteLine(GetDisplayName() + $": single candidate interface -> {path}");
+                return;
+            }
+            if (ProbeInterface())
+            {
+                path = device.DevicePath;
+                Logger.WriteLine(GetDisplayName() + $": interface answered probe -> {path}");
+                return;
+            }
+            Logger.WriteLine(GetDisplayName() + $": interface did not answer -> {device.DevicePath}");
+        }
+
+        // nothing answered: keep the first so the device still shows as detected
+        _usbProvider?.Dispose();
+        path = candidates[0].DevicePath;
+        _usbProvider = new LinuxUsbProvider(_vendorId, _productId, path, USBTimeout());
+        Logger.WriteLine(GetDisplayName() + $": no candidate answered, defaulting to {path}");
+    }
+
+    // the real control interface answers the version query with data; a decoy collection
+    // either stays silent or NAKs (0xFA), so validate the reply, not just that it exchanged
+    private bool ProbeInterface()
+    {
+        try
+        { Drain(USBPacketSize()); }
+        catch { }
+        byte[] packet = new byte[] { reportId, 0x12, 0x00 };
+        Array.Resize(ref packet, USBPacketSize());
+        byte[] response = new byte[USBPacketSize()];
+        try
+        {
+            Write(packet);
+            Read(response);
+        }
+        catch
+        {
+            return false;
+        }
+        return response[1] == 0x12 && response[2] == 0x00 && response[5] != 0xFA;
+    }
+
+    public virtual void Connect()
+    {
+        RestoreProfile();
+        SetProvider();
+        DeviceList.Local.Changed += Device_Changed;
+    }
+
+    public override void Dispose()
+    {
+        Logger.WriteLine(GetDisplayName() + ": Disposing");
+        StopEventListener();
+        DeviceList.Local.Changed -= Device_Changed;
+        base.Dispose();
+    }
+
+    protected virtual byte EventReportId => 0x70;
+
+    private PeripheralEventListener? events;
+
+    public void StartEventListener()
+    {
+        events ??= new PeripheralEventListener(VendorID(), ProductID(), GetDisplayName(), OnEventReport);
+        events.Start(path, reportId);
+    }
+
+    public void StopEventListener()
+    {
+        events?.Stop();
+    }
+
+    private void OnEventReport(byte[] buffer, int count)
+    {
+        if (count < 5 || buffer[1] != EventReportId)
+            return;
+
+        int reported = 0;
+        for (int i = 1; i <= ProfileCount(); i++)
+            if (buffer[4] == 1 << i)
+                reported = i;
+
+        if (reported == 0)
+            return;
+
+        int profile = reported == ProfileCount() ? 0 : reported;
+        if (profile == Profile)
+            return;
+
+        Profile = profile;
+        AppConfig.Set(ProfileConfigKey, profile);
+        Logger.WriteLine(GetDisplayName() + ": Active profile " + (profile + 1));
+        ProfileChanged?.Invoke(this, EventArgs.Empty);
+    }
+
+    private void Device_Changed(object? sender, DeviceListChangedEventArgs e)
+    {
+        CheckConnection();
+    }
+
+    public virtual void CheckConnection()
+    {
+        if (!IsDeviceConnected())
+        {
+            OnDisconnect();
+            return;
+        }
+        if (HasBattery())
+            ReadBattery();
+    }
+
+    protected virtual void OnDisconnect()
+    {
+        Logger.WriteLine(GetDisplayName() + ": OnDisconnect()");
+        Disconnect?.Invoke(this, EventArgs.Empty);
+    }
+
+    protected void SetDeviceReady(bool ready)
+    {
+        bool notify = IsDeviceReady != ready;
+        IsDeviceReady = ready;
+        if (notify)
+            KeyboardReadyChanged?.Invoke(this, EventArgs.Empty);
+    }
+
+    public virtual void SynchronizeDevice()
+    {
+        if (HasBattery())
+        {
+            ReadBattery();
+        }
+        else
+        {
+            SetDeviceReady(IsDeviceConnected());
+        }
+    }
+
+    public virtual int USBTimeout()
+    {
+        return 300;
+    }
+
+    public virtual int USBPacketSize()
+    {
+        return 65;
+    }
+
+    protected virtual byte[]? WriteForResponse(byte[] packet)
+    {
+        byte[]? response = WriteForResponseLocked(packet);
+        if (response is null && !IsDeviceConnected())
+            OnDisconnect();
+        return response;
+    }
+
+    [MethodImpl(MethodImplOptions.Synchronized)]
+    private byte[]? WriteForResponseLocked(byte[] packet)
+    {
+        Array.Resize(ref packet, USBPacketSize());
+
+        try
+        { Drain(USBPacketSize()); }
+        catch { }
+
+        // packets are logged with usb_packet_logger = 1, as for mice
+        bool log = AppConfig.Get("usb_packet_logger") == 1;
+        if (log)
+            Logger.WriteLine(GetDisplayName() + " OUT: " + BitConverter.ToString(packet, 0, Math.Min(21, packet.Length)));
+
+        byte[] response = new byte[USBPacketSize()];
+        try
+        {
+            Write(packet);
+            Read(response);
+
+            // An Omni receiver has one hidraw node for all its collections: skip the
+            // reports of the others until the answer to this command comes.
+            for (int i = 0; reportId != 0 && i < 8 && (response[0] != reportId || response[1] != packet[1]); i++)
+                Read(response);
+        }
+        catch (Exception e)
+        {
+            Logger.WriteLine(GetDisplayName() + ": Failed to communicate: " + e.Message);
+            return null;
+        }
+
+        if (log)
+            Logger.WriteLine(GetDisplayName() + " IN:  " + BitConverter.ToString(response, 0, Math.Min(21, response.Length)));
+        if (response[1] == 0xFF && response[2] == 0xAA)
+            return null;
+
+        return response;
+    }
+
+    // 12 12: factory layout id in [6] (3 DE, 4 UK, 5 FR, 17 US)
+    public int MultiLayout { get; private set; } = -1;
+
+    static readonly int[] IsoMultiLayouts = { 3, 4, 5, 7, 8, 11, 12, 15, 18, 19, 20, 23, 25 };
+    protected bool IsIsoLayout => IsoMultiLayouts.Contains(MultiLayout);
+
+    public void ReadMultiLayout()
+    {
+        byte[]? response = WriteForResponse(new byte[] { reportId, 0x12, 0x12 });
+        if (response is null || response[1] != 0x12 || response[2] != 0x12)
+            return;
+        MultiLayout = response[6];
+        Logger.WriteLine(GetDisplayName() + ": Multi layout " + MultiLayout);
+    }
+
+    public virtual bool HasAutoPowerOff()
+    {
+        return HasBattery();
+    }
+
+    public virtual bool HasLowBatteryWarning()
+    {
+        return HasBattery();
+    }
+
+    public int LowBatteryWarningStep()
+    {
+        return 10;
+    }
+
+    public int LowBatteryWarningMax()
+    {
+        return 50;
+    }
+
+    public Mouse.PowerOffSetting PowerOffSetting { get; protected set; } = Mouse.PowerOffSetting.Never;
+
+    private string LowBatteryConfigKey => $"keyboard_lowbattery_{GetType().Name}";
+    public int LowBatteryWarning => AppConfig.Get(LowBatteryConfigKey, 0);
+
+    public void SetEnergySettings(int lowBatteryWarning, Mouse.PowerOffSetting powerOff)
+    {
+        // 51 37 = low-battery alert %, 51 38 = idle/sleep timeout, one value each at [5]
+        WriteForResponse(new byte[] { reportId, 0x51, 0x37, 0x00, 0x00, (byte)lowBatteryWarning });
+        WriteForResponse(new byte[] { reportId, 0x51, 0x38, 0x00, 0x00, (byte)powerOff });
+        AppConfig.Set(LowBatteryConfigKey, lowBatteryWarning);
+        PowerOffSetting = powerOff;
+        Logger.WriteLine(GetDisplayName() + $": Energy sleep={powerOff} lowBattery={lowBatteryWarning}%");
+    }
+
+    // power query 12 01: [6] = battery %, [9] = charging, [7] = idle/sleep timeout;
+    // the low-battery alert level is not in the reply, so that one stays whatever was last set
+    protected virtual int ParseBattery(byte[] response)
+    {
+        return response[6];
+    }
+
+    public void ReadBattery()
+    {
+        if (!HasBattery() && !HasAutoPowerOff())
+            return;
+
+        byte[]? response = WriteForResponse(new byte[] { reportId, 0x12, 0x01 });
+        if (response is null)
+            return;
+
+        bool ok = response[1] == 0x12 && response[2] == 0x01;
+
+        if (HasBattery())
+        {
+            Battery = ok ? ParseBattery(response) : -1;
+            Charging = ok && response[9] == 1;
+
+            bool wasReady = IsDeviceReady;
+            SetDeviceReady(ok);
+
+            if (!IsDeviceReady)
+            {
+                if (wasReady)
+                    Logger.WriteLine(GetDisplayName() + ": Device gone");
+                return;
+            }
+
+            Logger.WriteLine(GetDisplayName() + ": Got Battery Percentage " + Battery + "% - Charging:" + Charging);
+            BatteryUpdated?.Invoke(this, EventArgs.Empty);
+        }
+
+        if (HasAutoPowerOff() && ok && (response[7] <= 4 || response[7] == 0xFF))
+            PowerOffSetting = (Mouse.PowerOffSetting)response[7];
+    }
+
+    public virtual KeyboardLightingMode[] SupportedLightingModes()
+    {
+        return new[]
+        {
+            KeyboardLightingMode.Static,
+            KeyboardLightingMode.Breathing,
+            KeyboardLightingMode.ColorCycle,
+            KeyboardLightingMode.Reactive,
+            KeyboardLightingMode.Wave,
+            KeyboardLightingMode.Ripple,
+            KeyboardLightingMode.StarryNight,
+            KeyboardLightingMode.Quicksand,
+            KeyboardLightingMode.Current,
+            KeyboardLightingMode.RainDrop,
+            KeyboardLightingMode.Direct,
+        };
+    }
+
+    public virtual bool HasPerKeyRGB()
+    {
+        return true;
+    }
+
+    public virtual int MediaKeyCount()
+    {
+        return 0;
+    }
+
+    public virtual bool HasKeyBindings()
+    {
+        return true;
+    }
+
+    public bool SetKeyBinding(ushort sourceCode, ushort actionCode)
+    {
+        byte[]? packet = KeyBindingPacket(sourceCode, actionCode);
+        if (packet is null)
+            return false;
+
+        byte[]? response = WriteForResponse(packet);
+        if (response is null)
+            return false;
+
+        Logger.WriteLine(GetDisplayName() + $": Key binding 0x{sourceCode:X4} -> 0x{actionCode:X4}");
+        AppConfig.Set(ConfigKey($"bind_{sourceCode:X4}"), actionCode == sourceCode ? 0 : actionCode);
+        return true;
+    }
+
+    // 51 20 srcCode 00 dstLo dstHi: source/target are the keyboard's own key codes
+    protected byte[]? KeyBindingPacket(ushort sourceCode, ushort actionCode)
+    {
+        if (sourceCode == 0 || actionCode == 0)
+            return null;
+
+        return new byte[]
+        {
+            reportId,
+            0x51,
+            0x20,
+            (byte)sourceCode,
+            0x00,
+            (byte)(actionCode & 0xFF),
+            (byte)((actionCode >> 8) & 0xFF),
+        };
+    }
+
+    // the FF terminator record also binds the key to its macro slot, no separate remap needed
+    public bool SetKeyCombo(ushort sourceCode, ushort comboId, ushort[] keys)
+    {
+        if (keys.Length == 0 || WriteForResponse(new byte[] { reportId, 0x51, 0x18, 0x02, 0x00, (byte)sourceCode }) is null)
+            return false;
+
+        var records = new List<byte[]>();
+        foreach (ushort key in keys)
+            records.Add(new byte[] { (byte)key, 2, 0, 0 });
+        for (int i = keys.Length - 1; i >= 0; i--)
+            records.Add(new byte[] { (byte)keys[i], 1, 0, 0 });
+        records.Add(new byte[] { 0xFF, 0, 0, 0 });
+
+        for (int sent = 0; sent < records.Count; sent += 4)
+        {
+            int count = Math.Min(4, records.Count - sent);
+            byte[] packet = new byte[5 + count * 4];
+            packet[0] = reportId;
+            packet[1] = 0x53;
+            packet[2] = (byte)sourceCode;
+            packet[3] = (byte)count;
+            packet[4] = sent > 0 ? (byte)1 : (byte)0;
+            for (int i = 0; i < count; i++)
+                records[sent + i].CopyTo(packet, 5 + i * 4);
+            if (WriteForResponse(packet) is null)
+                return false;
+        }
+
+        Logger.WriteLine(GetDisplayName() + $": Key combo 0x{sourceCode:X4} -> {keys.Length} keys");
+        AppConfig.Set(ConfigKey($"bind_{sourceCode:X4}"), comboId);
+        return true;
+    }
+
+    // device can't report bindings back; we track keys we've remapped ourselves (per profile)
+    public ushort GetKeyBinding(ushort sourceCode) => (ushort)AppConfig.Get(ConfigKey($"bind_{sourceCode:X4}"), 0);
+
+    // no reset-all command exists; re-map each remapped key, media keys too, back to itself (default)
+    public void ResetAllBindings()
+    {
+        foreach (ushort code in KeyLayout().SelectMany(row => row).Select(def => AuraKeyboardLayouts.Code(def.Name)).Distinct())
+            if (GetKeyBinding(code) != 0)
+                SetKeyBinding(code, code);
+        SaveLighting();
+    }
+
+    public virtual int MaxBrightness()
+    {
+        return 100;
+    }
+
+    public virtual bool SupportsColorSetting(KeyboardLightingMode mode)
+    {
+        return mode is KeyboardLightingMode.Static
+            or KeyboardLightingMode.Breathing
+            or KeyboardLightingMode.Reactive
+            or KeyboardLightingMode.StarryNight
+            or KeyboardLightingMode.Current
+            or KeyboardLightingMode.RainDrop;
+    }
+
+    public virtual bool SupportsColor2Setting(KeyboardLightingMode mode)
+    {
+        return mode is KeyboardLightingMode.Breathing
+            or KeyboardLightingMode.Reactive
+            or KeyboardLightingMode.StarryNight
+            or KeyboardLightingMode.Current
+            or KeyboardLightingMode.RainDrop;
+    }
+
+    // background colour behind the animated particles (stars / drops / current)
+    public virtual bool SupportsColor3Setting(KeyboardLightingMode mode)
+    {
+        return mode is KeyboardLightingMode.StarryNight
+            or KeyboardLightingMode.Current
+            or KeyboardLightingMode.RainDrop;
+    }
+
+    public virtual bool SupportsAnimationSpeed(KeyboardLightingMode mode)
+    {
+        return mode != KeyboardLightingMode.Static && mode != KeyboardLightingMode.Direct;
+    }
+
+    public virtual int LedCount()
+    {
+        return KeyLayout().Sum(row => row.Length);
+    }
+
+    protected virtual KeyboardLightingMode MapAuraMode(AuraMode mode)
+    {
+        return mode switch
+        {
+            AuraMode.AuraBreathe => KeyboardLightingMode.Breathing,
+            AuraMode.AuraColorCycle => KeyboardLightingMode.ColorCycle,
+            AuraMode.AuraRainbow => KeyboardLightingMode.Wave,
+            AuraMode.Star => KeyboardLightingMode.StarryNight,
+            AuraMode.Rain => KeyboardLightingMode.RainDrop,
+            AuraMode.Highlight => KeyboardLightingMode.Reactive,
+            AuraMode.Ripple => KeyboardLightingMode.Ripple,
+            _ => KeyboardLightingMode.Static,
+        };
+    }
+
+    // 51 2C mode 00 speed brightness% color_mode direction 02, colors as RGB triplets from [10]
+    protected virtual byte[] BuildAuraPacket(KeyboardLightingMode mode, Color color, Color color2, AuraSpeed speed, int brightnessPct)
+    {
+        byte[] packet = new byte[19];
+        packet[0] = reportId;
+        packet[1] = 0x51;
+        packet[2] = 0x2C;
+        packet[3] = (byte)mode;
+        packet[5] = AuraSpeedByte(speed);
+        packet[6] = (byte)Math.Min(100, brightnessPct);
+        packet[9] = 0x02;
+
+        // wave/ripple take a 4-byte-per-color list instead of triplets, use random color there
+        if (mode == KeyboardLightingMode.Wave || mode == KeyboardLightingMode.Ripple)
+        {
+            packet[7] = 1;
+            return packet;
+        }
+
+        // [7] colour mode: 1 random, 16 dual-colour (alternate colour2 with colour1)
+        if (color.R == 0 && color.G == 0 && color.B == 0)
+            packet[7] = 1;
+        else if (SupportsColor2Setting(mode) && (color2.R != 0 || color2.G != 0 || color2.B != 0))
+            packet[7] = 16;
+
+        packet[10] = color.R;
+        packet[11] = color.G;
+        packet[12] = color.B;
+        packet[13] = color2.R;
+        packet[14] = color2.G;
+        packet[15] = color2.B;
+
+        // colours from [16] are the background, always applied for modes that use one
+        if (SupportsColor3Setting(mode))
+        {
+            Color color3 = StoredLighting.Color3;
+            packet[16] = color3.R;
+            packet[17] = color3.G;
+            packet[18] = color3.B;
+        }
+        return packet;
+    }
+
+    // some models reject a single 51 2C packet for wave/ripple/quicksand and need the
+    // colour list split across a short chunk sequence instead
+    protected virtual bool UsesChunkedWaveEffects()
+    {
+        return false;
+    }
+
+    protected virtual byte AuraSpeedByte(AuraSpeed speed)
+    {
+        return speed == AuraSpeed.Slow ? (byte)255 : speed == AuraSpeed.Fast ? (byte)10 : (byte)30;
+    }
+
+    // chunk sequence tagged in [4], counting down to 0: wave/ripple 02/01/00, quicksand 01/00;
+    // the first chunk carries speed/brightness and random colour (no palette in the UI)
+    protected bool ApplyChunked(KeyboardLightingMode mode, AuraSpeed speed, int brightness, byte firstTag)
+    {
+        for (byte tag = firstTag; ; tag--)
+        {
+            byte[] packet = new byte[16];
+            packet[0] = reportId;
+            packet[1] = 0x51;
+            packet[2] = 0x2C;
+            packet[3] = (byte)mode;
+            packet[4] = tag;
+            if (tag == firstTag)
+            {
+                packet[5] = AuraSpeedByte(speed);
+                packet[6] = (byte)Math.Min(100, brightness);
+                packet[7] = 1;
+                packet[9] = 0x02;
+            }
+            if (WriteForResponse(packet) is null)
+                return false;
+            if (tag == 0)
+                return true;
+        }
+    }
+
+    public virtual bool ApplyLighting(KeyboardLightingMode mode, Color color, Color color2, AuraSpeed speed, int brightness)
+    {
+        if (!HasRGB())
+            return false;
+
+        if (UsesChunkedWaveEffects())
+        {
+            if (mode == KeyboardLightingMode.Wave || mode == KeyboardLightingMode.Ripple)
+                return ApplyChunked(mode, speed, brightness, 0x02);
+            if (mode == KeyboardLightingMode.Quicksand)
+                return ApplyChunked(mode, speed, brightness, 0x01);
+        }
+
+        byte[] packet = BuildAuraPacket(mode, color, color2, speed, brightness);
+        byte[]? response = WriteForResponse(packet);
+
+        if (response is not null)
+            Logger.WriteLine(GetDisplayName() + ": Lighting " + BitConverter.ToString(packet, 0, Math.Min(19, packet.Length)));
+        return response is not null;
+    }
+
+    protected virtual string? LayoutName()
+    {
+        return "StrixScopeII";
+    }
+
+    private AuraKeyboardLayouts.LayoutData Layout()
+    {
+        string? name = LayoutName();
+        if (name is not null && AuraKeyboardLayouts.Data.TryGetValue(name, out var data))
+            return data;
+        return AuraKeyboardLayouts.Data["StrixScopeII"];
+    }
+
+    /// <summary>The layout rows, then a row of the media keys M1..Mn when the keyboard has them.</summary>
+    public List<KeyDef[]> KeyLayout()
+    {
+        var rows = new List<KeyDef[]>(Layout().Rows);
+        if (MediaKeyCount() > 0)
+            rows.Add(Enumerable.Range(1, MediaKeyCount()).Select(i => new KeyDef("M" + i)).ToArray());
+        return rows;
+    }
+
+    // LED id for a grid position; positions past the map (media keys) fall back to identity
+    private static byte LedId(byte[] map, int gridIndex)
+    {
+        return gridIndex < map.Length ? map[gridIndex] : (byte)gridIndex;
+    }
+
+    // Direct per-key: C0 81 count 00, then (led, R, G, B) per key; 15 entries need 65
+    // bytes, one over the 64-byte Omni report (last key loses B), so max 14 per packet
+    public bool SetLedColors(Color[] colors)
+    {
+        var lighting = StoredLighting;
+        if (colors.Length > 0 && Array.TrueForAll(colors, c => c.ToArgb() == colors[0].ToArgb()))
+            return ApplyLighting(KeyboardLightingMode.Static, colors[0], Color.Black, lighting.Speed, lighting.Brightness);
+
+        byte Dim(byte channel) => (byte)(channel * lighting.Brightness / 100);
+
+        byte[] map = Layout().LedIds;
+        for (int i = 0; i < colors.Length; i += 14)
+        {
+            int count = Math.Min(14, colors.Length - i);
+            byte[] packet = new byte[5 + count * 4];
+            packet[0] = reportId;
+            packet[1] = 0xC0;
+            packet[2] = 0x81;
+            packet[3] = (byte)count;
+
+            for (int j = 0; j < count; j++)
+            {
+                packet[5 + j * 4] = LedId(map, i + j);
+                packet[6 + j * 4] = Dim(colors[i + j].R);
+                packet[7 + j * 4] = Dim(colors[i + j].G);
+                packet[8 + j * 4] = Dim(colors[i + j].B);
+            }
+
+            if (WriteForResponse(packet) is null)
+                return false;
+        }
+        return true;
+    }
+
+    public Color[] StoredKeyColors() => AppConfig.GetColors(ConfigKey("key_colors"), LedCount(), StoredLighting.Color);
+
+    public void StoreKeyColors(Color[] colors) => AppConfig.Set(ConfigKey("key_colors"), colors);
+
+    public bool SaveLighting()
+    {
+        byte[]? response = WriteForResponse(new byte[] { reportId, 0x50, 0x55 });
+        if (response is not null)
+            Logger.WriteLine(GetDisplayName() + ": Lighting saved");
+        return response is not null;
+    }
+
+    public int Profile { get; protected set; }
+
+    public virtual bool HasProfiles()
+    {
+        return true;
+    }
+
+    public virtual int ProfileCount()
+    {
+        return 6;
+    }
+
+    private string ProfileConfigKey => $"keyboard_profile_{GetType().Name}";
+
+    public void RestoreProfile()
+    {
+        Profile = Math.Clamp(AppConfig.Get(ProfileConfigKey, 0), 0, ProfileCount() - 1);
+    }
+
+    // 12 00: [11] = active profile, 1-6 with the internal 0 reported as 6;
+    // [10] = the effect being rendered, 0xF1 while the host drives the LEDs
+    public bool ReadProfile()
+    {
+        if (!HasProfiles())
+            return false;
+
+        byte[]? response = WriteForResponse(new byte[] { reportId, 0x12, 0x00 });
+        if (response is null || response[1] != 0x12 || response[2] != 0x00)
+            return false;
+
+        int reported = response[11];
+        if (reported < 1 || reported > ProfileCount())
+            return false;
+
+        Profile = reported == ProfileCount() ? 0 : reported;
+        AppConfig.Set(ProfileConfigKey, Profile);
+
+        if (response[10] == 0xF1)
+            Mode = KeyboardLightingMode.Direct;
+        else if (Enum.IsDefined(typeof(KeyboardLightingMode), response[10]))
+            Mode = (KeyboardLightingMode)response[10];
+
+        Logger.WriteLine(GetDisplayName() + $": Active profile {Profile + 1}, lighting {Mode}");
+        return true;
+    }
+
+    public bool SetProfile(int profile)
+    {
+        if (!HasProfiles() || profile < 0 || profile >= ProfileCount())
+            return false;
+
+        byte[]? response = WriteForResponse(new byte[] { reportId, 0x51, 0x00, 0x00, 0x00, (byte)profile });
+        if (response is null)
+            return false;
+
+        Profile = profile;
+        AppConfig.Set(ProfileConfigKey, profile);
+        Logger.WriteLine(GetDisplayName() + ": Profile set to " + (profile + 1));
+        return true;
+    }
+
+    public virtual bool SyncFromLaptopAura()
+    {
+        if (!HasRGB())
+            return false;
+
+        AuraMode mode = (AuraMode)AppConfig.Get("aura_mode");
+        AuraSpeed speed = (AuraSpeed)AppConfig.Get("aura_speed");
+        Color color = Color.FromArgb(AppConfig.Get("aura_color"));
+        Color color2 = Color.FromArgb(AppConfig.Get("aura_color2"));
+
+        if (!ApplyLighting(MapAuraMode(mode), color, color2, speed, StoredLighting.Brightness))
+            return false;
+        return SaveLighting();
+    }
+
+    private string ConfigKey(string name)
+    {
+        return $"kb_{GetType().Name}_p{Profile}_{name}";
+    }
+
+    public KeyboardLightingMode Mode { get; protected set; } = KeyboardLightingMode.Static;
+
+    public bool HasStoredLighting => AppConfig.Get(ConfigKey("mode")) >= 0;
+
+    /// <summary>The lighting of the current profile; without a stored one, the mode the keyboard reported.</summary>
+    public KeyboardLighting StoredLighting
+    {
+        get => new(
+            HasStoredLighting ? (KeyboardLightingMode)AppConfig.Get(ConfigKey("mode"), 0) : Mode,
+            Color.FromArgb(AppConfig.Get(ConfigKey("color"), Color.Red.ToArgb())),
+            Color.FromArgb(AppConfig.Get(ConfigKey("color2"), Color.Black.ToArgb())),
+            Color.FromArgb(AppConfig.Get(ConfigKey("color3"), Color.Black.ToArgb())),
+            (AuraSpeed)AppConfig.Get(ConfigKey("speed"), (int)AuraSpeed.Normal),
+            AppConfig.Get(ConfigKey("brightness"), 100));
+        set
+        {
+            AppConfig.Set(ConfigKey("mode"), (int)value.Mode);
+            AppConfig.Set(ConfigKey("color"), value.Color.ToArgb());
+            AppConfig.Set(ConfigKey("color2"), value.Color2.ToArgb());
+            AppConfig.Set(ConfigKey("color3"), value.Color3.ToArgb());
+            AppConfig.Set(ConfigKey("speed"), (int)value.Speed);
+            AppConfig.Set(ConfigKey("brightness"), value.Brightness);
+        }
+    }
+
+    public bool ApplyStoredLighting()
+    {
+        if (!HasStoredLighting)
+            return false;
+        var lighting = StoredLighting;
+        if (lighting.Mode == KeyboardLightingMode.Direct)
+            return SetLedColors(StoredKeyColors());
+        return ApplyLighting(lighting.Mode, lighting.Color, lighting.Color2, lighting.Speed, lighting.Brightness);
+    }
+
+    public bool HasTransientLighting => StoredLighting.Mode == KeyboardLightingMode.Direct;
+}

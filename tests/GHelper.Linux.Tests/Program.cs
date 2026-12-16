@@ -51,6 +51,7 @@ public static class Program
             HeadsetModelTests.RunAll();
             CliTests.RunAll();
             MatrixTextTests.RunAll();
+            KeyboardTests.RunAll();
         }
         finally
         {

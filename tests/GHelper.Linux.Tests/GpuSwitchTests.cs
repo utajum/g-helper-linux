@@ -1135,7 +1135,7 @@ public static class GpuSwitchTests
         Harness.Scenario("AuraGpuColor_OtherModeUntouched", sb =>
         {
             Wmi(sb, 1, false);
-            AppConfig.Set("aura_mode", (int)USB.AuraMode.Static);
+            AppConfig.Set("aura_mode", (int)USB.AuraMode.AuraStatic);
             USB.CustomRgb.Calls = 0;
             sb.Controller.RequestModeSwitch(GpuMode.Eco);
             Harness.AssertEqual(0, USB.CustomRgb.Calls, "static color stays");

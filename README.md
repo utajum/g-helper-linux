@@ -102,6 +102,7 @@ G-Helper Linux is maintained by one developer. Donations pay for development tim
 │  NumberPad                 Trackpad numpad emulation             │
 │  Mouse / peripherals       DPI, polling, Logitech HID++         │
 │  ASUS headsets             Lighting, EQ, sidetone, battery      │
+│  ASUS keyboards            Lighting, per-key colors, bindings   │
 │  System monitor            CPU/GPU/RAM dashboard + tray stats   │
 │  Self-updater              In-app update check + changelog      │
 │  System tray               Background tray icon + context menu  │
@@ -532,6 +533,7 @@ g-helper-linux/
       PeripheralsProvider.cs              # Device discovery
       Mouse/                              # Mouse DPI / polling config
       Headset/                            # ASUS headset settings
+      Keyboard/                           # ASUS external keyboards
       Logitech/                           # Logitech HID++ protocol
     USB/
       AsusHid.cs                          # ASUS HID protocol
@@ -588,6 +590,7 @@ g-helper-linux/
         FnLockWindow.axaml / .cs          # FnLock key config
         MouseWindow.axaml / .cs           # Mouse/peripheral settings
         HeadsetWindow.axaml / .cs         # ASUS headset settings
+        KeyboardWindow.axaml / .cs        # ASUS keyboard settings
         NvidiaProcessesWindow.axaml / .cs # dGPU process viewer
         OnScreenKeyboardWindow.axaml / .cs # On-screen keyboard
         UpdatesWindow.axaml / .cs         # Self-updater
