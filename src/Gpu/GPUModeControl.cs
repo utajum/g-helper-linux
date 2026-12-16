@@ -34,7 +34,8 @@ public enum GpuSwitchResult
     Deferred,
     /// <summary>Write failed (sysfs error, permission denied, etc.).</summary>
     Failed,
-    /// <summary>Eco mode blocked - MUX was set to 0 (Ultimate) this boot session. Reboot first.</summary>
+    /// <summary>Eco mode blocked - MUX was set to 0 (Ultimate) this boot session (reboot first),
+    /// or the dGPU is the only GPU and Eco would turn the screen off.</summary>
     EcoBlocked,
     /// <summary>dgpu_disable=0 was written but the dGPU did not re-enumerate on the
     /// PCI bus after rescan (slow/stuck firmware). UI should advise a reboot.</summary>
@@ -111,6 +112,9 @@ public class GPUModeControl
     /// </summary>
     public GpuSwitchResult RequestModeSwitch(GpuMode target)
     {
+        if (EcoHidesOnlyGpu(target))
+            return GpuSwitchResult.EcoBlocked;
+
         if (!_switchLock.Wait(0))
         {
             // A hardware switch is blocking - can't start another.
@@ -182,6 +186,9 @@ public class GPUModeControl
     /// </summary>
     public GpuSwitchResult TryReleaseAndSwitch(GpuMode target = GpuMode.Eco)
     {
+        if (EcoHidesOnlyGpu(target))
+            return GpuSwitchResult.EcoBlocked;
+
         if (!_switchLock.Wait(0))
             return GpuSwitchResult.AlreadySet;
 
@@ -214,6 +221,12 @@ public class GPUModeControl
     public GpuSwitchResult ScheduleModeForReboot(GpuMode target)
     {
         Logger.WriteLine($"GPUModeControl: ScheduleModeForReboot({target})");
+
+        if (EcoHidesOnlyGpu(target))
+        {
+            GpuBootFiles.Clean();
+            return GpuSwitchResult.EcoBlocked;
+        }
 
         // SAFETY: If scheduling Eco but MUX is latched to 0, the user changed from
         // Ultimate to Eco without rebooting. After reboot MUX=0 + dgpu_disable=1 = black screen.
@@ -276,6 +289,15 @@ public class GPUModeControl
         return GpuSwitchResult.RebootRequired;
     }
 
+    // No iGPU and no MUX to move the panel: Eco would hide the only GPU and blank the screen.
+    private bool EcoHidesOnlyGpu(GpuMode target)
+    {
+        if (target != GpuMode.Eco || !DgpuPci.IsOnlyGpu() || _mux.Effective >= 0)
+            return false;
+        Logger.WriteLine("GPUModeControl: Eco refused - the dGPU is the only GPU and drives the panel");
+        return true;
+    }
+
     /// <summary>
     /// On startup: check if config has a pending GPU mode that differs from
     /// current hardware state. If so, try to apply it.
@@ -328,6 +350,10 @@ public class GPUModeControl
         if (!AppConfig.Is("gpu_auto"))
             return GpuSwitchResult.AlreadySet;
 
+        // The only GPU has no Eco leg: an Optimized config left from before must not switch.
+        if (DgpuPci.IsOnlyGpu())
+            return GpuSwitchResult.AlreadySet;
+
         return Backend.AutoSwitch();
     }
 
@@ -361,7 +387,8 @@ public class GPUModeControl
     /// Universal, vendor-neutral, Eco-resilient test for whether this machine
     /// has a second GPU at all. GPU mode switching (Eco / Standard / Ultimate),
     /// the GPU backend selector and the GPU boot integration only make sense
-    /// with two GPUs; with a single (integrated) GPU only tuning applies.
+    /// with two GPUs; with a single GPU (an iGPU, or a dGPU next to a CPU
+    /// without an iGPU) only tuning applies.
     ///
     ///   1. Live PCI scan: two or more display-class (0x03xxxx) functions on
     ///      the bus, or <see cref="DgpuPci.Find"/> finds a non-boot dGPU.
@@ -373,22 +400,26 @@ public class GPUModeControl
     ///   4. ASUS firmware: dgpu_disable / gpu_mux_mode attributes, vetoed by
     ///      the NoGpu() model list (some iGPU-only firmwares expose the
     ///      attribute anyway).
+    ///   5. Not when the dGPU is the only GPU and drives the panel
+    ///      (<see cref="DgpuPci.IsOnlyGpu"/>), unless 2 or 4 applies.
     /// </summary>
     public static bool HasSecondGpu()
     {
         if (DgpuPci.CountDisplayFunctions() >= 2)
             return true;
-        if (DgpuPci.Find() != null)
-            return true;
         if (GpuBootFiles.EcoBlocksPresent())
+            return true;
+        if (!AppConfig.NoGpu() && (HasAsusAttr(AsusAttributes.DgpuDisable) || HasAsusAttr(AsusAttributes.GpuMuxMode)))
+            return true;
+        if (DgpuPci.IsOnlyGpu())
+            return false;
+        if (DgpuPci.Find() != null)
             return true;
         // nvidia/nouveau bound with no matching device = dGPU hot-removed.
         // These drivers never load on machines without NVIDIA hardware.
         if (Platform.Linux.LinuxAsusWmi.HasNvidiaModuleLoaded())
             return true;
         if (DgpuPci.ValidatedSlotCached())
-            return true;
-        if (!AppConfig.NoGpu() && (HasAsusAttr(AsusAttributes.DgpuDisable) || HasAsusAttr(AsusAttributes.GpuMuxMode)))
             return true;
         return false;
     }

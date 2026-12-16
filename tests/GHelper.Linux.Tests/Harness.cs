@@ -273,6 +273,22 @@ public static class Harness
             LinuxAsusWmi.InvalidateGpuPresenceCache();
         }
 
+        /// <summary>NVIDIA card as the only GPU (AMD CPU without an iGPU):
+        /// boot display, eDP panel connected, card awake.</summary>
+        public void WriteFakeNvidiaOnlyGpu()
+        {
+            string dev = Path.Combine(TempRoot, "sys", "bus", "pci", "devices", "0000:01:00.0");
+            string conn = Path.Combine(dev, "drm", "card1", "card1-eDP-1");
+            Directory.CreateDirectory(conn);
+            Directory.CreateDirectory(Path.Combine(dev, "power"));
+            File.WriteAllText(Path.Combine(dev, "vendor"), "0x10de\n");
+            File.WriteAllText(Path.Combine(dev, "class"), "0x030000\n");
+            File.WriteAllText(Path.Combine(dev, "boot_vga"), "1\n");
+            File.WriteAllText(Path.Combine(conn, "status"), "connected\n");
+            File.WriteAllText(Path.Combine(dev, "power", "runtime_status"), "active\n");
+            LinuxAsusWmi.InvalidateGpuPresenceCache();
+        }
+
         /// <summary>Second display-class function from a vendor the dGPU
         /// scan does not know (Intel Arc): only the class count sees it.</summary>
         public void WriteFakeIntelDisplayDevice()

@@ -583,8 +583,8 @@ public partial class MainWindow : Window
         panelGpuModes.Columns = visibleGpuButtons;
     }
 
-    /// <summary>runtime PM status ("active"/"suspended") of the first non-boot
-    /// discrete GPU on the PCI bus, or null when no dGPU is present.</summary>
+    /// <summary>runtime PM status ("active"/"suspended") of the discrete GPU
+    /// on the PCI bus, or null when no dGPU is present.</summary>
     private static string? ReadDgpuRuntimeStatus()
         => Gpu.GPUModeControl.DgpuRuntimeStatus();
 
