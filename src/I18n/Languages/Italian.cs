@@ -1070,6 +1070,8 @@ public static class Italian
         ["peripherals_disable_logitech_hint"] = "Interrompe scansioni HID++ e nasconde i pannelli Logitech.",
         ["peripherals_disable_asus"] = "Disabilita supporto mouse/tastiera ASUS",
         ["peripherals_disable_asus_hint"] = "Interrompe scansioni USB ASUS e nasconde i loro pannelli. Richiede riavvio.",
+        ["peripherals_disable_asus_headset"] = "Disabilita supporto cuffie ASUS",
+        ["peripherals_disable_asus_headset_hint"] = "Interrompe le scansioni delle cuffie ASUS e nasconde i loro pannelli.",
         ["receivers_open"] = "Ricevitori Logitech...",
         ["receivers_title"] = "Ricevitori Logitech",
         ["receivers_none"] = "Nessun ricevitore Logitech trovato. Collega un ricevitore Unifying o Bolt.",
@@ -1241,6 +1243,19 @@ public static class Italian
         ["mouse_clockwise"] = "Senso orario",
         ["mouse_counter_clockwise"] = "Senso antiorario",
         ["mouse_sync_aura"] = "Sincronizza con il laptop",
+        ["headset_light_music"] = "Musica",
+        ["headset_light_mqa"] = "Indicatore MQA",
+        ["headset_mic_boom"] = "Asta",
+        ["headset_mic_inline"] = "Sul cavo",
+        ["headset_mic_external"] = "Esterno",
+        ["headset_voice_prompt"] = "Avviso vocale",
+        ["headset_prompt_english"] = "Inglese",
+        ["headset_prompt_chinese"] = "Cinese",
+        ["headset_prompt_sound"] = "Solo suono",
+        ["headset_anc"] = "Cancellazione del rumore",
+        ["headset_ambient"] = "Suono ambientale",
+        ["headset_adaptive_anc"] = "Cancellazione del rumore adattiva",
+        ["headset_anc_level"] = "Intensità",
 
     };
 }

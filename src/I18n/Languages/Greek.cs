@@ -1073,6 +1073,8 @@ public static class Greek
         ["peripherals_disable_logitech_hint"] = "Σταματά τη σάρωση HID++ και αποκρύπτει τα πάνελ συσκευών Logitech.",
         ["peripherals_disable_asus"] = "Απενεργοποίηση υποστήριξης ποντικιών/πληκτρολογίων ASUS",
         ["peripherals_disable_asus_hint"] = "Σταματά τη σάρωση USB της ASUS και αποκρύπτει τα πάνελ συσκευών της. Απαιτείται επανεκκίνηση.",
+        ["peripherals_disable_asus_headset"] = "Απενεργοποίηση υποστήριξης ακουστικών ASUS",
+        ["peripherals_disable_asus_headset_hint"] = "Σταματά τη σάρωση ακουστικών ASUS και αποκρύπτει τα πάνελ συσκευών τους.",
         ["receivers_open"] = "Δέκτες Logitech...",
         ["receivers_title"] = "Δέκτες Logitech",
         ["receivers_none"] = "Δεν βρέθηκε δέκτης Logitech. Συνδέστε έναν δέκτη Unifying ή Bolt.",
@@ -1244,6 +1246,19 @@ public static class Greek
         ["mouse_clockwise"] = "Δεξιόστροφα",
         ["mouse_counter_clockwise"] = "Αριστερόστροφα",
         ["mouse_sync_aura"] = "Συγχρονισμός με το laptop",
+        ["headset_light_music"] = "Μουσική",
+        ["headset_light_mqa"] = "Ένδειξη MQA",
+        ["headset_mic_boom"] = "Βραχίονας",
+        ["headset_mic_inline"] = "Στο καλώδιο",
+        ["headset_mic_external"] = "Εξωτερικό",
+        ["headset_voice_prompt"] = "Φωνητική ειδοποίηση",
+        ["headset_prompt_english"] = "Αγγλικά",
+        ["headset_prompt_chinese"] = "Κινέζικα",
+        ["headset_prompt_sound"] = "Μόνο ήχος",
+        ["headset_anc"] = "Ακύρωση θορύβου",
+        ["headset_ambient"] = "Ήχος περιβάλλοντος",
+        ["headset_adaptive_anc"] = "Προσαρμοστική ακύρωση θορύβου",
+        ["headset_anc_level"] = "Ένταση",
 
     };
 }

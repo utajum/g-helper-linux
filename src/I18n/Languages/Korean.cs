@@ -1073,6 +1073,8 @@ public static class Korean
         ["peripherals_disable_logitech_hint"] = "HID++ 스캔을 중지하고 Logitech 장치 패널을 숨깁니다.",
         ["peripherals_disable_asus"] = "ASUS 마우스/키보드 지원 비활성화",
         ["peripherals_disable_asus_hint"] = "ASUS USB 스캔을 중지하고 장치 패널을 숨깁니다. 다시 시작이 필요합니다.",
+        ["peripherals_disable_asus_headset"] = "ASUS 헤드셋 지원 비활성화",
+        ["peripherals_disable_asus_headset_hint"] = "ASUS 헤드셋 스캔을 중지하고 장치 패널을 숨깁니다.",
         ["receivers_open"] = "Logitech 수신기...",
         ["receivers_title"] = "Logitech 수신기",
         ["receivers_none"] = "Logitech 수신기를 찾을 수 없습니다. Unifying 또는 Bolt 수신기를 연결하세요.",
@@ -1244,6 +1246,19 @@ public static class Korean
         ["mouse_clockwise"] = "시계 방향",
         ["mouse_counter_clockwise"] = "반시계 방향",
         ["mouse_sync_aura"] = "노트북과 동기화",
+        ["headset_light_music"] = "음악",
+        ["headset_light_mqa"] = "MQA 표시등",
+        ["headset_mic_boom"] = "붐 마이크",
+        ["headset_mic_inline"] = "인라인",
+        ["headset_mic_external"] = "외부",
+        ["headset_voice_prompt"] = "음성 안내",
+        ["headset_prompt_english"] = "영어",
+        ["headset_prompt_chinese"] = "중국어",
+        ["headset_prompt_sound"] = "소리만",
+        ["headset_anc"] = "노이즈 캔슬링",
+        ["headset_ambient"] = "주변 소리",
+        ["headset_adaptive_anc"] = "적응형 노이즈 캔슬링",
+        ["headset_anc_level"] = "강도",
 
     };
 }

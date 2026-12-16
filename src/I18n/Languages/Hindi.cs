@@ -1125,6 +1125,8 @@ public static class Hindi
         ["peripherals_disable_logitech_hint"] = "HID++ स्कैनिंग रोकता है और Logitech डिवाइस पैनल छिपाता है।",
         ["peripherals_disable_asus"] = "ASUS माउस/कीबोर्ड समर्थन अक्षम करें",
         ["peripherals_disable_asus_hint"] = "ASUS USB स्कैनिंग रोकता है और इसके डिवाइस पैनल छिपाता है। पुनरारंभ आवश्यक है।",
+        ["peripherals_disable_asus_headset"] = "ASUS हेडसेट समर्थन अक्षम करें",
+        ["peripherals_disable_asus_headset_hint"] = "ASUS हेडसेट स्कैनिंग रोकता है और उनके डिवाइस पैनल छिपाता है।",
         ["receivers_open"] = "Logitech रिसीवर...",
         ["receivers_title"] = "Logitech रिसीवर",
         ["receivers_none"] = "कोई Logitech रिसीवर नहीं मिला। Unifying या Bolt रिसीवर लगाएं।",
@@ -1296,6 +1298,19 @@ public static class Hindi
         ["mouse_clockwise"] = "घड़ी की दिशा में",
         ["mouse_counter_clockwise"] = "घड़ी की उल्टी दिशा में",
         ["mouse_sync_aura"] = "लैपटॉप के साथ सिंक",
+        ["headset_light_music"] = "संगीत",
+        ["headset_light_mqa"] = "MQA संकेतक",
+        ["headset_mic_boom"] = "बूम",
+        ["headset_mic_inline"] = "केबल पर",
+        ["headset_mic_external"] = "बाहरी",
+        ["headset_voice_prompt"] = "आवाज़ सूचना",
+        ["headset_prompt_english"] = "अंग्रेज़ी",
+        ["headset_prompt_chinese"] = "चीनी",
+        ["headset_prompt_sound"] = "केवल ध्वनि",
+        ["headset_anc"] = "शोर रद्दीकरण",
+        ["headset_ambient"] = "आसपास की ध्वनि",
+        ["headset_adaptive_anc"] = "अनुकूली शोर रद्दीकरण",
+        ["headset_anc_level"] = "तीव्रता",
 
     };
 }

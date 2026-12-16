@@ -1070,6 +1070,8 @@ public static class Hungarian
         ["peripherals_disable_logitech_hint"] = "Leállítja a HID++ keresést és elrejti a Logitech eszközpaneleket.",
         ["peripherals_disable_asus"] = "ASUS egér/billentyűzet támogatás letiltása",
         ["peripherals_disable_asus_hint"] = "Leállítja az ASUS USB keresést és elrejti annak eszközpaneleit. Újraindítás szükséges.",
+        ["peripherals_disable_asus_headset"] = "ASUS headset támogatás letiltása",
+        ["peripherals_disable_asus_headset_hint"] = "Leállítja az ASUS headsetek szkennelését, és elrejti az eszközpaneljeiket.",
         ["receivers_open"] = "Logitech vevők...",
         ["receivers_title"] = "Logitech vevők",
         ["receivers_none"] = "Nem található Logitech vevő. Csatlakoztasson egy Unifying vagy Bolt vevőt.",
@@ -1241,6 +1243,19 @@ public static class Hungarian
         ["mouse_clockwise"] = "Jobbra forog",
         ["mouse_counter_clockwise"] = "Balra forog",
         ["mouse_sync_aura"] = "Szinkronizálás laptoppal",
+        ["headset_light_music"] = "Zene",
+        ["headset_light_mqa"] = "MQA jelző",
+        ["headset_mic_boom"] = "Mikrofonkar",
+        ["headset_mic_inline"] = "Kábelen",
+        ["headset_mic_external"] = "Külső",
+        ["headset_voice_prompt"] = "Hangos értesítés",
+        ["headset_prompt_english"] = "Angol",
+        ["headset_prompt_chinese"] = "Kínai",
+        ["headset_prompt_sound"] = "Csak hang",
+        ["headset_anc"] = "Zajszűrés",
+        ["headset_ambient"] = "Környezeti hang",
+        ["headset_adaptive_anc"] = "Adaptív zajszűrés",
+        ["headset_anc_level"] = "Erősség",
 
     };
 }

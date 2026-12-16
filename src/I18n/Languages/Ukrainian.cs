@@ -1070,6 +1070,8 @@ public static class Ukrainian
         ["peripherals_disable_logitech_hint"] = "Припиняє сканування HID++ та приховує панелі пристроїв Logitech.",
         ["peripherals_disable_asus"] = "Вимкнути підтримку миші/клавіатури ASUS",
         ["peripherals_disable_asus_hint"] = "Припиняє сканування USB ASUS та приховує панелі його пристроїв. Потрібен перезапуск.",
+        ["peripherals_disable_asus_headset"] = "Вимкнути підтримку гарнітури ASUS",
+        ["peripherals_disable_asus_headset_hint"] = "Припиняє сканування гарнітур ASUS та приховує панелі їхніх пристроїв.",
         ["receivers_open"] = "Приймачі Logitech...",
         ["receivers_title"] = "Приймачі Logitech",
         ["receivers_none"] = "Приймач Logitech не знайдено. Під'єднайте приймач Unifying або Bolt.",
@@ -1241,6 +1243,19 @@ public static class Ukrainian
         ["mouse_clockwise"] = "Направо",
         ["mouse_counter_clockwise"] = "Наліво",
         ["mouse_sync_aura"] = "Синхронізувати з ноутбуком",
+        ["headset_light_music"] = "Музика",
+        ["headset_light_mqa"] = "Індикатор MQA",
+        ["headset_mic_boom"] = "Штанга",
+        ["headset_mic_inline"] = "На кабелі",
+        ["headset_mic_external"] = "Зовнішній",
+        ["headset_voice_prompt"] = "Голосові підказки",
+        ["headset_prompt_english"] = "Англійська",
+        ["headset_prompt_chinese"] = "Китайська",
+        ["headset_prompt_sound"] = "Лише звук",
+        ["headset_anc"] = "Шумозаглушення",
+        ["headset_ambient"] = "Звук довкілля",
+        ["headset_adaptive_anc"] = "Адаптивне шумозаглушення",
+        ["headset_anc_level"] = "Сила",
 
     };
 }

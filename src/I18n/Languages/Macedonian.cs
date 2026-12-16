@@ -1073,6 +1073,8 @@ public static class Macedonian
         ["peripherals_disable_logitech_hint"] = "Запира HID++ скенирање и крие панели за Logitech уреди.",
         ["peripherals_disable_asus"] = "Оневозможи поддршка за ASUS глувче/тастатура",
         ["peripherals_disable_asus_hint"] = "Запира ASUS USB скенирање и крие нејзините панели. Потребно е рестартирање.",
+        ["peripherals_disable_asus_headset"] = "Оневозможи поддршка за ASUS слушалки",
+        ["peripherals_disable_asus_headset_hint"] = "Запира скенирање на ASUS слушалки и ги крие нивните панели.",
         ["receivers_open"] = "Logitech приемници...",
         ["receivers_title"] = "Logitech приемници",
         ["receivers_none"] = "Не е пронајден Logitech приемник. Приклучете Unifying или Bolt приемник.",
@@ -1244,6 +1246,19 @@ public static class Macedonian
         ["mouse_clockwise"] = "Во насока на стрелките",
         ["mouse_counter_clockwise"] = "Спротивно на стрелките",
         ["mouse_sync_aura"] = "Синхронизирај со лаптопот",
+        ["headset_light_music"] = "Музика",
+        ["headset_light_mqa"] = "MQA индикатор",
+        ["headset_mic_boom"] = "На држач",
+        ["headset_mic_inline"] = "На кабел",
+        ["headset_mic_external"] = "Надворешен",
+        ["headset_voice_prompt"] = "Гласовно известување",
+        ["headset_prompt_english"] = "Англиски",
+        ["headset_prompt_chinese"] = "Кинески",
+        ["headset_prompt_sound"] = "Само звук",
+        ["headset_anc"] = "Поништување бучава",
+        ["headset_ambient"] = "Звук од околината",
+        ["headset_adaptive_anc"] = "Прилагодливо поништување бучава",
+        ["headset_anc_level"] = "Јачина",
 
     };
 }

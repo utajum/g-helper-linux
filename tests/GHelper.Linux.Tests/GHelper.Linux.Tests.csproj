@@ -133,6 +133,11 @@
     <!-- ASUS mouse port: MouseModelTests compare every model with the Windows source. -->
     <Compile Include="../../src/Peripherals/Mouse/AsusMouse.cs" />
     <Compile Include="../../src/Peripherals/Mouse/Models/*.cs" />
+    <!-- ASUS headsets: HeadsetModelTests check the packets of every model. -->
+    <Compile Include="../../src/Peripherals/Headset/*.cs" />
+    <Compile Include="../../src/Peripherals/Headset/Models/*.cs" />
+    <Compile Include="../../src/Helpers/AudioVisualizer.cs" />
+    <Compile Include="../../src/Helpers/ColorUtilities.cs" />
     <Compile Include="../../src/Peripherals/IPeripheral.cs" />
     <Compile Include="../../src/Peripherals/PeripheralEventListener.cs" />
     <Compile Include="../../src/Peripherals/WindowsCompat.cs" />

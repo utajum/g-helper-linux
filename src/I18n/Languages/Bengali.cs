@@ -1125,6 +1125,8 @@ public static class Bengali
         ["peripherals_disable_logitech_hint"] = "HID++ স্ক্যান বন্ধ করে এবং Logitech ডিভাইস প্যানেল লুকায়।",
         ["peripherals_disable_asus"] = "ASUS মাউস/কীবোর্ড সমর্থন নিষ্ক্রিয় করুন",
         ["peripherals_disable_asus_hint"] = "ASUS USB স্ক্যান বন্ধ করে এবং তার ডিভাইস প্যানেল লুকায়। পুনরায় চালু করতে হবে।",
+        ["peripherals_disable_asus_headset"] = "ASUS হেডসেট সমর্থন নিষ্ক্রিয় করুন",
+        ["peripherals_disable_asus_headset_hint"] = "ASUS হেডসেট স্ক্যান বন্ধ করে এবং তাদের ডিভাইস প্যানেল লুকায়।",
         ["receivers_open"] = "Logitech রিসিভার...",
         ["receivers_title"] = "Logitech রিসিভার",
         ["receivers_none"] = "কোনো Logitech রিসিভার পাওয়া যায়নি। একটি Unifying বা Bolt রিসিভার লাগান।",
@@ -1296,6 +1298,19 @@ public static class Bengali
         ["mouse_clockwise"] = "ঘড়ির কাঁটার দিকে",
         ["mouse_counter_clockwise"] = "ঘড়ির কাঁটার বিপরীতে",
         ["mouse_sync_aura"] = "ল্যাপটপের সাথে সিঙ্ক",
+        ["headset_light_music"] = "সংগীত",
+        ["headset_light_mqa"] = "MQA নির্দেশক",
+        ["headset_mic_boom"] = "বুম",
+        ["headset_mic_inline"] = "কেবলে",
+        ["headset_mic_external"] = "বাহ্যিক",
+        ["headset_voice_prompt"] = "ভয়েস ঘোষণা",
+        ["headset_prompt_english"] = "ইংরেজি",
+        ["headset_prompt_chinese"] = "চীনা",
+        ["headset_prompt_sound"] = "শুধু শব্দ",
+        ["headset_anc"] = "শব্দ বাতিল",
+        ["headset_ambient"] = "পারিপার্শ্বিক শব্দ",
+        ["headset_adaptive_anc"] = "অভিযোজিত শব্দ বাতিল",
+        ["headset_anc_level"] = "তীব্রতা",
 
     };
 }

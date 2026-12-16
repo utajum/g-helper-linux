@@ -17,10 +17,11 @@ public enum AuraMode
     Breathe = 1,
     Strobe = 2,
     GpuMode = 99,
-    // Real values, for AsusMouse.MapAuraToLightingMode.
+    // Real values, for AsusMouse.MapAuraToLightingMode and AsusHeadset.SyncFromLaptopAura.
     AuraBreathe = 1,
     AuraColorCycle = 2,
     AuraRainbow = 3,
+    AuraStrobe = 10,
     Comet = 11,
 }
 

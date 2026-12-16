@@ -1070,6 +1070,8 @@ public static class Russian
         ["peripherals_disable_logitech_hint"] = "Останавливает сканирование HID++ и скрывает панели Logitech.",
         ["peripherals_disable_asus"] = "Отключить поддержку мыши/клавиатуры ASUS",
         ["peripherals_disable_asus_hint"] = "Останавливает сканирование USB-устройств ASUS и скрывает их панели. Требуется перезапуск.",
+        ["peripherals_disable_asus_headset"] = "Отключить поддержку гарнитуры ASUS",
+        ["peripherals_disable_asus_headset_hint"] = "Останавливает сканирование гарнитур ASUS и скрывает панели их устройств.",
         ["receivers_open"] = "Приёмники Logitech...",
         ["receivers_title"] = "Приёмники Logitech",
         ["receivers_none"] = "Приёмник Logitech не найден. Подключите приёмник Unifying или Bolt.",
@@ -1241,6 +1243,19 @@ public static class Russian
         ["mouse_clockwise"] = "По часовой стрелке",
         ["mouse_counter_clockwise"] = "Против часовой стрелки",
         ["mouse_sync_aura"] = "Синхронизировать с ноутбуком",
+        ["headset_light_music"] = "Музыка",
+        ["headset_light_mqa"] = "Индикатор MQA",
+        ["headset_mic_boom"] = "Штанга",
+        ["headset_mic_inline"] = "На кабеле",
+        ["headset_mic_external"] = "Внешний",
+        ["headset_voice_prompt"] = "Голосовые подсказки",
+        ["headset_prompt_english"] = "Английский",
+        ["headset_prompt_chinese"] = "Китайский",
+        ["headset_prompt_sound"] = "Только звук",
+        ["headset_anc"] = "Шумоподавление",
+        ["headset_ambient"] = "Звук окружения",
+        ["headset_adaptive_anc"] = "Адаптивное шумоподавление",
+        ["headset_anc_level"] = "Сила",
 
     };
 }

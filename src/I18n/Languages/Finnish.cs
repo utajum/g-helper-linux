@@ -1073,6 +1073,8 @@ public static class Finnish
         ["peripherals_disable_logitech_hint"] = "Pysäyttää HID++-skannauksen ja piilottaa Logitech-laitepaneelit.",
         ["peripherals_disable_asus"] = "Poista ASUS-hiiri/-näppäimistötuki käytöstä",
         ["peripherals_disable_asus_hint"] = "Pysäyttää ASUS USB -skannauksen ja piilottaa sen laitepaneelit. Vaatii uudelleenkäynnistyksen.",
+        ["peripherals_disable_asus_headset"] = "Poista ASUS-kuulokemikrofonituki käytöstä",
+        ["peripherals_disable_asus_headset_hint"] = "Pysäyttää ASUS-kuulokemikrofonien skannauksen ja piilottaa niiden laitepaneelit.",
         ["receivers_open"] = "Logitech-vastaanottimet...",
         ["receivers_title"] = "Logitech-vastaanottimet",
         ["receivers_none"] = "Logitech-vastaanotinta ei löytynyt. Liitä Unifying- tai Bolt-vastaanotin.",
@@ -1244,6 +1246,19 @@ public static class Finnish
         ["mouse_clockwise"] = "Myötäpäivään",
         ["mouse_counter_clockwise"] = "Vastapäivään",
         ["mouse_sync_aura"] = "Synkronoi kannettavan kanssa",
+        ["headset_light_music"] = "Musiikki",
+        ["headset_light_mqa"] = "MQA-ilmaisin",
+        ["headset_mic_boom"] = "Mikrofonivarsi",
+        ["headset_mic_inline"] = "Johdossa",
+        ["headset_mic_external"] = "Ulkoinen",
+        ["headset_voice_prompt"] = "Puhekehote",
+        ["headset_prompt_english"] = "Englanti",
+        ["headset_prompt_chinese"] = "Kiina",
+        ["headset_prompt_sound"] = "Vain ääni",
+        ["headset_anc"] = "Melunvaimennus",
+        ["headset_ambient"] = "Ympäristön ääni",
+        ["headset_adaptive_anc"] = "Mukautuva melunvaimennus",
+        ["headset_anc_level"] = "Voimakkuus",
 
     };
 }

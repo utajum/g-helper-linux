@@ -1247,6 +1247,16 @@
                                            Text="{i18n:Label peripherals_disable_asus_hint}"
                                            TextWrapping="Wrap" Margin="22,0,0,4" />
                             </StackPanel>
+
+                            <StackPanel>
+                                <CheckBox x:Name="checkDisableAsusHeadsets"
+                                          Content="{i18n:Label peripherals_disable_asus_headset}"
+                                          Margin="0,4"
+                                          IsCheckedChanged="CheckDisableAsusHeadsets_Changed" />
+                                <TextBlock x:Name="labelDisableAsusHeadsetsHint" Classes="label-dim" FontSize="11"
+                                           Text="{i18n:Label peripherals_disable_asus_headset_hint}"
+                                           TextWrapping="Wrap" Margin="22,0,0,4" />
+                            </StackPanel>
                         </StackPanel>
                     </Border>
                 </StackPanel>

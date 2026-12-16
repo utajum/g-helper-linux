@@ -1070,6 +1070,8 @@ public static class Turkish
         ["peripherals_disable_logitech_hint"] = "HID++ taramasını durdurur ve Logitech cihaz panellerini gizler.",
         ["peripherals_disable_asus"] = "ASUS fare/klavye desteğini devre dışı bırak",
         ["peripherals_disable_asus_hint"] = "ASUS USB taramasını durdurur ve cihaz panellerini gizler. Yeniden başlatma gerekir.",
+        ["peripherals_disable_asus_headset"] = "ASUS kulaklık desteğini devre dışı bırak",
+        ["peripherals_disable_asus_headset_hint"] = "ASUS kulaklık taramasını durdurur ve cihaz panellerini gizler.",
         ["receivers_open"] = "Logitech alıcıları...",
         ["receivers_title"] = "Logitech alıcıları",
         ["receivers_none"] = "Logitech alıcısı bulunamadı. Bir Unifying veya Bolt alıcısı takın.",
@@ -1241,6 +1243,19 @@ public static class Turkish
         ["mouse_clockwise"] = "Saat Yönünde",
         ["mouse_counter_clockwise"] = "Saat Yönünün Tersine",
         ["mouse_sync_aura"] = "Dizüstüyle senkronize et",
+        ["headset_light_music"] = "Müzik",
+        ["headset_light_mqa"] = "MQA göstergesi",
+        ["headset_mic_boom"] = "Bom",
+        ["headset_mic_inline"] = "Kablo üstü",
+        ["headset_mic_external"] = "Harici",
+        ["headset_voice_prompt"] = "Sesli bildirim",
+        ["headset_prompt_english"] = "İngilizce",
+        ["headset_prompt_chinese"] = "Çince",
+        ["headset_prompt_sound"] = "Yalnızca ses",
+        ["headset_anc"] = "Gürültü engelleme",
+        ["headset_ambient"] = "Ortam sesi",
+        ["headset_adaptive_anc"] = "Uyarlanabilir gürültü engelleme",
+        ["headset_anc_level"] = "Güç",
 
     };
 }

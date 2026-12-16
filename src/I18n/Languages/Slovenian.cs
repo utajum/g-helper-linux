@@ -1125,6 +1125,8 @@ public static class Slovenian
         ["peripherals_disable_logitech_hint"] = "Ustavi HID++ pregledovanje in skrije plošče naprav Logitech.",
         ["peripherals_disable_asus"] = "Onemogoči podporo za miške/tipkovnice ASUS",
         ["peripherals_disable_asus_hint"] = "Ustavi ASUS USB pregledovanje in skrije njegove plošče naprav. Potreben je ponovni zagon.",
+        ["peripherals_disable_asus_headset"] = "Onemogoči podporo za slušalke ASUS",
+        ["peripherals_disable_asus_headset_hint"] = "Ustavi pregledovanje slušalk ASUS in skrije njihove plošče naprav.",
         ["receivers_open"] = "Sprejemniki Logitech...",
         ["receivers_title"] = "Sprejemniki Logitech",
         ["receivers_none"] = "Ni najdenega sprejemnika Logitech. Priključite sprejemnik Unifying ali Bolt.",
@@ -1296,6 +1298,19 @@ public static class Slovenian
         ["mouse_clockwise"] = "V smeri urinega kazalca",
         ["mouse_counter_clockwise"] = "V nasprotni smeri urinega kazalca",
         ["mouse_sync_aura"] = "Sinhroniziraj s prenosnikom",
+        ["headset_light_music"] = "Glasba",
+        ["headset_light_mqa"] = "Indikator MQA",
+        ["headset_mic_boom"] = "Na ročici",
+        ["headset_mic_inline"] = "Na kablu",
+        ["headset_mic_external"] = "Zunanji",
+        ["headset_voice_prompt"] = "Glasovno obvestilo",
+        ["headset_prompt_english"] = "Angleščina",
+        ["headset_prompt_chinese"] = "Kitajščina",
+        ["headset_prompt_sound"] = "Samo zvok",
+        ["headset_anc"] = "Odpravljanje hrupa",
+        ["headset_ambient"] = "Zvok okolice",
+        ["headset_adaptive_anc"] = "Prilagodljivo odpravljanje hrupa",
+        ["headset_anc_level"] = "Moč",
 
     };
 }

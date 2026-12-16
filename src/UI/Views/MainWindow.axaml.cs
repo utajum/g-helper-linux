@@ -97,7 +97,12 @@ public partial class MainWindow : Window
 
         // ASUS mice: show a button per connected mouse, update on hot-plug,
         // refresh battery readings whenever the window regains focus.
+        // Headsets also update when they get ready or read their battery.
         Peripherals.PeripheralsProvider.DeviceChanged += () =>
+            Avalonia.Threading.Dispatcher.UIThread.Post(VisualizePeripherals);
+        Peripherals.Headset.HeadsetList.Changed += () =>
+            Avalonia.Threading.Dispatcher.UIThread.Post(VisualizePeripherals);
+        Peripherals.Headset.HeadsetList.Updated += () =>
             Avalonia.Threading.Dispatcher.UIThread.Post(VisualizePeripherals);
         Activated += (_, _) => Task.Run(() =>
         {
@@ -166,24 +171,24 @@ public partial class MainWindow : Window
         buttonDevPanels.IsVisible = devMode;
     }
 
-    // Peripherals (ASUS + Logitech mice)
+    // Peripherals (ASUS + Logitech mice, ASUS headsets)
 
-    /// <summary>One button per connected mouse (up to 3). Text only:
+    /// <summary>One button per connected mouse or headset (up to 3). Text only:
     /// display name plus battery state. The whole panel is hidden when
-    /// no mouse is connected so the main window stays compact.</summary>
+    /// no device is connected so the main window stays compact.</summary>
     public void VisualizePeripherals()
     {
-        var mice = Peripherals.PeripheralsProvider.ConnectedMice;
+        var devices = Peripherals.PeripheralsProvider.SnapshotDevices();
         var buttons = new[] { buttonPeripheral1, buttonPeripheral2, buttonPeripheral3 };
         var labels = new[] { labelPeripheral1, labelPeripheral2, labelPeripheral3 };
 
         // A plugged receiver with no device shown here: offer pairing.
         bool showReceivers = !Peripherals.PeripheralsProvider.LogitechDisabled
             && Peripherals.PeripheralsProvider.ReceiverPlugged
-            && !mice.Any(m => m is Peripherals.Logitech.LogitechReceiverMouse);
+            && !devices.Any(m => m is Peripherals.Logitech.LogitechReceiverMouse);
         buttonReceivers.IsVisible = showReceivers;
 
-        bool shouldShow = mice.Count > 0 || showReceivers;
+        bool shouldShow = devices.Count > 0 || showReceivers;
         bool changed = panelPeripherals.IsVisible != shouldShow;
         panelPeripherals.IsVisible = shouldShow;
 
@@ -191,16 +196,16 @@ public partial class MainWindow : Window
         {
             for (int i = 0; i < buttons.Length; i++)
             {
-                if (i >= mice.Count)
+                if (i >= devices.Count)
                 {
                     buttons[i].IsVisible = false;
                     continue;
                 }
 
-                var mouse = mice[i];
-                string text = mouse.GetDisplayName();
-                if (mouse.IsDeviceReady && mouse.HasBattery() && mouse.Battery >= 0)
-                    text += mouse.Charging ? $"  {mouse.Battery}% +" : $"  {mouse.Battery}%";
+                var device = devices[i];
+                string text = device.GetDisplayName();
+                if (device.IsDeviceReady && device.HasBattery() && device.Battery >= 0)
+                    text += device.Charging ? $"  {device.Battery}% +" : $"  {device.Battery}%";
 
                 labels[i].Text = text;
                 buttons[i].IsVisible = true;
@@ -219,6 +224,7 @@ public partial class MainWindow : Window
     }
 
     private MouseWindow? _mouseWindow;
+    private HeadsetWindow? _headsetWindow;
 
     private void ButtonReceivers_Click(object? sender, RoutedEventArgs e) => ReceiverWindow.ShowOrActivate();
 
@@ -230,8 +236,25 @@ public partial class MainWindow : Window
         if (sender == buttonPeripheral3)
             index = 2;
 
-        var mice = Peripherals.PeripheralsProvider.ConnectedMice;
-        var mouse = index < mice.Count ? mice[index] : null;
+        var devices = Peripherals.PeripheralsProvider.SnapshotDevices();
+        if (index < devices.Count && devices[index] is Peripherals.Headset.AsusHeadset headset)
+        {
+            if (_headsetWindow != null && _headsetWindow.IsVisible)
+            {
+                _headsetWindow.Close();
+                _headsetWindow = null;
+                return;
+            }
+            if (!headset.IsDeviceReady)
+                return;
+            _headsetWindow = new HeadsetWindow(headset);
+            if (Helpers.AppConfig.Is("topmost"))
+                _headsetWindow.Topmost = true;
+            WindowPositioner.CenterOfMainWindowOrPrimaryMonitor(_headsetWindow);
+            _headsetWindow.Show();
+            return;
+        }
+        var mouse = index < devices.Count ? devices[index] as Peripherals.IMousePeripheral : null;
 
         if (_mouseWindow != null && _mouseWindow.IsVisible)
         {

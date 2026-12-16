@@ -1073,6 +1073,8 @@ public static class Swedish
         ["peripherals_disable_logitech_hint"] = "Stoppar HID++-skanning och döljer Logitech-enhetspaneler.",
         ["peripherals_disable_asus"] = "Inaktivera stöd för ASUS-mus/-tangentbord",
         ["peripherals_disable_asus_hint"] = "Stoppar ASUS USB-skanning och döljer dess enhetspaneler. Omstart krävs.",
+        ["peripherals_disable_asus_headset"] = "Inaktivera stöd för ASUS-headset",
+        ["peripherals_disable_asus_headset_hint"] = "Stoppar skanning efter ASUS-headset och döljer deras enhetspaneler.",
         ["receivers_open"] = "Logitech-mottagare...",
         ["receivers_title"] = "Logitech-mottagare",
         ["receivers_none"] = "Ingen Logitech-mottagare hittades. Anslut en Unifying- eller Bolt-mottagare.",
@@ -1244,6 +1246,19 @@ public static class Swedish
         ["mouse_clockwise"] = "Medurs",
         ["mouse_counter_clockwise"] = "Moturs",
         ["mouse_sync_aura"] = "Synkronisera med laptop",
+        ["headset_light_music"] = "Musik",
+        ["headset_light_mqa"] = "MQA-indikator",
+        ["headset_mic_boom"] = "Mikrofonarm",
+        ["headset_mic_inline"] = "På kabeln",
+        ["headset_mic_external"] = "Extern",
+        ["headset_voice_prompt"] = "Röstmeddelande",
+        ["headset_prompt_english"] = "Engelska",
+        ["headset_prompt_chinese"] = "Kinesiska",
+        ["headset_prompt_sound"] = "Bara ljud",
+        ["headset_anc"] = "Brusreducering",
+        ["headset_ambient"] = "Omgivningsljud",
+        ["headset_adaptive_anc"] = "Adaptiv brusreducering",
+        ["headset_anc_level"] = "Styrka",
 
     };
 }
