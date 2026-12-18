@@ -1073,7 +1073,7 @@ public static class Diagnostics
         sb.AppendLine("--- AMD SMU (ryzenadj) ---");
         try
         {
-            sb.Append(Platform.Linux.RyzenPower.DebugDump());
+            sb.Append(Platform.Linux.RyzenPower.Shared.DebugDump());
         }
         catch (Exception ex)
         {

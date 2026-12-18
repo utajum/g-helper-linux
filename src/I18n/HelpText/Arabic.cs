@@ -247,7 +247,7 @@ internal static class Arabic
         ["FansWindow.sliderRyzenVrmSocMax"] = "حد ذروة التيار لمنظم جهد SoC.",
         ["FansWindow.sliderRyzenMaxGfx"] = "أقصى تردد لوحدة GPU المدمجة.",
         ["FansWindow.sliderRyzenMinGfx"] = "أدنى تردد لوحدة GPU المدمجة.",
-        ["FansWindow.buttonRyzenApply"] = "يكتب كل حدود AMD المعروضة في المعالج الآن عبر ryzenadj.",
+        ["FansWindow.buttonRyzenApply"] = "يكتب حدود AMD في المعالج الآن عبر ryzenadj.",
         ["FansWindow.sliderCpuUV"] = "خفض جهد CPU. القيمة الأكثر سالبية تعني جهدًا أقل: أبرد وأهدأ. الخفض الزائد قد يسبب انهيار النظام أو تجمده. ابدأ بقليل؛ يُعاد ضبطه عند إعادة التشغيل.",
         ["FansWindow.sliderIgpuUV"] = "خفض جهد وحدة GPU المدمجة. المخاطر نفسها كخفض جهد CPU.",
         ["FansWindow.sliderCpuTemp"] = "الحرارة المستهدفة لوحدة CPU. يبطئ المعالج ليبقى تحتها. يُطبَّق بزر تطبيق.",

@@ -12,23 +12,27 @@ namespace GHelper.Linux.Platform.Linux;
 /// Separate from RyzenSmu.cs, which drives the Curve Optimizer through the
 /// ryzen_smu kernel driver.
 /// </summary>
-public static class RyzenPower
+public sealed class RyzenPower
 {
-    private static HashSet<string>? _supported;
-    private static Dictionary<string, float>? _limits;
-    private static bool _probed;
+    private HashSet<string>? _supported;
+    private Dictionary<string, float>? _limits;
+    private bool _probed;
 
-    // Serializes probe/apply state across the startup re-apply task, mode
-    // auto-apply and the Fans window. Monitor is reentrant, so the compound
-    // flows (ResetToStock -> Apply) nest fine.
-    private static readonly object _sync = new();
+    internal static RyzenPower Shared { get; } = new((args, interactive) =>
+        SysfsHelper.RunSudoOrPkexecRaw(SysfsHelper.RyzenadjPath, args, allowPkexec: interactive));
+
+    private readonly Func<string[], bool, (string Stdout, string Stderr, int ExitCode)> _run;
+    internal RyzenPower(Func<string[], bool, (string, string, int)> run) => _run = run;
+
+    internal object SmuLock { get; } = new();
+    internal bool TimedOut { get; private set; }
 
     // Params ryzenadj reported as unsupported on this family/SMU. Learned
     // from apply output; survives re-probes so rejected params stay hidden.
-    private static readonly HashSet<string> _confirmedUnsupported = new();
+    private readonly HashSet<string> _confirmedUnsupported = new();
 
     /// <summary>CPU family reported by ryzenadj (e.g. "Hawk Point").</summary>
-    public static string? Family { get; private set; }
+    public string? Family { get; private set; }
 
     /// <summary>Params settable but absent from the -i table, so they cannot
     /// be probed by reading. ryzenadj reports per-arg errors on apply.</summary>
@@ -39,8 +43,9 @@ public static class RyzenPower
     private static readonly string[] GfxClkFamilies = ["Raven", "Picasso", "Dali", "Lucienne"];
 
     /// <summary>
-    /// Sane slider defaults for params the PM table reports as 0/nan,
-    /// taken from Ryzen Controller's option definitions (display units).
+    /// Slider positions for params with no live or saved value, taken from
+    /// Ryzen Controller's option definitions (display units). Such a row is
+    /// not applied until the user moves it.
     /// </summary>
     public static readonly Dictionary<string, float> Defaults = new()
     {
@@ -64,13 +69,15 @@ public static class RyzenPower
     /// <summary>
     /// Per-param bounds in display units, from Ryzen Controller's option
     /// definitions (skin temps from UXTU presets; not defined in RC).
+    /// Power limits go to 250 W, the asus-wmi PPT maximum, as Strix Halo
+    /// runs above 100 W.
     /// </summary>
     public static readonly Dictionary<string, (float Min, float Max)> Bounds = new()
     {
-        ["stapm-limit"] = (3, 100),
-        ["fast-limit"] = (3, 100),
-        ["slow-limit"] = (3, 100),
-        ["apu-slow-limit"] = (3, 100),
+        ["stapm-limit"] = (3, 250),
+        ["fast-limit"] = (3, 250),
+        ["slow-limit"] = (3, 250),
+        ["apu-slow-limit"] = (3, 250),
         ["stapm-time"] = (1, 3600),
         ["slow-time"] = (1, 1000),
         ["tctl-temp"] = (50, 105),
@@ -98,7 +105,7 @@ public static class RyzenPower
         try
         {
             bool amd = false;
-            foreach (var line in File.ReadLines("/proc/cpuinfo"))
+            foreach (var line in File.ReadLines(SysfsHelper.HostPath("/proc/cpuinfo")))
             {
                 if (line.StartsWith("vendor_id", StringComparison.Ordinal))
                     amd = line.Contains("AuthenticAMD", StringComparison.Ordinal);
@@ -143,11 +150,19 @@ public static class RyzenPower
         return false;
     }
 
-    public static HashSet<string>? SupportedParams => _probed ? _supported : Probe();
+    // A reader during a probe waits for its result instead of reading null.
+    public HashSet<string>? SupportedParams
+    {
+        get
+        {
+            lock (SmuLock)
+                return _probed ? _supported : ProbeLocked();
+        }
+    }
 
-    public static bool Available => SupportedParams is { Count: > 0 };
+    public bool Available => SupportedParams is { Count: > 0 };
 
-    public static bool IsSupported(string param)
+    public bool IsSupported(string param)
         => SupportedParams?.Contains(param) == true;
 
     /// <summary>Log to the app log and to the systemd journal (tag
@@ -166,23 +181,22 @@ public static class RyzenPower
     /// set and the current limit values in one pass. Non-interactive: never
     /// pops an auth dialog (broken sudoers must not loop prompts).
     /// </summary>
-    public static HashSet<string>? Probe()
+    public HashSet<string>? Probe()
     {
-        lock (_sync)
+        lock (SmuLock)
             return ProbeLocked();
     }
 
-    private static HashSet<string>? ProbeLocked()
+    private HashSet<string>? ProbeLocked()
     {
         _probed = true;
         _supported = null;
         _limits = null;
-        if (!IsRyzenCpu)
+        if (!IsRyzenCpu || TimedOut)
             return null;
         try
         {
-            var (stdout, _, exitCode) = SysfsHelper.RunSudoOrPkexecEx(
-                SysfsHelper.RyzenadjPath, new[] { "-i" }, allowPkexec: false);
+            var (stdout, _, exitCode) = RunRyzenadj(["-i"], allowPkexec: false);
             if (exitCode != 0 || string.IsNullOrEmpty(stdout))
                 return null;
 
@@ -271,15 +285,30 @@ public static class RyzenPower
 
     /// <summary>Current limits from the last probe (display units: W/A/C/s).
     /// Re-probes if never probed.</summary>
-    public static Dictionary<string, float>? ReadInfo()
+    public Dictionary<string, float>? ReadInfo()
     {
-        if (!_probed)
-            Probe();
-        return _limits;
+        lock (SmuLock)
+        {
+            if (!_probed)
+                ProbeLocked();
+            return _limits;
+        }
     }
 
-    /// <summary>Force the next SupportedParams/ReadInfo to re-run ryzenadj -i.</summary>
-    public static void Invalidate() => _probed = false;
+    private void Invalidate() => _probed = false;
+
+    private (string Stdout, string Stderr, int ExitCode) RunRyzenadj(string[] args, bool allowPkexec)
+    {
+        var result = _run(args, allowPkexec);
+        if (result.ExitCode == -1 && result.Stderr == "timeout")
+        {
+            TimedOut = true;
+            _supported = null;
+            _limits = null;
+            Log("ryzenadj did not answer, no more SMU calls until restart");
+        }
+        return result;
+    }
 
     /// <summary>
     /// Apply a batch of settings in ONE ryzenadj invocation (raw units:
@@ -289,26 +318,25 @@ public static class RyzenPower
     /// are retried (Ryzen Controller behavior). Returns true when every
     /// remaining arg was accepted.
     /// </summary>
-    public static bool Apply(IReadOnlyCollection<(string Param, int Raw)> settings, bool interactive = true, bool quiet = false)
+    public bool Apply(IReadOnlyCollection<(string Param, int Raw)> settings, bool interactive = true, bool quiet = false)
     {
-        lock (_sync)
+        lock (SmuLock)
             return ApplyLocked(settings, interactive, quiet);
     }
 
-    private static bool ApplyLocked(IReadOnlyCollection<(string Param, int Raw)> settings, bool interactive, bool quiet)
+    private bool ApplyLocked(IReadOnlyCollection<(string Param, int Raw)> settings, bool interactive, bool quiet)
     {
         var pending = settings
             .Where(s => !_confirmedUnsupported.Contains(s.Param))
             .ToList();
-        if (pending.Count == 0)
+        if (pending.Count == 0 || TimedOut)
             return false;
 
         // Attempt budget covers unsupported-strip reruns + transient retries.
         for (int attempt = 1; attempt <= 4; attempt++)
         {
             var args = pending.Select(s => $"--{s.Param}={s.Raw}").ToArray();
-            var (stdout, stderr, exitCode) = SysfsHelper.RunSudoOrPkexecRaw(
-                SysfsHelper.RyzenadjPath, args, allowPkexec: interactive);
+            var (stdout, stderr, exitCode) = RunRyzenadj(args, allowPkexec: interactive);
 
             if (exitCode == 0)
             {
@@ -342,7 +370,7 @@ public static class RyzenPower
                     if (hit.Param != null)
                     {
                         _confirmedUnsupported.Add(hit.Param);
-                        _supported?.Remove(hit.Param);
+                        _supported = _supported?.Where(p => p != hit.Param).ToHashSet();
                         pending.Remove(hit);
                         stripped = true;
                         Log($"{line.Trim()} (dropped {hit.Param})");
@@ -372,7 +400,7 @@ public static class RyzenPower
 
     /// <summary>Set a single parameter. Value is raw (mW for power, mA for
     /// current, C/s/MHz plain).</summary>
-    public static bool Set(string param, int value)
+    public bool Set(string param, int value)
         => Apply([(param, value)]);
 
     // Config persistence (display units). Mirrors Ryzen Controller's
@@ -390,6 +418,52 @@ public static class RyzenPower
     public static void SaveValue(string param, int displayValue)
         => Helpers.AppConfig.Set(ConfigKey(param), displayValue);
 
+    // Old profiles can contain 45 A placeholders for unreadable currents.
+    private static bool UnknownCurrent(string param, IReadOnlyDictionary<string, float>? live)
+        => param.EndsWith("-current", StringComparison.Ordinal) && live?.ContainsKey(param) != true;
+
+    // RyzenAdj time readings can vary without a change to the limits.
+    private static bool IsTimeLimit(string param) => param is "stapm-time" or "slow-time";
+
+    internal static bool CanApplyUnedited(string param, float? shown)
+        => shown is float value && !IsTimeLimit(param) && value == MathF.Round(Clamp(param, value));
+
+    internal bool ApplyPanel(IEnumerable<(string Param, int? Edit)> rows)
+    {
+        lock (SmuLock)
+        {
+            if (ProbeLocked() == null || _limits == null)
+                return false;
+            var batch = new List<(string Param, int Raw)>();
+            foreach (var (param, edit) in rows)
+            {
+                if (!IsSupported(param))
+                    continue;
+                int value;
+                if (edit is int requested)
+                    value = (int)Clamp(param, requested);
+                else if (_limits.TryGetValue(param, out float live) && CanApplyUnedited(param, live))
+                    value = (int)live;
+                else
+                    continue;
+                batch.Add((param, value * RawScale(param)));
+            }
+            if (!ApplyLocked(batch, interactive: true, quiet: false))
+                return false;
+            foreach (var (param, raw) in batch)
+                if (IsSupported(param))
+                    SaveValue(param, raw / RawScale(param));
+            return true;
+        }
+    }
+
+    public static float? ShownValue(string param, IReadOnlyDictionary<string, float>? live)
+    {
+        if (live != null && live.TryGetValue(param, out float v))
+            return v;
+        return UnknownCurrent(param, live) ? null : SavedValue(param);
+    }
+
     /// <summary>Raw multiplier for a param (display -> mW/mA).</summary>
     public static int RawScale(string param)
         => param.EndsWith("-limit", StringComparison.Ordinal)
@@ -401,11 +475,17 @@ public static class RyzenPower
     /// broken sudoers cannot spawn an auth prompt loop). No-op when nothing
     /// was saved or the CPU is not a Ryzen APU.
     /// </summary>
-    public static void ApplySavedOnStart()
+    public void ApplySavedOnStart()
+    {
+        lock (SmuLock)
+            ApplySavedLocked();
+    }
+
+    private void ApplySavedLocked()
     {
         if (!IsRyzenCpu)
             return;
-        var batch = new List<(string, int)>();
+        var batch = new List<(string Param, int Raw)>();
         foreach (var param in Defaults.Keys)
         {
             int? saved = SavedValue(param);
@@ -420,17 +500,23 @@ public static class RyzenPower
         // values, and this snapshot is what the Reset button restores.
         if (Probe() == null)
             return;
+        batch.RemoveAll(s => UnknownCurrent(s.Param, _limits));
+        if (batch.Count == 0)
+            return;
         Log($"re-applying {batch.Count} saved value(s) at start");
         Apply(batch, interactive: false);
     }
 
     /// <summary>Re-apply the saved temp limit on a reapply timer tick.
     /// Non-interactive, no probe, and no log line on success.</summary>
-    public static void ReapplyTempLimit()
+    public void ReapplyTempLimit()
     {
-        int? saved = SavedValue("tctl-temp");
-        if (saved != null && _supported?.Contains("tctl-temp") == true)
-            Apply([("tctl-temp", (int)Clamp("tctl-temp", saved.Value))], interactive: false, quiet: true);
+        lock (SmuLock)
+        {
+            int? saved = SavedValue("tctl-temp");
+            if (saved != null && _supported?.Contains("tctl-temp") == true)
+                ApplyLocked([("tctl-temp", (int)Clamp("tctl-temp", saved.Value))], interactive: false, quiet: true);
+        }
     }
 
     /// <summary>
@@ -440,28 +526,28 @@ public static class RyzenPower
     /// cleared; the SMU keeps them until reboot. Returns true when the
     /// restore batch was accepted.
     /// </summary>
-    public static bool ResetToStock()
+    public bool ResetToStock()
     {
         if (!IsRyzenCpu)
             return false;
-        lock (_sync)
+        lock (SmuLock)
             return ResetToStockLocked();
     }
 
-    private static bool ResetToStockLocked()
+    private bool ResetToStockLocked()
     {
-        var batch = new List<(string, int)>();
+        Invalidate();
+        var batch = new List<(string Param, int Raw)>();
         foreach (var param in Defaults.Keys)
         {
             Helpers.AppConfig.Set(ConfigKey(param), -1); // forget saved value
-            if (!IsSupported(param))
+            if (IsTimeLimit(param) || !IsSupported(param))
                 continue;
             int? stock = StockValue(param);
-            if (stock == null)
+            if (stock == null || UnknownCurrent(param, _limits))
                 continue;
             batch.Add((param, stock.Value * RawScale(param)));
         }
-        Invalidate();
         if (batch.Count == 0)
             return false;
         bool ok = Apply(batch);
@@ -471,13 +557,13 @@ public static class RyzenPower
     }
 
     /// <summary>State dump for the diagnostics report.</summary>
-    public static string DebugDump()
+    public string DebugDump()
     {
-        lock (_sync)
+        lock (SmuLock)
             return DebugDumpLocked();
     }
 
-    private static string DebugDumpLocked()
+    private string DebugDumpLocked()
     {
         var sb = new System.Text.StringBuilder();
         sb.AppendLine($"  ryzenadj: {SysfsHelper.RyzenadjPath}");
@@ -485,20 +571,18 @@ public static class RyzenPower
         if (!IsRyzenCpu)
             return sb.ToString();
         bool available = Available; // probes on first call
-        sb.AppendLine($"  available: {available}");
+        sb.AppendLine(TimedOut ? "  available: False (ryzenadj timed out)" : $"  available: {available}");
         sb.AppendLine($"  family: {Family ?? "n/a"}");
         if (_supported != null)
             sb.AppendLine($"  supported: {string.Join(",", _supported)}");
         if (_confirmedUnsupported.Count > 0)
             sb.AppendLine($"  dropped as unsupported: {string.Join(",", _confirmedUnsupported)}");
         if (_limits is { Count: > 0 })
-            sb.AppendLine("  live limits: " + string.Join(" ",
-                _limits.Select(kv => $"{kv.Key}={kv.Value:0.#}")));
+            sb.AppendLine("  limits at last probe: " + string.Join(" ",
+                _limits.Select(kv => $"{kv.Key}={kv.Value}")));
         var saved = Defaults.Keys.Select(p => (p, v: SavedValue(p)))
             .Where(t => t.v != null).Select(t => $"{t.p}={t.v}").ToList();
-        sb.AppendLine(saved.Count > 0
-            ? "  saved (re-applied at start): " + string.Join(" ", saved)
-            : "  saved (re-applied at start): none");
+        sb.AppendLine("  saved in config: " + (saved.Count > 0 ? string.Join(" ", saved) : "none"));
         var stock = Defaults.Keys.Select(p => (p, v: StockValue(p)))
             .Where(t => t.v != null).Select(t => $"{t.p}={t.v}").ToList();
         if (stock.Count > 0)
@@ -517,13 +601,10 @@ public static class RyzenPower
     };
 
     /// <summary>True when the SMU can set this PPT attribute.</summary>
-    public static bool CanSetPpt(string attribute)
+    public bool CanSetPpt(string attribute)
         => PptToParam(attribute) is string param && IsSupported(param);
 
-    /// <summary>Try to set a PPT attribute via the SMU. Returns true if
-    /// handled. Non-interactive: mode auto-apply must never pop an auth
-    /// dialog (issue #146).</summary>
-    public static bool TrySetPpt(string attribute, int watts)
+    internal bool TrySetPpt(string attribute, int watts)
     {
         var param = PptToParam(attribute);
         if (param == null || !IsSupported(param))

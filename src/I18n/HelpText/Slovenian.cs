@@ -247,7 +247,7 @@ internal static class Slovenian
         ["FansWindow.sliderRyzenVrmSocMax"] = "Konična tokovna omejitev regulatorja napetosti SoC.",
         ["FansWindow.sliderRyzenMaxGfx"] = "Največji takt vgrajene GPU.",
         ["FansWindow.sliderRyzenMinGfx"] = "Najmanjši takt vgrajene GPU.",
-        ["FansWindow.buttonRyzenApply"] = "Zdaj zapiše v CPU vse prikazane omejitve AMD prek ryzenadj.",
+        ["FansWindow.buttonRyzenApply"] = "Zdaj zapiše v CPU omejitve AMD prek ryzenadj.",
         ["FansWindow.sliderCpuUV"] = "Znižanje napetosti CPU. Bolj negativno pomeni nižjo napetost: hladneje in tišje. Preveč lahko sistem sesuje ali zamrzne. Začnite rahlo; po ponovnem zagonu se ponastavi.",
         ["FansWindow.sliderIgpuUV"] = "Znižanje napetosti vgrajene GPU. Enaka tveganja kot pri znižanju napetosti CPU.",
         ["FansWindow.sliderCpuTemp"] = "Ciljna temperatura CPU. CPU se upočasni, da ostane pod njo. Uporabi se z gumbom Uporabi.",

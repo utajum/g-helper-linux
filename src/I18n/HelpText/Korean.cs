@@ -247,7 +247,7 @@ internal static class Korean
         ["FansWindow.sliderRyzenVrmSocMax"] = "SoC 전압 레귤레이터의 최대 전류 제한.",
         ["FansWindow.sliderRyzenMaxGfx"] = "내장 GPU의 최대 클럭.",
         ["FansWindow.sliderRyzenMinGfx"] = "내장 GPU의 최소 클럭.",
-        ["FansWindow.buttonRyzenApply"] = "표시된 모든 AMD 제한을 지금 ryzenadj로 CPU에 기록합니다.",
+        ["FansWindow.buttonRyzenApply"] = "AMD 제한을 지금 ryzenadj로 CPU에 기록합니다.",
         ["FansWindow.sliderCpuUV"] = "CPU 언더볼트. 음수가 클수록 전압이 낮아져 더 시원하고 조용해집니다. 너무 낮추면 시스템이 충돌하거나 멈출 수 있습니다. 조금씩 시작하세요. 재부팅하면 초기화됩니다.",
         ["FansWindow.sliderIgpuUV"] = "내장 GPU의 언더볼트. CPU 언더볼트와 같은 위험이 있습니다.",
         ["FansWindow.sliderCpuTemp"] = "CPU 목표 온도. CPU가 이 온도 아래로 유지되도록 느려집니다. 적용을 누르면 적용됩니다.",

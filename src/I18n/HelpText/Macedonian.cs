@@ -247,7 +247,7 @@ internal static class Macedonian
         ["FansWindow.sliderRyzenVrmSocMax"] = "Врвно ограничување на струјата на регулаторот на напон на SoC.",
         ["FansWindow.sliderRyzenMaxGfx"] = "Најголем такт на вградениот GPU.",
         ["FansWindow.sliderRyzenMinGfx"] = "Најмал такт на вградениот GPU.",
-        ["FansWindow.buttonRyzenApply"] = "Сега ги запишува во CPU сите прикажани AMD ограничувања преку ryzenadj.",
+        ["FansWindow.buttonRyzenApply"] = "Сега ги запишува во CPU AMD ограничувањата преку ryzenadj.",
         ["FansWindow.sliderCpuUV"] = "Намалување на напонот на CPU. Понегативна вредност значи понизок напон: поладно и потивко. Премногу може да го сруши или замрзне системот. Почнете полека; се враќа по рестарт.",
         ["FansWindow.sliderIgpuUV"] = "Намалување на напонот на вградениот GPU. Истите ризици како кај намалувањето на напонот на CPU.",
         ["FansWindow.sliderCpuTemp"] = "Целна температура на CPU. CPU забавува за да остане под неа. Се применува со копчето Примени.",

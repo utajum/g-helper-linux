@@ -247,7 +247,7 @@ internal static class ChineseSimplified
         ["FansWindow.sliderRyzenVrmSocMax"] = "SoC 电压调节器的峰值电流限制。",
         ["FansWindow.sliderRyzenMaxGfx"] = "集成 GPU 的最高频率。",
         ["FansWindow.sliderRyzenMinGfx"] = "集成 GPU 的最低频率。",
-        ["FansWindow.buttonRyzenApply"] = "立即通过 ryzenadj 将显示的所有 AMD 限制写入 CPU。",
+        ["FansWindow.buttonRyzenApply"] = "立即通过 ryzenadj 将 AMD 限制写入 CPU。",
         ["FansWindow.sliderCpuUV"] = "CPU 降压。负值越大电压越低：更凉、更安静。降得太多可能导致系统崩溃或卡死。从小幅开始；重启后会重置。",
         ["FansWindow.sliderIgpuUV"] = "集成 GPU 的降压。风险与 CPU 降压相同。",
         ["FansWindow.sliderCpuTemp"] = "CPU 目标温度。CPU 会降频以保持在此温度以下。点击应用后生效。",

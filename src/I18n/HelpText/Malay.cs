@@ -247,7 +247,7 @@ internal static class Malay
         ["FansWindow.sliderRyzenVrmSocMax"] = "Had arus puncak pengatur voltan SoC.",
         ["FansWindow.sliderRyzenMaxGfx"] = "Jam maksimum GPU bersepadu.",
         ["FansWindow.sliderRyzenMinGfx"] = "Jam minimum GPU bersepadu.",
-        ["FansWindow.buttonRyzenApply"] = "Menulis semua had AMD yang ditunjukkan ke CPU sekarang melalui ryzenadj.",
+        ["FansWindow.buttonRyzenApply"] = "Menulis had AMD ke CPU sekarang melalui ryzenadj.",
         ["FansWindow.sliderCpuUV"] = "Penurunan voltan CPU. Lebih negatif bermaksud voltan lebih rendah: lebih sejuk dan senyap. Terlalu banyak boleh menyebabkan sistem ranap atau beku. Mulakan sedikit; ditetap semula semasa but semula.",
         ["FansWindow.sliderIgpuUV"] = "Penurunan voltan GPU bersepadu. Risiko yang sama seperti penurunan voltan CPU.",
         ["FansWindow.sliderCpuTemp"] = "Suhu sasaran CPU. CPU menjadi perlahan untuk kekal di bawahnya. Digunakan dengan Guna.",

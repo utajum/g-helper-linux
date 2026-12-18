@@ -247,7 +247,7 @@ internal static class Polish
         ["FansWindow.sliderRyzenVrmSocMax"] = "Szczytowy limit prądu regulatora napięcia SoC.",
         ["FansWindow.sliderRyzenMaxGfx"] = "Maksymalne taktowanie zintegrowanego GPU.",
         ["FansWindow.sliderRyzenMinGfx"] = "Minimalne taktowanie zintegrowanego GPU.",
-        ["FansWindow.buttonRyzenApply"] = "Zapisuje teraz wszystkie pokazane limity AMD do CPU przez ryzenadj.",
+        ["FansWindow.buttonRyzenApply"] = "Zapisuje teraz limity AMD do CPU przez ryzenadj.",
         ["FansWindow.sliderCpuUV"] = "Undervolt CPU. Bardziej ujemny oznacza niższe napięcie: chłodniej i ciszej. Za dużo może zawiesić lub zamrozić system. Zacznij od małych wartości; resetuje się po restarcie.",
         ["FansWindow.sliderIgpuUV"] = "Undervolt zintegrowanego GPU. Te same ryzyka co przy undervolcie CPU.",
         ["FansWindow.sliderCpuTemp"] = "Docelowa temperatura CPU. CPU zwalnia, aby zostać poniżej niej. Stosowana przyciskiem Zastosuj.",

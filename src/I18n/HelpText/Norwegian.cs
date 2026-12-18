@@ -247,7 +247,7 @@ internal static class Norwegian
         ["FansWindow.sliderRyzenVrmSocMax"] = "Toppstrømgrense for SoC-ens spenningsregulator.",
         ["FansWindow.sliderRyzenMaxGfx"] = "Maksimal klokkefrekvens for den innebygde GPU-en.",
         ["FansWindow.sliderRyzenMinGfx"] = "Minimal klokkefrekvens for den innebygde GPU-en.",
-        ["FansWindow.buttonRyzenApply"] = "Skriver nå alle viste AMD-grenser til CPU-en via ryzenadj.",
+        ["FansWindow.buttonRyzenApply"] = "Skriver nå AMD-grenser til CPU-en via ryzenadj.",
         ["FansWindow.sliderCpuUV"] = "CPU-undervolt. Mer negativ betyr lavere spenning: kjøligere og stillere. For langt kan få systemet til å krasje eller fryse. Start smått; tilbakestilles ved omstart.",
         ["FansWindow.sliderIgpuUV"] = "Undervolt av den innebygde GPU-en. Samme risiko som CPU-undervolt.",
         ["FansWindow.sliderCpuTemp"] = "CPU-ens måltemperatur. CPU-en senker farten for å holde seg under den. Brukes med Bruk.",

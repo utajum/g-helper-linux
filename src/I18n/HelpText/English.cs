@@ -248,7 +248,7 @@ internal static class English
         ["FansWindow.sliderRyzenVrmSocMax"] = "Peak current limit of the SoC voltage regulator.",
         ["FansWindow.sliderRyzenMaxGfx"] = "Maximum clock of the integrated GPU.",
         ["FansWindow.sliderRyzenMinGfx"] = "Minimum clock of the integrated GPU.",
-        ["FansWindow.buttonRyzenApply"] = "Writes all shown AMD limits to the CPU now through ryzenadj.",
+        ["FansWindow.buttonRyzenApply"] = "Writes AMD limits to the CPU now through ryzenadj.",
         ["FansWindow.sliderCpuUV"] = "CPU undervolt. More negative means lower voltage: cooler and quieter. Too far can crash or freeze the system. Start small; resets on reboot.",
         ["FansWindow.sliderIgpuUV"] = "Undervolt of the integrated GPU. Same risks as the CPU undervolt.",
         ["FansWindow.sliderCpuTemp"] = "CPU temperature target. The CPU slows down to stay below it. Applied with Apply.",

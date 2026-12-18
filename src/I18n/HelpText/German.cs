@@ -247,7 +247,7 @@ internal static class German
         ["FansWindow.sliderRyzenVrmSocMax"] = "Spitzenstromgrenze des SoC-Spannungsreglers.",
         ["FansWindow.sliderRyzenMaxGfx"] = "Maximaler Takt der integrierten GPU.",
         ["FansWindow.sliderRyzenMinGfx"] = "Minimaler Takt der integrierten GPU.",
-        ["FansWindow.buttonRyzenApply"] = "Schreibt alle gezeigten AMD-Grenzen jetzt über ryzenadj in die CPU.",
+        ["FansWindow.buttonRyzenApply"] = "Schreibt AMD-Grenzen jetzt über ryzenadj in die CPU.",
         ["FansWindow.sliderCpuUV"] = "CPU-Undervolt. Negativer heißt niedrigere Spannung: kühler und leiser. Zu weit kann das System abstürzen oder einfrieren lassen. Klein anfangen; wird beim Neustart zurückgesetzt.",
         ["FansWindow.sliderIgpuUV"] = "Undervolt der integrierten GPU. Gleiche Risiken wie beim CPU-Undervolt.",
         ["FansWindow.sliderCpuTemp"] = "Zieltemperatur der CPU. Die CPU bremst, um darunter zu bleiben. Wird mit Anwenden gesetzt.",

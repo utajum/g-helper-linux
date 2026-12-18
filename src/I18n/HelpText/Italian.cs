@@ -247,7 +247,7 @@ internal static class Italian
         ["FansWindow.sliderRyzenVrmSocMax"] = "Limite di corrente di picco del regolatore di tensione del SoC.",
         ["FansWindow.sliderRyzenMaxGfx"] = "Frequenza massima della GPU integrata.",
         ["FansWindow.sliderRyzenMinGfx"] = "Frequenza minima della GPU integrata.",
-        ["FansWindow.buttonRyzenApply"] = "Scrive ora nella CPU tutti i limiti AMD mostrati, tramite ryzenadj.",
+        ["FansWindow.buttonRyzenApply"] = "Scrive ora nella CPU i limiti AMD tramite ryzenadj.",
         ["FansWindow.sliderCpuUV"] = "Undervolt della CPU. Più negativo vuol dire tensione più bassa: più fresca e silenziosa. Troppo può bloccare o congelare il sistema. Inizia poco; si azzera al riavvio.",
         ["FansWindow.sliderIgpuUV"] = "Undervolt della GPU integrata. Stessi rischi dell'undervolt della CPU.",
         ["FansWindow.sliderCpuTemp"] = "Temperatura obiettivo della CPU. La CPU rallenta per restare sotto. Applicata con Applica.",
