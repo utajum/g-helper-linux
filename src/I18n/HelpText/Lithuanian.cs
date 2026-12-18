@@ -247,7 +247,7 @@ internal static class Lithuanian
         ["FansWindow.sliderRyzenVrmSocMax"] = "SoC įtampos reguliatoriaus didžiausios srovės riba.",
         ["FansWindow.sliderRyzenMaxGfx"] = "Integruoto GPU didžiausias dažnis.",
         ["FansWindow.sliderRyzenMinGfx"] = "Integruoto GPU mažiausias dažnis.",
-        ["FansWindow.buttonRyzenApply"] = "Dabar įrašo visas rodomas AMD ribas į CPU per ryzenadj.",
+        ["FansWindow.buttonRyzenApply"] = "Dabar įrašo AMD ribas į CPU per ryzenadj.",
         ["FansWindow.sliderCpuUV"] = "CPU įtampos mažinimas. Neigiamesnė reikšmė reiškia mažesnę įtampą: vėsiau ir tyliau. Per daug gali sukelti strigtį ar sistemos užšalimą. Pradėkite nuo mažai; atstatoma paleidus iš naujo.",
         ["FansWindow.sliderIgpuUV"] = "Integruoto GPU įtampos mažinimas. Tokia pati rizika kaip CPU įtampos mažinimo.",
         ["FansWindow.sliderCpuTemp"] = "CPU tikslinė temperatūra. CPU sulėtėja, kad liktų žemiau jos. Taikoma mygtuku Taikyti.",

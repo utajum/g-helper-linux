@@ -35,7 +35,7 @@ namespace GHelper.Linux.Platform.Linux;
 ///   - Range clamped to [MinCPUUV, MaxCPUUV] (matches Windows CpuInfo.MinCPUUV/MaxCPUUV)
 ///   - Read-back verification after every write (RSMU only)
 ///   - All SMU interactions logged
-///   - Application-level lock (defense-in-depth over kernel mutex)
+///   - Application-level lock, shared with ryzenadj (RyzenPower.SmuLock)
 /// </summary>
 public sealed class RyzenSmu
 {
@@ -108,7 +108,6 @@ public sealed class RyzenSmu
     private SmuCommandSet? _commands;
     private string CmdPath => _commands?.Mp1 == true ? Mp1CmdPath : RsmuCmdPath;
     private int _codename = -1;
-    private readonly object _smuLock = new();  // Defense-in-depth over kernel mutex
 
     /// <summary>Whether the driver is present, the CPU is supported, and validation passed.</summary>
     public bool IsAvailable { get; private set; }
@@ -398,8 +397,10 @@ public sealed class RyzenSmu
     /// </summary>
     private (uint status, uint[]? results) SendRsmuCommandRaw(uint command, uint arg0)
     {
-        lock (_smuLock)
+        lock (RyzenPower.Shared.SmuLock)
         {
+            if (RyzenPower.Shared.TimedOut)
+                return (0, null);
             try
             {
                 // Step 1: Write arguments (6x uint32 = 24 bytes, little-endian)

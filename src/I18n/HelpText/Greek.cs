@@ -247,7 +247,7 @@ internal static class Greek
         ["FansWindow.sliderRyzenVrmSocMax"] = "Μέγιστο όριο ρεύματος του ρυθμιστή τάσης του SoC.",
         ["FansWindow.sliderRyzenMaxGfx"] = "Μέγιστη συχνότητα της ενσωματωμένης GPU.",
         ["FansWindow.sliderRyzenMinGfx"] = "Ελάχιστη συχνότητα της ενσωματωμένης GPU.",
-        ["FansWindow.buttonRyzenApply"] = "Γράφει τώρα όλα τα εμφανιζόμενα όρια AMD στην CPU μέσω ryzenadj.",
+        ["FansWindow.buttonRyzenApply"] = "Γράφει τώρα τα όρια AMD στην CPU μέσω ryzenadj.",
         ["FansWindow.sliderCpuUV"] = "Μείωση τάσης CPU. Πιο αρνητικό σημαίνει χαμηλότερη τάση: πιο δροσερή και αθόρυβη. Υπερβολικά μπορεί να κρασάρει ή να παγώσει το σύστημα. Ξεκινήστε λίγο· μηδενίζεται στην επανεκκίνηση.",
         ["FansWindow.sliderIgpuUV"] = "Μείωση τάσης της ενσωματωμένης GPU. Ίδιοι κίνδυνοι με τη μείωση τάσης CPU.",
         ["FansWindow.sliderCpuTemp"] = "Θερμοκρασία στόχος CPU. Η CPU επιβραδύνει για να μείνει κάτω από αυτή. Εφαρμόζεται με την Εφαρμογή.",

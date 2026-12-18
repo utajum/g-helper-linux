@@ -247,7 +247,7 @@ internal static class Russian
         ["FansWindow.sliderRyzenVrmSocMax"] = "Пиковый лимит тока регулятора напряжения SoC.",
         ["FansWindow.sliderRyzenMaxGfx"] = "Максимальная частота встроенного GPU.",
         ["FansWindow.sliderRyzenMinGfx"] = "Минимальная частота встроенного GPU.",
-        ["FansWindow.buttonRyzenApply"] = "Сейчас записывает в CPU все показанные лимиты AMD через ryzenadj.",
+        ["FansWindow.buttonRyzenApply"] = "Сейчас записывает в CPU лимиты AMD через ryzenadj.",
         ["FansWindow.sliderCpuUV"] = "Андервольт CPU. Чем отрицательнее значение, тем ниже напряжение: холоднее и тише. Слишком сильно может привести к сбою или зависанию системы. Начинайте с малого; сбрасывается при перезагрузке.",
         ["FansWindow.sliderIgpuUV"] = "Андервольт встроенного GPU. Те же риски, что у андервольта CPU.",
         ["FansWindow.sliderCpuTemp"] = "Целевая температура CPU. CPU замедляется, чтобы оставаться ниже неё. Применяется кнопкой Применить.",

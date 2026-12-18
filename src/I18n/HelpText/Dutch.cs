@@ -247,7 +247,7 @@ internal static class Dutch
         ["FansWindow.sliderRyzenVrmSocMax"] = "Piekstroomlimiet van de spanningsregelaar van de SoC.",
         ["FansWindow.sliderRyzenMaxGfx"] = "Maximale kloksnelheid van de geïntegreerde GPU.",
         ["FansWindow.sliderRyzenMinGfx"] = "Minimale kloksnelheid van de geïntegreerde GPU.",
-        ["FansWindow.buttonRyzenApply"] = "Schrijft nu alle getoonde AMD-limieten via ryzenadj naar de CPU.",
+        ["FansWindow.buttonRyzenApply"] = "Schrijft nu AMD-limieten via ryzenadj naar de CPU.",
         ["FansWindow.sliderCpuUV"] = "CPU-undervolt. Negatiever betekent lagere spanning: koeler en stiller. Te ver kan het systeem laten crashen of vastlopen. Begin klein; wordt bij herstart teruggezet.",
         ["FansWindow.sliderIgpuUV"] = "Undervolt van de geïntegreerde GPU. Dezelfde risico's als de CPU-undervolt.",
         ["FansWindow.sliderCpuTemp"] = "Doeltemperatuur van de CPU. De CPU vertraagt om eronder te blijven. Wordt met Toepassen gezet.",

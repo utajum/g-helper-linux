@@ -247,7 +247,7 @@ internal static class Thai
         ["FansWindow.sliderRyzenVrmSocMax"] = "ขีดจำกัดกระแสสูงสุดของตัวควบคุมแรงดันไฟ SoC",
         ["FansWindow.sliderRyzenMaxGfx"] = "ความถี่สูงสุดของ GPU ในตัว",
         ["FansWindow.sliderRyzenMinGfx"] = "ความถี่ต่ำสุดของ GPU ในตัว",
-        ["FansWindow.buttonRyzenApply"] = "เขียนขีดจำกัด AMD ทั้งหมดที่แสดงลง CPU ตอนนี้ผ่าน ryzenadj",
+        ["FansWindow.buttonRyzenApply"] = "เขียนขีดจำกัด AMD ลง CPU ตอนนี้ผ่าน ryzenadj",
         ["FansWindow.sliderCpuUV"] = "การลดแรงดันไฟ CPU ค่าลบมากขึ้นคือแรงดันต่ำลง: เย็นและเงียบกว่า ลดมากเกินไปอาจทำให้ระบบล่มหรือค้าง เริ่มจากน้อยๆ ค่าจะรีเซ็ตเมื่อรีบูต",
         ["FansWindow.sliderIgpuUV"] = "การลดแรงดันไฟของ GPU ในตัว มีความเสี่ยงเหมือนการลดแรงดันไฟ CPU",
         ["FansWindow.sliderCpuTemp"] = "อุณหภูมิเป้าหมายของ CPU CPU จะช้าลงเพื่ออยู่ต่ำกว่าค่านี้ นำไปใช้ด้วยปุ่ม นำไปใช้",

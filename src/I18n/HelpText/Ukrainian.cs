@@ -247,7 +247,7 @@ internal static class Ukrainian
         ["FansWindow.sliderRyzenVrmSocMax"] = "Піковий ліміт струму регулятора напруги SoC.",
         ["FansWindow.sliderRyzenMaxGfx"] = "Максимальна частота вбудованого GPU.",
         ["FansWindow.sliderRyzenMinGfx"] = "Мінімальна частота вбудованого GPU.",
-        ["FansWindow.buttonRyzenApply"] = "Зараз записує в CPU всі показані ліміти AMD через ryzenadj.",
+        ["FansWindow.buttonRyzenApply"] = "Зараз записує в CPU ліміти AMD через ryzenadj.",
         ["FansWindow.sliderCpuUV"] = "Андервольт CPU. Що від'ємніше значення, то нижча напруга: холодніше й тихіше. Занадто сильно може спричинити збій або зависання системи. Починайте з малого; скидається після перезавантаження.",
         ["FansWindow.sliderIgpuUV"] = "Андервольт вбудованого GPU. Ті самі ризики, що в андервольта CPU.",
         ["FansWindow.sliderCpuTemp"] = "Цільова температура CPU. CPU сповільнюється, щоб лишатися нижче неї. Застосовується кнопкою Застосувати.",

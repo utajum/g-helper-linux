@@ -247,7 +247,7 @@ internal static class Latvian
         ["FansWindow.sliderRyzenVrmSocMax"] = "SoC sprieguma regulatora maksimālās strāvas ierobežojums.",
         ["FansWindow.sliderRyzenMaxGfx"] = "Integrētā GPU maksimālā takts frekvence.",
         ["FansWindow.sliderRyzenMinGfx"] = "Integrētā GPU minimālā takts frekvence.",
-        ["FansWindow.buttonRyzenApply"] = "Tūlīt ieraksta visus parādītos AMD ierobežojumus CPU caur ryzenadj.",
+        ["FansWindow.buttonRyzenApply"] = "Tūlīt ieraksta AMD ierobežojumus CPU caur ryzenadj.",
         ["FansWindow.sliderCpuUV"] = "CPU sprieguma samazināšana. Negatīvāks nozīmē zemāku spriegumu: vēsāks un klusāks. Pārāk daudz var izraisīt avāriju vai sistēmas sastingšanu. Sāciet ar mazu; atiestatās pēc restarta.",
         ["FansWindow.sliderIgpuUV"] = "Integrētā GPU sprieguma samazināšana. Tie paši riski kā CPU sprieguma samazināšanai.",
         ["FansWindow.sliderCpuTemp"] = "CPU mērķa temperatūra. CPU palēninās, lai paliktu zem tās. Tiek lietota ar Lietot.",

@@ -247,7 +247,7 @@ internal static class Slovak
         ["FansWindow.sliderRyzenVrmSocMax"] = "Špičkový prúdový limit regulátora napätia SoC.",
         ["FansWindow.sliderRyzenMaxGfx"] = "Maximálny takt integrovanej GPU.",
         ["FansWindow.sliderRyzenMinGfx"] = "Minimálny takt integrovanej GPU.",
-        ["FansWindow.buttonRyzenApply"] = "Zapíše teraz do CPU všetky zobrazené limity AMD cez ryzenadj.",
+        ["FansWindow.buttonRyzenApply"] = "Zapíše teraz do CPU limity AMD cez ryzenadj.",
         ["FansWindow.sliderCpuUV"] = "Podpätie CPU. Zápornejšia hodnota znamená nižšie napätie: chladnejší a tichší. Priveľa môže systém zhodiť alebo zamraziť. Začnite zľahka; po reštarte sa vráti.",
         ["FansWindow.sliderIgpuUV"] = "Podpätie integrovanej GPU. Rovnaké riziká ako pri podpätí CPU.",
         ["FansWindow.sliderCpuTemp"] = "Cieľová teplota CPU. CPU spomalí, aby zostal pod ňou. Použije sa tlačidlom Použiť.",

@@ -247,7 +247,7 @@ internal static class Hungarian
         ["FansWindow.sliderRyzenVrmSocMax"] = "A SoC feszültségszabályozójának csúcsáramkorlátja.",
         ["FansWindow.sliderRyzenMaxGfx"] = "Az integrált GPU legnagyobb órajele.",
         ["FansWindow.sliderRyzenMinGfx"] = "Az integrált GPU legkisebb órajele.",
-        ["FansWindow.buttonRyzenApply"] = "Most beírja az összes látható AMD korlátot a processzorba a ryzenadj-en át.",
+        ["FansWindow.buttonRyzenApply"] = "Most beírja az AMD korlátokat a processzorba a ryzenadj-en át.",
         ["FansWindow.sliderCpuUV"] = "CPU alulfeszültség. A negatívabb alacsonyabb feszültséget jelent: hűvösebb és halkabb. A túl sok összeomlást vagy lefagyást okozhat. Kezdd kicsiben; újraindításkor visszaáll.",
         ["FansWindow.sliderIgpuUV"] = "Az integrált GPU alulfeszültsége. Ugyanazok a kockázatok, mint a CPU alulfeszültségnél.",
         ["FansWindow.sliderCpuTemp"] = "A CPU célhőmérséklete. A CPU lassít, hogy alatta maradjon. Az Alkalmaz gombbal érvényesül.",

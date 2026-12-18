@@ -247,7 +247,7 @@ internal static class Indonesian
         ["FansWindow.sliderRyzenVrmSocMax"] = "Batas arus puncak regulator tegangan SoC.",
         ["FansWindow.sliderRyzenMaxGfx"] = "Clock maksimum GPU terintegrasi.",
         ["FansWindow.sliderRyzenMinGfx"] = "Clock minimum GPU terintegrasi.",
-        ["FansWindow.buttonRyzenApply"] = "Menulis semua batas AMD yang tampil ke CPU sekarang lewat ryzenadj.",
+        ["FansWindow.buttonRyzenApply"] = "Menulis batas AMD ke CPU sekarang lewat ryzenadj.",
         ["FansWindow.sliderCpuUV"] = "Undervolt CPU. Makin negatif berarti tegangan makin rendah: lebih dingin dan senyap. Terlalu jauh bisa membuat sistem crash atau macet. Mulai dari kecil; direset saat reboot.",
         ["FansWindow.sliderIgpuUV"] = "Undervolt GPU terintegrasi. Risikonya sama dengan undervolt CPU.",
         ["FansWindow.sliderCpuTemp"] = "Suhu target CPU. CPU melambat agar tetap di bawahnya. Diterapkan dengan Terapkan.",

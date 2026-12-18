@@ -247,7 +247,7 @@ internal static class Vietnamese
         ["FansWindow.sliderRyzenVrmSocMax"] = "Giới hạn dòng đỉnh của bộ điều áp SoC.",
         ["FansWindow.sliderRyzenMaxGfx"] = "Xung nhịp tối đa của GPU tích hợp.",
         ["FansWindow.sliderRyzenMinGfx"] = "Xung nhịp tối thiểu của GPU tích hợp.",
-        ["FansWindow.buttonRyzenApply"] = "Ghi ngay mọi giới hạn AMD đang hiện vào CPU qua ryzenadj.",
+        ["FansWindow.buttonRyzenApply"] = "Ghi ngay giới hạn AMD vào CPU qua ryzenadj.",
         ["FansWindow.sliderCpuUV"] = "Giảm điện áp CPU. Càng âm thì điện áp càng thấp: mát và êm hơn. Giảm quá nhiều có thể làm hệ thống bị lỗi hoặc treo. Bắt đầu từ mức nhỏ; đặt lại khi khởi động lại.",
         ["FansWindow.sliderIgpuUV"] = "Giảm điện áp GPU tích hợp. Rủi ro giống như giảm điện áp CPU.",
         ["FansWindow.sliderCpuTemp"] = "Nhiệt độ mục tiêu của CPU. CPU chạy chậm lại để giữ dưới mức này. Áp dụng bằng Áp dụng.",
