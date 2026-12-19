@@ -273,6 +273,45 @@ public static class Harness
             LinuxAsusWmi.InvalidateGpuPresenceCache();
         }
 
+        /// <summary>NVIDIA card as the only GPU (AMD CPU without an iGPU):
+        /// boot display, eDP panel connected, card awake.</summary>
+        public void WriteFakeNvidiaOnlyGpu()
+        {
+            string dev = Path.Combine(TempRoot, "sys", "bus", "pci", "devices", "0000:01:00.0");
+            string conn = Path.Combine(dev, "drm", "card1", "card1-eDP-1");
+            Directory.CreateDirectory(conn);
+            Directory.CreateDirectory(Path.Combine(dev, "power"));
+            File.WriteAllText(Path.Combine(dev, "vendor"), "0x10de\n");
+            File.WriteAllText(Path.Combine(dev, "class"), "0x030000\n");
+            File.WriteAllText(Path.Combine(dev, "boot_vga"), "1\n");
+            File.WriteAllText(Path.Combine(conn, "status"), "connected\n");
+            File.WriteAllText(Path.Combine(dev, "power", "runtime_status"), "active\n");
+            LinuxAsusWmi.InvalidateGpuPresenceCache();
+        }
+
+        /// <summary>Radeon card as the only GPU (TUF A16 FA617NSR: Ryzen 7 7435HS, RX 7600S):
+        /// boot display with the eDP panel, behind the card's own PCIe switch
+        /// (AMD/ATI upstream and downstream ports), linked from the bus list as in sysfs.</summary>
+        public void WriteFakeAmdOnlyGpu()
+        {
+            string bridge = Path.Combine(TempRoot, "sys", "devices", "pci0000:00", "0000:00:01.1");
+            string up = Path.Combine(bridge, "0000:01:00.0");
+            string down = Path.Combine(up, "0000:02:00.0");
+            string dev = Path.Combine(down, "0000:03:00.0");
+            string conn = Path.Combine(dev, "drm", "card1", "card1-eDP-1");
+            Directory.CreateDirectory(conn);
+            File.WriteAllText(Path.Combine(bridge, "vendor"), "0x1022\n");
+            File.WriteAllText(Path.Combine(up, "vendor"), "0x1002\n");
+            File.WriteAllText(Path.Combine(down, "vendor"), "0x1002\n");
+            File.WriteAllText(Path.Combine(dev, "vendor"), "0x1002\n");
+            File.WriteAllText(Path.Combine(dev, "class"), "0x030000\n");
+            File.WriteAllText(Path.Combine(dev, "boot_vga"), "1\n");
+            File.WriteAllText(Path.Combine(conn, "status"), "connected\n");
+            File.CreateSymbolicLink(Path.Combine(TempRoot, "sys", "bus", "pci", "devices", "0000:03:00.0"),
+                "../../../devices/pci0000:00/0000:00:01.1/0000:01:00.0/0000:02:00.0/0000:03:00.0");
+            LinuxAsusWmi.InvalidateGpuPresenceCache();
+        }
+
         /// <summary>Second display-class function from a vendor the dGPU
         /// scan does not know (Intel Arc): only the class count sees it.</summary>
         public void WriteFakeIntelDisplayDevice()

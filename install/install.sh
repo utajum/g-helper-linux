@@ -451,6 +451,11 @@ if [[ "$MODE" == "uninstall" ]]; then
     if [[ -n "$REAL_USER" ]]; then
         _safe_remove "/home/$REAL_USER/.local/share/applications/ghelper.desktop" "desktop entry (user)"
         _safe_remove "/home/$REAL_USER/.config/autostart/ghelper.desktop"          "autostart entry"
+        USER_HOME=$(getent passwd "$REAL_USER" | cut -d: -f6) || USER_HOME=""
+        if [[ -n "$USER_HOME" ]]; then
+            _safe_remove "$USER_HOME/.config/wireplumber/wireplumber.conf.d/51-ghelper-speaker-volume.conf" "speaker volume rule"
+            _safe_remove "$USER_HOME/.config/wireplumber/main.lua.d/51-ghelper-speaker-volume.lua" "speaker volume rule (WirePlumber 0.4)"
+        fi
     fi
 
     # Icons

@@ -1,25 +1,62 @@
 using Avalonia.Controls;
+using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Media.Imaging;
 using Avalonia.Platform.Storage;
+using Avalonia.Threading;
+using GHelper.Linux.AnimeMatrix;
 using GHelper.Linux.Helpers;
 using SkiaSharp;
 
 namespace GHelper.Linux.UI.Views;
 
 /// <summary>
-/// Settings window for AnimeMatrix picture configuration.
+/// Settings window for the AnimeMatrix picture and text.
 /// Loads an image/GIF with SkiaSharp, applies zoom/contrast/gamma,
 /// and renders a greyscale preview simulating the LED matrix.
+/// In Text and Clock modes the preview shows the LEDs as the matrix draws them,
+/// and a text line or the clock can be dragged to a new place.
 /// </summary>
 public partial class MatrixWindow : Window
 {
     private bool _suppressEvents = true;
     private SKBitmap? _sourceBitmap;
 
+    // Sends text changes to the matrix after typing stops.
+    private readonly DispatcherTimer _applyTimer = new() { Interval = TimeSpan.FromMilliseconds(400) };
+
+    // Steps the scrolling text, or the clock each second, in the preview.
+    private readonly DispatcherTimer _previewTimer = new();
+    private AnimeMatrixDevice? _previewDevice;
+    private readonly LedPreview _ledPreview = new();
+
+    // Text line or clock being dragged in the preview with its new offset, the LED where the drag started, and the offset then.
+    private LineOffset? _drag;
+    private (int x, int y) _dragStart;
+    private LineOffset _dragBase;
+
     public MatrixWindow()
     {
         InitializeComponent();
+
+        _applyTimer.Tick += (_, _) => ApplyText();
+        _previewTimer.Tick += (_, _) =>
+        {
+            if (_previewDevice is null)
+                return;
+            if (AppConfig.Get("matrix_running", 0) == AniMatrixControl.ModeClock)
+                MatrixText.DrawClock(_previewDevice, _drag);
+            else
+                _previewDevice.PresentNextFrame();
+            ShowLeds(_previewDevice);
+        };
+
+        numTextSize1.Minimum = numTextSize2.Minimum = MatrixText.MinSize;
+        numTextSize1.Maximum = numTextSize2.Maximum = MatrixText.MaxSize;
+
+        previewImage.PointerPressed += PreviewImage_PointerPressed;
+        previewImage.PointerMoved += PreviewImage_PointerMoved;
+        previewImage.PointerReleased += PreviewImage_PointerReleased;
 
         Loaded += (_, _) =>
         {
@@ -31,19 +68,159 @@ public partial class MatrixWindow : Window
             comboScaling.SelectedIndex = Math.Clamp(AppConfig.Get("matrix_quality", 0), 0, 5);
             comboRotation.SelectedIndex = Math.Clamp(AppConfig.Get("matrix_rotation", 0), 0, 1);
 
+            textMatrixLine1.Text = MatrixText.Text(1);
+            textMatrixLine2.Text = MatrixText.Text(2);
+            numTextSize1.Value = MatrixText.Size(1);
+            numTextSize2.Value = MatrixText.Size(2);
+            checkTextRunning.IsChecked = MatrixText.Running;
+            checkMatrixFlip.IsChecked = MatrixText.Rotated;
+
             Avalonia.Threading.Dispatcher.UIThread.Post(() =>
             {
                 _suppressEvents = false;
                 LoadSourceImage();
-                RenderPreview();
+                RefreshMode();
             }, Avalonia.Threading.DispatcherPriority.Background);
         };
 
         Closed += (_, _) =>
         {
+            if (_applyTimer.IsEnabled)
+                ApplyText();
+            _previewTimer.Stop();
+            _previewDevice?.Dispose();
+            _previewDevice = null;
+            _ledPreview.Dispose();
             _sourceBitmap?.Dispose();
             _sourceBitmap = null;
         };
+    }
+
+    /// <summary>Shows the controls of the current matrix mode and redraws the preview.</summary>
+    public void RefreshMode()
+    {
+        int mode = AppConfig.Get("matrix_running", 0);
+        bool text = mode == AniMatrixControl.ModeText;
+
+        panelText.IsVisible = text;
+        panelPicture.IsVisible = !text;
+        panelButtons.IsVisible = !text;
+        labelImageInfo.IsVisible = !text;
+        checkMatrixFlip.IsVisible = text || mode == AniMatrixControl.ModeClock;
+
+        RenderPreview();
+    }
+
+    // Text handlers
+
+    private void TextMatrix_Changed(object? sender, TextChangedEventArgs e)
+    {
+        if (_suppressEvents)
+            return;
+        MatrixText.SetText(1, textMatrixLine1.Text ?? "");
+        MatrixText.SetText(2, textMatrixLine2.Text ?? "");
+        TextSettingsChanged();
+    }
+
+    private void TextSize_Changed(object? sender, NumericUpDownValueChangedEventArgs e)
+    {
+        if (_suppressEvents)
+            return;
+        MatrixText.SetSize(1, (int)(numTextSize1.Value ?? MatrixText.Size(1)));
+        MatrixText.SetSize(2, (int)(numTextSize2.Value ?? MatrixText.Size(2)));
+        TextSettingsChanged();
+    }
+
+    private void CheckTextRunning_Changed(object? sender, RoutedEventArgs e)
+    {
+        if (_suppressEvents)
+            return;
+        MatrixText.Running = checkTextRunning.IsChecked == true;
+        TextSettingsChanged();
+    }
+
+    private void CheckMatrixFlip_Changed(object? sender, RoutedEventArgs e)
+    {
+        if (_suppressEvents)
+            return;
+        MatrixText.Rotated = checkMatrixFlip.IsChecked == true;
+        TextSettingsChanged();
+    }
+
+    private void TextSettingsChanged()
+    {
+        RenderPreview();
+        _applyTimer.Stop();
+        _applyTimer.Start();
+    }
+
+    private void ApplyText()
+    {
+        _applyTimer.Stop();
+        App.AnimeMatrix?.SetDevice();
+    }
+
+    // Dragging a text line or the clock in the preview
+
+    private void PreviewImage_PointerPressed(object? sender, PointerPressedEventArgs e)
+    {
+        if (_previewDevice is null)
+            return;
+
+        var led = PointerLed(e);
+        int? line = AppConfig.Get("matrix_running", 0) switch
+        {
+            AniMatrixControl.ModeText => MatrixText.NearestLine(_previewDevice, led.x, led.y),
+            AniMatrixControl.ModeClock => MatrixText.Clock,
+            _ => null,
+        };
+        if (line is not { } dragged)
+            return;
+
+        _dragStart = led;
+        _dragBase = MatrixText.Offset(dragged);
+        _drag = _dragBase;
+        e.Pointer.Capture(previewImage);
+        RenderPreview();
+    }
+
+    private void PreviewImage_PointerMoved(object? sender, PointerEventArgs e)
+    {
+        if (_drag is null || _previewDevice is not { } dev)
+            return;
+
+        // It can move at most one grid size away, so it can always be dragged back.
+        var led = PointerLed(e);
+        var offset = _dragBase with
+        {
+            X = Math.Clamp(_dragBase.X + led.x - _dragStart.x, -dev.MaxColumns, dev.MaxColumns),
+            Y = Math.Clamp(_dragBase.Y + led.y - _dragStart.y, -dev.MaxRows, dev.MaxRows),
+        };
+        if (offset == _drag)
+            return;
+
+        _drag = offset;
+        RenderPreview();
+    }
+
+    private void PreviewImage_PointerReleased(object? sender, PointerReleasedEventArgs e)
+    {
+        if (_drag is not { } offset)
+            return;
+
+        MatrixText.SetOffset(offset);
+        _drag = null;
+        e.Pointer.Capture(null);
+        TextSettingsChanged();
+    }
+
+    /// <summary>The planar LED under the pointer, from its place on the scaled preview image.</summary>
+    private (int x, int y) PointerLed(PointerEventArgs e)
+    {
+        var bitmap = previewImage.Source as Bitmap;
+        var pos = e.GetPosition(previewImage);
+        double scale = bitmap is null || previewImage.Bounds.Width <= 0 ? 1 : previewImage.Bounds.Width / bitmap.PixelSize.Width;
+        return LedPreview.LedAt(pos.X, pos.Y, scale);
     }
 
     // Slider/combo handlers
@@ -184,6 +361,15 @@ public partial class MatrixWindow : Window
 
     private void RenderPreview()
     {
+        _previewTimer.Stop();
+
+        int mode = AppConfig.Get("matrix_running", 0);
+        if (mode == AniMatrixControl.ModeText || mode == AniMatrixControl.ModeClock)
+        {
+            RenderLedPreview(mode);
+            return;
+        }
+
         if (_sourceBitmap == null)
         {
             previewImage.Source = null;
@@ -270,6 +456,52 @@ public partial class MatrixWindow : Window
         catch (Exception ex)
         {
             Logger.WriteLine($"MatrixWindow: render preview failed: {ex.Message}");
+        }
+    }
+
+    /// <summary>
+    /// Draws the text or the clock as LED dots, the way the matrix shows them.
+    /// Scrolling text moves in the preview too, but stands still while a line is dragged.
+    /// </summary>
+    private void RenderLedPreview(int mode)
+    {
+        _previewDevice?.Dispose();
+        _previewDevice = AnimeMatrixDevice.ForPreview();
+        var dev = _previewDevice;
+
+        try
+        {
+            if (mode == AniMatrixControl.ModeClock)
+            {
+                MatrixText.DrawClock(dev, _drag);
+                _previewTimer.Interval = TimeSpan.FromSeconds(1);
+                _previewTimer.Start();
+            }
+            else if (MatrixText.Draw(dev, _drag))
+            {
+                dev.PresentNextFrame();
+                _previewTimer.Interval = TimeSpan.FromMilliseconds(MatrixText.FrameTime);
+                _previewTimer.Start();
+            }
+        }
+        catch (Exception ex)
+        {
+            Logger.WriteLine($"MatrixWindow: LED preview failed: {ex.Message}");
+        }
+
+        ShowLeds(dev);
+    }
+
+    private void ShowLeds(AnimeMatrixDevice dev)
+    {
+        try
+        {
+            previewImage.Source = _ledPreview.Paint(dev);
+            previewImage.InvalidateVisual();
+        }
+        catch (Exception ex)
+        {
+            Logger.WriteLine($"MatrixWindow: LED preview failed: {ex.Message}");
         }
     }
 

@@ -74,6 +74,12 @@
     <Compile Include="../../src/Gpu/Block/GpuProcessList.cs" />
     <Compile Include="../../src/Gpu/Block/GpuAppCatalog.cs" />
     <Compile Include="../../src/Cli/DgpuLauncher.cs" />
+    <Compile Include="../../src/Cli/CommandLine.cs" />
+    <Compile Include="../../src/Cli/ICliTarget.cs" />
+    <Compile Include="../../src/Cli/CliDispatcher.cs" />
+    <Compile Include="../../src/Helpers/CommandIpc.cs" />
+    <Compile Include="../../src/Cli/CliClient.cs" />
+    <Compile Include="../../src/Gpu/GpuSwitchNow.cs" />
     <Compile Include="../../src/Gpu/NVidia/NvidiaProcessScanner.cs" />
     <!-- LinuxNvidiaGpuControl.GetTempViaNvml() NVML temp fallback + its interface -->
     <Compile Include="../../src/Gpu/NVidia/LinuxNvidiaGpuControl.cs" />
@@ -84,9 +90,11 @@
     <Compile Include="../../src/Platform/Linux/Asus/AsusAttributes.cs" />
     <Compile Include="../../src/Platform/Linux/Asus/AsusAttributeRange.cs" />
     <Compile Include="../../src/Mode/PowerLimitBounds.cs" />
+    <Compile Include="../../src/Mode/CpuPowerLimitSupport.cs" />
     <Compile Include="../../src/Platform/Linux/SysfsHelper.cs" />
     <!-- PlasmaPanelLayout: KDE panel list parsing and work area maths, no desktop needed. -->
     <Compile Include="../../src/Platform/Linux/PlasmaPanelLayout.cs" />
+    <Compile Include="../../src/Platform/Linux/Cs35l56SoftVolume.cs" />
     <!-- NixOS (gpu-helper resolve) + RyzenPower (PPT); SysfsHelper-only helpers -->
     <Compile Include="../../src/Platform/Linux/NixOS.cs" />
     <Compile Include="../../src/Platform/Linux/RyzenPower.cs" />
@@ -133,9 +141,25 @@
     <!-- ASUS mouse port: MouseModelTests compare every model with the Windows source. -->
     <Compile Include="../../src/Peripherals/Mouse/AsusMouse.cs" />
     <Compile Include="../../src/Peripherals/Mouse/Models/*.cs" />
+    <!-- ASUS headsets: HeadsetModelTests check the packets of every model. -->
+    <Compile Include="../../src/Peripherals/Headset/*.cs" />
+    <Compile Include="../../src/Peripherals/Headset/Models/*.cs" />
+    <Compile Include="../../src/Helpers/AudioVisualizer.cs" />
+    <Compile Include="../../src/Helpers/ColorUtilities.cs" />
     <Compile Include="../../src/Peripherals/IPeripheral.cs" />
     <Compile Include="../../src/Peripherals/PeripheralEventListener.cs" />
     <Compile Include="../../src/Peripherals/WindowsCompat.cs" />
+    <Compile Include="../../src/AnimeMatrix/AnimeMatrixDevice.cs" />
+    <Compile Include="../../src/AnimeMatrix/MatrixText.cs" />
+    <Compile Include="../../src/UI/LedPreview.cs" />
+    <!-- ASUS keyboard port: KeyboardTests check packets, layouts and the key grid. -->
+    <Compile Include="../../src/USB/AuraModes.cs" />
+    <Compile Include="../../src/Peripherals/Keyboard/AsusKeyboard.cs" />
+    <Compile Include="../../src/Peripherals/Keyboard/AuraKeyboardLayouts.cs" />
+    <Compile Include="../../src/Peripherals/Keyboard/KeyboardShortcuts.cs" />
+    <Compile Include="../../src/Peripherals/Keyboard/Models/*.cs" />
+    <Compile Include="../../src/UI/Controls/KeyGrid.cs" />
+    <Compile Include="../../src/UI/KeyboardPreview.cs" />
     <Compile Include="../../src/AnimeMatrix/Communication/Device.cs" />
     <Compile Include="../../src/AnimeMatrix/Communication/Packet.cs" />
     <Compile Include="../../src/AnimeMatrix/Communication/Platform/UsbProvider.cs" />
@@ -147,6 +171,7 @@
     <Compile Include="../../src/Helpers/InstanceLock.cs" />
     <Compile Include="../../src/Helpers/LenovoCatalog.cs" />
     <Compile Include="../../src/Helpers/Logger.cs" />
+    <Compile Include="../../src/Helpers/OrderedQueue.cs" />
     <Compile Include="../../src/Helpers/MemoryHelper.cs" />
     <!-- Labels.Get() in LinuxNvidiaGpuControl; pulls all language tables -->
     <Compile Include="../../src/I18n/**/*.cs" />
@@ -155,6 +180,8 @@
   <ItemGroup>
     <PackageReference Include="HidSharpCore" Version="1.3.0" />
     <PackageReference Include="Avalonia" Version="12.2.0" />
+    <!-- SkiaSharp for MatrixText, which draws the AniMe Matrix text. -->
+    <PackageReference Include="Avalonia.Skia" Version="12.2.0" />
   </ItemGroup>
 
 </Project>

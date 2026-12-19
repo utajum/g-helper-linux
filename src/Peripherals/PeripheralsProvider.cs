@@ -10,7 +10,7 @@ namespace GHelper.Linux.Peripherals;
 
 /// <summary>
 /// Central registry for connected peripheral devices (ASUS + Logitech).
-/// Detects, connects, and manages mice (keyboards planned).
+/// Detects, connects, and manages mice; ASUS keyboards are in KeyboardList.
 /// </summary>
 public static class PeripheralsProvider
 {
@@ -27,6 +27,18 @@ public static class PeripheralsProvider
 
     /// <summary>Fires when a peripheral is added or removed.</summary>
     public static event Action? DeviceChanged;
+
+    /// <summary>The devices the main window shows: mice, then headsets, then keyboards. With more
+    /// than 3, ready devices come first.</summary>
+    public static List<IPeripheral> SnapshotDevices()
+    {
+        List<IPeripheral> all;
+        lock (_lock)
+            all = [.. ConnectedMice];
+        all.AddRange(Headset.HeadsetList.Snapshot());
+        all.AddRange(Keyboard.KeyboardList.Snapshot());
+        return all.Count > 3 ? all.OrderByDescending(p => p.IsDeviceReady).ToList() : all;
+    }
 
     public static bool IsAuraSync
     {
@@ -142,6 +154,7 @@ public static class PeripheralsProvider
             config.SetOption(OpenOption.Priority, 10);
 
             Mouse.AsusMouse? omniMouse;
+            Keyboard.AsusKeyboard? omniKeyboard;
 
             using (var stream = device.Open(config))
             {
@@ -155,23 +168,48 @@ public static class PeripheralsProvider
                 Logger.WriteLine($"Omni paired devices: {BitConverter.ToString(response.Skip(5).Take(12).ToArray())}");
 
                 omniMouse = ResolveOmniMouse(response);
-                if (omniMouse is null)
-                    return;
+                omniKeyboard = ResolveOmniKeyboard(response);
+                if (omniMouse is not null)
+                {
+                    omniMouse.SetPath(device.DevicePath);
 
-                omniMouse.SetPath(device.DevicePath);
-
-                stream.Write([0x03, 0x7D, 0x20, 0x02]);
-                ReadOmniReply(stream, response, 0x03, 0x7D);
-                Logger.WriteLine("Booster: " + BitConverter.ToString(response.Skip(5).Take(12).ToArray()));
-                omniMouse.Booster = response[5] == 0x01;
+                    stream.Write([0x03, 0x7D, 0x20, 0x02]);
+                    ReadOmniReply(stream, response, 0x03, 0x7D);
+                    Logger.WriteLine("Booster: " + BitConverter.ToString(response.Skip(5).Take(12).ToArray()));
+                    omniMouse.Booster = response[5] == 0x01;
+                }
             }
 
-            DetectMouse(omniMouse);
+            if (omniMouse is not null)
+                DetectMouse(omniMouse);
+
+            // The keyboard answers on the col02 collection of the same node.
+            if (omniKeyboard is not null)
+                Keyboard.KeyboardList.DetectOmni(omniKeyboard, device.DevicePath);
         }
         catch
         {
             return;
         }
+    }
+
+    private static Keyboard.AsusKeyboard? ResolveOmniKeyboard(byte[] response)
+    {
+        for (int offset = 5; offset + 3 < response.Length; offset += 4)
+        {
+            int pid = response[offset] | (response[offset + 1] << 8);
+            if (pid == 0)
+                break;
+
+            var keyboard = Keyboard.KeyboardList.FromOmniPid(pid);
+            if (keyboard is not null)
+            {
+                Logger.WriteLine($"Omni slot @{offset}: {pid:X4} -> {keyboard.GetDisplayName()}");
+                return keyboard;
+            }
+        }
+
+        return null;
     }
 
     // On Linux one read can return a report of another collection of the same node.
@@ -334,7 +372,7 @@ public static class PeripheralsProvider
         }
     }
 
-    /// <summary>Re-reads battery for all mice. Prunes devices with dead
+    /// <summary>Re-reads battery for all mice, headsets and keyboards. Prunes devices with dead
     /// HID handles and triggers re-detection for reconnect.</summary>
     public static void RefreshBatteryForAllDevices(bool force = false)
     {
@@ -367,6 +405,9 @@ public static class PeripheralsProvider
                 }
             }
         }
+
+        Headset.HeadsetList.RefreshBattery();
+        Keyboard.KeyboardList.RefreshBattery();
 
         if (pruned)
         {
@@ -566,10 +607,12 @@ public static class PeripheralsProvider
         DetectLogitechReceivers();
     }
 
-    /// <summary>Detects all supported mice (ASUS + Logitech).</summary>
+    /// <summary>Detects all supported mice (ASUS + Logitech) and ASUS keyboards.</summary>
     public static void DetectAllMice()
     {
         DetectAllAsusMice();
+        Headset.HeadsetList.DetectAll();
+        Keyboard.KeyboardList.DetectAll();
         DetectLogitechMice();
         DetectLogitechReceivers();
     }
@@ -594,6 +637,8 @@ public static class PeripheralsProvider
                 ConnectedMice.RemoveAt(i);
             }
         }
+        Headset.HeadsetList.DropIfDisabled();
+        Keyboard.KeyboardList.DropIfDisabled();
 
         // Fire the UI update first so a vendor switching from on -> off
         // empties the panel without waiting for any rediscovery work.
@@ -601,7 +646,7 @@ public static class PeripheralsProvider
         Input.MouseCombos.RegisterKeys();
 
         // Re-detect enabled vendors on a background thread.
-        if (!LogitechDisabled || !AsusPeripheralsDisabled)
+        if (!LogitechDisabled || !AsusPeripheralsDisabled || !Headset.HeadsetList.Disabled)
         {
             Task.Run(() =>
             {
@@ -618,7 +663,7 @@ public static class PeripheralsProvider
     /// <summary>Subscribes to HidSharp device-change events to re-scan on plug/unplug.</summary>
     public static void RegisterForDeviceEvents()
     {
-        // Always subscribe once. Handler short-circuits when both vendors off.
+        // Always subscribe once. Handler short-circuits when all three are off.
         if (_hidEventsRegistered)
             return;
 
@@ -626,7 +671,7 @@ public static class PeripheralsProvider
         {
             DeviceList.Local.Changed += (_, _) =>
             {
-                if (LogitechDisabled && AsusPeripheralsDisabled)
+                if (LogitechDisabled && AsusPeripheralsDisabled && Headset.HeadsetList.Disabled)
                     return;
                 Task.Delay(TimeSpan.FromSeconds(1)).ContinueWith(_ => DetectAllMice());
             };

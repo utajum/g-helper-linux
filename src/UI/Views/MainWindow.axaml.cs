@@ -97,7 +97,16 @@ public partial class MainWindow : Window
 
         // ASUS mice: show a button per connected mouse, update on hot-plug,
         // refresh battery readings whenever the window regains focus.
+        // Headsets and keyboards also update when they get ready or read their battery.
         Peripherals.PeripheralsProvider.DeviceChanged += () =>
+            Avalonia.Threading.Dispatcher.UIThread.Post(VisualizePeripherals);
+        Peripherals.Headset.HeadsetList.Changed += () =>
+            Avalonia.Threading.Dispatcher.UIThread.Post(VisualizePeripherals);
+        Peripherals.Headset.HeadsetList.Updated += () =>
+            Avalonia.Threading.Dispatcher.UIThread.Post(VisualizePeripherals);
+        Peripherals.Keyboard.KeyboardList.Changed += () =>
+            Avalonia.Threading.Dispatcher.UIThread.Post(VisualizePeripherals);
+        Peripherals.Keyboard.KeyboardList.Updated += () =>
             Avalonia.Threading.Dispatcher.UIThread.Post(VisualizePeripherals);
         Activated += (_, _) => Task.Run(() =>
         {
@@ -166,24 +175,24 @@ public partial class MainWindow : Window
         buttonDevPanels.IsVisible = devMode;
     }
 
-    // Peripherals (ASUS + Logitech mice)
+    // Peripherals (ASUS + Logitech mice, ASUS headsets and keyboards)
 
-    /// <summary>One button per connected mouse (up to 3). Text only:
+    /// <summary>One button per connected mouse, headset or keyboard (up to 3). Text only:
     /// display name plus battery state. The whole panel is hidden when
-    /// no mouse is connected so the main window stays compact.</summary>
+    /// no device is connected so the main window stays compact.</summary>
     public void VisualizePeripherals()
     {
-        var mice = Peripherals.PeripheralsProvider.ConnectedMice;
+        var devices = Peripherals.PeripheralsProvider.SnapshotDevices();
         var buttons = new[] { buttonPeripheral1, buttonPeripheral2, buttonPeripheral3 };
         var labels = new[] { labelPeripheral1, labelPeripheral2, labelPeripheral3 };
 
         // A plugged receiver with no device shown here: offer pairing.
         bool showReceivers = !Peripherals.PeripheralsProvider.LogitechDisabled
             && Peripherals.PeripheralsProvider.ReceiverPlugged
-            && !mice.Any(m => m is Peripherals.Logitech.LogitechReceiverMouse);
+            && !devices.Any(m => m is Peripherals.Logitech.LogitechReceiverMouse);
         buttonReceivers.IsVisible = showReceivers;
 
-        bool shouldShow = mice.Count > 0 || showReceivers;
+        bool shouldShow = devices.Count > 0 || showReceivers;
         bool changed = panelPeripherals.IsVisible != shouldShow;
         panelPeripherals.IsVisible = shouldShow;
 
@@ -191,16 +200,16 @@ public partial class MainWindow : Window
         {
             for (int i = 0; i < buttons.Length; i++)
             {
-                if (i >= mice.Count)
+                if (i >= devices.Count)
                 {
                     buttons[i].IsVisible = false;
                     continue;
                 }
 
-                var mouse = mice[i];
-                string text = mouse.GetDisplayName();
-                if (mouse.IsDeviceReady && mouse.HasBattery() && mouse.Battery >= 0)
-                    text += mouse.Charging ? $"  {mouse.Battery}% +" : $"  {mouse.Battery}%";
+                var device = devices[i];
+                string text = device.GetDisplayName();
+                if (device.IsDeviceReady && device.HasBattery() && device.Battery >= 0)
+                    text += device.Charging ? $"  {device.Battery}% +" : $"  {device.Battery}%";
 
                 labels[i].Text = text;
                 buttons[i].IsVisible = true;
@@ -219,6 +228,8 @@ public partial class MainWindow : Window
     }
 
     private MouseWindow? _mouseWindow;
+    private HeadsetWindow? _headsetWindow;
+    private KeyboardWindow? _keyboardWindow;
 
     private void ButtonReceivers_Click(object? sender, RoutedEventArgs e) => ReceiverWindow.ShowOrActivate();
 
@@ -230,9 +241,43 @@ public partial class MainWindow : Window
         if (sender == buttonPeripheral3)
             index = 2;
 
-        var mice = Peripherals.PeripheralsProvider.ConnectedMice;
-        var mouse = index < mice.Count ? mice[index] : null;
+        var devices = Peripherals.PeripheralsProvider.SnapshotDevices();
+        if (index < devices.Count && devices[index] is Peripherals.Headset.AsusHeadset headset)
+        {
+            if (_headsetWindow != null && _headsetWindow.IsVisible)
+            {
+                _headsetWindow.Close();
+                _headsetWindow = null;
+                return;
+            }
+            if (!headset.IsDeviceReady)
+                return;
+            _headsetWindow = new HeadsetWindow(headset);
+            if (Helpers.AppConfig.Is("topmost"))
+                _headsetWindow.Topmost = true;
+            WindowPositioner.LeftOf(_headsetWindow, this);
+            _headsetWindow.Show();
+            return;
+        }
+        var device = index < devices.Count ? devices[index] : null;
 
+        if (device is Peripherals.Keyboard.AsusKeyboard keyboard)
+        {
+            if (_keyboardWindow != null && _keyboardWindow.IsVisible)
+            {
+                _keyboardWindow.Close();
+                _keyboardWindow = null;
+                return;
+            }
+            _keyboardWindow = new KeyboardWindow(keyboard);
+            if (Helpers.AppConfig.Is("topmost"))
+                _keyboardWindow.Topmost = true;
+            WindowPositioner.CenterOfMainWindowOrPrimaryMonitor(_keyboardWindow);
+            _keyboardWindow.Show();
+            return;
+        }
+
+        var mouse = device as Peripherals.IMousePeripheral;
         if (_mouseWindow != null && _mouseWindow.IsVisible)
         {
             _mouseWindow.Close();
@@ -583,8 +628,8 @@ public partial class MainWindow : Window
         panelGpuModes.Columns = visibleGpuButtons;
     }
 
-    /// <summary>runtime PM status ("active"/"suspended") of the first non-boot
-    /// discrete GPU on the PCI bus, or null when no dGPU is present.</summary>
+    /// <summary>runtime PM status ("active"/"suspended") of the discrete GPU
+    /// on the PCI bus, or null when no dGPU is present.</summary>
     private static string? ReadDgpuRuntimeStatus()
         => Gpu.GPUModeControl.DgpuRuntimeStatus();
 
@@ -810,14 +855,13 @@ public partial class MainWindow : Window
     /// </summary>
     public void ShowDriverBlockingDialog(GpuMode target)
     {
-        bool dgpuSoleDisplay = (App.Wmi?.GetGpuMuxMode() ?? -1) == 0;
         // X11: Xorg holds nvidia_drm for PRIME offload, rmmod always fails
         bool x11Session = !Display.DisplayBackendFactory.IsWaylandSession();
         // eBPF: nothing is unloaded and no reboot is needed; the dialog is about the apps.
         bool bpf = Helpers.AppConfig.IsBpfGpuBackend();
         // eBPF Optimized picks Eco or Standard by itself: no reboot step, nothing to ask on AC.
         bool bpfOptimized = bpf && target == GpuMode.Optimized;
-        bool canSwitchNow = !dgpuSoleDisplay && (bpf || !x11Session);
+        bool canSwitchNow = GpuSwitchNow.Possible(App.Wmi?.GetGpuMuxMode() ?? -1, bpf, !x11Session);
         string title = Labels.Get(bpf ? "gpu_dgpu_processes_title" : "gpu_driver_title");
 
         var dialog = new Window
@@ -1105,27 +1149,13 @@ public partial class MainWindow : Window
             return;
         }
 
+        var gpu = App.GpuModeCtrl;
+        if (gpu == null)
+            return;
         LockGpuButtons(Labels.Get("gpu_switching_eco"));
         Task.Run(() =>
         {
-            // Fresh scan at click time (the privileged scan caches up to 5s -
-            // drop it so holders started after the dialog appeared are included).
-            // eBPF: allowed apps keep the dGPU, so they are not closed.
-            bool bpf = Helpers.AppConfig.IsBpfGpuBackend();
-            Gpu.NVidia.NvidiaProcessScanner.InvalidateScanCache();
-            IReadOnlyList<NvidiaHolder> snapshot = bpf
-                ? Gpu.Block.GpuBlockControl.HoldersToClose()
-                : Gpu.NVidia.NvidiaProcessScanner.ScanHolders();
-            Logger.WriteLine($"RunSwitchNowKillFlow: snapshot={snapshot.Count}");
-            Gpu.NVidia.NvidiaProcessScanner.KillHoldersGracefulThenForce(snapshot, out var survivors);
-            Logger.WriteLine($"RunSwitchNowKillFlow: snapshot-accounting survivors={survivors.Count}");
-
-            System.Threading.Thread.Sleep(300);
-            IReadOnlyList<NvidiaHolder> stillAlive = bpf
-                ? Gpu.Block.GpuBlockControl.HoldersToClose()
-                : Gpu.NVidia.NvidiaProcessScanner.ScanHolders();
-            Logger.WriteLine($"RunSwitchNowKillFlow: verify-scan stillAlive={stillAlive.Count}");
-
+            var (result, stillAlive) = GpuSwitchNow.Run(gpu, target);
             if (stillAlive.Count > 0)
             {
                 var stillAliveList = new List<NvidiaHolder>(stillAlive);
@@ -1138,7 +1168,6 @@ public partial class MainWindow : Window
                 return;
             }
 
-            var result = App.GpuModeCtrl?.TryReleaseAndSwitch(target) ?? GpuSwitchResult.Failed;
             Dispatcher.UIThread.Post(() =>
             {
                 UnlockGpuButtons();
@@ -1601,6 +1630,10 @@ public partial class MainWindow : Window
         // Gradient/ZoneTest). Cleaner than always showing a non-functional
         // dropdown; diverges from upstream which always shows speed.
         comboAuraSpeed.IsVisible = Aura.UsesSpeed();
+
+        // The key editor belongs to the Custom mode; it closes when the mode changes, also by hotkey.
+        if (Aura.Mode != AuraMode.Custom)
+            _auraKeysWindow?.Close();
     }
 
     /// <summary>Populate the mode/speed combos from the Lenovo RGB backend.</summary>
@@ -1735,6 +1768,13 @@ public partial class MainWindow : Window
             return;
         }
 
+        // Custom mode: the color button opens the key editor.
+        if (Aura.Mode == AuraMode.Custom)
+        {
+            ToggleAuraKeys();
+            return;
+        }
+
         ShowColorPicker("aura_color", Aura.ColorR, Aura.ColorG, Aura.ColorB, (r, g, b) =>
         {
             Aura.ColorR = r;
@@ -1744,6 +1784,23 @@ public partial class MainWindow : Window
             UpdateColorButtons();
             ApplyAuraAsync();
         });
+    }
+
+    private AuraKeysWindow? _auraKeysWindow;
+
+    private void ToggleAuraKeys()
+    {
+        if (_auraKeysWindow is { IsVisible: true })
+        {
+            _auraKeysWindow.Close();
+            _auraKeysWindow = null;
+            return;
+        }
+        _auraKeysWindow = new AuraKeysWindow();
+        if (Helpers.AppConfig.Is("topmost"))
+            _auraKeysWindow.Topmost = true;
+        WindowPositioner.CenterOfMainWindowOrPrimaryMonitor(_auraKeysWindow);
+        _auraKeysWindow.Show();
     }
 
     private void ButtonColor2_Click(object? sender, RoutedEventArgs e)
@@ -1896,6 +1953,10 @@ public partial class MainWindow : Window
         App.AnimeMatrix?.SetDevice();
         if (sender == comboSlashMode)
             comboSlashBrightness.IsEnabled = mode != 0;
+        else if (_matrixWindow?.IsVisible == true)
+            _matrixWindow.RefreshMode();
+        else if (mode == AnimeMatrix.AniMatrixControl.ModeText)
+            ButtonMatrixSettings_Click(sender, new RoutedEventArgs());
     }
 
     private void ComboMatrixBrightness_SelectionChanged(object? sender, Avalonia.Controls.SelectionChangedEventArgs e)
@@ -2833,6 +2894,37 @@ public partial class MainWindow : Window
     {
         ButtonUpdates_Click(null, new RoutedEventArgs());
         _updatesWindow?.FocusEbpfRows();
+    }
+
+    // Windows "ghelper --open" opens: name, the button that opens it, its handler.
+    private (string Name, Control Button, Action<object?, RoutedEventArgs> Click)[] CliWindowTable() =>
+    [
+        ("fans", buttonFans, ButtonFans_Click),
+        ("extra", buttonExtra, ButtonExtra_Click),
+        ("updates", buttonUpdates, ButtonUpdates_Click),
+        ("matrix", buttonMatrixSettings, ButtonMatrixSettings_Click),
+        ("speech", buttonAsr, ButtonAsr_Click),
+        ("audio", buttonAudio, ButtonAudio_Click),
+        ("handheld", buttonOpenHandheld, ButtonOpenHandheld_Click),
+    ];
+
+    /// <summary>The windows this laptop shows a button for, and "main".</summary>
+    public IReadOnlyList<string> CliWindows() =>
+        ["main", .. CliWindowTable().Where(w => ShownInWindow(w.Button)).Select(w => w.Name)];
+
+    public void OpenCliWindow(string name)
+    {
+        var window = Array.Find(CliWindowTable(), w => w.Name == name);
+        window.Click?.Invoke(null, new RoutedEventArgs());
+    }
+
+    // Visible when the control and its panels are, whether this window is shown or not.
+    private static bool ShownInWindow(Control control)
+    {
+        for (Control? c = control; c != null && c is not Window; c = c.Parent as Control)
+            if (!c.IsVisible)
+                return false;
+        return true;
     }
 
     private void ButtonQuit_Click(object? sender, RoutedEventArgs e)

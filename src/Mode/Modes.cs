@@ -103,10 +103,13 @@ public static class Modes
     }
 
     /// <summary>Get the next mode in the cycle.</summary>
-    public static int GetNext(bool back = false)
+    public static int GetNext(bool back = false) => Step(GetList(), GetCurrent(), back);
+
+    /// <summary>The mode after current in the list, or before it when back.
+    /// A mode not in the list steps to the first or the last.</summary>
+    public static int Step(List<int> modes, int current, bool back)
     {
-        var modes = GetList();
-        int index = modes.IndexOf(GetCurrent());
+        int index = modes.IndexOf(current);
 
         if (back)
         {

@@ -189,6 +189,8 @@ public partial class ExtraWindow : Window
         foreach (var row in KeyRows())
             row.Label.Text = row.Text;
 
+        ApplySpeakerVolumeFixHint();
+
         // Power Management
         ToolTip.SetTip(panelEpp, Labels.Get("epp_tooltip"));
         ToolTip.SetTip(buttonAppProfileBrowse, Labels.Get("app_profile_browse"));
@@ -1320,6 +1322,7 @@ public partial class ExtraWindow : Window
         checkDisableAsr.IsVisible = Speech.AsrModel.Supported;
         checkDisableAsr.IsChecked = Helpers.AppConfig.Is(Speech.Dictation.DisableKey);
         borderAsr.IsVisible = Speech.Dictation.Visible;
+        RefreshSpeakerVolumeFix();
 
         // Disable OSD/notifications
         checkDisableOsd.IsChecked = Helpers.AppConfig.Is("disable_osd");
@@ -1369,6 +1372,7 @@ public partial class ExtraWindow : Window
         checkDisableLogitech.IsChecked = Peripherals.PeripheralsProvider.LogitechDisabled;
         buttonLogitechReceivers.IsVisible = !Peripherals.PeripheralsProvider.LogitechDisabled;
         checkDisableAsusPeripherals.IsChecked = Peripherals.PeripheralsProvider.AsusPeripheralsDisabled;
+        checkDisableAsusHeadsets.IsChecked = Peripherals.Headset.HeadsetList.Disabled;
 
         // NumberPad button: visible when the touchpad hardware exists, even
         // with missing permissions (the window shows the actionable hints).
@@ -2031,6 +2035,41 @@ public partial class ExtraWindow : Window
         borderAsr.IsVisible = !disable;
     }
 
+    private Platform.Linux.Cs35l56SoftVolume.Card? _speakerCard;
+
+    private void RefreshSpeakerVolumeFix()
+    {
+        _speakerCard = Platform.Linux.Cs35l56SoftVolume.Detect();
+        panelSpeakerVolumeFix.IsVisible = _speakerCard != null;
+        if (_speakerCard == null)
+            return;
+        checkSpeakerVolumeFix.IsChecked = Helpers.AppConfig.Is(Platform.Linux.Cs35l56SoftVolume.ConfigKey);
+    }
+
+    // In ApplyLabels: the hint follows a language change.
+    private void ApplySpeakerVolumeFixHint()
+    {
+        if (_speakerCard == null)
+            return;
+        var hint = new List<string> { Labels.Get("speaker_volume_fix_hint") };
+        if (_speakerCard.WooferFollowsVolume == false)
+            hint.Add(Labels.Get("speaker_volume_fix_kernel"));
+        if (!Platform.Linux.Cs35l56SoftVolume.HasAmpFirmware(_speakerCard))
+            hint.Add(Labels.Get("speaker_volume_fix_firmware"));
+        if (!Platform.Linux.Cs35l56SoftVolume.HasAmixer())
+            hint.Add(Labels.Get("speaker_volume_fix_amixer"));
+        labelSpeakerVolumeFixHint.Text = string.Join("\n", hint);
+    }
+
+    private void CheckSpeakerVolumeFix_Changed(object? sender, RoutedEventArgs e)
+    {
+        if (_suppressEvents || _speakerCard == null)
+            return;
+        bool on = checkSpeakerVolumeFix.IsChecked ?? false;
+        Helpers.AppConfig.Set(Platform.Linux.Cs35l56SoftVolume.ConfigKey, on ? 1 : 0);
+        Task.Run(Platform.Linux.Cs35l56SoftVolume.Sync);
+    }
+
     // The dictate key can change in the speech panel; the key combos show it.
     private void OnDictationChanged()
     {
@@ -2676,6 +2715,7 @@ public partial class ExtraWindow : Window
     {
         // checkRawWmi moved to the GPU Backend panel (RefreshGpuBackend
         // owns its IsChecked state now).
+        checkAutoApplyPower.IsVisible = Mode.CpuPowerLimitSupport.For(App.Wmi).Any;
         checkAutoApplyPower.IsChecked = Helpers.AppConfig.IsMode("auto_apply_power");
         checkScreenAuto.IsChecked = Helpers.AppConfig.Is("screen_auto");
         RefreshEcoPersistent();
@@ -2737,6 +2777,15 @@ public partial class ExtraWindow : Window
         bool enabled = checkDisableAsusPeripherals.IsChecked ?? false;
         RunPeripheralsConfigChange(checkDisableAsusPeripherals, "ASUS", enabled,
             () => Peripherals.PeripheralsProvider.AsusPeripheralsDisabled = enabled);
+    }
+
+    private void CheckDisableAsusHeadsets_Changed(object? sender, RoutedEventArgs e)
+    {
+        if (_suppressEvents)
+            return;
+        bool enabled = checkDisableAsusHeadsets.IsChecked ?? false;
+        RunPeripheralsConfigChange(checkDisableAsusHeadsets, "ASUS headset", enabled,
+            () => Peripherals.Headset.HeadsetList.Disabled = enabled);
     }
 
     /// <summary>Runs the config change on a background thread so the UI

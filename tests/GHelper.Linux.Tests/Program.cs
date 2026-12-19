@@ -26,6 +26,7 @@ public static class Program
         {
             Scenarios.RunAll();
             GpuSwitchTests.RunAll();
+            GpuTopologyTable.RunAll();
             GpuModuleTests.RunAll();
             ManualFanTests.RunAll();
             XrandrPanelTests.RunAll();
@@ -47,6 +48,12 @@ public static class Program
             LenovoKeyTests.RunAll();
             RyzenIGpuCurveOptimizerTests.RunAll();
             HotkeyMapTests.RunAll();
+            Cs35l56SoftVolumeTests.RunAll();
+            HeadsetModelTests.RunAll();
+            CliTests.RunAll();
+            MatrixTextTests.RunAll();
+            KeyboardTests.RunAll();
+            LaptopKeysTests.RunAll();
         }
         finally
         {

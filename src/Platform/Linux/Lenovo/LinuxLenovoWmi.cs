@@ -316,7 +316,7 @@ public class LinuxLenovoWmi : IHardwareControl
         // (driver block + reboot) or eBPF. Show the GPU panel whenever that path is
         // usable so Eco/Standard stay reachable, including while the dGPU is
         // hot-removed in Eco (block artifacts present, device off the bus).
-        return LinuxAsusWmi.IsPciBackendUsable() || LinuxAsusWmi.IsBpfBackendUsable();
+        return Gpu.GPUModeControl.HasSecondGpu() && (LinuxAsusWmi.IsPciBackendUsable() || LinuxAsusWmi.IsBpfBackendUsable());
     }
 
     // Display - no mainline Lenovo equivalents
@@ -419,6 +419,8 @@ public class LinuxLenovoWmi : IHardwareControl
         var path = LenovoSysfs.FirmwareAttrCurrentValue(MapPptAttribute(attribute));
         return path != null ? SysfsHelper.ReadInt(path, -1) : -1;
     }
+
+    public bool IsPptLimitSupported(string attribute) => IsFeatureSupported(attribute);
 
     public AttrRange? GetAttributeRange(AttrDef attr)
     {

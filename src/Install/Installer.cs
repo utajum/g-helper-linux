@@ -892,8 +892,19 @@ public static partial class Installer
     private static bool CanRemove(ManagedFile f)
         => !f.External && (f.HelperRemove == null || File.Exists(f.Dest));
 
-    private static bool IsProblem(FileState s)
+    /// <summary>A state the Updates window, the startup prompt and the command
+    /// line mark for a fix.</summary>
+    public static bool IsProblem(FileState s)
         => s is FileState.Missing or FileState.Outdated or FileState.WrongPerms or FileState.Disabled;
+
+    /// <summary>The files that need a fix, as English "name: state" lines for the terminal.</summary>
+    public static IReadOnlyList<string> ProblemLines()
+    {
+        var english = I18n.Languages.English.Translations;
+        return ComputeStatus().Where(r => IsProblem(r.State))
+            .Select(r => $"{english.GetValueOrDefault(r.File.NameKey, r.File.Id)}: {StateLabel(r.State)}")
+            .ToList();
+    }
 
     /// <summary>True when this item is both broken and actionable. A root file
     /// whose state is "Not verified" (e.g. the unreadable sudoers rule) is

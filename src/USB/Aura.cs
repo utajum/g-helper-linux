@@ -1,43 +1,9 @@
 using System.Text;
 using GHelper.Linux.Helpers;
 using GHelper.Linux.I18n;
+using GHelper.Linux.Peripherals.Keyboard;
 
 namespace GHelper.Linux.USB;
-
-/// <summary>
-/// AURA keyboard RGB modes.
-/// Values 0-12 match the AURA HID protocol byte values.
-/// Values 20+ are software-driven "custom RGB" modes that don't use
-/// the firmware mode bytes - they timer-paint via ApplyDirect.
-/// </summary>
-public enum AuraMode : int
-{
-    AuraStatic = 0,
-    AuraBreathe = 1,
-    AuraColorCycle = 2,
-    AuraRainbow = 3,
-    Star = 4,
-    Rain = 5,
-    Highlight = 6,
-    Laser = 7,
-    Ripple = 8,
-    AuraStrobe = 10,
-    Comet = 11,
-    Flash = 12,
-    // CPU temp → keyboard color. Blue idle, red hot. Run a load (e.g. stress-ng --cpu 4) to warm it up.
-    Heatmap = 20,
-    // GPU mode → keyboard color. Eco=green, Std=yellow, Ultimate=red. Refreshes when you switch via tray menu.
-    GpuMode = 21,
-    // Screen colors -> keyboard (+ lightbar on Strix). Captured via X11 or the Wayland portal.
-    Ambient = 22,
-    // Battery % → keyboard color. Red low, yellow mid, lime full. Unplug AC to watch it drift.
-    Battery = 23,
-    // Two-color gradient across keyboard + lightbar zones (Strix only). Pick Color1 + Color2; blends left→right.
-    Gradient = 24,
-    // 8-zone diagnostic rainbow (R/O/Y/G/C/B/M/W) painted across keyboard + lightbar.
-    // Used to verify zone wiring on per-key/multi-zone hardware after detection.
-    ZoneTest = 25,
-}
 
 /// <summary>
 /// Backlight type byte returned in <c>response[9]</c> from the AURA capability
@@ -52,16 +18,6 @@ public enum AuraBacklightType : byte
     PerKey = 0x03,
     /// <summary>Single-zone (whole keyboard one color). Used by some lower-end Strix and dynamic-lighting models.</summary>
     SingleZone = 0x04,
-}
-
-/// <summary>
-/// AURA animation speed.
-/// </summary>
-public enum AuraSpeed : int
-{
-    Slow = 0,
-    Normal = 1,
-    Fast = 2,
 }
 
 /// <summary>
@@ -166,6 +122,9 @@ public static class Aura
     // which is the one that actually works.
     private static bool _isACPI = AppConfig.IsTUF() || AppConfig.IsVivoZenPro();
 
+    // Probed: ISO keyboard (layout byte 0x02).
+    private static bool _isIso;
+
     private static bool _oobeDisabled;
 
     // Hardware-detected state (populated by DetectBacklightType())
@@ -210,7 +169,7 @@ public static class Aura
     // Strix path selectors
     // No AppConfig fallback: when BacklightType==Unknown both selectors are
     // false, so the device takes the basic single-color direct-RGB path.
-    // IsNoDirectRGB still excludes GA503 / G533Q / GU502 (confirmed broken).
+    // IsNoDirectRGB still excludes GA503 / GU502 (confirmed broken).
 
     /// <summary>True for Strix per-key OR multi-zone keyboards (use direct-RGB packet path).</summary>
     private static bool _isStrix =>
@@ -294,7 +253,8 @@ public static class Aura
             && _mode != AuraMode.Battery
             && _mode != AuraMode.Ambient
             && _mode != AuraMode.Gradient
-            && _mode != AuraMode.ZoneTest;
+            && _mode != AuraMode.ZoneTest
+            && _mode != AuraMode.Custom;
     }
 
     // Mode/Speed lists
@@ -387,6 +347,10 @@ public static class Aura
             modes[AuraMode.Gradient] = Labels.Get("aura_gradient");
             modes[AuraMode.ZoneTest] = Labels.Get("aura_zone_test");
         }
+
+        // Keys painted in the laptop keyboard window: direct RGB, or a layout set by hand
+        if ((isStrixKb && !AppConfig.IsNoDirectRGB()) || KeyLayoutName is not null)
+            modes[AuraMode.Custom] = Labels.Get("kbd_mode_custom");
 
         return modes;
     }
@@ -586,6 +550,7 @@ public static class Aura
             byte typeByte = response[9];
             byte year = response[10];
             byte layout = response[12];
+            _isIso = layout == 0x02;
             byte feat1 = response[13];
             byte feat2 = response[14];
             // [17] family is only valid when year >= 0x23; older firmware leaves it 0
@@ -736,9 +701,13 @@ public static class Aura
 
         if (brightness > 0)
         {
-            if (!_backlight)
+            bool wasOff = !_backlight;
+            if (wasOff)
                 _initDirect = true;
             _backlight = true;
+            // The Custom paint is gone after the backlight was off.
+            if (wasOff && Mode == AuraMode.Custom)
+                Task.Run(CustomRgb.ApplyKeys);
         }
     }
 
@@ -1099,6 +1068,9 @@ public static class Aura
         if (AsusLampArray.Probing)
             return;
 
+        // Keyboards with "Sync with laptop" take this mode and color; software modes show as static.
+        Peripherals.Keyboard.KeyboardList.SyncWithAura();
+
         // Custom RGB modes - software-driven, dispatched to CustomRgb.
         // Stop the timer first so a previous mode's tick can't race a new selection.
         _customTimer.Stop();
@@ -1130,7 +1102,13 @@ public static class Aura
             case AuraMode.ZoneTest:
                 CustomRgb.ApplyZoneTest();
                 return;  // static diagnostic, no timer
+            case AuraMode.Custom:
+                CustomRgb.ApplyKeys();
+                return;  // static paint, no timer
         }
+
+        // Headsets with "Sync with laptop" take this mode and color.
+        Peripherals.Headset.HeadsetList.SyncWithAura();
 
         // Map speed enum to protocol byte values
         int speedByte = Speed switch
@@ -1268,8 +1246,9 @@ public static class Aura
     /// <summary>
     /// Apply per-zone colors using direct mode (Strix per-key or 4-zone).
     /// colors: flat array of R,G,B triplets for each zone (up to AURA_ZONES).
+    /// keyLeds: per-key keyboards only, R,G,B triplets for the 178 LEDs; used instead of the zones.
     /// </summary>
-    public static void ApplyDirectZones(byte[] colors, bool init = false)
+    public static void ApplyDirectZones(byte[] colors, bool init = false, byte[]? keyLeds = null)
     {
         if (!BacklightOn())
             return;
@@ -1328,6 +1307,9 @@ public static class Aura
                 }
             }
 
+            if (keyLeds is not null)
+                Buffer.BlockCopy(keyLeds, 0, keyBuf, 0, Math.Min(keyLeds.Length, keyBuf.Length));
+
             for (int i = 0; i < keySet; i += ledsPerPacket)
             {
                 byte ledsRemaining = (byte)(keySet - i);
@@ -1339,6 +1321,10 @@ public static class Aura
                 AsusHid.SetFeatureAura(buffer);
                 Thread.Sleep(1);
             }
+
+            if (keyLeds is not null && AppConfig.IsKeysLightbarPacket())
+                AsusHid.SetFeatureAura([AsusHid.AURA_ID, 0xBC, 0x02, 0x01, 0, 0, 0, 0, 0,
+                    .. KeysLightbarLeds.SelectMany(id => keyBuf.AsSpan(3 * id, 3).ToArray())]);
         }
 
         buffer[4] = 0x04;
@@ -1405,6 +1391,72 @@ public static class Aura
             AsusHid.SetFeatureAura(buffer);
             Thread.Sleep(1);
         }
+    }
+
+    // Per-key colors of the laptop keyboard (Custom mode)
+
+    private const int LED_COUNT = 178;
+
+    // Lightbar LEDs of the separate lightbar packet, in packet order.
+    private static readonly byte[] KeysLightbarLeds = [176, 176, 174, 173, 173, 172, 171, 171, 170, 169, 169, 177];
+
+    /// <summary>A laptop layout set by hand (aura_layout); null lets the model pick one.</summary>
+    public static string? KeyLayoutName
+    {
+        get => AppConfig.GetString("aura_layout");
+        set
+        {
+            if (value is null)
+                AppConfig.Remove("aura_layout");
+            else
+                AppConfig.Set("aura_layout", value);
+        }
+    }
+
+    // LampArray keyboards map the keys of the layout to their lamps.
+    private static bool LampLayout => AsusLampArray.Available;
+
+    /// <summary>Colors in aura_keys: one per lamp, per zone of a 4-zone keyboard, or per LED.</summary>
+    private static int KeyTargets => LampLayout ? AsusLampArray.LampCount : _isStrix4Zone ? AURA_ZONES : LED_COUNT;
+
+    /// <summary>The rows of the laptop keyboard, and for each key the index of its color.</summary>
+    public static (List<KeyDef[]> Rows, int[] Targets) KeyLayout() =>
+        AuraKeyboardLayouts.LaptopKeys(AuraKeyboardLayouts.Laptop(KeyLayoutName, _isIso), HasLightbar, HasLogo,
+            _isStrix4Zone, LampLayout ? AsusLampArray.Lamps() : null);
+
+    /// <summary>The stored key colors, one per target; missing ones take color 1.</summary>
+    public static Avalonia.Media.Color[] KeyColors() =>
+        Array.ConvertAll(AppConfig.GetColors("aura_keys", KeyTargets, System.Drawing.Color.FromArgb(ColorR, ColorG, ColorB)),
+            c => Avalonia.Media.Color.FromRgb(c.R, c.G, c.B));
+
+    public static void StoreKeyColors(Avalonia.Media.Color[] colors) =>
+        AppConfig.Set("aura_keys", Array.ConvertAll(colors, c => System.Drawing.Color.FromArgb(c.R, c.G, c.B)));
+
+    /// <summary>Sends one color per target to the lamps, the 4 zones or the 178 LEDs.</summary>
+    public static void ApplyKeyColors(Avalonia.Media.Color[] colors, bool init = false)
+    {
+        if (LampLayout)
+        {
+            if (BacklightOn())
+                AsusLampArray.SetLamps(Array.ConvertAll(colors, c => (c.R, c.G, c.B)));
+            return;
+        }
+
+        var rgb = new byte[colors.Length * 3];
+        for (int i = 0; i < colors.Length; i++)
+        {
+            // LEDs 168 and 175 are not in the zone map either; they stay dark.
+            if (!_isStrix4Zone && (i == 168 || i == 175))
+                continue;
+            rgb[i * 3] = colors[i].R;
+            rgb[i * 3 + 1] = colors[i].G;
+            rgb[i * 3 + 2] = colors[i].B;
+        }
+
+        if (_isStrix4Zone)
+            ApplyDirectZones(rgb, init);
+        else
+            ApplyDirectZones([], init, rgb);
     }
 
     /// <summary>

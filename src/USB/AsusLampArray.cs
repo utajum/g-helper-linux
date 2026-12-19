@@ -27,6 +27,9 @@ public static class AsusLampArray
     {
         public int Zone;   // blend base: 0 = keyboard zones 0-3, 4 = lightbar zones 4-7
         public double T;   // normalized x position 0..1 within its group
+        public int X, Y;   // position in micrometers
+        public int Usage;  // HID keyboard usage of the key under the lamp, 0 for none
+        public int Purpose;  // HID lamp purposes: 0x01 control (a key), 0x04 branding (logo)
     }
 
     static HidDevice? _device;
@@ -172,6 +175,9 @@ public static class AsusLampArray
     static void ReadLamps(int count)
     {
         var xs = new int[count];
+        var ys = new int[count];
+        var usages = new int[count];
+        var purposes = new int[count];
         var keyboard = new bool[count];
         int keyMin = int.MaxValue, keyMax = int.MinValue;
         int barMin = int.MaxValue, barMax = int.MinValue;
@@ -193,7 +199,10 @@ public static class AsusLampArray
                     _stream.GetFeature(resp);
                 }
                 xs[i] = BitConverter.ToInt32(resp, 3);
-                keyboard[i] = (BitConverter.ToUInt32(resp, 19) & PURPOSE_CONTROL) != 0;
+                ys[i] = BitConverter.ToInt32(resp, 7);
+                purposes[i] = (int)BitConverter.ToUInt32(resp, 19);
+                keyboard[i] = (purposes[i] & PURPOSE_CONTROL) != 0;
+                usages[i] = resp[28];
             }
             catch { }
 
@@ -217,7 +226,11 @@ public static class AsusLampArray
             _lamps[i] = new Lamp
             {
                 Zone = keyboard[i] ? 0 : 4,
-                T = (xs[i] - min) / (double)span
+                T = (xs[i] - min) / (double)span,
+                X = xs[i],
+                Y = ys[i],
+                Usage = usages[i],
+                Purpose = purposes[i],
             };
         }
     }
@@ -263,7 +276,7 @@ public static class AsusLampArray
         if (!Available)
             return;
         bool streaming = mode is AuraMode.Heatmap or AuraMode.Battery
-            or AuraMode.Ambient or AuraMode.Gradient or AuraMode.ZoneTest;
+            or AuraMode.Ambient or AuraMode.Gradient or AuraMode.ZoneTest or AuraMode.Custom;
         if (streaming)
             _controlled = false;
         else
@@ -330,6 +343,22 @@ public static class AsusLampArray
             arr[i] = Blend(zones, _lamps[i].Zone, _lamps[i].T);
         SendMulti(arr);
     }
+
+    /// <summary>One color per lamp, in lamp order.</summary>
+    public static void SetLamps((byte R, byte G, byte B)[] colors)
+    {
+        if (!Available || !Reopen())
+            return;
+        if (!_controlled)
+            Control();
+        SendMulti(colors);
+    }
+
+    public static int LampCount => _lamps.Length;
+
+    /// <summary>Position, key usage and purpose flags of each lamp, in lamp order.</summary>
+    public static (int X, int Y, int Usage, int Purpose)[] Lamps() =>
+        _lamps.Select(l => (l.X, l.Y, l.Usage, l.Purpose)).ToArray();
 
     static void SendMulti((byte R, byte G, byte B)[] arr)
     {

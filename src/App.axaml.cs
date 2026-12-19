@@ -166,7 +166,8 @@ public class App : Application
             if (AppConfig.Is("topmost"))
                 MainWindowInstance.Topmost = true;
 
-            bool oskStart = desktop.Args?.Contains("--osk") == true;
+            bool oskStart = desktop.Args?.Contains(Cli.CommandLine.Osk) == true;
+            bool trayStart = desktop.Args?.Contains(Cli.CommandLine.Tray) == true;
             bool gameMode = Platform.Linux.SteamShortcuts.IsSteamDeckGameMode;
 
             if (gameMode)
@@ -179,7 +180,8 @@ public class App : Application
             }
             // Show main window on startup unless "Start minimized to tray" is
             // enabled. "--osk" also skips it: the user asked for the keyboard.
-            else if (!AppConfig.Is("silent_start") && !oskStart)
+            // "--tray" skips it: a command started G-Helper.
+            else if (!AppConfig.Is("silent_start") && !oskStart && !trayStart)
             {
                 WindowPositioner.BottomRight(MainWindowInstance);
                 desktop.MainWindow = MainWindowInstance;
@@ -195,14 +197,22 @@ public class App : Application
             if (AppConfig.Is("fnlock_enabled"))
                 StartFnLock(AppConfig.Get("fnlock_on", 1) == 1);
 
-            // Command socket for follow-up "ghelper --osk" invocations, and
-            // the keyboard itself when this startup was osk-initiated.
+            // Command socket for follow-up "ghelper --osk" invocations and
+            // command-line calls, and the keyboard itself when this startup
+            // was osk-initiated.
             CommandIpc.StartServer(cmd =>
             {
                 if (cmd == "toggle-osk")
                     Avalonia.Threading.Dispatcher.UIThread.Post(ToggleOskWindow);
                 else if (cmd == "show")
                     Avalonia.Threading.Dispatcher.UIThread.Post(ShowMainWindow);
+            }, args =>
+            {
+                // A command that came with the start waits for the saved settings,
+                // or their apply would overwrite it.
+                StartupApplied.Wait(TimeSpan.FromSeconds(30));
+                var reply = Cli.CliDispatcher.Handle(args, new Cli.AppCliTarget());
+                return (reply.Exit, reply.Text);
             });
             if (oskStart)
                 Avalonia.Threading.Dispatcher.UIThread.Post(ToggleOskWindow);
@@ -222,7 +232,7 @@ public class App : Application
 
             // Apply saved performance mode on startup. Off the UI thread: the
             // sysfs/WMI writes can take hundreds of ms before the first frame.
-            Task.Run(() =>
+            var modeApply = Task.Run(() =>
             {
                 try
                 { Mode?.SetPerformanceMode(); }
@@ -235,7 +245,7 @@ public class App : Application
             Battery.BatteryControl.AutoBattery(init: true);
 
             // Re-apply auto refresh rate on startup (backends spawn xrandr)
-            Task.Run(() => AutoScreen(init: true));
+            var screenApply = Task.Run(() => AutoScreen(init: true));
 
             GHelper.Linux.Display.Screenpad.Init();
 
@@ -256,7 +266,7 @@ public class App : Application
             // Initialize AURA hardware (RGB) on background thread regardless of window visibility.
             // When done, post RefreshKeyboard to UI thread so the Aura panel/colors update
             // (fixes race where Loaded event fires before HID handshake completes).
-            Task.Run(() =>
+            var auraApply = Task.Run(() =>
             {
                 MainWindow.InitAuraHardware();
                 // XG Mobile docks only attach to ASUS laptops; skip the USB
@@ -266,6 +276,7 @@ public class App : Application
                     USB.XGM.InitHardware();
                 Avalonia.Threading.Dispatcher.UIThread.Post(() => MainWindowInstance?.RefreshKeyboard());
             });
+            Task.WhenAll(modeApply, screenApply, auraApply).ContinueWith(_ => StartupApplied.Set());
 
             // Detect connected ASUS peripherals (mice) and register for hot-plug events.
             Task.Run(() =>
@@ -288,7 +299,7 @@ public class App : Application
                 {
                     Peripherals.PeripheralsProvider.RefreshBatteryForAllDevices();
                     Peripherals.PeripheralsProvider.DetectAllMice();
-                    bool any = Peripherals.PeripheralsProvider.ConnectedMice.Count > 0;
+                    bool any = Peripherals.PeripheralsProvider.SnapshotDevices().Count > 0;
                     emptyScans = any ? 0 : Math.Min(emptyScans + 1, 3);
                     var period = TimeSpan.FromSeconds(emptyScans >= 3 ? 300 : 20);
                     _peripheralPollTimer?.Change(period, period);
@@ -455,6 +466,9 @@ public class App : Application
             // at startup and after every resume while the option is on.
             if (AppConfig.IsLenovoDevice() && AppConfig.Is("lenovo_mic_boost_fix"))
                 Task.Run(() => Platform.Linux.Lenovo.LenovoFeatures.ApplyMicBoostFix());
+
+            // CS35L56 soft volume: the rule and the codec levels follow the setting.
+            Task.Run(Platform.Linux.Cs35l56SoftVolume.Sync);
 
             Avalonia.Threading.Dispatcher.UIThread.Post(() =>
                 Install.Installer.CheckAndPromptAtStartup(MainWindowInstance));
@@ -1015,8 +1029,17 @@ public class App : Application
 
     public static void ToggleMainWindow()
     {
+        // Any window visible: close them all. None: show the main window.
+        if (!HideWindows())
+            ShowMainWindow();
+    }
+
+    /// <summary>Close every visible window (child windows get recreated on
+    /// demand). False when none was visible.</summary>
+    public static bool HideWindows()
+    {
         if (Current?.ApplicationLifetime is not IClassicDesktopStyleApplicationLifetime desktop)
-            return;
+            return true;
 
         // Snapshot: Close() modifies the Windows collection during iteration.
         // The on-screen keyboard lives outside this toggle; it has its own
@@ -1024,21 +1047,13 @@ public class App : Application
         var visibleWindows = desktop.Windows
             .Where(w => w.IsVisible && w is not UI.Views.OnScreenKeyboardWindow)
             .ToList();
-
-        // Any window visible → close them all (child windows get recreated on demand)
-        if (visibleWindows.Count > 0)
+        foreach (var w in visibleWindows)
         {
-            foreach (var w in visibleWindows)
-            {
-                try
-                { w.Close(); }
-                catch { }
-            }
-            return;
+            try
+            { w.Close(); }
+            catch { }
         }
-
-        // Nothing visible → show main window only
-        ShowMainWindow();
+        return visibleWindows.Count > 0;
     }
 
     /// <summary>Show and focus the main window (tray click, second launch).</summary>
@@ -1330,6 +1345,10 @@ public class App : Application
             { Task.Run(GHelper.Linux.Input.MKeyControl.ApplyAll); }
             catch { }
 
+            // Resume can reset the codec controls.
+            if (AppConfig.Is(Platform.Linux.Cs35l56SoftVolume.ConfigKey))
+                Task.Run(Platform.Linux.Cs35l56SoftVolume.Sync);
+
             if (AppConfig.IsLenovoDevice())
             {
                 if (AppConfig.Is("lenovo_mic_boost_fix"))
@@ -1340,6 +1359,7 @@ public class App : Application
             }
 
             ReapplyMousePeripheralState();
+            Peripherals.Keyboard.KeyboardList.RestoreLighting();
         }
         catch (Exception ex)
         {
@@ -1539,6 +1559,16 @@ public class App : Application
         Environment.Exit(0);
     }
 
+    /// <summary>Set when the saved mode, refresh rate and lighting are applied at start.</summary>
+    private static readonly ManualResetEventSlim StartupApplied = new(false);
+
+    /// <summary>Quit the same way as the tray menu.</summary>
+    public static void Quit()
+    {
+        if (Current is App app && app.ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
+            app.Shutdown(desktop);
+    }
+
     private void Shutdown(IClassicDesktopStyleApplicationLifetime desktop)
     {
         // Defensive: ensure Closing handlers see the shutdown flag before
@@ -1725,8 +1755,7 @@ public class App : Application
     /// </summary>
     internal static bool TryAcquireSingleInstanceLock()
     {
-        string lockDir = Environment.GetEnvironmentVariable("XDG_RUNTIME_DIR") ?? "/tmp";
-        _lockFile = InstanceLock.Take(Path.Combine(lockDir, "ghelper.lock"), InstanceLock.WaitTime());
+        _lockFile = InstanceLock.Take(InstanceLock.UserPath, InstanceLock.WaitTime());
         return _lockFile != null;
     }
 }

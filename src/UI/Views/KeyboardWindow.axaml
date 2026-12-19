@@ -1,0 +1,141 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:i18n="clr-namespace:GHelper.Linux.UI"
+        xmlns:ctrl="using:GHelper.Linux.UI.Controls"
+        x:Class="GHelper.Linux.UI.Views.KeyboardWindow"
+        Title="Keyboard"
+        Width="720"
+        SizeToContent="Height"
+        MinWidth="420"
+        WindowStartupLocation="CenterScreen"
+        CanResize="True"
+        Background="#1C1C1C"
+        Icon="avares://ghelper/UI/Assets/standard.ico">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto" MaxHeight="900">
+        <StackPanel Margin="12" Spacing="6">
+
+            <!-- Device -->
+            <Border Classes="panel">
+                <StackPanel>
+                    <Border Classes="panel-header" Margin="0,0,0,8">
+                        <TextBlock Classes="header" Text="{i18n:Label mouse_section_device}" />
+                    </Border>
+                    <TextBlock x:Name="labelDevice" Classes="value" />
+                    <Grid x:Name="rowBattery" ColumnDefinitions="150,*" Margin="0,6,0,0">
+                        <TextBlock Grid.Column="0" Classes="label-dim" Text="{i18n:Label mouse_battery}" />
+                        <TextBlock Grid.Column="1" x:Name="labelBattery" Classes="value" Text="--" />
+                    </Grid>
+                    <Grid x:Name="rowProfile" ColumnDefinitions="150,*" Margin="0,6,0,0">
+                        <TextBlock Grid.Column="0" Classes="label-dim" Text="{i18n:Label mouse_profile}" VerticalAlignment="Center" />
+                        <ComboBox Grid.Column="1" x:Name="comboKeyboardProfile" HorizontalAlignment="Stretch"
+                                  SelectionChanged="ComboProfile_Changed" />
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <!-- Lighting -->
+            <Border x:Name="panelLighting" Classes="panel">
+                <StackPanel>
+                    <Border Classes="panel-header" Margin="0,0,0,8">
+                        <TextBlock Classes="header" Text="{i18n:Label mouse_section_lighting}" />
+                    </Border>
+                    <Grid ColumnDefinitions="150,*" Margin="0,4">
+                        <TextBlock Grid.Column="0" Classes="label-dim" Text="{i18n:Label mouse_mode}" VerticalAlignment="Center" />
+                        <ComboBox Grid.Column="1" x:Name="comboKeyboardMode" HorizontalAlignment="Stretch"
+                                  SelectionChanged="ComboMode_Changed" />
+                    </Grid>
+                    <StackPanel x:Name="rowColors" Orientation="Horizontal" Spacing="8" Margin="150,4,0,4">
+                        <Button x:Name="buttonKeyboardColor" Classes="ghelper" Height="28" MinWidth="90"
+                                Content="{i18n:Label mouse_color}" Click="ButtonColor_Click" />
+                        <Button x:Name="buttonKeyboardColor2" Classes="ghelper" Height="28" MinWidth="90"
+                                Content="{i18n:Label kbd_color2}" Click="ButtonColor_Click" />
+                        <Button x:Name="buttonKeyboardColor3" Classes="ghelper" Height="28" MinWidth="90"
+                                Content="{i18n:Label kbd_background}" Click="ButtonColor_Click" />
+                    </StackPanel>
+                    <Grid x:Name="rowSpeed" ColumnDefinitions="150,*" Margin="0,4">
+                        <TextBlock Grid.Column="0" Classes="label-dim" Text="{i18n:Label animation_speed}" VerticalAlignment="Center" />
+                        <ComboBox Grid.Column="1" x:Name="comboKeyboardSpeed" HorizontalAlignment="Stretch"
+                                  SelectionChanged="ComboSpeed_Changed" />
+                    </Grid>
+                    <Grid ColumnDefinitions="150,*,48" Margin="0,4">
+                        <TextBlock Grid.Column="0" Classes="label-dim" Text="{i18n:Label mouse_brightness}" VerticalAlignment="Center" />
+                        <Slider Grid.Column="1" x:Name="sliderKeyboardBrightness" Minimum="0" Maximum="100"
+                                TickFrequency="1" IsSnapToTickEnabled="True" ValueChanged="SliderBrightness_Changed" />
+                        <TextBlock Grid.Column="2" x:Name="labelBrightnessValue" Classes="value" Text="100%"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Grid>
+                    <CheckBox x:Name="checkKeyboardSyncAura" Content="{i18n:Label mouse_sync_aura}" Margin="0,4"
+                              IsCheckedChanged="CheckSyncAura_Changed" />
+                </StackPanel>
+            </Border>
+
+            <!-- Keys: per-key colors and key bindings -->
+            <Border x:Name="panelKeys" Classes="panel">
+                <StackPanel Spacing="6">
+                    <Border Classes="panel-header" Margin="0,0,0,2">
+                        <TextBlock Classes="header" Text="{i18n:Label kbd_keys}" />
+                    </Border>
+                    <ctrl:KeyGrid x:Name="keyGrid" HorizontalAlignment="Left" />
+                    <StackPanel x:Name="rowPaint" Orientation="Horizontal" Spacing="6">
+                        <Button x:Name="buttonKeyboardPaint" Classes="ghelper" Height="28" MinWidth="90"
+                                Content="{i18n:Label mouse_color}" Click="ButtonPaint_Click" />
+                        <StackPanel x:Name="panelPalette" Orientation="Horizontal" Spacing="4" VerticalAlignment="Center" />
+                        <Button x:Name="buttonKeyboardFill" Classes="ghelper" Height="28"
+                                Content="{i18n:Label kbd_fill_all}" Click="ButtonFill_Click" />
+                    </StackPanel>
+                    <Grid x:Name="rowBinding" ColumnDefinitions="150,*,Auto" ColumnSpacing="8" Margin="0,4,0,0">
+                        <TextBlock Grid.Column="0" x:Name="labelBinding" Classes="label-dim" Text="{i18n:Label kbd_key_bindings}"
+                                   VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                        <ComboBox Grid.Column="1" x:Name="comboKeyboardBinding" HorizontalAlignment="Stretch" IsEnabled="False"
+                                  SelectionChanged="ComboBinding_Changed" />
+                        <Button Grid.Column="2" x:Name="buttonKeyboardResetBindings" Classes="ghelper" Height="28"
+                                Content="{i18n:Label reset}" Click="ButtonResetBindings_Click" />
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <!-- OLED screen (Azoth) -->
+            <Border x:Name="panelOled" Classes="panel">
+                <StackPanel>
+                    <Border Classes="panel-header" Margin="0,0,0,8">
+                        <TextBlock Classes="header" Text="{i18n:Label kbd_oled}" />
+                    </Border>
+                    <Grid ColumnDefinitions="150,*" Margin="0,4">
+                        <TextBlock Grid.Column="0" Classes="label-dim" Text="{i18n:Label kbd_oled_animation}" VerticalAlignment="Center" />
+                        <ComboBox Grid.Column="1" x:Name="comboKeyboardOled" HorizontalAlignment="Stretch"
+                                  SelectionChanged="ComboOled_Changed" />
+                    </Grid>
+                    <Grid ColumnDefinitions="150,*,48" Margin="0,4">
+                        <TextBlock Grid.Column="0" Classes="label-dim" Text="{i18n:Label mouse_brightness}" VerticalAlignment="Center" />
+                        <Slider Grid.Column="1" x:Name="sliderKeyboardOledBrightness" Minimum="0" Maximum="100"
+                                TickFrequency="25" IsSnapToTickEnabled="True" />
+                        <TextBlock Grid.Column="2" x:Name="labelOledBrightnessValue" Classes="value" Text="100%"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <!-- Power -->
+            <Border x:Name="panelEnergy" Classes="panel">
+                <StackPanel>
+                    <Border Classes="panel-header" Margin="0,0,0,8">
+                        <TextBlock Classes="header" Text="{i18n:Label mouse_section_energy}" />
+                    </Border>
+                    <Grid x:Name="rowPowerOff" ColumnDefinitions="150,*" Margin="0,4">
+                        <TextBlock Grid.Column="0" Classes="label-dim" Text="{i18n:Label mouse_auto_poweroff}" VerticalAlignment="Center" />
+                        <ComboBox Grid.Column="1" x:Name="comboKeyboardPowerOff" HorizontalAlignment="Stretch"
+                                  SelectionChanged="ComboPowerOff_Changed" />
+                    </Grid>
+                    <Grid x:Name="rowLowBattery" ColumnDefinitions="150,*,60" Margin="0,4">
+                        <TextBlock Grid.Column="0" Classes="label-dim" Text="{i18n:Label mouse_low_battery}" VerticalAlignment="Center" />
+                        <Slider Grid.Column="1" x:Name="sliderKeyboardLowBattery" Minimum="0" Maximum="50"
+                                TickFrequency="10" IsSnapToTickEnabled="True" ValueChanged="SliderLowBattery_Changed" />
+                        <TextBlock Grid.Column="2" x:Name="labelLowBatteryValue" Classes="value" Text="--"
+                                   HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Grid>
+                </StackPanel>
+            </Border>
+        </StackPanel>
+    </ScrollViewer>
+</Window>

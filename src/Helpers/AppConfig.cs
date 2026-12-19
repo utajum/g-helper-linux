@@ -216,6 +216,21 @@ public static class AppConfig
         ScheduleWrite();
     }
 
+    /// <summary>Stores colors as a comma list of ARGB hex values.</summary>
+    public static void Set(string name, System.Drawing.Color[] colors) =>
+        Set(name, string.Join(",", colors.Select(c => c.ToArgb().ToString("x8"))));
+
+    /// <summary>The stored colors, filled up to <paramref name="count"/> with <paramref name="fill"/>.</summary>
+    public static System.Drawing.Color[] GetColors(string name, int count, System.Drawing.Color fill)
+    {
+        var colors = Enumerable.Repeat(fill, count).ToArray();
+        string[] stored = GetString(name)?.Split(',') ?? [];
+        for (int i = 0; i < count && i < stored.Length; i++)
+            if (int.TryParse(stored[i], System.Globalization.NumberStyles.HexNumber, null, out int argb))
+                colors[i] = System.Drawing.Color.FromArgb(argb);
+        return colors;
+    }
+
     public static void Remove(string name)
     {
         lock (_lock)
@@ -702,8 +717,10 @@ public static class AppConfig
     /// <summary>True for chassis whose lightbar is wired L→R instead of R→L
     /// (G513 family). Selects the alternate 4-zone packet map in Aura.cs.</summary>
     public static bool IsStrix4ZoneFlipped() => ContainsModel("G513");
+    /// <summary>Scar 18 2026: painted keys need a separate lightbar packet.</summary>
+    public static bool IsKeysLightbarPacket() => ContainsModel("G835");
     public static bool IsNoDirectRGB() =>
-        ContainsModel("GA503") || ContainsModel("G533Q") || ContainsModel("GU502") || IsSlash();
+        ContainsModel("GA503") || ContainsModel("GU502") || IsSlash();
     public static bool IsSlash() => ContainsModel("GA403") || ContainsModel("GU605") || ContainsModel("GA605") || IsSlashLong();
     public static bool IsSlashLong() => ContainsModel("GA405") || ContainsModel("GA403G") || ContainsModel("GU405") || ContainsModel("GU606") || ContainsModel("GX651");
     public static bool IsSlashAura() => ContainsModel("GA605") || ContainsModel("GU605C") || ContainsModel("GA403W") || ContainsModel("GA403UM") || ContainsModel("GA403UP") || ContainsModel("GA403UH") || ContainsModel("GU405") || ContainsModel("GU606");

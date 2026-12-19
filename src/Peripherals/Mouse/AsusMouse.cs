@@ -304,12 +304,6 @@ public abstract partial class AsusMouse : Device, IPeripheral
         this.path = path;
     }
 
-
-    public bool CanExport()
-    {
-        return true;
-    }
-
     //GMP1 = G-Helper Mouse Profile Version 1 :D
     private static readonly byte[] MAGIC = { (byte)'G', (byte)'M', (byte)'P', (byte)'1' };
 

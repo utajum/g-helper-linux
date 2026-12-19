@@ -9,6 +9,12 @@ namespace GHelper.Linux.AnimeMatrix;
 /// </summary>
 public class AniMatrixControl : IDisposable
 {
+    /// <summary>matrix_running values of the modes that the app draws.</summary>
+    public const int ModePicture = 3;
+    public const int ModeClock = 4;
+    public const int ModeAudio = 5;
+    public const int ModeText = 6;
+
     /// <summary>AnimeMatrix dot-matrix display device, if present.</summary>
     public AnimeMatrixDevice? deviceMatrix;
 
@@ -199,18 +205,21 @@ public class AniMatrixControl : IDisposable
                 deviceMatrix.SetDisplayState(true);
                 deviceMatrix.SetBrightness((BrightnessMode)brightness);
 
-                // UI combo: 0 Off, 1-2 built-in, 3 picture, 4 clock, 5 audio
+                // UI combo: 0 Off, 1-2 built-in, 3 picture, 4 clock, 5 audio, 6 text
                 switch (running)
                 {
-                    case 3:
+                    case ModePicture:
                         SetMatrixPicture(AppConfig.GetString("matrix_picture"));
                         break;
-                    case 4:
+                    case ModeClock:
                         SetMatrixClock();
                         break;
-                    case 5:
+                    case ModeAudio:
                         Logger.WriteLine("Matrix: audio visualizer not supported yet");
                         SetBuiltIn(0);
+                        break;
+                    case ModeText:
+                        SetMatrixText();
                         break;
                     default:
                         SetBuiltIn(running - 1);
@@ -274,6 +283,22 @@ public class AniMatrixControl : IDisposable
         Logger.WriteLine("Matrix Clock");
     }
 
+    /// <summary>Shows the text lines on the matrix, still or scrolling.</summary>
+    public void SetMatrixText()
+    {
+        if (deviceMatrix is null)
+            return;
+
+        deviceMatrix.SetBuiltInAnimation(false);
+
+        if (MatrixText.Draw(deviceMatrix))
+            StartMatrixTimer(MatrixText.FrameTime);
+        else
+            deviceMatrix.Present();
+
+        Logger.WriteLine("Matrix Text");
+    }
+
     /// <summary>Handles lid open/close events. Turns display off if matrix_lid is enabled.</summary>
     public void SetLidMode(bool force = false)
     {
@@ -330,10 +355,11 @@ public class AniMatrixControl : IDisposable
         {
             switch (AppConfig.Get("matrix_running"))
             {
-                case 3:
+                case ModePicture:
+                case ModeText:
                     deviceMatrix.PresentNextFrame();
                     break;
-                case 4:
+                case ModeClock:
                     PresentClock();
                     break;
             }
@@ -380,60 +406,8 @@ public class AniMatrixControl : IDisposable
         if (deviceMatrix is null)
             return;
 
-        string timeFormat = AppConfig.GetString("matrix_time", "HH:mm") ?? "HH:mm";
-        string dateFormat = AppConfig.GetString("matrix_date", "yy.MM.dd") ?? "yy.MM.dd";
-
-        if (DateTime.Now.Second % 2 != 0)
-            timeFormat = timeFormat.Replace(":", "  ");
-
-        deviceMatrix.Clear();
-
-        switch (AnimeMatrixDevice.DetectModel())
-        {
-            case AnimeType.STRIX:
-                DrawTextDiagonal(DateTime.Now.ToString(timeFormat), 15, 4, 20);
-                break;
-            default:
-                DrawTextDiagonal(DateTime.Now.ToString(timeFormat), 15, 7 - deviceMatrix.FullRows / 2, 25);
-                DrawTextDiagonal(DateTime.Now.ToString(dateFormat), 11.5f, 0, 14);
-                break;
-        }
-
+        MatrixText.DrawClock(deviceMatrix);
         deviceMatrix.Present();
-    }
-
-    /// <summary>Rasterises text with SkiaSharp and writes it to the display buffer diagonally.</summary>
-    private void DrawTextDiagonal(string text, float fontSize, int x, int y)
-    {
-        if (deviceMatrix is null)
-            return;
-
-        int width = deviceMatrix.MaxRows;
-        int height = deviceMatrix.MaxRows - deviceMatrix.FullRows;
-
-        using var bmp = new SKBitmap(width, height, SKColorType.Rgba8888, SKAlphaType.Premul);
-        using var canvas = new SKCanvas(bmp);
-        canvas.Clear(SKColors.Black);
-
-        using var typeface = SKTypeface.FromFamilyName("monospace", SKFontStyle.Normal);
-        using var font = new SKFont(typeface, fontSize);
-        using var paint = new SKPaint { Color = SKColors.White, IsAntialias = false };
-
-        float baseline = height - y - font.Metrics.Ascent;
-        canvas.DrawText(text, x, baseline, SKTextAlign.Left, font, paint);
-
-        var pixels = bmp.Pixels;
-        for (int py = 0; py < height; py++)
-        {
-            for (int px = 0; px < width; px++)
-            {
-                var pixel = pixels[py * width + px];
-                int color = (pixel.Red + pixel.Green + pixel.Blue) / 3;
-                if (color > 20)
-                    deviceMatrix.SetLedDiagonal(px, py, (byte)color, 5,
-                        height - deviceMatrix.FullRows / 2 - 1);
-            }
-        }
     }
 
     // Picture rendering
@@ -580,7 +554,10 @@ public class AniMatrixControl : IDisposable
     }
 
     // Config keys:
-    //  matrix_brightness (0-3), matrix_running (0-5: off/builtin1/builtin2/picture/clock/audio),
+    //  matrix_brightness (0-3), matrix_running (0-6: off/builtin1/builtin2/picture/clock/audio/text),
+    //  matrix_text, matrix_text2 (lines), matrix_text_size, matrix_text2_size (8-30),
+    //  matrix_text_x, matrix_text_y, matrix_text2_x, matrix_text2_y, matrix_clock_x, matrix_clock_y (offsets in LEDs),
+    //  matrix_text_running (bool), matrix_flip (bool, rotates text and clock by 180 degrees),
     //  matrix_picture (path), matrix_zoom (10-200), matrix_contrast (10-200),
     //  matrix_gamma (-100..100), matrix_speed, matrix_rotation (0=Planar, 1=Diagonal),
     //  matrix_quality, matrix_x, matrix_y, matrix_time, matrix_date,

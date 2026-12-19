@@ -1063,6 +1063,10 @@ public class LinuxAsusWmi : IHardwareControl
         return true;
     }
 
+    // Sysfs first: the SMU check can start a ryzenadj probe.
+    public bool IsPptLimitSupported(string attribute)
+        => IsFeatureSupported(attribute) || RyzenPower.CanSetPpt(attribute);
+
     public AttrRange? GetAttributeRange(AttrDef attr) => AsusAttributeRange.Read(attr);
 
     public int GetPptLimit(string attribute)

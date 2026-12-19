@@ -130,7 +130,7 @@ internal static class DgpuPci
 
     /// <summary>
     /// runtime PM status ("active"/"suspended") of the first discrete GPU
-    /// (NVIDIA or AMD) that drives no display, or null when none is
+    /// (NVIDIA, or AMD that drives no display), or null when none is
     /// visible (no dGPU, or Eco removed it from the bus). Reading
     /// runtime_status never wakes the device.
     /// </summary>
@@ -143,17 +143,45 @@ internal static class DgpuPci
                 return null;
             foreach (var dev in Directory.EnumerateDirectories(pciDir))
             {
-                if (!IsGraphics(dev) || DrivesPanel(dev))
+                if (!IsGraphics(dev))
                     continue;
                 string vendor = SysfsHelper.ReadAttribute(Path.Combine(dev, "vendor")) ?? "";
-                if (!vendor.StartsWith("0x10de", StringComparison.OrdinalIgnoreCase)
-                    && !vendor.StartsWith("0x1002", StringComparison.OrdinalIgnoreCase))
+                bool isAmd = vendor.StartsWith("0x1002", StringComparison.OrdinalIgnoreCase);
+                if ((!isAmd && !vendor.StartsWith("0x10de", StringComparison.OrdinalIgnoreCase)) || (isAmd && DrivesPanel(dev)))
                     continue;
                 return SysfsHelper.ReadAttribute(Path.Combine(dev, "power/runtime_status"));
             }
         }
         catch { }
         return null;
+    }
+
+    /// <summary>The dGPU drives the panel and no other GPU is on the bus: a CPU without an iGPU.
+    /// NVIDIA counts; AMD counts behind its own PCIe switch (an AMD iGPU hangs off a CPU bridge).</summary>
+    internal static bool IsOnlyGpu()
+    {
+        if (CountDisplayFunctions() != 1)
+            return false;
+        try
+        {
+            foreach (var dev in Directory.EnumerateDirectories(SysfsHelper.HostPath("/sys/bus/pci/devices")))
+            {
+                if (!IsGraphics(dev) || !DrivesPanel(dev))
+                    continue;
+                string vendor = SysfsHelper.ReadAttribute(Path.Combine(dev, "vendor")) ?? "";
+                return vendor.Equals("0x10de", StringComparison.OrdinalIgnoreCase)
+                    || (vendor.Equals("0x1002", StringComparison.OrdinalIgnoreCase) && BehindAmdSwitch(dev));
+            }
+        }
+        catch { }
+        return false;
+    }
+
+    // Radeon dGPUs sit behind their own switch ports (vendor 0x1002); the sysfs entry links into the device tree.
+    private static bool BehindAmdSwitch(string dev)
+    {
+        string? parent = Path.GetDirectoryName(new DirectoryInfo(dev).ResolveLinkTarget(true)?.FullName ?? dev);
+        return parent != null && "0x1002".Equals(SysfsHelper.ReadAttribute(Path.Combine(parent, "vendor")), StringComparison.OrdinalIgnoreCase);
     }
 
     /// <summary>Read power/runtime_status for a PCI device. Returns "active"/"suspended"/etc.</summary>

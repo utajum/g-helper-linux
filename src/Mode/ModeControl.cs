@@ -470,6 +470,8 @@ public class ModeControl
         return safe;
     }
 
+    private bool _noCpuLimitLogged;
+
     /// <summary>Apply saved CPU power limits for the given mode (gated by per-mode auto_apply_power).</summary>
     private void AutoCpuPower(int mode)
     {
@@ -479,6 +481,15 @@ public class ModeControl
         var wmi = App.Wmi;
         if (wmi == null)
             return;
+
+        var supported = CpuPowerLimitSupport.For(wmi);
+        if (!supported.Any)
+        {
+            if (!_noCpuLimitLogged)
+                Helpers.Logger.WriteLine("AutoPower: this device has no CPU power limit control, skipped");
+            _noCpuLimitLogged = true;
+            return;
+        }
 
         // Some firmware (SPLX ACPI path) silently ignores PPT writes unless
         // the EC is in manual fan mode (FANM=4). When auto_apply_fans is ON,
@@ -495,8 +506,8 @@ public class ModeControl
         var pl1Bounds = PowerLimitBounds.For(wmi, Platform.Linux.AsusAttributes.PptPl1Spl, MinTotal, maxTotal);
         var pl2Bounds = PowerLimitBounds.For(wmi, Platform.Linux.AsusAttributes.PptPl2Sppt, MinTotal, maxTotal);
 
-        int pl1 = SanitizeLimit("limit_slow", pl1Bounds);
-        int pl2 = SanitizeLimit("limit_fast", pl2Bounds);
+        int pl1 = supported.Pl1 ? SanitizeLimit("limit_slow", pl1Bounds) : -1;
+        int pl2 = supported.Pl2 ? SanitizeLimit("limit_fast", pl2Bounds) : -1;
 
         if (pl1 > 0)
         {
@@ -544,8 +555,8 @@ public class ModeControl
 
         // fPPT (fast boost)
         var fpptBounds = PowerLimitBounds.For(wmi, Platform.Linux.AsusAttributes.PptFppt, MinTotal, maxTotal);
-        int fppt = SanitizeLimit("limit_fppt", fpptBounds);
-        if (fppt > 0 && wmi.IsFeatureSupported(Platform.Linux.AsusAttributes.PptFppt))
+        int fppt = supported.Fppt ? SanitizeLimit("limit_fppt", fpptBounds) : -1;
+        if (fppt > 0)
         {
             wmi.SetPptLimit(Platform.Linux.AsusAttributes.PptFppt, fppt);
             if (fppt > _customPower)

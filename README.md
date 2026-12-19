@@ -95,11 +95,14 @@ G-Helper Linux is maintained by one developer. Donations pay for development tim
 │  Anime Matrix / Slash      LED matrix display control           │
 │  ROG Ally                  Controller mode, handheld config     │
 │  On-screen keyboard        Toggle with ghelper --osk            │
+│  Command line              ghelper --help: modes, GPU, battery  │
 │  XG Mobile dock            Dock lights + dock GPU fan curve     │
 │  Steam integration         Add to Steam, gamescope game mode    │
 │  FnLock remapping          Custom Fn key bindings               │
 │  NumberPad                 Trackpad numpad emulation             │
 │  Mouse / peripherals       DPI, polling, Logitech HID++         │
+│  ASUS headsets             Lighting, EQ, sidetone, battery      │
+│  ASUS keyboards            Lighting, per-key colors, bindings   │
 │  System monitor            CPU/GPU/RAM dashboard + tray stats   │
 │  Self-updater              In-app update check + changelog      │
 │  System tray               Background tray icon + context menu  │
@@ -524,10 +527,13 @@ g-helper-linux/
     AnimeMatrix/
       AniMatrixControl.cs                 # Anime Matrix LED display
       AnimeMatrixDevice.cs                # HID protocol
+      MatrixText.cs                       # Text and clock drawing, 180 degree rotation
       SlashDevice.cs                      # Slash LED display
     Peripherals/
       PeripheralsProvider.cs              # Device discovery
       Mouse/                              # Mouse DPI / polling config
+      Headset/                            # ASUS headset settings
+      Keyboard/                           # ASUS external keyboards
       Logitech/                           # Logitech HID++ protocol
     USB/
       AsusHid.cs                          # ASUS HID protocol
@@ -583,6 +589,9 @@ g-helper-linux/
         MatrixWindow.axaml / .cs          # Anime Matrix editor
         FnLockWindow.axaml / .cs          # FnLock key config
         MouseWindow.axaml / .cs           # Mouse/peripheral settings
+        HeadsetWindow.axaml / .cs         # ASUS headset settings
+        KeyboardWindow.axaml / .cs        # ASUS keyboard settings
+        AuraKeysWindow.axaml / .cs        # Laptop keyboard per-key colors
         NvidiaProcessesWindow.axaml / .cs # dGPU process viewer
         OnScreenKeyboardWindow.axaml / .cs # On-screen keyboard
         UpdatesWindow.axaml / .cs         # Self-updater

@@ -1,8 +1,25 @@
 name: PR Build
+run-name: "${{ github.event_name == 'workflow_dispatch' && format('PR Build #{0} {1} {2}', inputs.pr, inputs.sha, inputs.run) || github.event.pull_request.title }}"
 
 on:
   pull_request:
     branches: [master]
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: PR number
+        required: true
+        type: number
+      sha:
+        description: Full SHA of the reviewed PR head commit
+        required: true
+        type: string
+      run:
+        description: What to run
+        required: true
+        default: tests
+        type: choice
+        options: [tests, build]
 
 permissions:
   contents: read
@@ -11,20 +28,28 @@ permissions:
 jobs:
   i18n:
     name: i18n consistency
+    if: github.event.pull_request.user.login == github.repository_owner || inputs.run == 'tests'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.sha }}
+          persist-credentials: false
 
       - name: Validate translation key parity
         run: ./scripts/i18n-check.sh
 
   csharp-tests:
     name: C# scenario tests
+    if: github.event.pull_request.user.login == github.repository_owner || inputs.run == 'tests'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.sha }}
+          persist-credentials: false
 
       - name: Setup .NET 10
         uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
@@ -36,10 +61,14 @@ jobs:
 
   nix-build:
     name: NixOS package build
+    if: github.event.pull_request.user.login == github.repository_owner || inputs.run == 'tests'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.sha }}
+          persist-credentials: false
 
       - name: Install Nix
         uses: DeterminateSystems/nix-installer-action@3138316df39ed29be04236d7ffc686fa525866aa # v23
@@ -51,10 +80,14 @@ jobs:
 
   bash-tests:
     name: Boot script scenario tests
+    if: github.event.pull_request.user.login == github.repository_owner || inputs.run == 'tests'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.sha }}
+          persist-credentials: false
 
       - name: Run ghelper-gpu-boot.sh scenarios
         run: bash install/tests/test-ghelper-gpu-boot.sh
@@ -67,10 +100,15 @@ jobs:
 
   bpf-vm:
     name: eBPF filter on a real kernel
+    if: github.event.pull_request.user.login == github.repository_owner || inputs.run == 'tests'
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.sha }}
+          persist-credentials: false
 
       - name: Install qemu, clang and libbpf
         run: sudo apt-get update && sudo apt-get install -y qemu-system-x86 busybox-static libbpf1 clang zstd cpio xxd
@@ -85,15 +123,22 @@ jobs:
         run: bash install/tests/test-bpf-vm.sh
 
   build:
+    if: github.event.pull_request.user.login == github.repository_owner || inputs.run == 'build'
     runs-on: ubuntu-24.04
+    env:
+      PR_NUMBER: ${{ github.event.pull_request.number || inputs.pr }}
+      PR_SHA: ${{ github.event.pull_request.head.sha || inputs.sha }}
     steps:
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.sha }}
+          persist-credentials: false
 
       - name: Stamp version in .csproj and udev rules
         run: |
-          SHORT_SHA=$(echo "${{ github.event.pull_request.head.sha }}" | cut -c1-7)
-          VERSION="0.0.0-pr.${{ github.event.pull_request.number }}.${SHORT_SHA}"
+          SHORT_SHA=$(echo "$PR_SHA" | cut -c1-7)
+          VERSION="0.0.0-pr.${PR_NUMBER}.${SHORT_SHA}"
           sed -i "s|<Version>.*</Version>|<Version>${VERSION}</Version>|" src/GHelper.Linux.csproj
           sed -i "s/VERSION_PLACEHOLDER/${VERSION}/" install/90-ghelper.rules
           echo "Set version to: ${VERSION}"
@@ -129,8 +174,8 @@ jobs:
 
       - name: Save PR metadata
         run: |
-          echo "${{ github.event.pull_request.number }}" > pr-meta.txt
-          echo "${{ github.event.pull_request.head.sha }}" >> pr-meta.txt
+          echo "$PR_NUMBER" > pr-meta.txt
+          echo "$PR_SHA" >> pr-meta.txt
 
       - name: Upload PR metadata
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -141,10 +186,14 @@ jobs:
 
   appimage:
     needs: [build, csharp-tests, bash-tests]
+    if: ${{ !cancelled() && needs.build.result == 'success' && !contains(needs.*.result, 'failure') }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.sha }}
+          persist-credentials: false
 
       - name: Download binary artifact
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2

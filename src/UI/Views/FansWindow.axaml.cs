@@ -1220,6 +1220,14 @@ public partial class FansWindow : Window
 
         _updatingPLSliders = true;
 
+        // Show only the limits this device can set (issue #365).
+        var supported = Mode.CpuPowerLimitSupport.For(wmi);
+        gridPL1.IsVisible = supported.Pl1;
+        gridPL2.IsVisible = supported.Pl2;
+        gridFppt.IsVisible = supported.Fppt;
+        checkApplyPower.IsVisible = supported.Any;
+        labelPowerLimitsUnsupported.IsVisible = !supported.Any;
+
         int maxTotal = Mode.ModeControl.GetMaxTotal();
         int minTotal = Mode.ModeControl.MinTotal;
 
@@ -1258,10 +1266,8 @@ public partial class FansWindow : Window
         sliderPL2.Value = pl2;
         labelPL2.Text = $"{pl2}W";
 
-        // fPPT (fast boost) - only show if supported
-        bool hasFppt = wmi.IsFeatureSupported(Platform.Linux.AsusAttributes.PptFppt);
-        gridFppt.IsVisible = hasFppt;
-        if (hasFppt)
+        // fPPT (fast boost)
+        if (supported.Fppt)
         {
             var fpptBounds = Mode.PowerLimitBounds.For(wmi, Platform.Linux.AsusAttributes.PptFppt, minTotal, maxTotal);
             ApplyBounds(sliderFppt, fpptBounds);
@@ -1335,7 +1341,7 @@ public partial class FansWindow : Window
     private void BuildTdpPresets()
     {
         panelTdpPresets.Children.Clear();
-        if (!Helpers.AppConfig.IsHandheldDevice())
+        if (!Helpers.AppConfig.IsHandheldDevice() || !gridPL1.IsVisible)
         {
             panelTdpPresets.IsVisible = false;
             return;
@@ -1443,11 +1449,17 @@ public partial class FansWindow : Window
             int pl2 = (int)sliderPL2.Value;
             int fppt = (int)sliderFppt.Value;
 
-            wmi.SetPptLimit(Platform.Linux.AsusAttributes.PptPl1Spl, pl1);
-            Helpers.AppConfig.SetMode("limit_slow", pl1);
+            if (gridPL1.IsVisible)
+            {
+                wmi.SetPptLimit(Platform.Linux.AsusAttributes.PptPl1Spl, pl1);
+                Helpers.AppConfig.SetMode("limit_slow", pl1);
+            }
 
-            wmi.SetPptLimit(Platform.Linux.AsusAttributes.PptPl2Sppt, pl2);
-            Helpers.AppConfig.SetMode("limit_fast", pl2);
+            if (gridPL2.IsVisible)
+            {
+                wmi.SetPptLimit(Platform.Linux.AsusAttributes.PptPl2Sppt, pl2);
+                Helpers.AppConfig.SetMode("limit_fast", pl2);
+            }
 
             if (gridFppt.IsVisible)
             {
@@ -1456,8 +1468,8 @@ public partial class FansWindow : Window
             }
 
             // Mirror to secondary PPT - prevents stale APU/Platform SPPT
-            // from bottlenecking. Value = max(PL1, PL2).
-            int ceiling = Math.Max(pl1, pl2);
+            // from bottlenecking. Value = max of the shown PL1 and PL2.
+            int ceiling = Math.Max(gridPL1.IsVisible ? pl1 : -1, gridPL2.IsVisible ? pl2 : -1);
             if (ceiling > 0)
             {
                 if (wmi.IsFeatureSupported(Platform.Linux.AsusAttributes.PptApuSppt))

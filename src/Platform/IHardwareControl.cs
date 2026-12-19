@@ -124,6 +124,9 @@ public interface IHardwareControl : IDisposable
     /// <summary>Read PPT limit by sysfs attribute name. Returns watts or -1.</summary>
     int GetPptLimit(string attribute);
 
+    /// <summary>True when SetPptLimit has a backend for this attribute.</summary>
+    bool IsPptLimitSupported(string attribute);
+
     /// <summary>Read min/max/step/default for a firmware-attribute. Returns null if unavailable.</summary>
     Linux.AttrRange? GetAttributeRange(Linux.AttrDef attr);
 

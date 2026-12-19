@@ -109,6 +109,8 @@ public static class Scenarios
         Ebpf_ClickOptimized_OnBattery_DriverActive_NoDialog();
         Ebpf_ClickOptimized_OnBattery_ExternalDisplay_StaysVisible();
         Ebpf_Auto_Battery_ExternalDisplay_DoesNotBlock();
+        Ebpf_Auto_AmdCpuWithoutIgpu_NoSwitch();
+        Ebpf_Auto_AmdCpuWithoutIgpu_Radeon_NoSwitch();
         Ebpf_Reconcile_DisplayAppears_ReleasesCard();
         Ebpf_Reconcile_DisplayGoneOnBattery_BlocksAgain();
         Ebpf_Reconcile_NotOptimized_NoOp();
@@ -183,6 +185,8 @@ public static class Scenarios
         Pci_LiveStandard_HelperFailure_FallsBackToReboot();
         Pci_MuxLatched_ClickEco_EcoBlocked();
         Pci_MuxLiveZero_ClickEco_EcoBlocked();
+        Pci_AmdCpuWithoutIgpu_Nvidia_ClickEco_EcoBlocked();
+        Pci_AmdCpuWithoutIgpu_Radeon_ClickEco_EcoBlocked();
         Pci_FromStandard_ClickEco_DriverActive_ShowsDialog();
 
         Console.WriteLine("\n GPU panel visibility (LinuxAsusWmi direct, no dgpu_disable firmware) ");
@@ -216,7 +220,6 @@ public static class Scenarios
 
         Console.WriteLine("\n GPU topology (single vs dual GPU) ");
         Topo_IgpuOnly_NouveauOnDisk_NoSecondGpu_PciUnusable();
-        Topo_TwoDisplayFunctions_SecondGpu();
         Topo_EcoArtifacts_SecondGpu();
         Topo_LoadedNvidiaModule_SecondGpu();
         Topo_AsusEcoNoWmi_SecondGpu();
@@ -225,15 +228,12 @@ public static class Scenarios
         Topo_ForeignSlotCache_NotSecondGpu();
         Topo_StaleSlotCache_ClearedAfterThreeStarts();
         Topo_NouveauOnDisk_WithValidatedSlot_PciUsable();
+        Topo_AmdCpuWithoutIgpu_Nvidia_NoSecondGpu();
+        Topo_AmdCpuWithoutIgpu_EcoFilesOrMux_SecondGpu();
+        Topo_LenovoAmdCpuWithoutIgpu_Nvidia_NoGpuPanel();
 
         Console.WriteLine("\n eBPF default (new installs, later starts, updates, backend boxes) ");
-        NewInstall_GenericIntelIgpuOnly_Pci();
-        NewInstall_AsusAmdIgpuOnly_Mux();
-        NewInstall_AmdIgpuNoBootVga_Pci();
         NewInstall_IgpuOnlyFirmwareDgpuAttr_NoBpf();
-        NewInstall_AsusAmdIgpuAmdDgpu_PicksBpf();
-        NewInstall_GenericIntelAmdDgpu_PicksBpf();
-        NewInstall_GenericIntelAmdDgpu_NoNouveau_PicksBpf();
         NewInstall_AmdDgpu_FirmwareEco_NoBpf();
         NewInstall_AmdDgpu_Ultimate_NoBpf();
         NewInstall_AmdDgpu_BpfUnavailable_NoBpf();
@@ -246,14 +246,8 @@ public static class Scenarios
         AutoDefault_InEco_WaitsForStandard();
         AutoDefault_OwnMarker_NextStartPicksBpf();
         AutoDefault_UserPick_NeverReplaced();
-        Eco_AmdIgpuAmdDgpu_TargetsDgpu();
-        Eco_AmdIgpuPanelOnly_NoTarget();
         LeaveBpf_StaleEbpfMarker_Fallback();
         LeaveBpf_Asus_MarkerElseMux();
-        NewInstall_AsusIntelNvidia_PicksBpf();
-        NewInstall_AsusAmdNvidia_PicksBpf();
-        NewInstall_GenericIntelNvidia_PicksBpf();
-        NewInstall_LenovoNoMuxAttr_PicksBpf();
         NewInstall_TwoDgpus_PicksBpf();
         NewInstall_SystemFilesDeclined_StaysOnFallback();
         NewInstall_MarkerSaveFails_RetriesNextStart();
@@ -283,6 +277,8 @@ public static class Scenarios
         PowerLimitBounds_Sanitize_AboveMax_ClampedDown();
         PowerLimitBounds_Sanitize_AboveTableMax_Dropped();
         PowerLimitBounds_Sanitize_InRange_Unchanged();
+        CpuPowerLimitSupport_NoBackend_NothingOffered();
+        CpuPowerLimitSupport_OnlySupportedLimitsOffered();
 
         Console.WriteLine("\n GPU query gate ");
         Gate_Extend_NeverShortensWindow();
@@ -617,6 +613,38 @@ public static class Scenarios
 
             AssertEqual(GpuSwitchResult.EcoBlocked, result, "Eco refused due to live MUX=0");
             Assert(!sb.ModprobePresent(), "no block artifacts written");
+        });
+
+    static void Pci_AmdCpuWithoutIgpu_Nvidia_ClickEco_EcoBlocked()
+        => Scenario(nameof(Pci_AmdCpuWithoutIgpu_Nvidia_ClickEco_EcoBlocked), sb =>
+        {
+            // No iGPU and no MUX: removing the only GPU would blank the panel.
+            AppConfig.Set("gpu_backend", "pci");
+            sb.Wmi.MuxModeSupported = false;
+            sb.WriteFakeNvidiaOnlyGpu();
+            sb.WriteFakeNvidiaModule();
+
+            AssertEqual(GpuSwitchResult.EcoBlocked, sb.Controller.RequestModeSwitch(GpuMode.Eco), "click Eco");
+            AssertEqual(GpuSwitchResult.EcoBlocked, sb.Controller.TryReleaseAndSwitch(GpuMode.Eco), "Switch Now");
+            AssertEqual(GpuSwitchResult.EcoBlocked, sb.Controller.ScheduleModeForReboot(GpuMode.Eco), "After Reboot");
+            Assert(!sb.ModprobePresent() && !sb.UdevPresent(), "no driver block, no udev remove rule");
+
+            // Eco files left by an older version go too, or the next boot removes the only GPU.
+            sb.WriteBlockArtifacts();
+            AssertEqual(GpuSwitchResult.EcoBlocked, sb.Controller.ScheduleModeForReboot(GpuMode.Eco), "After Reboot again");
+            Assert(!sb.ModprobePresent() && !sb.UdevPresent(), "old Eco files removed");
+        });
+
+    static void Pci_AmdCpuWithoutIgpu_Radeon_ClickEco_EcoBlocked()
+        => Scenario(nameof(Pci_AmdCpuWithoutIgpu_Radeon_ClickEco_EcoBlocked), sb =>
+        {
+            // TUF A16 FA617NSR: the Radeon card is the only GPU, Eco would blank the panel.
+            AppConfig.Set("gpu_backend", "pci");
+            sb.Wmi.MuxModeSupported = false;
+            sb.WriteFakeAmdOnlyGpu();
+
+            AssertEqual(GpuSwitchResult.EcoBlocked, sb.Controller.RequestModeSwitch(GpuMode.Eco), "click Eco");
+            Assert(!sb.ModprobePresent() && !sb.UdevPresent(), "no driver block, no udev remove rule");
         });
 
     static void Pci_FromStandard_ClickEco_DriverActive_ShowsDialog()
@@ -1600,19 +1628,6 @@ public static class Scenarios
                 "PCI backend unusable without second-GPU evidence");
         });
 
-    static void Topo_TwoDisplayFunctions_SecondGpu()
-        => Scenario(nameof(Topo_TwoDisplayFunctions_SecondGpu), sb =>
-        {
-            // Vendor-agnostic count: AMD iGPU + Intel Arc dGPU. The
-            // NVIDIA/AMD-specific dGPU scan does not know Arc; the
-            // display-class count still reports two GPUs.
-            sb.WriteFakeAmdIgpuDevice();
-            sb.WriteFakeIntelDisplayDevice();
-
-            Assert(GPUModeControl.HasSecondGpu(),
-                "two display-class functions = second GPU");
-        });
-
     static void Topo_EcoArtifacts_SecondGpu()
         => Scenario(nameof(Topo_EcoArtifacts_SecondGpu), sb =>
         {
@@ -1730,6 +1745,50 @@ public static class Scenarios
                 "PCI backend usable: nouveau on disk + validated slot");
         });
 
+    static void Topo_AmdCpuWithoutIgpu_Nvidia_NoSecondGpu()
+        => Scenario(nameof(Topo_AmdCpuWithoutIgpu_Nvidia_NoSecondGpu), sb =>
+        {
+            // TUF A15 FA506NCR class (Ryzen 7 7435HS, no iGPU): the NVIDIA card
+            // is the only GPU and drives the panel. Its driver is loaded and its
+            // slot is cached, but no other GPU can take the panel.
+            sb.WriteFakeAsusPlatform();
+            sb.WriteFakeNvidiaOnlyGpu();
+            sb.WriteFakeNvidiaModule();
+            AppConfig.Set("dgpu_pci_slot", "1");
+            AppConfig.Set("dgpu_pci_bdf", "0000:01:00.0");
+            sb.WriteFakeSlot("1", "0000:01:00");
+            AppConfig.Set("gpu_backend", "ebpf");
+
+            Assert(!GPUModeControl.HasSecondGpu(), "the only GPU is not a second GPU");
+            Assert(!LinuxAsusWmi.IsBpfBackendUsable(), "no eBPF switching");
+            AssertEqual<string?>("active", GPUModeControl.DgpuRuntimeStatus(), "the card shows as active");
+        });
+
+    static void Topo_AmdCpuWithoutIgpu_EcoFilesOrMux_SecondGpu()
+        => Scenario(nameof(Topo_AmdCpuWithoutIgpu_EcoFilesOrMux_SecondGpu), sb =>
+        {
+            // Our Eco files must stay undoable, and a firmware MUX can move the panel.
+            sb.WriteFakeNvidiaOnlyGpu();
+            sb.WriteBlockArtifacts();
+            Assert(GPUModeControl.HasSecondGpu(), "Eco files keep the switching UI");
+
+            File.Delete(sb.ModprobePath);
+            File.Delete(sb.UdevPath);
+            sb.WriteFakeAsusAttr("gpu_mux_mode");
+            Assert(GPUModeControl.HasSecondGpu(), "a firmware MUX keeps the switching UI");
+        });
+
+    static void Topo_LenovoAmdCpuWithoutIgpu_Nvidia_NoGpuPanel()
+        => Scenario(nameof(Topo_LenovoAmdCpuWithoutIgpu_Nvidia_NoGpuPanel), sb =>
+        {
+            // The same topology on a Lenovo with the PCI backend: no GPU mode buttons.
+            sb.WriteFakeNvidiaOnlyGpu();
+            sb.WriteFakeNvidiaModule();
+            AppConfig.Set("gpu_backend", "pci");
+
+            Assert(!new Platform.Linux.Lenovo.LinuxLenovoWmi().IsGpuEcoAvailable(), "no GPU mode buttons");
+        });
+
     //
     // New installs: eBPF only with a dGPU on the PCI bus, on every vendor.
     //
@@ -1766,37 +1825,6 @@ public static class Scenarios
             sb.WriteFakeNouveauOnDisk();
     }
 
-    static void NewInstall_GenericIntelIgpuOnly_Pci()
-        => Scenario(nameof(NewInstall_GenericIntelIgpuOnly_Pci), sb =>
-        {
-            sb.WriteFakeIntelIgpuDevice();
-            sb.WriteFakeNouveauOnDisk();
-
-            ResolveNewInstall(sb);
-            AssertNoBpf(sb, GpuBackendKind.Pci);
-        });
-
-    static void NewInstall_AsusAmdIgpuOnly_Mux()
-        => Scenario(nameof(NewInstall_AsusAmdIgpuOnly_Mux), sb =>
-        {
-            sb.WriteFakeAsusPlatform();
-            sb.WriteFakeAmdIgpuDevice();
-            sb.WriteFakeNouveauOnDisk();
-
-            ResolveNewInstall(sb);
-            AssertNoBpf(sb, GpuBackendKind.AsusWmi);
-        });
-
-    static void NewInstall_AmdIgpuNoBootVga_Pci()
-        => Scenario(nameof(NewInstall_AmdIgpuNoBootVga_Pci), sb =>
-        {
-            sb.WriteFakeAmdIgpuPanelOnly();
-
-            Assert(DgpuPci.Find() == null, "iGPU with the panel is not a dGPU");
-            ResolveNewInstall(sb);
-            AssertNoBpf(sb, GpuBackendKind.Pci);
-        });
-
     static void NewInstall_IgpuOnlyFirmwareDgpuAttr_NoBpf()
         => Scenario(nameof(NewInstall_IgpuOnlyFirmwareDgpuAttr_NoBpf), sb =>
         {
@@ -1807,36 +1835,6 @@ public static class Scenarios
 
             ResolveNewInstall(sb);
             AssertNoBpf(sb, GpuBackendKind.AsusWmi);
-        });
-
-    static void NewInstall_AsusAmdIgpuAmdDgpu_PicksBpf()
-        => Scenario(nameof(NewInstall_AsusAmdIgpuAmdDgpu_PicksBpf), sb =>
-        {
-            AsusAmdAmd(sb);
-
-            AssertEqual("0000:03:00.0", DgpuPci.Find()?.bdf, "dGPU, not the AMD iGPU");
-            ResolveNewInstall(sb);
-            AssertBpf(sb);
-        });
-
-    static void NewInstall_GenericIntelAmdDgpu_PicksBpf()
-        => Scenario(nameof(NewInstall_GenericIntelAmdDgpu_PicksBpf), sb =>
-        {
-            GenericIntelAmd(sb);
-
-            ResolveNewInstall(sb);
-            AssertBpf(sb);
-        });
-
-    static void NewInstall_GenericIntelAmdDgpu_NoNouveau_PicksBpf()
-        => Scenario(nameof(NewInstall_GenericIntelAmdDgpu_NoNouveau_PicksBpf), sb =>
-        {
-            // No NVIDIA or nouveau module on disk: the AMD dGPU on the bus is enough.
-            GenericIntelAmd(sb, nouveauOnDisk: false);
-
-            Assert(GPUModeControl.HasSecondGpu(), "backend selector shows");
-            ResolveNewInstall(sb);
-            AssertBpf(sb);
         });
 
     static void NewInstall_AmdDgpu_FirmwareEco_NoBpf()
@@ -1993,25 +1991,6 @@ public static class Scenarios
             AssertEqual("asus-wmi", sb.BackendContent(), "marker");
         });
 
-    static void Eco_AmdIgpuAmdDgpu_TargetsDgpu()
-        => Scenario(nameof(Eco_AmdIgpuAmdDgpu_TargetsDgpu), sb =>
-        {
-            // Both functions are vendor 0x1002; the filter must take the dGPU.
-            sb.WriteFakeAmdIgpuDevice();
-            sb.WriteFakeAmdDgpuDevice();
-
-            AssertEqual("0000:03:00.0", Block.DgpuPowerMonitor.DiscreteBdf(rescan: true), "block target");
-        });
-
-    static void Eco_AmdIgpuPanelOnly_NoTarget()
-        => Scenario(nameof(Eco_AmdIgpuPanelOnly_NoTarget), sb =>
-        {
-            // No boot_vga (Ally class): the eDP panel alone must keep the iGPU visible.
-            sb.WriteFakeAmdIgpuPanelOnly();
-
-            AssertEqual(null, Block.DgpuPowerMonitor.DiscreteBdf(rescan: true), "never hide the panel GPU");
-        });
-
     static void LeaveBpf_StaleEbpfMarker_Fallback()
         => Scenario(nameof(LeaveBpf_StaleEbpfMarker_Fallback), sb =>
         {
@@ -2035,51 +2014,6 @@ public static class Scenarios
             sb.WriteBackend("pci");
             AssertEqual(GpuBackendKind.Pci, GpuBackendChoice.LeaveBpf(), "pci marker wins");
             AssertEqual(GpuBackendKind.Pci, AppConfig.GetGpuBackend(), "config follows");
-        });
-
-    static void NewInstall_AsusIntelNvidia_PicksBpf()
-        => Scenario(nameof(NewInstall_AsusIntelNvidia_PicksBpf), sb =>
-        {
-            sb.WriteFakeAsusPlatform();
-            sb.WriteFakeIntelIgpuDevice();
-            sb.WriteFakeNvidiaPciDevice();
-
-            ResolveNewInstall(sb);
-            AssertBpf(sb);
-        });
-
-    static void NewInstall_AsusAmdNvidia_PicksBpf()
-        => Scenario(nameof(NewInstall_AsusAmdNvidia_PicksBpf), sb =>
-        {
-            sb.WriteFakeAsusPlatform();
-            sb.WriteFakeAmdIgpuDevice();
-            sb.WriteFakeNvidiaPciDevice();
-
-            ResolveNewInstall(sb);
-            AssertBpf(sb);
-        });
-
-    static void NewInstall_GenericIntelNvidia_PicksBpf()
-        => Scenario(nameof(NewInstall_GenericIntelNvidia_PicksBpf), sb =>
-        {
-            sb.WriteFakeIntelIgpuDevice();
-            sb.WriteFakeNvidiaPciDevice();
-
-            ResolveNewInstall(sb);
-            AssertBpf(sb);
-        });
-
-    static void NewInstall_LenovoNoMuxAttr_PicksBpf()
-        => Scenario(nameof(NewInstall_LenovoNoMuxAttr_PicksBpf), sb =>
-        {
-            // Lenovo has no MUX attribute (reads -1) and no firmware Eco; only MUX 0 means Ultimate.
-            sb.WriteFakeIntelIgpuDevice();
-            sb.WriteFakeNvidiaPciDevice();
-            sb.Wmi.MuxModeSupported = false;
-            sb.Wmi.DgpuDisableSupported = false;
-
-            ResolveNewInstall(sb);
-            AssertBpf(sb);
         });
 
     static void NewInstall_TwoDgpus_PicksBpf()
@@ -2655,6 +2589,25 @@ public static class Scenarios
             AssertEqual(-1, b.Sanitize(TableMax + 1, TableMin), "above table max dropped, not clamped");
             AssertEqual(TableMax, b.Sanitize(TableMax, TableMin), "at the table ceiling still applied");
             AssertEqual(65, b.Sanitize(65, TableMin), "in-range untouched");
+        });
+
+    static void CpuPowerLimitSupport_NoBackend_NothingOffered()
+        => Scenario(nameof(CpuPowerLimitSupport_NoBackend_NothingOffered), sb =>
+        {
+            // issue #365: FX706HM has asus-armoury but no ppt_* attribute.
+            Assert(!CpuPowerLimitSupport.For(sb.Wmi).Any, "no limit without a backend");
+            Assert(!CpuPowerLimitSupport.For(null).Any, "no limit without hardware control");
+        });
+
+    static void CpuPowerLimitSupport_OnlySupportedLimitsOffered()
+        => Scenario(nameof(CpuPowerLimitSupport_OnlySupportedLimitsOffered), sb =>
+        {
+            sb.Wmi.PptLimits.Add("ppt_pl1_spl");
+            AssertEqual(new CpuPowerLimitSupport(true, false, false), CpuPowerLimitSupport.For(sb.Wmi), "PL1 only");
+            sb.Wmi.PptLimits.Add("ppt_pl2_sppt");
+            AssertEqual(new CpuPowerLimitSupport(true, true, false), CpuPowerLimitSupport.For(sb.Wmi), "PL1 and PL2");
+            sb.Wmi.PptLimits.Add("ppt_fppt");
+            AssertEqual(new CpuPowerLimitSupport(true, true, true), CpuPowerLimitSupport.For(sb.Wmi), "all three");
         });
 
     //
@@ -3268,6 +3221,40 @@ public static class Scenarios
 
             AssertEqual(GpuSwitchResult.AlreadySet, sb.Controller.AutoGpuSwitch(), "no switch");
             Assert(!sb.BlockOps.ActiveState, "unplugging the charger must not kill the monitor");
+        });
+
+    static void Ebpf_Auto_AmdCpuWithoutIgpu_NoSwitch()
+        => Scenario(nameof(Ebpf_Auto_AmdCpuWithoutIgpu_NoSwitch), sb =>
+        {
+            // Config from before the fix on a laptop with one GPU: unplugging the
+            // charger must not ask to close the apps on that GPU.
+            AppConfig.Set("gpu_backend", "ebpf");
+            AppConfig.Set("gpu_bpf_optimized", 1);
+            AppConfig.Set("gpu_mode", "optimized");
+            AppConfig.Set("gpu_auto", 1);
+            sb.Power.OnAc = false;
+            sb.Wmi.MuxModeSupported = false;
+            sb.WriteFakeNvidiaOnlyGpu();
+            sb.BlockOps.HolderList.Add(new Gpu.NVidia.NvidiaHolder(4242, "blender", "user", 2, 0, true));
+
+            AssertEqual(GpuSwitchResult.AlreadySet, sb.Controller.AutoGpuSwitch(), "no switch");
+            AssertEqual(0, sb.BlockOps.Calls.Count, "no filter call");
+        });
+
+    static void Ebpf_Auto_AmdCpuWithoutIgpu_Radeon_NoSwitch()
+        => Scenario(nameof(Ebpf_Auto_AmdCpuWithoutIgpu_Radeon_NoSwitch), sb =>
+        {
+            // An Optimized config on the FA617NSR must not switch on a charger change.
+            AppConfig.Set("gpu_backend", "ebpf");
+            AppConfig.Set("gpu_bpf_optimized", 1);
+            AppConfig.Set("gpu_mode", "optimized");
+            AppConfig.Set("gpu_auto", 1);
+            sb.Power.OnAc = false;
+            sb.Wmi.MuxModeSupported = false;
+            sb.WriteFakeAmdOnlyGpu();
+
+            AssertEqual(GpuSwitchResult.AlreadySet, sb.Controller.AutoGpuSwitch(), "no switch");
+            AssertEqual(0, sb.BlockOps.Calls.Count, "no filter call");
         });
 
     static void Ebpf_Reconcile_DisplayAppears_ReleasesCard()
