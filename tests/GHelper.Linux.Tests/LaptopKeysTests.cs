@@ -70,6 +70,23 @@ public static class LaptopKeysTests
             }
         });
 
+        // 2021 Zephyrus G15 keyboards take any color, not only white.
+        Harness.Scenario("LaptopKeys_ZephyrusG15KeepsColors", _ =>
+        {
+            try
+            {
+                foreach (var code in new[] { "GA503QC", "GA503QE", "GA503QM", "GA503QR", "GA503QS" })
+                {
+                    Model.SetValue(null, $"ROG Zephyrus G15 {code}_{code}");
+                    Harness.Assert(!AppConfig.IsWhite(), code);
+                }
+            }
+            finally
+            {
+                Model.SetValue(null, null);
+            }
+        });
+
         // An external keyboard layout set by hand has no laptop LEDs: the model layout stays.
         Harness.Scenario("LaptopKeys_OnlyLaptopLayoutsByName", _ =>
         {

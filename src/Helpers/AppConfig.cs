@@ -676,8 +676,7 @@ public static class AppConfig
         ContainsModel("E1504T") || ContainsModel("E410K") || ContainsModel("E510K") || ContainsModel("FA401E") ||
         ContainsModel("FA401GM") || ContainsModel("FA401KH") || ContainsModel("FA401KM") || ContainsModel("FA401UH") ||
         ContainsModel("FA401UM") || ContainsModel("FA401UU") || ContainsModel("FA401UV") || ContainsModel("FA401WU") ||
-        ContainsModel("FA401WV") || ContainsModel("GA503QC") || ContainsModel("GA503QE") || ContainsModel("GA503QM") ||
-        ContainsModel("GA503QR") || ContainsModel("GA503QS") || ContainsModel("GV601RE") ||
+        ContainsModel("FA401WV") || ContainsModel("GV601RE") ||
         ContainsModel("HT7407N") || ContainsModel("K3400") || ContainsModel("K3405VA") || ContainsModel("K3405Z") ||
         ContainsModel("K3500") || ContainsModel("K3604V") || ContainsModel("K3605") || ContainsModel("K3704") ||
         ContainsModel("K5404") || ContainsModel("K5504VN") || ContainsModel("K6604") || ContainsModel("L5404") ||
