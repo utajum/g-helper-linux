@@ -247,7 +247,7 @@ internal static class Lithuanian
         ["FansWindow.sliderRyzenVrmSocMax"] = "SoC įtampos reguliatoriaus didžiausios srovės riba.",
         ["FansWindow.sliderRyzenMaxGfx"] = "Integruoto GPU didžiausias dažnis.",
         ["FansWindow.sliderRyzenMinGfx"] = "Integruoto GPU mažiausias dažnis.",
-        ["FansWindow.buttonRyzenApply"] = "Dabar įrašo visas rodomas AMD ribas į CPU per ryzenadj.",
+        ["FansWindow.buttonRyzenApply"] = "Dabar įrašo pasirinktas AMD ribas į CPU per ryzenadj.",
         ["FansWindow.sliderCpuUV"] = "CPU įtampos mažinimas. Neigiamesnė reikšmė reiškia mažesnę įtampą: vėsiau ir tyliau. Per daug gali sukelti strigtį ar sistemos užšalimą. Pradėkite nuo mažai; atstatoma paleidus iš naujo.",
         ["FansWindow.sliderIgpuUV"] = "Integruoto GPU įtampos mažinimas. Tokia pati rizika kaip CPU įtampos mažinimo.",
         ["FansWindow.sliderCpuTemp"] = "CPU tikslinė temperatūra. CPU sulėtėja, kad liktų žemiau jos. Taikoma mygtuku Taikyti.",
@@ -659,6 +659,7 @@ internal static class Lithuanian
         ["sliderNvAcOffset"] = "Papildoma GPU galia su tinklo maitinimu.",
         ["sliderNvBatteryLimit"] = "GPU galios riba su baterija.",
         ["buttonTdpPreset"] = "Vienu spustelėjimu nustato PL1 ir PL2 į šią galią, o fPPT šiek tiek aukščiau.",
+        ["checkRyzenLimit"] = "Pasirenka šią ribą. Į CPU įrašomos tik pasirinktos ribos, o paleidžiant jos įrašomos dar kartą.",
 
         // Controls built in code: other windows
         ["checkFnLockDevice"] = "Leidžia perskirstytojui perimti šį įvesties įrenginį. Pasirinkite integruotą klaviatūrą.",

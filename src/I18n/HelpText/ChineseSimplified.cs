@@ -247,7 +247,7 @@ internal static class ChineseSimplified
         ["FansWindow.sliderRyzenVrmSocMax"] = "SoC 电压调节器的峰值电流限制。",
         ["FansWindow.sliderRyzenMaxGfx"] = "集成 GPU 的最高频率。",
         ["FansWindow.sliderRyzenMinGfx"] = "集成 GPU 的最低频率。",
-        ["FansWindow.buttonRyzenApply"] = "立即通过 ryzenadj 将显示的所有 AMD 限制写入 CPU。",
+        ["FansWindow.buttonRyzenApply"] = "立即通过 ryzenadj 将选中的 AMD 限制写入 CPU。",
         ["FansWindow.sliderCpuUV"] = "CPU 降压。负值越大电压越低：更凉、更安静。降得太多可能导致系统崩溃或卡死。从小幅开始；重启后会重置。",
         ["FansWindow.sliderIgpuUV"] = "集成 GPU 的降压。风险与 CPU 降压相同。",
         ["FansWindow.sliderCpuTemp"] = "CPU 目标温度。CPU 会降频以保持在此温度以下。点击应用后生效。",
@@ -659,6 +659,7 @@ internal static class ChineseSimplified
         ["sliderNvAcOffset"] = "接通电源时额外的 GPU 功率。",
         ["sliderNvBatteryLimit"] = "电池供电时的 GPU 功率限制。",
         ["buttonTdpPreset"] = "一键将 PL1 和 PL2 设为此瓦数，并将 fPPT 设得稍高一些。",
+        ["checkRyzenLimit"] = "选中此限制。只有选中的限制会写入 CPU，并在启动时再次写入。",
 
         // Controls built in code: other windows
         ["checkFnLockDevice"] = "允许重映射程序捕获此输入设备。请选择内置键盘。",

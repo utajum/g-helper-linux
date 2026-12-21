@@ -247,7 +247,7 @@ internal static class Hindi
         ["FansWindow.sliderRyzenVrmSocMax"] = "SoC वोल्टेज रेगुलेटर की अधिकतम करंट सीमा।",
         ["FansWindow.sliderRyzenMaxGfx"] = "इंटीग्रेटेड GPU की अधिकतम क्लॉक।",
         ["FansWindow.sliderRyzenMinGfx"] = "इंटीग्रेटेड GPU की न्यूनतम क्लॉक।",
-        ["FansWindow.buttonRyzenApply"] = "दिखाई गई सभी AMD लिमिट अभी ryzenadj के ज़रिए CPU में लिखता है।",
+        ["FansWindow.buttonRyzenApply"] = "चुनी गई AMD लिमिट अभी ryzenadj के ज़रिए CPU में लिखता है।",
         ["FansWindow.sliderCpuUV"] = "CPU अंडरवोल्ट। ज़्यादा ऋणात्मक मतलब कम वोल्टेज: ठंडा और शांत। बहुत ज़्यादा करने से सिस्टम क्रैश या फ़्रीज़ हो सकता है। थोड़े से शुरू करें; रीबूट पर रीसेट होता है।",
         ["FansWindow.sliderIgpuUV"] = "इंटीग्रेटेड GPU का अंडरवोल्ट। CPU अंडरवोल्ट जैसे ही जोखिम।",
         ["FansWindow.sliderCpuTemp"] = "CPU लक्ष्य तापमान। CPU इससे नीचे रहने के लिए धीमा होता है। लागू करें से लागू होता है।",
@@ -659,6 +659,7 @@ internal static class Hindi
         ["sliderNvAcOffset"] = "AC पावर पर अतिरिक्त GPU पावर।",
         ["sliderNvBatteryLimit"] = "बैटरी पर GPU पावर लिमिट।",
         ["buttonTdpPreset"] = "एक क्लिक में PL1 और PL2 को इस वॉटेज पर और fPPT को थोड़ा ऊपर सेट करता है।",
+        ["checkRyzenLimit"] = "इस लिमिट को चुनता है। केवल चुनी गई लिमिट CPU में लिखी जाती हैं, और स्टार्टअप पर फिर से लिखी जाती हैं।",
 
         // Controls built in code: other windows
         ["checkFnLockDevice"] = "रीमैपर को इस इनपुट डिवाइस को पकड़ने देता है। अपना बिल्ट-इन कीबोर्ड चुनें।",

@@ -247,7 +247,7 @@ internal static class Romanian
         ["FansWindow.sliderRyzenVrmSocMax"] = "Limita de curent de vârf a regulatorului de tensiune SoC.",
         ["FansWindow.sliderRyzenMaxGfx"] = "Frecvența maximă a GPU-ului integrat.",
         ["FansWindow.sliderRyzenMinGfx"] = "Frecvența minimă a GPU-ului integrat.",
-        ["FansWindow.buttonRyzenApply"] = "Scrie acum în CPU toate limitele AMD afișate, prin ryzenadj.",
+        ["FansWindow.buttonRyzenApply"] = "Scrie acum în CPU limitele AMD selectate prin ryzenadj.",
         ["FansWindow.sliderCpuUV"] = "Undervolt CPU. Mai negativ înseamnă tensiune mai mică: mai rece și mai silențios. Prea mult poate bloca sau îngheța sistemul. Începe cu puțin; se resetează la repornire.",
         ["FansWindow.sliderIgpuUV"] = "Undervolt pentru GPU-ul integrat. Aceleași riscuri ca la undervolt CPU.",
         ["FansWindow.sliderCpuTemp"] = "Temperatura țintă a CPU. CPU-ul încetinește ca să rămână sub ea. Se aplică cu Aplică.",
@@ -659,6 +659,7 @@ internal static class Romanian
         ["sliderNvAcOffset"] = "Putere GPU în plus la priză.",
         ["sliderNvBatteryLimit"] = "Limita de putere a GPU pe baterie.",
         ["buttonTdpPreset"] = "Setează PL1 și PL2 la această putere și fPPT puțin mai sus, dintr-un clic.",
+        ["checkRyzenLimit"] = "Selectează această limită. Numai limitele selectate sunt scrise în CPU și sunt scrise din nou la pornire.",
 
         // Controls built in code: other windows
         ["checkFnLockDevice"] = "Lasă remaparea să captureze acest dispozitiv de intrare. Alege tastatura integrată.",

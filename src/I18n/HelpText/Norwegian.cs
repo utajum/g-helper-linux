@@ -247,7 +247,7 @@ internal static class Norwegian
         ["FansWindow.sliderRyzenVrmSocMax"] = "Toppstrømgrense for SoC-ens spenningsregulator.",
         ["FansWindow.sliderRyzenMaxGfx"] = "Maksimal klokkefrekvens for den innebygde GPU-en.",
         ["FansWindow.sliderRyzenMinGfx"] = "Minimal klokkefrekvens for den innebygde GPU-en.",
-        ["FansWindow.buttonRyzenApply"] = "Skriver nå alle viste AMD-grenser til CPU-en via ryzenadj.",
+        ["FansWindow.buttonRyzenApply"] = "Skriver nå de valgte AMD-grensene til CPU-en via ryzenadj.",
         ["FansWindow.sliderCpuUV"] = "CPU-undervolt. Mer negativ betyr lavere spenning: kjøligere og stillere. For langt kan få systemet til å krasje eller fryse. Start smått; tilbakestilles ved omstart.",
         ["FansWindow.sliderIgpuUV"] = "Undervolt av den innebygde GPU-en. Samme risiko som CPU-undervolt.",
         ["FansWindow.sliderCpuTemp"] = "CPU-ens måltemperatur. CPU-en senker farten for å holde seg under den. Brukes med Bruk.",
@@ -659,6 +659,7 @@ internal static class Norwegian
         ["sliderNvAcOffset"] = "Ekstra GPU-effekt på strømnettet.",
         ["sliderNvBatteryLimit"] = "GPU-effektgrense på batteri.",
         ["buttonTdpPreset"] = "Setter PL1 og PL2 til denne effekten og fPPT litt høyere, med ett klikk.",
+        ["checkRyzenLimit"] = "Velger denne grensen. Bare valgte grenser skrives til CPU-en, og de skrives på nytt ved oppstart.",
 
         // Controls built in code: other windows
         ["checkFnLockDevice"] = "Lar omdefineringen fange denne inndataenheten. Velg det innebygde tastaturet.",
