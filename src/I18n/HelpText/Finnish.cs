@@ -247,7 +247,7 @@ internal static class Finnish
         ["FansWindow.sliderRyzenVrmSocMax"] = "SoC:n jännitesäätimen huippuvirtaraja.",
         ["FansWindow.sliderRyzenMaxGfx"] = "Integroidun GPU:n suurin kellotaajuus.",
         ["FansWindow.sliderRyzenMinGfx"] = "Integroidun GPU:n pienin kellotaajuus.",
-        ["FansWindow.buttonRyzenApply"] = "Kirjoittaa nyt kaikki näytetyt AMD-rajat suorittimeen ryzenadj:n kautta.",
+        ["FansWindow.buttonRyzenApply"] = "Kirjoittaa nyt valitut AMD-rajat suorittimeen ryzenadj:n kautta.",
         ["FansWindow.sliderCpuUV"] = "CPU:n alijännitys. Negatiivisempi tarkoittaa matalampaa jännitettä: viileämpi ja hiljaisempi. Liian pitkälle voi kaataa tai jäädyttää järjestelmän. Aloita pienestä; nollautuu uudelleenkäynnistyksessä.",
         ["FansWindow.sliderIgpuUV"] = "Integroidun GPU:n alijännitys. Samat riskit kuin CPU:n alijännityksessä.",
         ["FansWindow.sliderCpuTemp"] = "CPU:n tavoitelämpötila. CPU hidastaa pysyäkseen sen alla. Otetaan käyttöön Käytä-painikkeella.",
@@ -659,6 +659,7 @@ internal static class Finnish
         ["sliderNvAcOffset"] = "Lisäteho GPU:lle verkkovirralla.",
         ["sliderNvBatteryLimit"] = "GPU:n tehoraja akulla.",
         ["buttonTdpPreset"] = "Asettaa PL1:n ja PL2:n tähän tehoon ja fPPT:n hieman korkeammalle yhdellä napsautuksella.",
+        ["checkRyzenLimit"] = "Valitsee tämän rajan. Vain valitut rajat kirjoitetaan suorittimeen, ja ne kirjoitetaan uudelleen käynnistyksessä.",
 
         // Controls built in code: other windows
         ["checkFnLockDevice"] = "Antaa uudelleenmäärityksen kaapata tämän syöttölaitteen. Valitse sisäänrakennettu näppäimistö.",

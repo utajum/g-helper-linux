@@ -247,7 +247,7 @@ internal static class Japanese
         ["FansWindow.sliderRyzenVrmSocMax"] = "SoC 電圧レギュレーターのピーク電流制限。",
         ["FansWindow.sliderRyzenMaxGfx"] = "内蔵 GPU の最大クロック。",
         ["FansWindow.sliderRyzenMinGfx"] = "内蔵 GPU の最小クロック。",
-        ["FansWindow.buttonRyzenApply"] = "表示されているすべての AMD 制限を、今すぐ ryzenadj で CPU に書き込みます。",
+        ["FansWindow.buttonRyzenApply"] = "選択した AMD 制限を、今すぐ ryzenadj で CPU に書き込みます。",
         ["FansWindow.sliderCpuUV"] = "CPU の低電圧化。マイナスが大きいほど電圧が下がり、涼しく静かになります。下げすぎるとクラッシュやフリーズの原因になります。少しずつ始めてください。再起動でリセットされます。",
         ["FansWindow.sliderIgpuUV"] = "内蔵 GPU の低電圧化。CPU の低電圧化と同じリスクがあります。",
         ["FansWindow.sliderCpuTemp"] = "CPU の目標温度。CPU はこの温度を下回るよう速度を落とします。適用を押すと適用されます。",
@@ -659,6 +659,7 @@ internal static class Japanese
         ["sliderNvAcOffset"] = "AC 電源時の追加の GPU 電力。",
         ["sliderNvBatteryLimit"] = "バッテリー時の GPU 電力制限。",
         ["buttonTdpPreset"] = "1 回のクリックで PL1 と PL2 をこのワット数に、fPPT を少し高めに設定します。",
+        ["checkRyzenLimit"] = "この制限を選択します。選択した制限だけが CPU に書き込まれ、起動時にも再度書き込まれます。",
 
         // Controls built in code: other windows
         ["checkFnLockDevice"] = "割り当て変更機能がこの入力デバイスを取り込めるようにします。内蔵キーボードを選んでください。",

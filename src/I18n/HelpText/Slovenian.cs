@@ -247,7 +247,7 @@ internal static class Slovenian
         ["FansWindow.sliderRyzenVrmSocMax"] = "Konična tokovna omejitev regulatorja napetosti SoC.",
         ["FansWindow.sliderRyzenMaxGfx"] = "Največji takt vgrajene GPU.",
         ["FansWindow.sliderRyzenMinGfx"] = "Najmanjši takt vgrajene GPU.",
-        ["FansWindow.buttonRyzenApply"] = "Zdaj zapiše v CPU vse prikazane omejitve AMD prek ryzenadj.",
+        ["FansWindow.buttonRyzenApply"] = "Zdaj zapiše v CPU izbrane omejitve AMD prek ryzenadj.",
         ["FansWindow.sliderCpuUV"] = "Znižanje napetosti CPU. Bolj negativno pomeni nižjo napetost: hladneje in tišje. Preveč lahko sistem sesuje ali zamrzne. Začnite rahlo; po ponovnem zagonu se ponastavi.",
         ["FansWindow.sliderIgpuUV"] = "Znižanje napetosti vgrajene GPU. Enaka tveganja kot pri znižanju napetosti CPU.",
         ["FansWindow.sliderCpuTemp"] = "Ciljna temperatura CPU. CPU se upočasni, da ostane pod njo. Uporabi se z gumbom Uporabi.",
@@ -659,6 +659,7 @@ internal static class Slovenian
         ["sliderNvAcOffset"] = "Dodatna moč GPU na omrežju.",
         ["sliderNvBatteryLimit"] = "Omejitev moči GPU na bateriji.",
         ["buttonTdpPreset"] = "Nastavi PL1 in PL2 na to moč in fPPT nekoliko višje, z enim klikom.",
+        ["checkRyzenLimit"] = "Izbere to omejitev. V CPU se zapišejo samo izbrane omejitve, ob zagonu pa se zapišejo znova.",
 
         // Controls built in code: other windows
         ["checkFnLockDevice"] = "Pusti preslikavi, da zajema to vhodno napravo. Izberite vgrajeno tipkovnico.",

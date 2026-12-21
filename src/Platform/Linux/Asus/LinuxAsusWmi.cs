@@ -1024,24 +1024,11 @@ public class LinuxAsusWmi : IHardwareControl
                 return false;
         }
 
-        // AMD: asus-wmi PPT sysfs is a no-op on some boards. Route through
-        // the SMU directly when available, fall back to sysfs otherwise.
-        if (RyzenPower.TrySetPpt(attribute, watts))
-        {
-            lock (_lastWrittenInt)
-                _lastWrittenInt[attribute] = watts;
-            return true;
-        }
-
-        // On dual-backend kernels (asus-nb-wmi + asus-armoury), we cannot predict which
-        // backend is functional for any given attribute. Write to ALL available paths
-        // legacy sysfs and firmware-attributes - so at least one succeeds.
-        // See: https://github.com/utajum/g-helper-linux/issues/23
         bool written;
         var attrDef = AsusAttributes.FindByLegacyName(attribute);
         if (attrDef != null)
         {
-            written = SysfsHelper.WriteToAllBackends(attrDef, watts.ToString(), SysfsHelper.AsusWmiPlatform);
+            written = WritePpt(attrDef, watts, RyzenPower.Shared);
         }
         else
         {
@@ -1063,9 +1050,25 @@ public class LinuxAsusWmi : IHardwareControl
         return true;
     }
 
+    internal static bool WritePpt(AttrDef attr, int watts, RyzenPower power)
+    {
+        if (RyzenPower.PptToParam(attr.LegacyName) == null)
+            return SysfsHelper.WriteToAllBackends(attr, watts.ToString(), SysfsHelper.AsusWmiPlatform);
+
+        bool WriteFirmware(string name) => SysfsHelper.WriteInt(
+            SysfsHelper.HostPath(Path.Combine(SysfsHelper.FirmwareAttributes, name, "current_value")), watts);
+        bool accepted = WriteFirmware(attr.FwAttrName) || (attr.HasAlias && WriteFirmware(attr.LegacyName));
+        if (!accepted && power.TrySetPpt(attr.LegacyName, watts))
+            return true;
+
+        // Mirror successful firmware writes on dual-backend kernels (issue 23).
+        var legacy = SysfsHelper.HostPath(Path.Combine(SysfsHelper.AsusWmiPlatform, attr.LegacyName));
+        return SysfsHelper.WriteInt(legacy, watts) || accepted;
+    }
+
     // Sysfs first: the SMU check can start a ryzenadj probe.
     public bool IsPptLimitSupported(string attribute)
-        => IsFeatureSupported(attribute) || RyzenPower.CanSetPpt(attribute);
+        => IsFeatureSupported(attribute) || RyzenPower.Shared.CanSetPpt(attribute);
 
     public AttrRange? GetAttributeRange(AttrDef attr) => AsusAttributeRange.Read(attr);
 

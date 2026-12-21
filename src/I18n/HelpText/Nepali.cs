@@ -247,7 +247,7 @@ internal static class Nepali
         ["FansWindow.sliderRyzenVrmSocMax"] = "SoC भोल्टेज रेगुलेटरको अधिकतम करेन्ट सीमा।",
         ["FansWindow.sliderRyzenMaxGfx"] = "इन्टिग्रेटेड GPU को अधिकतम क्लक।",
         ["FansWindow.sliderRyzenMinGfx"] = "इन्टिग्रेटेड GPU को न्यूनतम क्लक।",
-        ["FansWindow.buttonRyzenApply"] = "देखाइएका सबै AMD सीमा अहिले ryzenadj मार्फत CPU मा लेख्छ।",
+        ["FansWindow.buttonRyzenApply"] = "छानिएका AMD सीमा अहिले ryzenadj मार्फत CPU मा लेख्छ।",
         ["FansWindow.sliderCpuUV"] = "CPU अन्डरभोल्ट। बढी ऋणात्मक भनेको कम भोल्टेज: चिसो र शान्त। धेरै गर्दा प्रणाली क्र्यास वा अड्किन सक्छ। थोरैबाट सुरु गर्नुहोस्; रिबुटमा रिसेट हुन्छ।",
         ["FansWindow.sliderIgpuUV"] = "इन्टिग्रेटेड GPU को अन्डरभोल्ट। CPU अन्डरभोल्टजस्तै जोखिम।",
         ["FansWindow.sliderCpuTemp"] = "CPU लक्ष्य तापक्रम। CPU यसभन्दा तल रहन ढिलो हुन्छ। लागू गर्नुहोस् ले लागू हुन्छ।",
@@ -659,6 +659,7 @@ internal static class Nepali
         ["sliderNvAcOffset"] = "AC पावरमा थप GPU पावर।",
         ["sliderNvBatteryLimit"] = "ब्याट्रीमा GPU पावर सीमा।",
         ["buttonTdpPreset"] = "एक क्लिकमा PL1 र PL2 लाई यो वाटमा र fPPT लाई अलि माथि सेट गर्छ।",
+        ["checkRyzenLimit"] = "यो सीमा छान्छ। छानिएका सीमा मात्र CPU मा लेखिन्छन्, र स्टार्टअपमा फेरि लेखिन्छन्।",
 
         // Controls built in code: other windows
         ["checkFnLockDevice"] = "रिम्यापरलाई यो इनपुट उपकरण समात्न दिन्छ। आफ्नो बिल्ट-इन किबोर्ड छान्नुहोस्।",

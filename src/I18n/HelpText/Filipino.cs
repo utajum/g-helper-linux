@@ -247,7 +247,7 @@ internal static class Filipino
         ["FansWindow.sliderRyzenVrmSocMax"] = "Peak na current limit ng SoC voltage regulator.",
         ["FansWindow.sliderRyzenMaxGfx"] = "Pinakamataas na clock ng integrated GPU.",
         ["FansWindow.sliderRyzenMinGfx"] = "Pinakamababang clock ng integrated GPU.",
-        ["FansWindow.buttonRyzenApply"] = "Isinusulat ngayon sa CPU ang lahat ng ipinapakitang AMD limit sa pamamagitan ng ryzenadj.",
+        ["FansWindow.buttonRyzenApply"] = "Isinusulat ngayon sa CPU ang mga napiling AMD limit sa pamamagitan ng ryzenadj.",
         ["FansWindow.sliderCpuUV"] = "CPU undervolt. Mas negatibo ay mas mababang boltahe: mas malamig at tahimik. Kapag sobra, puwedeng mag-crash o mag-freeze ang system. Magsimula nang maliit; nare-reset sa reboot.",
         ["FansWindow.sliderIgpuUV"] = "Undervolt ng integrated GPU. Pareho ang panganib sa CPU undervolt.",
         ["FansWindow.sliderCpuTemp"] = "Target na temperatura ng CPU. Bumabagal ang CPU para manatiling mas mababa rito. Inilalapat gamit ang Ilapat.",
@@ -659,6 +659,7 @@ internal static class Filipino
         ["sliderNvAcOffset"] = "Dagdag na GPU power kapag naka-saksak.",
         ["sliderNvBatteryLimit"] = "GPU power limit kapag naka-baterya.",
         ["buttonTdpPreset"] = "Itinatakda ang PL1 at PL2 sa wattage na ito at ang fPPT nang medyo mas mataas, sa isang click.",
+        ["checkRyzenLimit"] = "Pinipili ang limit na ito. Ang mga napiling limit lang ang isinusulat sa CPU, at isinusulat ulit sa startup.",
 
         // Controls built in code: other windows
         ["checkFnLockDevice"] = "Pinapayagan ang remapper na kunin ang input device na ito. Piliin ang built-in mong keyboard.",

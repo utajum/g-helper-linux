@@ -247,7 +247,7 @@ internal static class Indonesian
         ["FansWindow.sliderRyzenVrmSocMax"] = "Batas arus puncak regulator tegangan SoC.",
         ["FansWindow.sliderRyzenMaxGfx"] = "Clock maksimum GPU terintegrasi.",
         ["FansWindow.sliderRyzenMinGfx"] = "Clock minimum GPU terintegrasi.",
-        ["FansWindow.buttonRyzenApply"] = "Menulis semua batas AMD yang tampil ke CPU sekarang lewat ryzenadj.",
+        ["FansWindow.buttonRyzenApply"] = "Menulis batas AMD yang dipilih ke CPU sekarang lewat ryzenadj.",
         ["FansWindow.sliderCpuUV"] = "Undervolt CPU. Makin negatif berarti tegangan makin rendah: lebih dingin dan senyap. Terlalu jauh bisa membuat sistem crash atau macet. Mulai dari kecil; direset saat reboot.",
         ["FansWindow.sliderIgpuUV"] = "Undervolt GPU terintegrasi. Risikonya sama dengan undervolt CPU.",
         ["FansWindow.sliderCpuTemp"] = "Suhu target CPU. CPU melambat agar tetap di bawahnya. Diterapkan dengan Terapkan.",
@@ -659,6 +659,7 @@ internal static class Indonesian
         ["sliderNvAcOffset"] = "Daya GPU tambahan saat tersambung listrik.",
         ["sliderNvBatteryLimit"] = "Batas daya GPU saat memakai baterai.",
         ["buttonTdpPreset"] = "Mengatur PL1 dan PL2 ke watt ini dan fPPT sedikit lebih tinggi, dalam satu klik.",
+        ["checkRyzenLimit"] = "Memilih batas ini. Hanya batas yang dipilih yang ditulis ke CPU, dan ditulis lagi saat startup.",
 
         // Controls built in code: other windows
         ["checkFnLockDevice"] = "Mengizinkan pemeta ulang menangkap perangkat input ini. Pilih keyboard bawaan Anda.",

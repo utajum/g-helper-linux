@@ -247,7 +247,7 @@ internal static class Czech
         ["FansWindow.sliderRyzenVrmSocMax"] = "Špičkový proudový limit regulátoru napětí SoC.",
         ["FansWindow.sliderRyzenMaxGfx"] = "Maximální takt integrované GPU.",
         ["FansWindow.sliderRyzenMinGfx"] = "Minimální takt integrované GPU.",
-        ["FansWindow.buttonRyzenApply"] = "Zapíše teď do CPU všechny zobrazené limity AMD přes ryzenadj.",
+        ["FansWindow.buttonRyzenApply"] = "Zapíše teď do CPU vybrané limity AMD přes ryzenadj.",
         ["FansWindow.sliderCpuUV"] = "Podvoltování CPU. Zápornější hodnota znamená nižší napětí: chladnější a tišší. Příliš moc může systém shodit nebo zamrazit. Začněte zlehka; po restartu se vrátí.",
         ["FansWindow.sliderIgpuUV"] = "Podvoltování integrované GPU. Stejná rizika jako u podvoltování CPU.",
         ["FansWindow.sliderCpuTemp"] = "Cílová teplota CPU. CPU zpomalí, aby zůstal pod ní. Použije se tlačítkem Použít.",
@@ -659,6 +659,7 @@ internal static class Czech
         ["sliderNvAcOffset"] = "Výkon GPU navíc na síti.",
         ["sliderNvBatteryLimit"] = "Limit výkonu GPU na baterii.",
         ["buttonTdpPreset"] = "Nastaví PL1 a PL2 na tento výkon a fPPT o něco výš, jedním kliknutím.",
+        ["checkRyzenLimit"] = "Vybere tento limit. Do CPU se zapisují jen vybrané limity a při spuštění se zapíší znovu.",
 
         // Controls built in code: other windows
         ["checkFnLockDevice"] = "Nechá přemapování zachytávat toto vstupní zařízení. Vyberte vestavěnou klávesnici.",

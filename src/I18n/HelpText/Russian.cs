@@ -247,7 +247,7 @@ internal static class Russian
         ["FansWindow.sliderRyzenVrmSocMax"] = "Пиковый лимит тока регулятора напряжения SoC.",
         ["FansWindow.sliderRyzenMaxGfx"] = "Максимальная частота встроенного GPU.",
         ["FansWindow.sliderRyzenMinGfx"] = "Минимальная частота встроенного GPU.",
-        ["FansWindow.buttonRyzenApply"] = "Сейчас записывает в CPU все показанные лимиты AMD через ryzenadj.",
+        ["FansWindow.buttonRyzenApply"] = "Сейчас записывает в CPU выбранные лимиты AMD через ryzenadj.",
         ["FansWindow.sliderCpuUV"] = "Андервольт CPU. Чем отрицательнее значение, тем ниже напряжение: холоднее и тише. Слишком сильно может привести к сбою или зависанию системы. Начинайте с малого; сбрасывается при перезагрузке.",
         ["FansWindow.sliderIgpuUV"] = "Андервольт встроенного GPU. Те же риски, что у андервольта CPU.",
         ["FansWindow.sliderCpuTemp"] = "Целевая температура CPU. CPU замедляется, чтобы оставаться ниже неё. Применяется кнопкой Применить.",
@@ -659,6 +659,7 @@ internal static class Russian
         ["sliderNvAcOffset"] = "Дополнительная мощность GPU от сети.",
         ["sliderNvBatteryLimit"] = "Лимит мощности GPU от батареи.",
         ["buttonTdpPreset"] = "Ставит PL1 и PL2 на эту мощность, а fPPT немного выше, одним щелчком.",
+        ["checkRyzenLimit"] = "Выбирает этот лимит. В CPU записываются только выбранные лимиты, и при запуске они записываются снова.",
 
         // Controls built in code: other windows
         ["checkFnLockDevice"] = "Разрешает переназначению захватывать это устройство ввода. Выберите встроенную клавиатуру.",

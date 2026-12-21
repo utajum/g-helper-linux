@@ -247,7 +247,7 @@ internal static class Macedonian
         ["FansWindow.sliderRyzenVrmSocMax"] = "Врвно ограничување на струјата на регулаторот на напон на SoC.",
         ["FansWindow.sliderRyzenMaxGfx"] = "Најголем такт на вградениот GPU.",
         ["FansWindow.sliderRyzenMinGfx"] = "Најмал такт на вградениот GPU.",
-        ["FansWindow.buttonRyzenApply"] = "Сега ги запишува во CPU сите прикажани AMD ограничувања преку ryzenadj.",
+        ["FansWindow.buttonRyzenApply"] = "Сега ги запишува во CPU избраните AMD ограничувања преку ryzenadj.",
         ["FansWindow.sliderCpuUV"] = "Намалување на напонот на CPU. Понегативна вредност значи понизок напон: поладно и потивко. Премногу може да го сруши или замрзне системот. Почнете полека; се враќа по рестарт.",
         ["FansWindow.sliderIgpuUV"] = "Намалување на напонот на вградениот GPU. Истите ризици како кај намалувањето на напонот на CPU.",
         ["FansWindow.sliderCpuTemp"] = "Целна температура на CPU. CPU забавува за да остане под неа. Се применува со копчето Примени.",
@@ -659,6 +659,7 @@ internal static class Macedonian
         ["sliderNvAcOffset"] = "Дополнителна моќност на GPU на мрежа.",
         ["sliderNvBatteryLimit"] = "Ограничување на моќноста на GPU на батерија.",
         ["buttonTdpPreset"] = "Ги поставува PL1 и PL2 на оваа моќност и fPPT малку повисоко, со еден клик.",
+        ["checkRyzenLimit"] = "Го избира ова ограничување. Во CPU се запишуваат само избраните ограничувања, а при стартување се запишуваат повторно.",
 
         // Controls built in code: other windows
         ["checkFnLockDevice"] = "Му дозволува на пресликувањето да го зафаќа овој влезен уред. Изберете ја вградената тастатура.",

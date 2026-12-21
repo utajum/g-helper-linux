@@ -357,7 +357,7 @@ public class ModeControl
             int mode = Modes.GetCurrent();
             AutoFans(mode);
             AutoCpuPower(mode);
-            Platform.Linux.RyzenPower.ReapplyTempLimit();
+            Platform.Linux.RyzenPower.Shared.ReapplyTempLimit();
         }
         catch (Exception ex)
         {
