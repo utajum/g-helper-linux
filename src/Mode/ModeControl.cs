@@ -1,4 +1,5 @@
 using GHelper.Linux.I18n;
+using Z13Smu = GHelper.Linux.Platform.Linux.RyzenSmu;
 
 namespace GHelper.Linux.Mode;
 
@@ -94,6 +95,77 @@ public class ModeControl
     }
 
     private readonly object _setLock = new();
+    private long _lastModeChange;
+
+    private volatile Z13Smu.PowerReport? _powerReport;
+    internal Z13Smu.PowerReport? LastPowerReport => _powerReport;
+
+    internal void ApplyZ13Power(int mode, int sustained, int fast, int slow)
+    {
+        lock (_setLock)
+        {
+            if (mode != Modes.GetCurrent())
+                return;
+            var request = new Z13Smu.Limits(sustained, slow, fast);
+            if (!Platform.Linux.RyzenPower.ManualZ13 || App.Smu == null ||
+                !_modeTask.IsCompletedSuccessfully || Environment.TickCount64 - _lastModeChange < 2000)
+            {
+                _powerReport = new(request, Error: Labels.Get("z13_power_wait"));
+                return;
+            }
+            _powerReport = null;
+            var report = App.Smu.ApplyZ13Power(sustained, fast, slow);
+            _powerReport = report;
+            if (report.Error == null && report.First != null)
+                _ = ObservePowerAsync(mode, report);
+        }
+    }
+
+    private static int Hit(float value, float target) => Math.Abs(value - target) < .1f ? 1 : 0;
+
+    private async Task ObservePowerAsync(int mode, Z13Smu.PowerReport report)
+    {
+        try
+        {
+            foreach (int seconds in new[] { 1, 5, 15, 30, 60 })
+            {
+                long wait = report.SentAt + seconds * 1000L - Environment.TickCount64;
+                if (wait > 0)
+                    await Task.Delay((int)wait).ConfigureAwait(false);
+                lock (_setLock)
+                {
+                    // A newer request or a profile change invalidates this observation.
+                    if (!ReferenceEquals(report, _powerReport) || mode != Modes.GetCurrent())
+                        return;
+                    long elapsed = Environment.TickCount64 - report.SentAt;
+                    if (elapsed > seconds * 1000L + 1500 || Z13Smu.SampleZ13Limits() is not { } value)
+                    {
+                        _powerReport = report with { Error = Labels.Get("z13_power_incomplete") };
+                        return;
+                    }
+                    report = report with { Latest = value, SampleMs = Environment.TickCount64 - report.SentAt,
+                        Samples = report.Samples + 1, SplHits = report.SplHits + Hit(value.Spl, report.Request.Spl),
+                        SpptHits = report.SpptHits + Hit(value.Sppt, report.Request.Sppt),
+                        FpptHits = report.FpptHits + Hit(value.Fppt, report.Request.Fppt) };
+                    _powerReport = report;
+                    Helpers.Logger.WriteLine($"Z13 PM +{report.SampleMs}ms: {value}, requested={report.Request}");
+                    if (report.Samples == 5 && report.SplHits == 5 && report.SpptHits == 5 && report.FpptHits == 5)
+                    {
+                        Helpers.AppConfig.SetMode("limit_slow", (int)report.Request.Spl);
+                        Helpers.AppConfig.SetMode("limit_fast", (int)report.Request.Sppt);
+                        Helpers.AppConfig.SetMode("limit_fppt", (int)report.Request.Fppt);
+                    }
+                }
+            }
+        }
+        catch (Exception ex)
+        {
+            Helpers.Logger.WriteLine("Z13 PM observation failed", ex);
+            lock (_setLock)
+                if (ReferenceEquals(report, _powerReport))
+                    _powerReport = report with { Error = Labels.Get("z13_power_incomplete") };
+        }
+    }
 
     /// <summary>
     /// Set performance mode and apply all associated settings.
@@ -113,6 +185,8 @@ public class ModeControl
         if (!Modes.Exists(mode))
             mode = 0;
 
+        _powerReport = null;
+        _lastModeChange = Environment.TickCount64;
         Modes.SetCurrent(mode, persist);
         int baseMode = Modes.GetBase(mode);
         int oldBaseMode = Modes.GetBase(oldMode);
@@ -475,7 +549,7 @@ public class ModeControl
     /// <summary>Apply saved CPU power limits for the given mode (gated by per-mode auto_apply_power).</summary>
     private void AutoCpuPower(int mode)
     {
-        if (!Helpers.AppConfig.IsMode("auto_apply_power"))
+        if (Platform.Linux.RyzenPower.ManualZ13 || !Helpers.AppConfig.IsMode("auto_apply_power"))
             return;
 
         var wmi = App.Wmi;
@@ -728,7 +802,7 @@ public class ModeControl
     // (IntelUndervolt, millivolts). Exactly one backend is available per machine.
 
     // Last offset the app applied (Windows _cpuUV/_igpuUV); auto mode resets only these, so a BIOS offset stays.
-    private static int _cpuUV, _igpuUV;
+    private static int _cpuUV;
 
     /// <summary>Apply or reset CPU undervolt for the current mode (the "auto_uv" flag).</summary>
     public void AutoCpuUndervolt()
@@ -800,20 +874,7 @@ public class ModeControl
     {
         int cpuUV = Helpers.AppConfig.GetMode("cpu_uv", 0);
         SetUV(cpuUV);
-        if (App.Smu?.IsIGpuSupported == true)
-        {
-            int igpuUV = Helpers.AppConfig.GetMode("igpu_uv", 0);
-            if (igpuUV != 0)
-            {
-                if (App.Smu.SetIGpuCoAll(igpuUV))
-                {
-                    _igpuUV = igpuUV;
-                    Helpers.Logger.WriteLine($"Ryzen iGPU UV: igpu_uv={igpuUV} applied");
-                }
-                else
-                    Helpers.Logger.WriteLine($"Ryzen iGPU UV: igpu_uv={igpuUV} apply FAILED");
-            }
-        }
+        // Experimental iGPU CO is never replayed by profile or startup automation.
     }
 
     /// <summary>Reset CPU undervolt to 0 (stock voltage). Without force, only what the app applied.</summary>
@@ -821,8 +882,6 @@ public class ModeControl
     {
         if (force || _cpuUV != 0)
             SetUV(0);
-        if (App.Smu?.IsIGpuSupported == true && (force || _igpuUV != 0) && App.Smu.SetIGpuCoAll(0))
-            _igpuUV = 0;
     }
 
     private static void SetUV(int cpuUV)

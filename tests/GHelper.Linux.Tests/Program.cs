@@ -28,7 +28,33 @@ public static class Program
             GpuSwitchTests.RunAll();
             GpuTopologyTable.RunAll();
             GpuModuleTests.RunAll();
+            Harness.Scenario("Z13 CPU policy events", _ =>
+            {
+                bool ac=true;
+                var seen=new List<string>();
+                using var events=new Platform.Linux.CpuPolicyEvents(()=>ac,seen.Add);
+                void Supply() => events.Batch([new("change","/devices/AC0","power_supply")]);
+                Supply();
+                ac=false; Supply(); Supply();
+                ac=true; Supply();
+                events.Batch([new("offline","/devices/system/cpu/cpu11","cpu")]);
+                events.Batch([new("online","/devices/system/cpu/cpu11","cpu"),
+                              new("online","/devices/system/cpu/cpu12","cpu")]);
+                Harness.AssertEqual("battery,AC,cpu-online",string.Join(",",seen),"transitions");
+                const string signal="/org/freedesktop/login1: org.freedesktop.login1.Manager.PrepareForSleep ";
+                Harness.Assert(Platform.Linux.CpuPolicyEvents.Resumed(signal+"(false,)"),"resume");
+                Harness.Assert(!Platform.Linux.CpuPolicyEvents.Resumed(signal+"(true,)"),"sleep");
+            });
             ManualFanTests.RunAll();
+            Harness.Scenario("Z13 RPM feedback", _ =>
+            {
+                Harness.Assert(!Fan.RpmControl.Valid(1999) && !Fan.RpmControl.Valid(8701),"bounds");
+                Harness.AssertEqual(50,Fan.RpmControl.Next(50,4500,4400),"deadband");
+                Harness.AssertEqual(56,Fan.RpmControl.Next(50,4500,3000),"increase");
+                Harness.AssertEqual(44,Fan.RpmControl.Next(50,4500,6000),"decrease");
+                Harness.AssertEqual(20,Fan.RpmControl.Next(20,2000,4500),"floor");
+                Harness.AssertEqual(100,Fan.RpmControl.Next(99,8700,7000),"ceiling");
+            });
             XrandrPanelTests.RunAll();
             HidPPDecodeTests.RunAll();
             AppProfilesTests.RunAll();
@@ -46,6 +72,22 @@ public static class Program
             SpeechTests.RunAll();
             LenovoRgbTests.RunAll();
             LenovoKeyTests.RunAll();
+            RyzenIGpuCurveOptimizerTests.RunAll();
+            Z13ClockTests.RunAll();
+            Harness.Scenario("Z13 iGPU CLI", _ =>
+            {
+                var examples = new[] {
+                    "--gfxoff status", "--gfxoff disable", "--gfxoff allow", "--fppt 76", "--igpu-status", "--igpu-clock auto", "--igpu-clock low", "--igpu-clock high",
+                    "--igpu-clock manual --min 1200 --max 2200", "--igpu-clock manual --max 2200 --min 1200",
+                    "--igpu-margin -30", "--igpu-margin 0"
+                };
+                foreach (var line in examples)
+                    Harness.Assert(Cli.IgpuRequest.Parse(line.Split(' ')) != null,line);
+                foreach (var line in new[] { "--gfxoff", "--gfxoff 0", "--gfxoff allow extra", "--fppt 0", "--fppt 121", "--igpu-margin -31", "--igpu-margin 1", "--igpu-clock manual",
+                    "--igpu-clock manual --min 900 --max 600", "--igpu-clock manual --min 600 --min 900",
+                    "--igpu-status --igpu-margin -10", "--igpu-clock high --force" })
+                    Harness.Assert(Cli.IgpuRequest.Parse(line.Split(' ')) == null,line);
+            });
             HotkeyMapTests.RunAll();
             Cs35l56SoftVolumeTests.RunAll();
             HeadsetModelTests.RunAll();

@@ -28,6 +28,9 @@ public partial class FansWindow : Window
     {
         InitializeComponent();
 
+        void OnMarginChanged() => Dispatcher.UIThread.Post(RefreshMargin);
+        Cli.IgpuCli.MarginChanged += OnMarginChanged;
+        Closed += (_, _) => Cli.IgpuCli.MarginChanged -= OnMarginChanged;
         Labels.LanguageChanged += ApplyLabels;
         ApplyLabels();
 
@@ -44,6 +47,7 @@ public partial class FansWindow : Window
         _sensorTimer.Tick += (_, _) =>
         {
             RefreshSensors();
+            RefreshGfx();
             if (++_dgpuProcessTick >= 4)
             {
                 _dgpuProcessTick = 0;
@@ -59,6 +63,8 @@ public partial class FansWindow : Window
             LoadFanCurves();
             LoadPowerLimits();
             LoadRyzenPower();
+            InitGfx();
+            rpmPanel.IsVisible = Platform.Linux.RyzenPower.ManualZ13;
             LoadUV();
             LoadAdvanced();
             LoadGpuTuning();
@@ -85,6 +91,26 @@ public partial class FansWindow : Window
             if (App.Mode != null)
                 App.Mode.ModeApplied -= OnModeApplied;
         };
+    }
+
+    private async void HoldRpm_Click(object? sender, RoutedEventArgs e)
+    {
+        int target = (int)(rpmInput.Value ?? 0);
+        bool release = sender == rpmRelease;
+        rpmPanel.IsEnabled = false;
+        try
+        {
+            await Task.Run(() =>
+            {
+                if (release && Cli.ControlHost.Client) Cli.ControlHost.Require("--fan-rpm","auto");
+                else if (release) Fan.ManualFanService.Stop();
+                else if (target>0) Fan.ManualFanService.Hold(target);
+            });
+            RefreshSensors();
+            UpdateDisabledState();
+        }
+        catch (Exception ex) { rpmActual.Text=ex.Message; }
+        finally { rpmPanel.IsEnabled=true; }
     }
 
     private void OnManualFanStatus(string text)
@@ -1058,6 +1084,8 @@ public partial class FansWindow : Window
 
     private void ButtonApplyFans_Click(object? sender, RoutedEventArgs e)
     {
+        if (Cli.ControlHost.Client) Cli.ControlHost.Require("fan-stop");
+        else if (Fan.ManualFanService.Target>0) Fan.ManualFanService.Stop();
         if (App.Wmi == null)
             return;
 
@@ -1104,6 +1132,8 @@ public partial class FansWindow : Window
     {
         var wmi = App.Wmi;
 
+        if (Cli.ControlHost.Client) Cli.ControlHost.Require("fan-stop");
+        else if (Fan.ManualFanService.Target>0) Fan.ManualFanService.Stop();
         // Phase 1: Reset ALL fans to factory defaults (pwm_enable=3).
         // Must do all resets before any re-apply because the kernel quirk
         // causes pwm_enable=3 on one fan to reset ALL fans.
@@ -1198,6 +1228,8 @@ public partial class FansWindow : Window
 
     private void CheckApplyPower_Changed(object? sender, RoutedEventArgs e)
     {
+        if (Platform.Linux.RyzenPower.ManualZ13)
+            return;
         bool enabled = checkApplyPower.IsChecked ?? false;
         Helpers.AppConfig.SetMode("auto_apply_power", enabled ? 1 : 0);
     }
@@ -1212,6 +1244,19 @@ public partial class FansWindow : Window
 
     // Power Limits
 
+    private static void LoadZ13Slider(Slider slider, TextBlock label, string key, int? defaultWatts, int fallback)
+    {
+        slider.Minimum = Platform.Linux.RyzenSmu.MinPowerWatts;
+        slider.Maximum = Platform.Linux.RyzenSmu.MaxPowerWatts;
+        slider.TickFrequency = slider.SmallChange = 1;
+        slider.IsSnapToTickEnabled = true;
+        int watts = Helpers.AppConfig.GetMode(key);
+        if (!Platform.Linux.RyzenSmu.ValidWatts(watts))
+            watts = defaultWatts is int d && Platform.Linux.RyzenSmu.ValidWatts(d) ? d : fallback;
+        slider.Value = watts;
+        label.Text = $"{watts}W";
+    }
+
     private void LoadPowerLimits()
     {
         var wmi = App.Wmi;
@@ -1220,7 +1265,25 @@ public partial class FansWindow : Window
 
         _updatingPLSliders = true;
 
-        // Show only the limits this device can set (issue #365).
+        if (Platform.Linux.RyzenPower.ManualZ13)
+        {
+            // MP1 has its own range. A legacy WMI read can return a placeholder 5 W.
+            try
+            {
+                gridPL1.IsVisible = gridPL2.IsVisible = gridFppt.IsVisible = true;
+                buttonZ13Power.IsVisible = labelZ13Power.IsVisible = true;
+                checkApplyPower.IsVisible = labelPowerLimitsUnsupported.IsVisible = false;
+                labelZ13Power.Text = Labels.Get("z13_power_manual");
+                z13Results.IsVisible = true;
+                RefreshZ13Report();
+                LoadZ13Slider(sliderPL1, labelPL1, "limit_slow", wmi.GetAttributeRange(Platform.Linux.AsusAttributes.PptPl1Spl)?.Default, 60);
+                LoadZ13Slider(sliderPL2, labelPL2, "limit_fast", wmi.GetAttributeRange(Platform.Linux.AsusAttributes.PptPl2Sppt)?.Default, 75);
+                LoadZ13Slider(sliderFppt, labelFppt, "limit_fppt", wmi.GetAttributeRange(Platform.Linux.AsusAttributes.PptFppt)?.Default, 86);
+            }
+            finally { _updatingPLSliders = false; }
+            return;
+        }
+
         var supported = Mode.CpuPowerLimitSupport.For(wmi);
         gridPL1.IsVisible = supported.Pl1;
         gridPL2.IsVisible = supported.Pl2;
@@ -1425,11 +1488,47 @@ public partial class FansWindow : Window
     /// <summary>Debounce PL slider writes - only write 300ms after the user stops dragging.</summary>
     private void SchedulePLWrite()
     {
+        if (Platform.Linux.RyzenPower.ManualZ13)
+        {
+            labelZ13Power.Text = Labels.Get("z13_power_manual");
+            return;
+        }
         _plDebounce?.Stop();
         _plDebounce ??= new System.Timers.Timer(300) { AutoReset = false };
         _plDebounce.Elapsed -= PLDebounce_Elapsed;
         _plDebounce.Elapsed += PLDebounce_Elapsed;
         _plDebounce.Start();
+    }
+
+    private async void ApplyZ13Power_Click(object? sender, RoutedEventArgs e)
+    {
+        var controller = App.Mode;
+        if (controller == null || !Platform.Linux.RyzenPower.ManualZ13)
+            return;
+        int mode = Mode.Modes.GetCurrent();
+        int sustained = (int)sliderPL1.Value, fast = (int)sliderFppt.Value, slow = (int)sliderPL2.Value;
+        _sensorTimer.Stop();
+        buttonZ13Power.IsEnabled = buttonCpuReset.IsEnabled = false;
+        gridPL1.IsEnabled = gridPL2.IsEnabled = gridFppt.IsEnabled = false;
+        try
+        {
+            labelZ13Power.Text = Labels.Get("z13_sending");
+            await Task.Run(() => controller.ApplyZ13Power(mode, sustained, fast, slow));
+            labelZ13Power.Text = Labels.Get("z13_power_manual");
+            RefreshZ13Report();
+        }
+        catch (Exception ex)
+        {
+            Helpers.Logger.WriteLine("Z13 power apply failed", ex);
+            labelZ13Power.Text = Labels.Get("failed");
+        }
+        finally
+        {
+            if (IsVisible)
+                _sensorTimer.Start();
+            buttonZ13Power.IsEnabled = buttonCpuReset.IsEnabled = true;
+            gridPL1.IsEnabled = gridPL2.IsEnabled = gridFppt.IsEnabled = true;
+        }
     }
 
     private void PLDebounce_Elapsed(object? sender, System.Timers.ElapsedEventArgs e)
@@ -1518,6 +1617,8 @@ public partial class FansWindow : Window
 
     private void RefreshSensors()
     {
+        if (z13Results.IsVisible)
+            RefreshZ13Report();
         try
         {
             var wmi = App.Wmi;
@@ -1529,6 +1630,11 @@ public partial class FansWindow : Window
             int cpuFan = wmi.GetFanRpm(0);
             int gpuFan = wmi.GetFanRpm(1);
             int midFan = wmi.GetFanRpm(2);
+            if (rpmPanel.IsVisible)
+            {
+                static string Rpm(int value) => value<0 ? "—" : value.ToString();
+                rpmActual.Text = $"CPU {Rpm(cpuFan)} · GPU {Rpm(gpuFan)} RPM   |   {Labels.Get("rpm_target")} {Fan.ManualFanService.RpmMode}  {Fan.ManualFanService.RpmError}";
+            }
 
             // GPU load comes from the background GPU poll (nvidia-smi), never read
             // it on the UI thread - it can block when the dGPU is wedged.
@@ -1835,6 +1941,7 @@ public partial class FansWindow : Window
                 sliderCpuUV.Value = -mv;
                 labelCpuUV.Text = $"{mv} mV";
                 rowIgpuUV.IsVisible = false;
+                panelIgpuApply.IsVisible = false;
             }
             else
             {
@@ -1847,12 +1954,17 @@ public partial class FansWindow : Window
                 labelCpuUV.Text = cpuUV.ToString();
 
                 rowIgpuUV.IsVisible = App.Smu?.IsIGpuSupported == true;
+                panelIgpuApply.IsVisible = rowIgpuUV.IsVisible;
                 if (App.Smu?.IsIGpuSupported == true)
                 {
+                    sliderIgpuUV.Minimum = -App.Smu.MaximumOffset;
+                    sliderIgpuUV.Maximum = -App.Smu.MinimumOffset;
                     int igpuUV = Helpers.AppConfig.GetMode("igpu_uv", 0);
-                    igpuUV = Math.Clamp(igpuUV, Platform.Linux.RyzenSmu.MinCPUUV, Platform.Linux.RyzenSmu.MaxCPUUV);
+                    igpuUV = Math.Clamp(igpuUV, App.Smu.MinimumOffset, App.Smu.MaximumOffset);
                     sliderIgpuUV.Value = -igpuUV;
                     labelIgpuUV.Text = igpuUV.ToString();
+                    if (panelIgpuApply.IsVisible) RefreshMargin();
+                    labelIgpuUVStatus.Text = Labels.Get("undervolt_igpu_draft");
                 }
             }
             checkApplyUV.IsChecked = Helpers.AppConfig.IsMode("auto_uv");
@@ -2221,6 +2333,13 @@ public partial class FansWindow : Window
         Helpers.AppConfig.RemoveMode("limit_fppt");
         Helpers.AppConfig.RemoveMode("auto_apply_power");
 
+        if (Platform.Linux.RyzenPower.ManualZ13)
+        {
+            // Return control to the platform profile without replaying PPT defaults.
+            App.Mode?.SetPerformanceMode(Mode.Modes.GetCurrent(), persist: false);
+            LoadPowerLimits();
+            return;
+        }
         buttonCpuReset.IsEnabled = false;
         Task.Run(() =>
         {
@@ -2253,14 +2372,70 @@ public partial class FansWindow : Window
         });
     }
 
+    private void RefreshMargin_Click(object? sender, RoutedEventArgs e) => RefreshMargin();
+
+    private void ShowMargin(int? value) =>
+        hardwareMargin.Text = value.HasValue ? $"{value}  ({DateTime.Now:HH:mm:ss})" : "—";
+
+    private async void RefreshMargin()
+    {
+        if (!refreshMargin.IsEnabled || App.Smu is not { } smu) return;
+        refreshMargin.IsEnabled = buttonApplyIgpuUV.IsEnabled = false;
+        hardwareMargin.Text = "…";
+        try { ShowMargin(await Task.Run(() => smu.ReadIgpuMargin())); }
+        catch (Exception) { ShowMargin(null); }
+        finally { refreshMargin.IsEnabled = buttonApplyIgpuUV.IsEnabled = true; }
+    }
+
+    private async void ButtonApplyIgpuUV_Click(object? sender, RoutedEventArgs e)
+    {
+        var smu = App.Smu;
+        if (smu == null || !smu.IsIGpuSupported) return;
+        int value = Math.Clamp(-(int)sliderIgpuUV.Value, smu.MinimumOffset, smu.MaximumOffset);
+        refreshMargin.IsEnabled = buttonApplyIgpuUV.IsEnabled = false;
+        ShowMargin(null);
+        labelIgpuUVStatus.Text = Labels.Get("undervolt_igpu_sending");
+        try
+        {
+            var result = await Task.Run(() => smu.Apply(value));
+            string key = result.Status switch
+            {
+                Platform.CurveOptimizerApplyStatus.Accepted => "undervolt_igpu_accepted",
+                Platform.CurveOptimizerApplyStatus.Unsupported => "undervolt_igpu_unsupported",
+                Platform.CurveOptimizerApplyStatus.Rejected => "undervolt_igpu_rejected",
+                Platform.CurveOptimizerApplyStatus.Busy => "undervolt_igpu_busy",
+                Platform.CurveOptimizerApplyStatus.ReadFailed => "undervolt_igpu_pre_read_failed",
+                Platform.CurveOptimizerApplyStatus.WriteFailed => "undervolt_igpu_write_failed",
+                Platform.CurveOptimizerApplyStatus.ReadbackFailed => "undervolt_igpu_post_read_failed",
+                Platform.CurveOptimizerApplyStatus.Mismatch => "undervolt_igpu_mismatch",
+                _ => "undervolt_igpu_failed"
+            };
+            ShowMargin(result.ReadbackOffset);
+            labelIgpuUVStatus.Text = Labels.Get(key) + " " + (result.Detail ?? string.Empty);
+        }
+        catch (Exception ex)
+        {
+            labelIgpuUVStatus.Text = Labels.Get("undervolt_igpu_failed") + " " + ex.Message;
+        }
+        finally
+        {
+            refreshMargin.IsEnabled = buttonApplyIgpuUV.IsEnabled = true;
+            int selected = Math.Clamp(-(int)sliderIgpuUV.Value, smu.MinimumOffset, smu.MaximumOffset);
+            if (selected != value)
+                labelIgpuUVStatus.Text += " " + Labels.Get("undervolt_igpu_draft");
+        }
+    }
+
     private void SliderIgpuUV_ValueChanged(object? sender,
         Avalonia.Controls.Primitives.RangeBaseValueChangedEventArgs e)
     {
         if (_updatingUV)
             return;
-        int intensity = Math.Clamp((int)e.NewValue, 0, -Platform.Linux.RyzenSmu.MinCPUUV);
-        int igpuUV = -intensity;
+        int minimum = App.Smu?.MinimumOffset ?? -30;
+        int maximum = App.Smu?.MaximumOffset ?? 0;
+        int igpuUV = Math.Clamp(-(int)e.NewValue, minimum, maximum);
         labelIgpuUV.Text = igpuUV.ToString();
+        labelIgpuUVStatus.Text = Labels.Get("undervolt_igpu_draft");
         Helpers.AppConfig.SetMode("igpu_uv", igpuUV);
     }
 

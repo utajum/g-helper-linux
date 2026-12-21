@@ -35,6 +35,13 @@ public static class CpuEpp
             return 0;
         }
 
+        if (Cli.ControlHost.Client && RyzenPower.ManualZ13)
+        {
+            var reply=Cli.ControlHost.Call("epp",epp);
+            Helpers.Logger.WriteLine("CPU policy daemon: "+reply.Text);
+            return reply.Exit==0 ? Directory.GetDirectories(CpuBase+"/cpufreq","policy*").Length : 0;
+        }
+
         int written = 0;
         foreach (var dir in Directory.GetDirectories(CpuBase, "cpu*"))
         {

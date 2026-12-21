@@ -101,6 +101,49 @@
                                     </StackPanel>
                                 </Grid>
 
+                                <TextBlock x:Name="labelZ13Power" IsVisible="False" TextWrapping="Wrap" Margin="0,8,0,0" />
+                                <Button x:Name="buttonZ13Power" Classes="ghelper" IsVisible="False"
+                                        Content="{i18n:Label apply}" Click="ApplyZ13Power_Click" />
+                                <StackPanel x:Name="z13Results" IsVisible="False" Margin="0,12,0,0" Spacing="6">
+                                    <TextBlock Classes="header" Text="{i18n:Label z13_last}" />
+                                    <Grid ColumnDefinitions="110,*,*,*" RowDefinitions="25,30,30,30,30,30">
+                                        <TextBlock Grid.Row="0"  Classes="label-dim" FontSize="12" VerticalAlignment="Center"/>
+                                        <TextBlock Grid.Row="0" Grid.Column="1" Text="SPL" FontSize="12" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        <TextBlock Grid.Row="0" Grid.Column="2" Text="SPPT" FontSize="12" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        <TextBlock Grid.Row="0" Grid.Column="3" Text="FPPT" FontSize="12" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        <TextBlock Grid.Row="1" Text="{i18n:Label z13_request}" Classes="label-dim" FontSize="12" VerticalAlignment="Center"/>
+                                        <TextBlock Grid.Row="1" Grid.Column="1" x:Name="z13Cell11" Text="—" FontSize="12" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        <TextBlock Grid.Row="1" Grid.Column="2" x:Name="z13Cell12" Text="—" FontSize="12" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        <TextBlock Grid.Row="1" Grid.Column="3" x:Name="z13Cell13" Text="—" FontSize="12" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        <TextBlock Grid.Row="2" Text="{i18n:Label z13_response}" Classes="label-dim" FontSize="12" VerticalAlignment="Center"/>
+                                        <TextBlock Grid.Row="2" Grid.Column="1" x:Name="z13Cell21" Text="—" FontSize="12" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        <TextBlock Grid.Row="2" Grid.Column="2" x:Name="z13Cell22" Text="—" FontSize="12" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        <TextBlock Grid.Row="2" Grid.Column="3" x:Name="z13Cell23" Text="—" FontSize="12" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        <TextBlock Grid.Row="3" Text="{i18n:Label z13_first}" Classes="label-dim" FontSize="12" VerticalAlignment="Center"/>
+                                        <TextBlock Grid.Row="3" Grid.Column="1" x:Name="z13Cell31" Text="—" FontSize="12" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        <TextBlock Grid.Row="3" Grid.Column="2" x:Name="z13Cell32" Text="—" FontSize="12" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        <TextBlock Grid.Row="3" Grid.Column="3" x:Name="z13Cell33" Text="—" FontSize="12" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        <TextBlock Grid.Row="4" x:Name="z13Time" Classes="label-dim" FontSize="12" VerticalAlignment="Center"/>
+                                        <TextBlock Grid.Row="4" Grid.Column="1" x:Name="z13Cell41" Text="—" FontSize="12" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        <TextBlock Grid.Row="4" Grid.Column="2" x:Name="z13Cell42" Text="—" FontSize="12" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        <TextBlock Grid.Row="4" Grid.Column="3" x:Name="z13Cell43" Text="—" FontSize="12" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        <TextBlock Grid.Row="5" Text="{i18n:Label z13_hits}" Classes="label-dim" FontSize="12" VerticalAlignment="Center"/>
+                                        <TextBlock Grid.Row="5" Grid.Column="1" x:Name="z13Cell51" Text="—" FontSize="12" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        <TextBlock Grid.Row="5" Grid.Column="2" x:Name="z13Cell52" Text="—" FontSize="12" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        <TextBlock Grid.Row="5" Grid.Column="3" x:Name="z13Cell53" Text="—" FontSize="12" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Grid>
+                                    <TextBlock Classes="label-dim" Text="{i18n:Label z13_explain}" FontSize="12" TextWrapping="Wrap" />
+                                    <Border x:Name="z13Banner" Background="#392F23" Padding="8" CornerRadius="5">
+                                        <TextBlock x:Name="z13Outcome" Foreground="#FFCF91" TextWrapping="Wrap" FontSize="13"/>
+                                    </Border>
+                                    <Grid ColumnDefinitions="*,Auto" Margin="0,6">
+                                        <StackPanel>
+                                            <TextBlock Text="{i18n:Label z13_draw}" />
+                                            <TextBlock Classes="label-dim" Text="{i18n:Label z13_average}" FontSize="11"/>
+                                        </StackPanel>
+                                        <TextBlock Grid.Column="1" x:Name="z13Watts" VerticalAlignment="Center" Foreground="#4CC2FF" FontSize="20" FontWeight="SemiBold"/>
+                                    </Grid>
+                                </StackPanel>
                                 <CheckBox x:Name="checkApplyPower"
                                           Content="{i18n:Label auto_apply_power_limits}"
                                           ToolTip.Tip=""
@@ -115,6 +158,49 @@
                                 <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,8,0,0">
                                     <Button x:Name="buttonCpuReset" Classes="ghelper"
                                             Content="Reset" Click="ButtonCpuReset_Click" />
+                                </StackPanel>
+
+                                <StackPanel x:Name="gfxPanel" IsVisible="False" Margin="0,16,0,8" Spacing="7">
+                                    <TextBlock Classes="header" Text="{i18n:Label gfx_title}"/>
+                                    <TextBlock x:Name="gfxDriver" TextWrapping="Wrap"/>
+                                    <TextBlock x:Name="gfxLive" Foreground="#4CC2FF" TextWrapping="Wrap"/>
+                                    <Expander Header="GFXOFF" HorizontalAlignment="Stretch" Expanded="GfxOff_Expanded">
+                                        <StackPanel Spacing="6" x:Name="gateControls">
+                                            <TextBlock Classes="label-dim" TextWrapping="Wrap" Text="{i18n:Label gate_note}"/>
+                                            <WrapPanel>
+                                                <Button x:Name="gateRead" Classes="ghelper" Tag="status" Margin="0,0,5,4" Click="Gate_Click" Content="{i18n:Label gate_read}"/>
+                                                <Button x:Name="gateBlock" Classes="ghelper" Tag="disable" Margin="0,0,5,4" Click="Gate_Click" Content="{i18n:Label gate_block}"/>
+                                                <Button x:Name="gateAllow" Classes="ghelper" Tag="allow" Margin="0,0,5,4" Click="Gate_Click" Content="{i18n:Label gate_allow}"/>
+                                            </WrapPanel>
+                                            <TextBlock x:Name="gateReport" TextWrapping="Wrap"/>
+                                        </StackPanel>
+                                    </Expander>
+                                    <TextBlock Classes="label-dim" Text="{i18n:Label gfx_presets}" TextWrapping="Wrap"/>
+                                    <StackPanel Orientation="Horizontal" Spacing="6">
+                                        <Button Classes="ghelper" Content="{i18n:Label gfx_auto}" x:Name="gfxAuto" Tag="auto" Click="GfxApply_Click"/>
+                                        <Button Classes="ghelper" Content="Low" x:Name="gfxLow" Tag="low" Click="GfxApply_Click"/>
+                                        <Button Classes="ghelper" Content="High" x:Name="gfxHigh" Tag="high" Click="GfxApply_Click"/>
+                                    </StackPanel>
+                                    <Expander Header="{i18n:Label gfx_manual}" HorizontalAlignment="Stretch">
+                                        <StackPanel Spacing="6">
+                                            <TextBlock x:Name="gfxBounds" Classes="label-dim"/>
+                                            <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                                                <StackPanel>
+                                                    <TextBlock Text="HardMin (MHz)"/>
+                                                    <NumericUpDown x:Name="gfxMin" Increment="25" FormatString="0"/>
+                                                </StackPanel>
+                                                <StackPanel Grid.Column="1">
+                                                    <TextBlock Text="SoftMax (MHz)"/>
+                                                    <NumericUpDown x:Name="gfxMax" Increment="25" FormatString="0"/>
+                                                </StackPanel>
+                                            </Grid>
+                                            <TextBlock Text="{i18n:Label gfx_warning}" Foreground="#FFCF91" TextWrapping="Wrap"/>
+                                            <CheckBox x:Name="gfxConfirm" Content="{i18n:Label gfx_consent}"/>
+                                            <Button Classes="ghelper" Content="{i18n:Label gfx_commit}" x:Name="gfxManual" Tag="manual" Click="GfxApply_Click"
+                                                    IsEnabled="{Binding IsChecked, ElementName=gfxConfirm, TargetNullValue=False}"/>
+                                        </StackPanel>
+                                    </Expander>
+                                    <TextBlock x:Name="gfxResult" Classes="label-dim" TextWrapping="Wrap"/>
                                 </StackPanel>
 
                                 <!-- AMD Ryzen SMU Power/Temp (visible when RyzenPower is available) -->
@@ -285,6 +371,17 @@
                                                    Text="0" HorizontalAlignment="Center"
                                                    VerticalAlignment="Center" />
                                     </Grid>
+
+                                    <StackPanel x:Name="panelIgpuApply" IsVisible="False" Spacing="4" Margin="0,4,0,8">
+                                        <TextBlock Classes="label-dim" TextWrapping="Wrap" Text="{i18n:Label undervolt_igpu_manual}" />
+                                        <StackPanel Orientation="Horizontal" Spacing="8">
+                                            <Button x:Name="refreshMargin" Classes="ghelper" Content="{i18n:Label igpu_refresh}" Click="RefreshMargin_Click" />
+                                            <TextBlock x:Name="hardwareMargin" VerticalAlignment="Center" Text="—" />
+                                        </StackPanel>
+                                        <Button x:Name="buttonApplyIgpuUV" Classes="ghelper" HorizontalAlignment="Left"
+                                                Content="{i18n:Label undervolt_igpu_apply}" Click="ButtonApplyIgpuUV_Click" />
+                                        <TextBlock x:Name="labelIgpuUVStatus" Classes="label-dim" TextWrapping="Wrap" />
+                                    </StackPanel>
 
                                     <Grid x:Name="rowCpuTemp" ColumnDefinitions="100,*,45" Margin="0,4" IsVisible="False">
                                         <TextBlock Grid.Column="0" x:Name="labelCpuTempLabel" Text="{i18n:Label cpu_temp_target}"
@@ -574,6 +671,14 @@
                                   Content="{i18n:Label auto_apply}" Margin="8,0,0,0"
                                   VerticalAlignment="Center"
                                   IsCheckedChanged="CheckApplyFans_Changed" />
+                    </StackPanel>
+                    <StackPanel x:Name="rpmPanel" IsVisible="False" Spacing="4">
+                        <StackPanel Orientation="Horizontal" Spacing="6">
+                            <NumericUpDown x:Name="rpmInput" Minimum="2000" Maximum="8700" Value="3600" Increment="100" FormatString="0" Width="120"/>
+                            <Button x:Name="rpmSet" Classes="ghelper" Content="{i18n:Label rpm_hold}" Click="HoldRpm_Click"/>
+                            <Button x:Name="rpmRelease" Classes="ghelper" Content="{i18n:Label rpm_release}" Click="HoldRpm_Click"/>
+                        </StackPanel>
+                        <TextBlock x:Name="rpmActual" TextWrapping="Wrap" FontSize="12"/>
                     </StackPanel>
                     <!-- experimental EC manual fan follower: live duties or a status key -->
                     <TextBlock x:Name="labelManualFanStatus" Classes="label-dim"

@@ -28,6 +28,29 @@ class Program
             return;
         }
 
+        if (ControlHost.Dispatch(args) is int controlExit)
+        {
+            Environment.Exit(controlExit);
+            return;
+        }
+        if (ControlHost.Client)
+        {
+            CommandIpc.ForwardThermal = mode => ControlHost.Require("thermal",mode.ToString());
+            CommandIpc.ForwardCurve = (fan,value) => ControlHost.Require("curve",fan.ToString(),value);
+        }
+
+        if (FanCli.Matches(args))
+        {
+            Environment.Exit(FanCli.Run(args));
+            return;
+        }
+
+        if (IgpuCli.Matches(args))
+        {
+            Environment.Exit(IgpuCli.Run(args));
+            return;
+        }
+
         // Early-start systemd units (COSMIC autostart) may lack session vars;
         // import them from the systemd user manager before anything reads them.
         if (string.IsNullOrEmpty(Environment.GetEnvironmentVariable("XDG_CURRENT_DESKTOP")))

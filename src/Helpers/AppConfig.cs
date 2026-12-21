@@ -110,6 +110,13 @@ public static class AppConfig
         }
     }
 
+    internal static void ReloadControl()
+    {
+        lock (_lock)
+            _config = JsonSerializer.Deserialize(File.ReadAllText(ConfigFile),
+                ConfigJsonContext.Default.DictionaryStringJsonElement) ?? throw new InvalidDataException();
+    }
+
     static AppConfig()
     {
         Directory.CreateDirectory(ConfigDir);

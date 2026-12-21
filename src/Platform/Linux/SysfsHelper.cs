@@ -962,7 +962,7 @@ public static class SysfsHelper
         && !string.IsNullOrEmpty(Environment.GetEnvironmentVariable("GHELPER_TEST_ROOT"));
 
     /// <summary>Run a command and return (exitCode, stdout, stderr). Never returns null.</summary>
-    private static (int exitCode, string stdout, string stderr) RunProcessWithStderr(
+    internal static (int exitCode, string stdout, string stderr) RunProcessWithStderr(
         string command, string[] args, int timeoutMs)
     {
         if (BlockedInTests(command))

@@ -14,6 +14,10 @@ namespace GHelper.Linux.Platform.Linux;
 /// </summary>
 public static class RyzenPower
 {
+    // GZ302EA uses a single manual MP1 transaction. Even ryzenadj -i
+    // sends mailbox test messages, so do not probe it on this model.
+    public static bool ManualZ13 => Helpers.AppConfig.ContainsModel("GZ302EA");
+
     private static HashSet<string>? _supported;
     private static Dictionary<string, float>? _limits;
     private static bool _probed;
@@ -22,6 +26,14 @@ public static class RyzenPower
     // auto-apply and the Fans window. Monitor is reentrant, so the compound
     // flows (ResetToStock -> Apply) nest fine.
     private static readonly object _sync = new();
+
+    // Share this lock with the iGPU helper so its query/write/query sequence
+    // cannot overlap this process's own RyzenAdj probe or power changes.
+    internal static T WithSmuLock<T>(Func<T> operation)
+    {
+        lock (_sync)
+            return operation();
+    }
 
     // Params ryzenadj reported as unsupported on this family/SMU. Learned
     // from apply output; survives re-probes so rejected params stay hidden.
@@ -174,6 +186,8 @@ public static class RyzenPower
 
     private static HashSet<string>? ProbeLocked()
     {
+        if (ManualZ13)
+            return null;
         _probed = true;
         _supported = null;
         _limits = null;
@@ -297,6 +311,8 @@ public static class RyzenPower
 
     private static bool ApplyLocked(IReadOnlyCollection<(string Param, int Raw)> settings, bool interactive, bool quiet)
     {
+        if (ManualZ13)
+            return false;
         var pending = settings
             .Where(s => !_confirmedUnsupported.Contains(s.Param))
             .ToList();
@@ -403,7 +419,7 @@ public static class RyzenPower
     /// </summary>
     public static void ApplySavedOnStart()
     {
-        if (!IsRyzenCpu)
+        if (ManualZ13 || !IsRyzenCpu)
             return;
         var batch = new List<(string, int)>();
         foreach (var param in Defaults.Keys)
