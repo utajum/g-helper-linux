@@ -482,7 +482,7 @@ public static class AppConfig
             return _model;
 
         _model = Platform.Linux.SysfsHelper.ReadAttribute(
-            Path.Combine(Platform.Linux.SysfsHelper.DmiId, "product_name")) ?? "";
+            Path.Combine(Platform.Linux.SysfsHelper.HostPath(Platform.Linux.SysfsHelper.DmiId), "product_name")) ?? "";
 
         return _model;
     }
