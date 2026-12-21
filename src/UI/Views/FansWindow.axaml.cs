@@ -2398,20 +2398,20 @@ public partial class FansWindow : Window
         try
         {
             var result = await Task.Run(() => smu.Apply(value));
-            string key = result.Status switch
+            string message = result.Status switch
             {
-                Platform.CurveOptimizerApplyStatus.Accepted => "undervolt_igpu_accepted",
-                Platform.CurveOptimizerApplyStatus.Unsupported => "undervolt_igpu_unsupported",
-                Platform.CurveOptimizerApplyStatus.Rejected => "undervolt_igpu_rejected",
-                Platform.CurveOptimizerApplyStatus.Busy => "undervolt_igpu_busy",
-                Platform.CurveOptimizerApplyStatus.ReadFailed => "undervolt_igpu_pre_read_failed",
-                Platform.CurveOptimizerApplyStatus.WriteFailed => "undervolt_igpu_write_failed",
-                Platform.CurveOptimizerApplyStatus.ReadbackFailed => "undervolt_igpu_post_read_failed",
-                Platform.CurveOptimizerApplyStatus.Mismatch => "undervolt_igpu_mismatch",
-                _ => "undervolt_igpu_failed"
+                Platform.CurveOptimizerApplyStatus.Accepted => Labels.Get("undervolt_igpu_accepted"),
+                Platform.CurveOptimizerApplyStatus.Unsupported => Labels.Get("undervolt_igpu_unsupported"),
+                Platform.CurveOptimizerApplyStatus.Rejected => Labels.Get("undervolt_igpu_rejected"),
+                Platform.CurveOptimizerApplyStatus.Busy => Labels.Get("undervolt_igpu_busy"),
+                Platform.CurveOptimizerApplyStatus.ReadFailed => Labels.Get("undervolt_igpu_pre_read_failed"),
+                Platform.CurveOptimizerApplyStatus.WriteFailed => Labels.Get("undervolt_igpu_write_failed"),
+                Platform.CurveOptimizerApplyStatus.ReadbackFailed => Labels.Get("undervolt_igpu_post_read_failed"),
+                Platform.CurveOptimizerApplyStatus.Mismatch => Labels.Get("undervolt_igpu_mismatch"),
+                _ => Labels.Get("undervolt_igpu_failed")
             };
             ShowMargin(result.ReadbackOffset);
-            labelIgpuUVStatus.Text = Labels.Get(key) + " " + (result.Detail ?? string.Empty);
+            labelIgpuUVStatus.Text = message + " " + (result.Detail ?? string.Empty);
         }
         catch (Exception ex)
         {

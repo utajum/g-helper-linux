@@ -7,6 +7,24 @@ internal static class Filipino
 
     internal static readonly Dictionary<string, string> Tips = new()
     {
+        // Z13 controls: English defaults pending translation.
+        ["FansWindow.rpmInput"] = "Both fans, 2000–8700 RPM",
+        ["FansWindow.rpmSet"] = "Adjust both fans using separate tachometers. High temperature overrides the target.",
+        ["FansWindow.rpmRelease"] = "Release manual EC control.",
+        ["FansWindow.gateRead"] = "Refresh · GFXOFF",
+        ["FansWindow.gateBlock"] = "Allow releases only our blocker. The driver may still keep the GPU awake. Disable lasts until released or reboot.",
+        ["FansWindow.gateAllow"] = "Allow releases only our blocker. The driver may still keep the GPU awake. Disable lasts until released or reboot.",
+        ["FansWindow.gfxAuto"] = "Clear manual OD limits and restore automatic clocks.",
+        ["FansWindow.gfxLow"] = "Request the lowest DPM preset.",
+        ["FansWindow.gfxHigh"] = "Request peak clocks with firmware throttling.",
+        ["FansWindow.gfxManual"] = "Commit both limits through amdgpu and check the driver readback.",
+        ["FansWindow.gfxMin"] = "SetHardMinGfxClk · Hard floor in MHz. Raising it can interfere with throttling.",
+        ["FansWindow.gfxMax"] = "SetSoftMaxGfxClk · Requested ceiling in MHz.",
+        ["FansWindow.gfxConfirm"] = "Confirm only this manual request.",
+        ["FansWindow.refreshMargin"] = "Read the live RSMU margin without changing the draft.",
+        ["FansWindow.buttonZ13Power"] = "Apply the three MP1 power requests and check PM Table limits.",
+        ["FansWindow.buttonApplyIgpuUV"] = "Send the selected experimental iGPU curve offset once; firmware may reject it.",
+
         // Main window
         ["MainWindow.buttonSilent"] = "Tahimik na mode: mababang power limit at tahimik na mga fan. Mainam sa baterya at magaan na trabaho. Pinapalitan ang fan at power profile ng firmware; nalalapat ang sarili mong mga fan at limit para sa mode na ito kung naka-set.",
         ["MainWindow.buttonBalanced"] = "Balanse na mode: katamtamang power limit at mga fan. Default para sa araw-araw na gamit. Pinapalitan ang fan at power profile ng firmware; nalalapat ang sarili mong mga fan at limit para sa mode na ito kung naka-set.",

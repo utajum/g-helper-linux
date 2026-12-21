@@ -7,6 +7,24 @@ internal static class Hindi
 
     internal static readonly Dictionary<string, string> Tips = new()
     {
+        // Z13 controls: English defaults pending translation.
+        ["FansWindow.rpmInput"] = "Both fans, 2000–8700 RPM",
+        ["FansWindow.rpmSet"] = "Adjust both fans using separate tachometers. High temperature overrides the target.",
+        ["FansWindow.rpmRelease"] = "Release manual EC control.",
+        ["FansWindow.gateRead"] = "Refresh · GFXOFF",
+        ["FansWindow.gateBlock"] = "Allow releases only our blocker. The driver may still keep the GPU awake. Disable lasts until released or reboot.",
+        ["FansWindow.gateAllow"] = "Allow releases only our blocker. The driver may still keep the GPU awake. Disable lasts until released or reboot.",
+        ["FansWindow.gfxAuto"] = "Clear manual OD limits and restore automatic clocks.",
+        ["FansWindow.gfxLow"] = "Request the lowest DPM preset.",
+        ["FansWindow.gfxHigh"] = "Request peak clocks with firmware throttling.",
+        ["FansWindow.gfxManual"] = "Commit both limits through amdgpu and check the driver readback.",
+        ["FansWindow.gfxMin"] = "SetHardMinGfxClk · Hard floor in MHz. Raising it can interfere with throttling.",
+        ["FansWindow.gfxMax"] = "SetSoftMaxGfxClk · Requested ceiling in MHz.",
+        ["FansWindow.gfxConfirm"] = "Confirm only this manual request.",
+        ["FansWindow.refreshMargin"] = "Read the live RSMU margin without changing the draft.",
+        ["FansWindow.buttonZ13Power"] = "Apply the three MP1 power requests and check PM Table limits.",
+        ["FansWindow.buttonApplyIgpuUV"] = "Send the selected experimental iGPU curve offset once; firmware may reject it.",
+
         // Main window
         ["MainWindow.buttonSilent"] = "साइलेंट मोड: कम पावर लिमिट और शांत पंखे। बैटरी और हल्के काम के लिए अच्छा। फ़र्मवेयर की पंखा और पावर प्रोफ़ाइल बदलता है; इस मोड के लिए आपके अपने पंखे और लिमिट सेट हों तो वे लागू होते हैं।",
         ["MainWindow.buttonBalanced"] = "संतुलित मोड: मध्यम पावर लिमिट और पंखे। रोज़ के उपयोग के लिए डिफ़ॉल्ट। फ़र्मवेयर की पंखा और पावर प्रोफ़ाइल बदलता है; इस मोड के लिए आपके अपने पंखे और लिमिट सेट हों तो वे लागू होते हैं।",

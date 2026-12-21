@@ -32,9 +32,9 @@ internal static class GfxOff
                 _ when key=="residency_x100" && uint.TryParse(raw,out uint n) => $"{n/100.0:F2}%",
                 _ => raw
             };
-            return Labels.Get("gate_"+label)+"  "+value;
+            return label+"  "+value;
         }
-        return string.Join("   ·   ", Field("driver_allow","driver"),Field("blocker","held"),
-            Field("hw_state","state"),Field("entries","count"),Field("residency_x100","percent"));
+        return string.Join("   ·   ", Field("driver_allow",Labels.Get("gate_driver")),Field("blocker",Labels.Get("gate_held")),
+            Field("hw_state",Labels.Get("gate_state")),Field("entries",Labels.Get("gate_count")),Field("residency_x100",Labels.Get("gate_percent")));
     }
 }
