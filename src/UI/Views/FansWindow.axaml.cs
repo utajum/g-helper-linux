@@ -1784,44 +1784,61 @@ public partial class FansWindow : Window
 
     // AMD Ryzen SMU power/temp/clock sliders
 
-    private record RyzenSliderDef(string Param, Slider Slider, TextBlock Label, Grid Row, string Unit, float Divisor);
+    private record RyzenSliderDef(string Param, Slider Slider, TextBlock Label, Grid Row, string Unit)
+    {
+        // On: Apply writes the limit, and the app writes it again at start.
+        public CheckBox Check { get; } = new CheckBox { Name = "checkRyzenLimit" };
+        // The value the CPU has now, shown while the row is off.
+        public string Live { get; set; } = "-";
+    }
 
     private RyzenSliderDef[]? _ryzenSliders;
 
     private RyzenSliderDef[] BuildRyzenSliderMap() =>
     [
-        new("stapm-limit", sliderRyzenStapm, labelRyzenStapm, rowRyzenStapm, "W", 1000),
-        new("fast-limit", sliderRyzenFast, labelRyzenFast, rowRyzenFast, "W", 1000),
-        new("slow-limit", sliderRyzenSlow, labelRyzenSlow, rowRyzenSlow, "W", 1000),
-        new("apu-slow-limit", sliderRyzenApuSlow, labelRyzenApuSlow, rowRyzenApuSlow, "W", 1000),
-        new("stapm-time", sliderRyzenStapmTime, labelRyzenStapmTime, rowRyzenStapmTime, "s", 1),
-        new("slow-time", sliderRyzenSlowTime, labelRyzenSlowTime, rowRyzenSlowTime, "s", 1),
-        new("tctl-temp", sliderRyzenTctl, labelRyzenTctl, rowRyzenTctl, "\u00b0C", 1),
-        new("apu-skin-temp", sliderRyzenApuSkin, labelRyzenApuSkin, rowRyzenApuSkin, "\u00b0C", 1),
-        new("dgpu-skin-temp", sliderRyzenDgpuSkin, labelRyzenDgpuSkin, rowRyzenDgpuSkin, "\u00b0C", 1),
-        new("vrm-current", sliderRyzenVrm, labelRyzenVrm, rowRyzenVrm, "A", 1000),
-        new("vrmsoc-current", sliderRyzenVrmSoc, labelRyzenVrmSoc, rowRyzenVrmSoc, "A", 1000),
-        new("vrmmax-current", sliderRyzenVrmMax, labelRyzenVrmMax, rowRyzenVrmMax, "A", 1000),
-        new("vrmsocmax-current", sliderRyzenVrmSocMax, labelRyzenVrmSocMax, rowRyzenVrmSocMax, "A", 1000),
-        new("max-gfxclk", sliderRyzenMaxGfx, labelRyzenMaxGfx, rowRyzenMaxGfx, "MHz", 1),
-        new("min-gfxclk", sliderRyzenMinGfx, labelRyzenMinGfx, rowRyzenMinGfx, "MHz", 1),
+        new("stapm-limit", sliderRyzenStapm, labelRyzenStapm, rowRyzenStapm, "W"),
+        new("fast-limit", sliderRyzenFast, labelRyzenFast, rowRyzenFast, "W"),
+        new("slow-limit", sliderRyzenSlow, labelRyzenSlow, rowRyzenSlow, "W"),
+        new("apu-slow-limit", sliderRyzenApuSlow, labelRyzenApuSlow, rowRyzenApuSlow, "W"),
+        new("stapm-time", sliderRyzenStapmTime, labelRyzenStapmTime, rowRyzenStapmTime, "s"),
+        new("slow-time", sliderRyzenSlowTime, labelRyzenSlowTime, rowRyzenSlowTime, "s"),
+        new("tctl-temp", sliderRyzenTctl, labelRyzenTctl, rowRyzenTctl, "\u00b0C"),
+        new("apu-skin-temp", sliderRyzenApuSkin, labelRyzenApuSkin, rowRyzenApuSkin, "\u00b0C"),
+        new("dgpu-skin-temp", sliderRyzenDgpuSkin, labelRyzenDgpuSkin, rowRyzenDgpuSkin, "\u00b0C"),
+        new("vrm-current", sliderRyzenVrm, labelRyzenVrm, rowRyzenVrm, "A"),
+        new("vrmsoc-current", sliderRyzenVrmSoc, labelRyzenVrmSoc, rowRyzenVrmSoc, "A"),
+        new("vrmmax-current", sliderRyzenVrmMax, labelRyzenVrmMax, rowRyzenVrmMax, "A"),
+        new("vrmsocmax-current", sliderRyzenVrmSocMax, labelRyzenVrmSocMax, rowRyzenVrmSocMax, "A"),
+        new("max-gfxclk", sliderRyzenMaxGfx, labelRyzenMaxGfx, rowRyzenMaxGfx, "MHz"),
+        new("min-gfxclk", sliderRyzenMinGfx, labelRyzenMinGfx, rowRyzenMinGfx, "MHz"),
     ];
 
     private void LoadRyzenPower()
     {
-        if (!Platform.Linux.RyzenPower.Available)
+        if (Platform.Linux.RyzenPower.Shared.Probe() == null)
         {
             panelRyzenPower.IsVisible = false;
             return;
         }
 
-        _ryzenSliders = BuildRyzenSliderMap();
-        var info = Platform.Linux.RyzenPower.ReadInfo();
+        if (_ryzenSliders == null)
+        {
+            _ryzenSliders = BuildRyzenSliderMap();
+            foreach (var s in _ryzenSliders)
+            {
+                // The row title becomes the text of the on/off box.
+                var title = s.Row.Children[0];
+                s.Row.Children[0] = s.Check;
+                s.Check.Content = title;
+                s.Check.IsCheckedChanged += (_, _) => UpdateRyzenRow(s);
+            }
+        }
+        var info = Platform.Linux.RyzenPower.Shared.ReadInfo();
         bool anyVisible = false;
 
         foreach (var s in _ryzenSliders)
         {
-            bool supported = Platform.Linux.RyzenPower.IsSupported(s.Param);
+            bool supported = Platform.Linux.RyzenPower.Shared.IsOffered(s.Param);
             s.Row.IsVisible = supported;
             if (!supported)
                 continue;
@@ -1840,33 +1857,27 @@ public partial class FansWindow : Window
             else
                 display = (float)s.Slider.Value;
             display = Platform.Linux.RyzenPower.Clamp(s.Param, display);
+            s.Slider.Maximum = Math.Max(s.Slider.Maximum, display);
             s.Slider.Value = Math.Clamp(display, s.Slider.Minimum, s.Slider.Maximum);
-            UpdateRyzenLabel(s);
+            s.Live = info != null && info.TryGetValue(s.Param, out float live) ? $"{live}{s.Unit}" : "-";
+            s.Check.IsChecked = saved != null;
+            UpdateRyzenRow(s);
         }
+
+        // A section header shows only above a row that shows.
+        var children = panelRyzenPower.Children;
+        for (int i = 1; i < children.Count; i++)
+            if (children[i] is TextBlock header)
+                header.IsVisible = children.Skip(i + 1).TakeWhile(c => c is Grid).Any(c => c.IsVisible);
 
         panelRyzenPower.IsVisible = anyVisible;
     }
 
-    /// <summary>Hide rows dropped as unsupported during apply. Slider values
-    /// are left alone so the user's edits never visually revert.</summary>
-    private void RefreshRyzenRowVisibility()
+    // A row that is off is disabled and shows the live value. Apply does not write it.
+    private void UpdateRyzenRow(RyzenSliderDef s)
     {
-        if (_ryzenSliders == null)
-            return;
-        bool anyVisible = false;
-        foreach (var s in _ryzenSliders)
-        {
-            bool supported = Platform.Linux.RyzenPower.IsSupported(s.Param);
-            s.Row.IsVisible = supported;
-            anyVisible |= supported;
-        }
-        panelRyzenPower.IsVisible = anyVisible;
-    }
-
-    private void UpdateRyzenLabel(RyzenSliderDef s)
-    {
-        int v = (int)s.Slider.Value;
-        s.Label.Text = $"{v}{s.Unit}";
+        s.Slider.IsEnabled = s.Check.IsChecked == true;
+        s.Label.Text = s.Slider.IsEnabled ? $"{(int)s.Slider.Value}{s.Unit}" : s.Live;
     }
 
     private void SliderRyzenPower_ValueChanged(object? sender, Avalonia.Controls.Primitives.RangeBaseValueChangedEventArgs e)
@@ -1875,39 +1886,18 @@ public partial class FansWindow : Window
             return;
         foreach (var s in _ryzenSliders)
             if (sender == s.Slider)
-            { UpdateRyzenLabel(s); break; }
+            { UpdateRyzenRow(s); break; }
     }
 
     private void ButtonRyzenApply_Click(object? sender, RoutedEventArgs e)
     {
         if (_ryzenSliders == null)
             return;
-        // One batched ryzenadj invocation (Ryzen Controller / UXTU model).
-        // Values are clamped to the upstream bounds and persisted so they
-        // re-apply at app start.
-        var batch = new List<(string Param, int Raw)>();
-        var display = new List<(string Param, int Value)>();
-        foreach (var s in _ryzenSliders)
-        {
-            if (!s.Row.IsVisible)
-                continue;
-            int val = (int)Platform.Linux.RyzenPower.Clamp(s.Param, (float)s.Slider.Value);
-            display.Add((s.Param, val));
-            batch.Add((s.Param, (int)(val * s.Divisor)));
-        }
-        if (batch.Count == 0)
-            return;
-        bool ok = Platform.Linux.RyzenPower.Apply(batch);
-        Platform.Linux.RyzenPower.Invalidate();
-        if (ok)
-        {
-            foreach (var (param, val) in display)
-                if (Platform.Linux.RyzenPower.IsSupported(param))
-                    Platform.Linux.RyzenPower.SaveValue(param, val);
-            App.Mode?.RefreshReapplyTimer();
-        }
-        // Rows dropped as unsupported disappear; slider values stay put.
-        RefreshRyzenRowVisibility();
+        var rows = _ryzenSliders.Where(s => s.Row.IsVisible)
+            .Select(s => (s.Param, s.Check.IsChecked == true ? (int?)(int)s.Slider.Value : null));
+        Platform.Linux.RyzenPower.Shared.ApplyPanel(rows);
+        App.Mode?.RefreshReapplyTimer();
+        LoadRyzenPower();
     }
 
     // Ryzen Curve Optimizer undervolt (mirrors Windows Fans.cs: trackUV / checkApplyUV)
@@ -2355,7 +2345,7 @@ public partial class FansWindow : Window
                 }
                 App.Power?.SetCpuBoost(true);
                 // AMD SMU panel: forget saved values, restore boot limits
-                Platform.Linux.RyzenPower.ResetToStock();
+                Platform.Linux.RyzenPower.Shared.ResetToStock();
             }
             catch (Exception ex)
             {

@@ -95,6 +95,7 @@ public static class Program
             MatrixTextTests.RunAll();
             KeyboardTests.RunAll();
             LaptopKeysTests.RunAll();
+            RyzenPowerTests.RunAll();
         }
         finally
         {

@@ -265,7 +265,7 @@ internal static class French
         ["FansWindow.sliderRyzenVrmSocMax"] = "Limite de courant de pointe du régulateur de tension du SoC.",
         ["FansWindow.sliderRyzenMaxGfx"] = "Fréquence maximale du GPU intégré.",
         ["FansWindow.sliderRyzenMinGfx"] = "Fréquence minimale du GPU intégré.",
-        ["FansWindow.buttonRyzenApply"] = "Écrit maintenant dans le CPU toutes les limites AMD affichées, via ryzenadj.",
+        ["FansWindow.buttonRyzenApply"] = "Écrit maintenant dans le CPU les limites AMD sélectionnées via ryzenadj.",
         ["FansWindow.sliderCpuUV"] = "Undervolt du CPU. Plus négatif veut dire tension plus basse : plus frais et plus silencieux. Trop loin peut planter ou figer le système. Commencez petit ; remis à zéro au redémarrage.",
         ["FansWindow.sliderIgpuUV"] = "Undervolt du GPU intégré. Mêmes risques que l'undervolt du CPU.",
         ["FansWindow.sliderCpuTemp"] = "Température cible du CPU. Le CPU ralentit pour rester en dessous. Appliquée avec Appliquer.",
@@ -677,6 +677,7 @@ internal static class French
         ["sliderNvAcOffset"] = "Puissance GPU en plus sur secteur.",
         ["sliderNvBatteryLimit"] = "Limite de puissance du GPU sur batterie.",
         ["buttonTdpPreset"] = "Règle PL1 et PL2 sur cette puissance et fPPT un peu plus haut, en un clic.",
+        ["checkRyzenLimit"] = "Sélectionne cette limite. Seules les limites sélectionnées sont écrites dans le CPU, puis réécrites au démarrage.",
 
         // Controls built in code: other windows
         ["checkFnLockDevice"] = "Laisse la réaffectation capturer ce périphérique d'entrée. Choisissez votre clavier intégré.",

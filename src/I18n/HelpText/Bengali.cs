@@ -265,7 +265,7 @@ internal static class Bengali
         ["FansWindow.sliderRyzenVrmSocMax"] = "SoC ভোল্টেজ রেগুলেটরের সর্বোচ্চ কারেন্ট সীমা।",
         ["FansWindow.sliderRyzenMaxGfx"] = "ইন্টিগ্রেটেড GPU-র সর্বোচ্চ ক্লক।",
         ["FansWindow.sliderRyzenMinGfx"] = "ইন্টিগ্রেটেড GPU-র সর্বনিম্ন ক্লক।",
-        ["FansWindow.buttonRyzenApply"] = "দেখানো সব AMD লিমিট এখনই ryzenadj দিয়ে CPU-তে লেখে।",
+        ["FansWindow.buttonRyzenApply"] = "নির্বাচিত AMD লিমিট এখনই ryzenadj দিয়ে CPU-তে লেখে।",
         ["FansWindow.sliderCpuUV"] = "CPU আন্ডারভোল্ট। বেশি ঋণাত্মক মানে কম ভোল্টেজ: ঠান্ডা ও শান্ত। খুব বেশি করলে সিস্টেম ক্র্যাশ বা আটকে যেতে পারে। অল্প দিয়ে শুরু করুন; রিবুটে রিসেট হয়।",
         ["FansWindow.sliderIgpuUV"] = "ইন্টিগ্রেটেড GPU-র আন্ডারভোল্ট। CPU আন্ডারভোল্টের মতোই ঝুঁকি।",
         ["FansWindow.sliderCpuTemp"] = "CPU লক্ষ্য তাপমাত্রা। CPU এর নিচে থাকতে ধীর হয়। প্রয়োগ করুন দিয়ে প্রয়োগ হয়।",
@@ -677,6 +677,7 @@ internal static class Bengali
         ["sliderNvAcOffset"] = "AC পাওয়ারে অতিরিক্ত GPU পাওয়ার।",
         ["sliderNvBatteryLimit"] = "ব্যাটারিতে GPU পাওয়ার লিমিট।",
         ["buttonTdpPreset"] = "এক ক্লিকে PL1 ও PL2 এই ওয়াটে এবং fPPT একটু বেশিতে সেট করে।",
+        ["checkRyzenLimit"] = "এই লিমিট নির্বাচন করে। শুধু নির্বাচিত লিমিট CPU-তে লেখা হয়, এবং স্টার্টআপে আবার লেখা হয়।",
 
         // Controls built in code: other windows
         ["checkFnLockDevice"] = "রিম্যাপারকে এই ইনপুট ডিভাইস ধরতে দেয়। আপনার বিল্ট-ইন কীবোর্ড বাছুন।",

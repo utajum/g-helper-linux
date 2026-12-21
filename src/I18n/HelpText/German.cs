@@ -265,7 +265,7 @@ internal static class German
         ["FansWindow.sliderRyzenVrmSocMax"] = "Spitzenstromgrenze des SoC-Spannungsreglers.",
         ["FansWindow.sliderRyzenMaxGfx"] = "Maximaler Takt der integrierten GPU.",
         ["FansWindow.sliderRyzenMinGfx"] = "Minimaler Takt der integrierten GPU.",
-        ["FansWindow.buttonRyzenApply"] = "Schreibt alle gezeigten AMD-Grenzen jetzt über ryzenadj in die CPU.",
+        ["FansWindow.buttonRyzenApply"] = "Schreibt die ausgewählten AMD-Grenzen jetzt über ryzenadj in die CPU.",
         ["FansWindow.sliderCpuUV"] = "CPU-Undervolt. Negativer heißt niedrigere Spannung: kühler und leiser. Zu weit kann das System abstürzen oder einfrieren lassen. Klein anfangen; wird beim Neustart zurückgesetzt.",
         ["FansWindow.sliderIgpuUV"] = "Undervolt der integrierten GPU. Gleiche Risiken wie beim CPU-Undervolt.",
         ["FansWindow.sliderCpuTemp"] = "Zieltemperatur der CPU. Die CPU bremst, um darunter zu bleiben. Wird mit Anwenden gesetzt.",
@@ -677,6 +677,7 @@ internal static class German
         ["sliderNvAcOffset"] = "Zusätzliche GPU-Leistung am Netzteil.",
         ["sliderNvBatteryLimit"] = "GPU-Leistungsgrenze im Akkubetrieb.",
         ["buttonTdpPreset"] = "Setzt PL1 und PL2 auf diese Wattzahl und fPPT etwas höher, mit einem Klick.",
+        ["checkRyzenLimit"] = "Wählt diese Grenze aus. Nur ausgewählte Grenzen werden in die CPU geschrieben und beim Start erneut geschrieben.",
 
         // Controls built in code: other windows
         ["checkFnLockDevice"] = "Lässt die Umbelegung dieses Eingabegerät erfassen. Wähle deine eingebaute Tastatur.",

@@ -265,7 +265,7 @@ internal static class Arabic
         ["FansWindow.sliderRyzenVrmSocMax"] = "حد ذروة التيار لمنظم جهد SoC.",
         ["FansWindow.sliderRyzenMaxGfx"] = "أقصى تردد لوحدة GPU المدمجة.",
         ["FansWindow.sliderRyzenMinGfx"] = "أدنى تردد لوحدة GPU المدمجة.",
-        ["FansWindow.buttonRyzenApply"] = "يكتب كل حدود AMD المعروضة في المعالج الآن عبر ryzenadj.",
+        ["FansWindow.buttonRyzenApply"] = "يكتب حدود AMD المختارة في المعالج الآن عبر ryzenadj.",
         ["FansWindow.sliderCpuUV"] = "خفض جهد CPU. القيمة الأكثر سالبية تعني جهدًا أقل: أبرد وأهدأ. الخفض الزائد قد يسبب انهيار النظام أو تجمده. ابدأ بقليل؛ يُعاد ضبطه عند إعادة التشغيل.",
         ["FansWindow.sliderIgpuUV"] = "خفض جهد وحدة GPU المدمجة. المخاطر نفسها كخفض جهد CPU.",
         ["FansWindow.sliderCpuTemp"] = "الحرارة المستهدفة لوحدة CPU. يبطئ المعالج ليبقى تحتها. يُطبَّق بزر تطبيق.",
@@ -677,6 +677,7 @@ internal static class Arabic
         ["sliderNvAcOffset"] = "طاقة GPU إضافية عند التوصيل بالكهرباء.",
         ["sliderNvBatteryLimit"] = "حد طاقة GPU على البطارية.",
         ["buttonTdpPreset"] = "يضبط PL1 و PL2 على هذه القدرة و fPPT أعلى قليلًا، بنقرة واحدة.",
+        ["checkRyzenLimit"] = "يختار هذا الحد. تُكتب الحدود المختارة فقط في المعالج، وتُكتب مرة أخرى عند بدء التشغيل.",
 
         // Controls built in code: other windows
         ["checkFnLockDevice"] = "يسمح لأداة إعادة التعيين بالتقاط جهاز الإدخال هذا. اختر لوحة المفاتيح المدمجة.",

@@ -35,7 +35,7 @@ namespace GHelper.Linux.Platform.Linux;
 ///   - Range clamped to [MinCPUUV, MaxCPUUV] (matches Windows CpuInfo.MinCPUUV/MaxCPUUV)
 ///   - Read-back verification after every write (RSMU only)
 ///   - All SMU interactions logged
-///   - Application-level lock (defense-in-depth over kernel mutex)
+///   - Application-level lock, shared with ryzenadj (RyzenPower.SmuLock)
 /// </summary>
 public sealed partial class RyzenSmu : IGpuCurveOptimizer
 {
@@ -424,8 +424,10 @@ public sealed partial class RyzenSmu : IGpuCurveOptimizer
 
     private (uint status, uint[]? results) SendCommandRaw(string mailbox, uint command, uint arg0)
     {
-        lock (_smuLock)
+        lock (RyzenPower.Shared.SmuLock)
         {
+            if (RyzenPower.Shared.TimedOut)
+                return (0, null);
             try
             {
                 if (_mailboxFault)

@@ -265,7 +265,7 @@ internal static class Polish
         ["FansWindow.sliderRyzenVrmSocMax"] = "Szczytowy limit prądu regulatora napięcia SoC.",
         ["FansWindow.sliderRyzenMaxGfx"] = "Maksymalne taktowanie zintegrowanego GPU.",
         ["FansWindow.sliderRyzenMinGfx"] = "Minimalne taktowanie zintegrowanego GPU.",
-        ["FansWindow.buttonRyzenApply"] = "Zapisuje teraz wszystkie pokazane limity AMD do CPU przez ryzenadj.",
+        ["FansWindow.buttonRyzenApply"] = "Zapisuje teraz wybrane limity AMD do CPU przez ryzenadj.",
         ["FansWindow.sliderCpuUV"] = "Undervolt CPU. Bardziej ujemny oznacza niższe napięcie: chłodniej i ciszej. Za dużo może zawiesić lub zamrozić system. Zacznij od małych wartości; resetuje się po restarcie.",
         ["FansWindow.sliderIgpuUV"] = "Undervolt zintegrowanego GPU. Te same ryzyka co przy undervolcie CPU.",
         ["FansWindow.sliderCpuTemp"] = "Docelowa temperatura CPU. CPU zwalnia, aby zostać poniżej niej. Stosowana przyciskiem Zastosuj.",
@@ -677,6 +677,7 @@ internal static class Polish
         ["sliderNvAcOffset"] = "Dodatkowa moc GPU na zasilaczu.",
         ["sliderNvBatteryLimit"] = "Limit mocy GPU na baterii.",
         ["buttonTdpPreset"] = "Ustawia PL1 i PL2 na tę moc, a fPPT nieco wyżej, jednym kliknięciem.",
+        ["checkRyzenLimit"] = "Wybiera ten limit. Do CPU zapisywane są tylko wybrane limity, a przy starcie są zapisywane ponownie.",
 
         // Controls built in code: other windows
         ["checkFnLockDevice"] = "Pozwala przemapowaniu przechwytywać to urządzenie wejściowe. Wybierz wbudowaną klawiaturę.",

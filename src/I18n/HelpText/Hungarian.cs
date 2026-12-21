@@ -265,7 +265,7 @@ internal static class Hungarian
         ["FansWindow.sliderRyzenVrmSocMax"] = "A SoC feszültségszabályozójának csúcsáramkorlátja.",
         ["FansWindow.sliderRyzenMaxGfx"] = "Az integrált GPU legnagyobb órajele.",
         ["FansWindow.sliderRyzenMinGfx"] = "Az integrált GPU legkisebb órajele.",
-        ["FansWindow.buttonRyzenApply"] = "Most beírja az összes látható AMD korlátot a processzorba a ryzenadj-en át.",
+        ["FansWindow.buttonRyzenApply"] = "Most beírja a kijelölt AMD korlátokat a processzorba a ryzenadj-en át.",
         ["FansWindow.sliderCpuUV"] = "CPU alulfeszültség. A negatívabb alacsonyabb feszültséget jelent: hűvösebb és halkabb. A túl sok összeomlást vagy lefagyást okozhat. Kezdd kicsiben; újraindításkor visszaáll.",
         ["FansWindow.sliderIgpuUV"] = "Az integrált GPU alulfeszültsége. Ugyanazok a kockázatok, mint a CPU alulfeszültségnél.",
         ["FansWindow.sliderCpuTemp"] = "A CPU célhőmérséklete. A CPU lassít, hogy alatta maradjon. Az Alkalmaz gombbal érvényesül.",
@@ -677,6 +677,7 @@ internal static class Hungarian
         ["sliderNvAcOffset"] = "Extra GPU teljesítmény hálózatról.",
         ["sliderNvBatteryLimit"] = "GPU teljesítménykorlát akkuról.",
         ["buttonTdpPreset"] = "Egy kattintással erre a teljesítményre állítja a PL1-et és a PL2-t, az fPPT-t pedig kicsit magasabbra.",
+        ["checkRyzenLimit"] = "Kijelöli ezt a korlátot. Csak a kijelölt korlátok kerülnek a processzorba, és indításkor újra beíródnak.",
 
         // Controls built in code: other windows
         ["checkFnLockDevice"] = "Engedi, hogy az újrarendelés elfogja ezt a beviteli eszközt. Válaszd a beépített billentyűzetet.",

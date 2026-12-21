@@ -956,9 +956,9 @@ public static class SysfsHelper
         return (pkOut, pkErr, pkExit);
     }
 
-    // Test runs must never execute privileged commands on the host.
+    // Test runs must never execute privileged commands or write the host journal.
     private static bool BlockedInTests(string command) =>
-        (command == SudoPath || command == PkexecPath)
+        (command == SudoPath || command == PkexecPath || command == "logger")
         && !string.IsNullOrEmpty(Environment.GetEnvironmentVariable("GHELPER_TEST_ROOT"));
 
     /// <summary>Run a command and return (exitCode, stdout, stderr). Never returns null.</summary>

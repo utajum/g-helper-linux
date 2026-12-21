@@ -265,7 +265,7 @@ internal static class Serbian
         ["FansWindow.sliderRyzenVrmSocMax"] = "Вршно ограничење струје регулатора напона SoC.",
         ["FansWindow.sliderRyzenMaxGfx"] = "Највећи такт уграђеног GPU.",
         ["FansWindow.sliderRyzenMinGfx"] = "Најмањи такт уграђеног GPU.",
-        ["FansWindow.buttonRyzenApply"] = "Сада уписује у CPU сва приказана AMD ограничења преко ryzenadj.",
+        ["FansWindow.buttonRyzenApply"] = "Сада уписује у CPU изабрана AMD ограничења преко ryzenadj.",
         ["FansWindow.sliderCpuUV"] = "Смањење напона CPU. Негативнија вредност значи нижи напон: хладније и тише. Превише може да сруши или замрзне систем. Почните полако; враћа се после поновног покретања.",
         ["FansWindow.sliderIgpuUV"] = "Смањење напона уграђеног GPU. Исти ризици као код смањења напона CPU.",
         ["FansWindow.sliderCpuTemp"] = "Циљна температура CPU. CPU успорава да остане испод ње. Примењује се тастером Примени.",
@@ -677,6 +677,7 @@ internal static class Serbian
         ["sliderNvAcOffset"] = "Додатна снага GPU на мрежи.",
         ["sliderNvBatteryLimit"] = "Ограничење снаге GPU на батерији.",
         ["buttonTdpPreset"] = "Поставља PL1 и PL2 на ову снагу и fPPT мало више, једним кликом.",
+        ["checkRyzenLimit"] = "Бира ово ограничење. У CPU се уписују само изабрана ограничења, а при покретању се уписују поново.",
 
         // Controls built in code: other windows
         ["checkFnLockDevice"] = "Дозвољава пресликавању да захвата овај улазни уређај. Изаберите уграђену тастатуру.",

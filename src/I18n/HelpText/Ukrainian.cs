@@ -265,7 +265,7 @@ internal static class Ukrainian
         ["FansWindow.sliderRyzenVrmSocMax"] = "Піковий ліміт струму регулятора напруги SoC.",
         ["FansWindow.sliderRyzenMaxGfx"] = "Максимальна частота вбудованого GPU.",
         ["FansWindow.sliderRyzenMinGfx"] = "Мінімальна частота вбудованого GPU.",
-        ["FansWindow.buttonRyzenApply"] = "Зараз записує в CPU всі показані ліміти AMD через ryzenadj.",
+        ["FansWindow.buttonRyzenApply"] = "Зараз записує в CPU вибрані ліміти AMD через ryzenadj.",
         ["FansWindow.sliderCpuUV"] = "Андервольт CPU. Що від'ємніше значення, то нижча напруга: холодніше й тихіше. Занадто сильно може спричинити збій або зависання системи. Починайте з малого; скидається після перезавантаження.",
         ["FansWindow.sliderIgpuUV"] = "Андервольт вбудованого GPU. Ті самі ризики, що в андервольта CPU.",
         ["FansWindow.sliderCpuTemp"] = "Цільова температура CPU. CPU сповільнюється, щоб лишатися нижче неї. Застосовується кнопкою Застосувати.",
@@ -677,6 +677,7 @@ internal static class Ukrainian
         ["sliderNvAcOffset"] = "Додаткова потужність GPU від мережі.",
         ["sliderNvBatteryLimit"] = "Ліміт потужності GPU від батареї.",
         ["buttonTdpPreset"] = "Ставить PL1 і PL2 на цю потужність, а fPPT трохи вище, одним клацанням.",
+        ["checkRyzenLimit"] = "Вибирає цей ліміт. У CPU записуються лише вибрані ліміти, і під час запуску вони записуються знову.",
 
         // Controls built in code: other windows
         ["checkFnLockDevice"] = "Дозволяє перепризначенню захоплювати цей пристрій введення. Виберіть вбудовану клавіатуру.",

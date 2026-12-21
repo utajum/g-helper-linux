@@ -529,8 +529,9 @@ public class App : Application
 
         // Re-apply saved ryzenadj values (SMU resets on reboot). Off the UI
         // thread; non-interactive inside, so no auth prompt can appear.
+        // After 4 s: amdgpu uses the SMU while the desktop starts.
         if (Platform.Linux.RyzenPower.IsRyzenCpu)
-            Task.Run(Platform.Linux.RyzenPower.ApplySavedOnStart);
+            Task.Delay(4000).ContinueWith(_ => Platform.Linux.RyzenPower.Shared.ApplySavedOnStart());
 
         IntelUv = new IntelUndervolt();
         if (IntelUv.IsAvailable)

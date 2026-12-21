@@ -265,7 +265,7 @@ internal static class Greek
         ["FansWindow.sliderRyzenVrmSocMax"] = "Μέγιστο όριο ρεύματος του ρυθμιστή τάσης του SoC.",
         ["FansWindow.sliderRyzenMaxGfx"] = "Μέγιστη συχνότητα της ενσωματωμένης GPU.",
         ["FansWindow.sliderRyzenMinGfx"] = "Ελάχιστη συχνότητα της ενσωματωμένης GPU.",
-        ["FansWindow.buttonRyzenApply"] = "Γράφει τώρα όλα τα εμφανιζόμενα όρια AMD στην CPU μέσω ryzenadj.",
+        ["FansWindow.buttonRyzenApply"] = "Γράφει τώρα τα επιλεγμένα όρια AMD στην CPU μέσω ryzenadj.",
         ["FansWindow.sliderCpuUV"] = "Μείωση τάσης CPU. Πιο αρνητικό σημαίνει χαμηλότερη τάση: πιο δροσερή και αθόρυβη. Υπερβολικά μπορεί να κρασάρει ή να παγώσει το σύστημα. Ξεκινήστε λίγο· μηδενίζεται στην επανεκκίνηση.",
         ["FansWindow.sliderIgpuUV"] = "Μείωση τάσης της ενσωματωμένης GPU. Ίδιοι κίνδυνοι με τη μείωση τάσης CPU.",
         ["FansWindow.sliderCpuTemp"] = "Θερμοκρασία στόχος CPU. Η CPU επιβραδύνει για να μείνει κάτω από αυτή. Εφαρμόζεται με την Εφαρμογή.",
@@ -677,6 +677,7 @@ internal static class Greek
         ["sliderNvAcOffset"] = "Επιπλέον ισχύς GPU στο ρεύμα.",
         ["sliderNvBatteryLimit"] = "Όριο ισχύος GPU στη μπαταρία.",
         ["buttonTdpPreset"] = "Ορίζει PL1 και PL2 σε αυτή την ισχύ και το fPPT λίγο υψηλότερα, με ένα κλικ.",
+        ["checkRyzenLimit"] = "Επιλέγει αυτό το όριο. Μόνο τα επιλεγμένα όρια γράφονται στην CPU και γράφονται ξανά στην εκκίνηση.",
 
         // Controls built in code: other windows
         ["checkFnLockDevice"] = "Αφήνει την επαναντιστοίχιση να καταγράφει αυτή τη συσκευή εισόδου. Διαλέξτε το ενσωματωμένο πληκτρολόγιο.",

@@ -265,7 +265,7 @@ internal static class Turkish
         ["FansWindow.sliderRyzenVrmSocMax"] = "SoC voltaj regülatörünün tepe akım sınırı.",
         ["FansWindow.sliderRyzenMaxGfx"] = "Dahili GPU'nun en yüksek saat hızı.",
         ["FansWindow.sliderRyzenMinGfx"] = "Dahili GPU'nun en düşük saat hızı.",
-        ["FansWindow.buttonRyzenApply"] = "Gösterilen tüm AMD sınırlarını şimdi ryzenadj üzerinden CPU'ya yazar.",
+        ["FansWindow.buttonRyzenApply"] = "Seçili AMD sınırlarını şimdi ryzenadj üzerinden CPU'ya yazar.",
         ["FansWindow.sliderCpuUV"] = "CPU voltaj düşürme. Daha negatif daha düşük voltaj demektir: daha serin ve sessiz. Fazlası sistemi çökertebilir veya dondurabilir. Küçük başla; yeniden başlatmada sıfırlanır.",
         ["FansWindow.sliderIgpuUV"] = "Dahili GPU'nun voltaj düşürmesi. CPU voltaj düşürmesiyle aynı riskler.",
         ["FansWindow.sliderCpuTemp"] = "CPU hedef sıcaklığı. CPU altında kalmak için yavaşlar. Uygula ile uygulanır.",
@@ -677,6 +677,7 @@ internal static class Turkish
         ["sliderNvAcOffset"] = "Prizdeyken ek GPU gücü.",
         ["sliderNvBatteryLimit"] = "Pildeyken GPU güç sınırı.",
         ["buttonTdpPreset"] = "Tek tıklamayla PL1 ve PL2'yi bu watt değerine, fPPT'yi biraz daha yükseğe ayarlar.",
+        ["checkRyzenLimit"] = "Bu sınırı seçer. CPU'ya yalnızca seçili sınırlar yazılır ve başlangıçta yeniden yazılır.",
 
         // Controls built in code: other windows
         ["checkFnLockDevice"] = "Yeniden eşleyicinin bu giriş cihazını yakalamasına izin verir. Dahili klavyeni seç.",

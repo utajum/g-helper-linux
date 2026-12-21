@@ -265,7 +265,7 @@ internal static class Dutch
         ["FansWindow.sliderRyzenVrmSocMax"] = "Piekstroomlimiet van de spanningsregelaar van de SoC.",
         ["FansWindow.sliderRyzenMaxGfx"] = "Maximale kloksnelheid van de geïntegreerde GPU.",
         ["FansWindow.sliderRyzenMinGfx"] = "Minimale kloksnelheid van de geïntegreerde GPU.",
-        ["FansWindow.buttonRyzenApply"] = "Schrijft nu alle getoonde AMD-limieten via ryzenadj naar de CPU.",
+        ["FansWindow.buttonRyzenApply"] = "Schrijft nu de geselecteerde AMD-limieten via ryzenadj naar de CPU.",
         ["FansWindow.sliderCpuUV"] = "CPU-undervolt. Negatiever betekent lagere spanning: koeler en stiller. Te ver kan het systeem laten crashen of vastlopen. Begin klein; wordt bij herstart teruggezet.",
         ["FansWindow.sliderIgpuUV"] = "Undervolt van de geïntegreerde GPU. Dezelfde risico's als de CPU-undervolt.",
         ["FansWindow.sliderCpuTemp"] = "Doeltemperatuur van de CPU. De CPU vertraagt om eronder te blijven. Wordt met Toepassen gezet.",
@@ -677,6 +677,7 @@ internal static class Dutch
         ["sliderNvAcOffset"] = "Extra GPU-vermogen op netstroom.",
         ["sliderNvBatteryLimit"] = "GPU-vermogenslimiet op de accu.",
         ["buttonTdpPreset"] = "Zet PL1 en PL2 op dit wattage en fPPT iets hoger, met één klik.",
+        ["checkRyzenLimit"] = "Selecteert deze limiet. Alleen geselecteerde limieten worden naar de CPU geschreven, en opnieuw bij het opstarten.",
 
         // Controls built in code: other windows
         ["checkFnLockDevice"] = "Laat de herindeling dit invoerapparaat vastleggen. Kies je ingebouwde toetsenbord.",
