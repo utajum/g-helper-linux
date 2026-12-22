@@ -719,9 +719,16 @@ internal static class DgpuDriver
     {
         if (!HasNvidiaDaemonsInstalled())
             return;
+        // reset-failed reports an error for a unit that is not loaded, and a stopped daemon needs no restart.
+        if (SysfsHelper.RunCommand("systemctl", "is-active nvidia-powerd") != "active")
+            return;
 
         // Best-effort only. This runs on unattended AC/battery mode switches,
         // so it must never escalate to a pkexec prompt; skip when sudo says no.
+        // The unit allows 5 starts per boot; reset-failed clears that count.
+        SysfsHelper.RunSudoOrPkexec(SysfsHelper.GpuHelperPath,
+            new[] { "daemon", "reset-failed", "nvidia-powerd" },
+            sudoTimeoutMs: 5000, allowPkexec: false);
         var r = SysfsHelper.RunSudoOrPkexec(SysfsHelper.GpuHelperPath,
             new[] { "daemon", "try-restart", "nvidia-powerd" },
             sudoTimeoutMs: 5000, allowPkexec: false);
