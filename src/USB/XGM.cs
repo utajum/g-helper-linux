@@ -327,6 +327,12 @@ public static class XGM
         return a && b;
     }
 
+    private static readonly object _fanLock = new();
+    private static Task _fanTask = Task.CompletedTask;
+
+    // The last curve packet the dock took; null when it is unknown.
+    private static byte[]? _lastFanPacket;
+
     /// <summary>
     /// Restore the dock fan curve to the firmware default. Sent before
     /// disabling the dock so the dock doesn't try to spin up a fan against a
@@ -338,6 +344,8 @@ public static class XGM
             return false;
 
         Helpers.Logger.WriteLine("XGM.Reset: restoring default fan curve");
+        // A queued curve must not reach the dock after the reset.
+        _fanTask.Wait(2000);
         return Write(new byte[] { 0xD1, 0x02 }, "XGM:Reset");
     }
 
@@ -345,10 +353,11 @@ public static class XGM
     /// Push a custom dock fan curve. The 16-byte argument encodes 8 (temp,
     /// pwm) pairs as two parallel arrays: bytes [0..7] are the eight
     /// temperatures (degrees C) and bytes [8..15] the eight PWM levels
-    /// (percent, hard-capped to 72 by the UI). Mirrors Windows g-helper
-    /// <c>USB/XGM.cs:SetFan</c>:
-    /// <code>Write([XGM_REPORT_ID, 0xD1, 0x01, ..curve])</code>
+    /// (percent, hard-capped to 72 by the UI).
     /// On the wire: <c>5E D1 01 &lt;curve16&gt;</c> = 19 bytes content.
+    /// The dock ignores a new curve while another one is active, so a
+    /// changed curve goes out as <c>5E D1 02</c>, a 500 ms pause, then the
+    /// curve. The writes run on a worker thread; true means they are queued.
     /// </summary>
     public static bool SetFan(byte[] curve16)
     {
@@ -368,7 +377,19 @@ public static class XGM
         packet[0] = 0xD1;
         packet[1] = 0x01;
         Array.Copy(curve16, 0, packet, 2, curve16.Length);
-        return Write(packet, "XGM:SetFan");
+
+        // Chained, so the curves reach the dock one at a time in call order.
+        lock (_fanLock)
+            _fanTask = _fanTask.ContinueWith(_ =>
+            {
+                if (!packet.AsSpan().SequenceEqual(_lastFanPacket))
+                {
+                    Write(new byte[] { 0xD1, 0x02 }, "XGM:SetFan:Reset");
+                    Thread.Sleep(500);
+                }
+                _lastFanPacket = Write(packet, "XGM:SetFan") ? packet : null;
+            }, TaskScheduler.Default);
+        return true;
     }
 
     /// <summary>
