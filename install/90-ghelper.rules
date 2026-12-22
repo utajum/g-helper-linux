@@ -113,6 +113,11 @@ SUBSYSTEM=="platform", DRIVER=="asus-nb-wmi", \
   ATTR{throttle_thermal_policy}!="", \
   RUN+="/bin/chmod 0666 /sys/devices/platform/asus-nb-wmi/throttle_thermal_policy"
 
+# 2018 models (GM501, GX501): fan boost mode in place of the thermal policy
+SUBSYSTEM=="platform", DRIVER=="asus-nb-wmi", \
+  ATTR{fan_boost_mode}!="", \
+  RUN+="/bin/chmod 0666 /sys/devices/platform/asus-nb-wmi/fan_boost_mode"
+
 SUBSYSTEM=="platform", DRIVER=="asus-nb-wmi", \
   ATTR{panel_od}!="", \
   RUN+="/bin/chmod 0666 /sys/devices/platform/asus-nb-wmi/panel_od"

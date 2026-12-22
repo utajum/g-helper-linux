@@ -237,9 +237,15 @@ public class LinuxAsusWmi : IHardwareControl
 
     // Performance mode
 
+    // 2018 models (GM501, GX501) have fan_boost_mode (0 normal, 1 overboost, 2 silent) and no thermal policy, so no platform_profile.
+    private static string? FanBoostModePath() =>
+        SysfsHelper.Exists(SysfsHelper.PlatformProfile) ? null
+            : SysfsHelper.ResolveAttrPath("fan_boost_mode", SysfsHelper.AsusWmiPlatform);
+
     public int GetThrottleThermalPolicy()
     {
-        var path = SysfsHelper.ResolveAttrPath(AsusAttributes.ThrottleThermalPolicy, SysfsHelper.AsusWmiPlatform);
+        var path = SysfsHelper.ResolveAttrPath(AsusAttributes.ThrottleThermalPolicy, SysfsHelper.AsusWmiPlatform)
+            ?? FanBoostModePath();
         if (path != null)
             return SysfsHelper.ReadInt(path, -1);
 
@@ -263,7 +269,12 @@ public class LinuxAsusWmi : IHardwareControl
     {
         var path = SysfsHelper.ResolveAttrPath(AsusAttributes.ThrottleThermalPolicy, SysfsHelper.AsusWmiPlatform);
         if (path == null)
+        {
+            // Always written: the kernel cycles fan_boost_mode on Fn+F5 by itself.
+            if (FanBoostModePath() is string fanBoost)
+                SysfsHelper.WriteInt(fanBoost, mode);
             return; // ModeControl still sets platform_profile directly when this attr is absent
+        }
 
         if (_lastThrottlePolicy == mode)
             return;
