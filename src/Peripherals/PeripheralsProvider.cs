@@ -16,12 +16,15 @@ public static class PeripheralsProvider
 {
     private static readonly object _lock = new();
 
+    // Held only to change or copy ConnectedMice, never during device I/O: the UI thread takes it.
+    private static readonly object _listLock = new();
+
     public static List<IMousePeripheral> ConnectedMice { get; } = new();
 
     /// <summary>Copy of ConnectedMice, safe while a scan changes the list.</summary>
     public static List<IMousePeripheral> SnapshotMice()
     {
-        lock (_lock)
+        lock (_listLock)
             return new List<IMousePeripheral>(ConnectedMice);
     }
 
@@ -33,7 +36,7 @@ public static class PeripheralsProvider
     public static List<IPeripheral> SnapshotDevices()
     {
         List<IPeripheral> all;
-        lock (_lock)
+        lock (_listLock)
             all = [.. ConnectedMice];
         all.AddRange(Headset.HeadsetList.Snapshot());
         all.AddRange(Keyboard.KeyboardList.Snapshot());
@@ -313,7 +316,8 @@ public static class PeripheralsProvider
                 am.Dispose();
                 return;
             }
-            ConnectedMice.Add(am);
+            lock (_listLock)
+                ConnectedMice.Add(am);
         }
         am.Disconnect += Mouse_Disconnect;
         am.ButtonBindingsChanged += ButtonBindingsChanged;
@@ -332,7 +336,8 @@ public static class PeripheralsProvider
         am.ButtonBindingsChanged -= ButtonBindingsChanged;
         lock (_lock)
         {
-            ConnectedMice.Remove(am);
+            lock (_listLock)
+                ConnectedMice.Remove(am);
         }
         Logger.WriteLine(am.GetDisplayName() + " reported disconnect.");
         am.Dispose();
@@ -340,7 +345,7 @@ public static class PeripheralsProvider
         Input.MouseCombos.RegisterKeys();
     }
 
-    private static void DetectMouse(IMousePeripheral mouse)
+    internal static void DetectMouse(IMousePeripheral mouse)
     {
         if (mouse.IsDeviceConnected())
         {
@@ -358,7 +363,8 @@ public static class PeripheralsProvider
                     mouse.SynchronizeDevice();
                     if (mouse is Logitech.LogitechMouse logi)
                         logi.ApplySavedSettings();
-                    ConnectedMice.Add(mouse);
+                    lock (_listLock)
+                        ConnectedMice.Add(mouse);
                     DeviceChanged?.Invoke();
                     Logger.WriteLine($"Peripherals: connected {mouse.GetDisplayName()}");
                 }
@@ -401,7 +407,8 @@ public static class PeripheralsProvider
                     try
                     { logi.Disconnect(); }
                     catch { }
-                    ConnectedMice.RemoveAt(i);
+                    lock (_listLock)
+                        ConnectedMice.RemoveAt(i);
                     pruned = true;
                 }
             }
@@ -563,7 +570,8 @@ public static class PeripheralsProvider
                             mouse.SynchronizeDevice();
                             if (mouse is Logitech.LogitechMouse logi)
                                 logi.ApplySavedSettings();
-                            ConnectedMice.Add(mouse);
+                            lock (_listLock)
+                                ConnectedMice.Add(mouse);
                             DeviceChanged?.Invoke();
                             Logger.WriteLine($"Peripherals: connected {mouse.GetDisplayName()} via receiver");
                         }
@@ -601,7 +609,8 @@ public static class PeripheralsProvider
                 try
                 { m.Disconnect(); }
                 catch { }
-                ConnectedMice.RemoveAt(i);
+                lock (_listLock)
+                    ConnectedMice.RemoveAt(i);
             }
         }
         DeviceChanged?.Invoke();
@@ -635,7 +644,8 @@ public static class PeripheralsProvider
                 try
                 { m.Disconnect(); }
                 catch { }
-                ConnectedMice.RemoveAt(i);
+                lock (_listLock)
+                    ConnectedMice.RemoveAt(i);
             }
         }
         Headset.HeadsetList.DropIfDisabled();

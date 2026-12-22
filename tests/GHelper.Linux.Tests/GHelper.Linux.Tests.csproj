@@ -112,7 +112,12 @@
     <Compile Include="../../src/Fan/EcFanChannel.cs" />
     <Compile Include="../../src/Mode/AppProfiles.Match.cs" />
     <Compile Include="../../src/Mode/ModeSlot.cs" />
-    <Compile Include="../../src/Peripherals/Logitech/HidPP/HidPPDecode.cs" />
+    <!-- PeripheralsProvider and the mice it connects: the device list is read while a mouse connects. -->
+    <Compile Include="../../src/Peripherals/Logitech/**/*.cs" />
+    <Compile Include="../../src/Peripherals/PeripheralsProvider.cs" />
+    <Compile Include="../../src/Peripherals/IMousePeripheral.cs" />
+    <Compile Include="../../src/Peripherals/Mouse/AsusMouse.Linux.cs" />
+    <Compile Include="../../src/Input/MouseCombos.cs" />
     <Compile Include="../../src/Input/NumberPadLayouts.cs" />
     <Compile Include="../../src/Input/NumberPadGesture.cs" />
     <Compile Include="../../src/Input/NumberPadSurface.cs" />
