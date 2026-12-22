@@ -717,11 +717,17 @@ public class LinuxNvidiaGpuControl : IGpuControl
         return list.Count > 0 ? string.Join(", ", list) : null;
     }
 
+    private bool _memClockLocked;
+
     /// <summary>Lock or reset VRAM (memory) clocks. mhz &lt;= 0 resets (-rmc).</summary>
     public void ApplyMemClockLock(int mhz, bool interactive = true)
     {
         if (!_available || !NvidiaProcessScanner.EnsureHelper())
             return;
+        // On a mode change, a reset with no lock from this session would only wake a sleeping dGPU.
+        if (mhz <= 0 && !interactive && !_memClockLocked && IsDgpuSuspended())
+            return;
+        _memClockLocked = mhz > 0;
         if (mhz > 0)
             SysfsHelper.RunSudoOrPkexec(SysfsHelper.GpuHelperPath, new[] { "smi", "-lmc", $"0,{mhz}" }, allowPkexec: interactive);
         else
