@@ -424,13 +424,7 @@ public class ModeControl
         // XG Mobile dock GPU fan (fan index 3) lives on the dock's HID bus,
         // not the laptop's WMI. Push our per-mode curve when the dock is
         // present. Dock firmware caps PWM at 72%, so clamp before sending.
-        //
-        // Mirrors Windows g-helper AutoFans (post-ef4385a3): SetFan is
-        // pushed directly without an intervening Reset. The earlier
-        // Reset-before-SetFan pattern was a bug - it briefly reverted the
-        // dock to firmware-default in the same tick the new curve was
-        // applied, causing a transient fan glitch. Reset is now reserved
-        // for "stop managing" (dock disable), not "before each apply".
+        // SetFan resets the dock first when the curve differs from the active one.
         try
         {
             if (USB.XGM.IsConnected())
