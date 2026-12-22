@@ -155,6 +155,7 @@
     <Compile Include="../../src/Peripherals/Keyboard/AsusKeyboard.cs" />
     <Compile Include="../../src/Peripherals/Keyboard/AuraKeyboardLayouts.cs" />
     <Compile Include="../../src/Peripherals/Keyboard/KeyboardShortcuts.cs" />
+    <Compile Include="../../src/Peripherals/Keyboard/KeyboardList.cs" />
     <Compile Include="../../src/Peripherals/Keyboard/Models/*.cs" />
     <Compile Include="../../src/UI/Controls/KeyGrid.cs" />
     <Compile Include="../../src/UI/KeyboardPreview.cs" />
