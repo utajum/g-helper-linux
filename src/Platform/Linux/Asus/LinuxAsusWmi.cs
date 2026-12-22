@@ -1526,6 +1526,7 @@ public class LinuxAsusWmi : IHardwareControl
             197 => 197, // Fn+F2 keyboard brightness down
             107 => 107, // Fn+F10 touchpad toggle
             108 => 108, // Fn+F11 sleep
+            109 => 109, // firmware asks for hibernate; GZ302EA sends it at the thermal limit
             133 => 133, // Camera toggle
             136 => 136, // Fn+F12 airplane
             16 => 16,   // Fn+F7 brightness down
