@@ -224,6 +224,11 @@ public class ModeControl
             await Task.Delay(100);
 
             // Phase 2: power limits, undervolt, boost, ASPM
+            // nvidia-powerd keeps the CPU frequency limit of its start, so boost goes on before AutoGpuPower restarts it.
+            int autoBoost = Helpers.AppConfig.GetMode("auto_boost");
+            if (autoBoost == 1)
+                App.Power?.SetCpuBoost(true);
+
             AutoCpuPower(mode);
             AutoGpuPower(mode);
 
@@ -250,7 +255,6 @@ public class ModeControl
             }
 
             // CPU Boost override
-            int autoBoost = Helpers.AppConfig.GetMode("auto_boost");
             if (autoBoost >= 0)
             {
                 App.Power?.SetCpuBoost(autoBoost == 1);
