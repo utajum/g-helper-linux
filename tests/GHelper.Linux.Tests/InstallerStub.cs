@@ -48,12 +48,3 @@ namespace GHelper.Linux
         public static ModeControlStub? Mode => null;
     }
 }
-
-namespace GHelper.Linux.Peripherals
-{
-    // KeyboardList asks it whether ASUS peripheral support is off.
-    internal static class PeripheralsProvider
-    {
-        public static bool AsusPeripheralsDisabled => false;
-    }
-}

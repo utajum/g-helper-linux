@@ -105,6 +105,40 @@ public static class MouseModelTests
                 Directory.Delete(root, true);
             }
         });
+
+        // The main window reads the device list while a scan connects a slow mouse.
+        Harness.Scenario("Mouse_ListReadsWhileMouseConnects", _ =>
+        {
+            var mouse = new SlowMouse();
+            var scan = Task.Run(() => PeripheralsProvider.DetectMouse(mouse));
+            try
+            {
+                Harness.Assert(mouse.Connecting.Wait(5000), "the scan connects the mouse");
+                Harness.Assert(Task.Run(PeripheralsProvider.SnapshotDevices).Wait(2000), "the list is read before the mouse is connected");
+            }
+            finally
+            {
+                mouse.Connected.Set();
+                scan.Wait();
+                PeripheralsProvider.ConnectedMice.Remove(mouse);
+            }
+        });
+    }
+
+    // A mouse that stays in Connect() until Connected is set, as a Bluetooth mouse does for seconds.
+    private sealed class SlowMouse() : Peripherals.Logitech.LogitechMouse(0, "", false)
+    {
+        public readonly ManualResetEventSlim Connecting = new(), Connected = new();
+
+        public override bool IsDeviceConnected() => true;
+
+        public override void Connect()
+        {
+            Connecting.Set();
+            Connected.Wait();
+        }
+
+        public override void SynchronizeDevice() { }
     }
 
     // The sysfs layout: relative links, and the class entry is itself a link. Returns the class directory.
