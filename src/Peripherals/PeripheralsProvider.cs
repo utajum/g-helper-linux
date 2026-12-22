@@ -128,6 +128,7 @@ public static class PeripheralsProvider
         DetectMouse(new Mouse.Models.TXGamingMiniWired());
         DetectMouse(new Mouse.Models.TUFGamingMiniMiku());
         DetectMouse(new Mouse.Models.TUFGamingMiniMikuWired());
+        DetectMouse(new Mouse.Models.TXGamingMiniMiku());
         DetectMouse(new Mouse.Models.Pugio());
         DetectMouse(new Mouse.Models.MD200());
         DetectMouse(new Mouse.Models.MD301());

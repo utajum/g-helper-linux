@@ -10,6 +10,16 @@ namespace GHelper.Linux.Tests;
 
 public static class MouseModelTests
 {
+    // Models that Windows G-Helper does not have yet, and the Windows model with the same packets.
+    private static readonly Dictionary<string, string> LinuxOnly = new()
+    {
+        ["TXGamingMiniMiku"] = "TUFGamingMiniMiku", // https://github.com/seerge/g-helper/issues/6436
+    };
+
+    // A golden section without the lines that name the model: header, display name and USB ids.
+    private static string WithoutIdentity(string section) => string.Join('\n',
+        section.Split('\n').Where(l => !l.StartsWith('[') && !l.StartsWith("name=") && !l.StartsWith("ids=")));
+
     public static void RunAll()
     {
         Console.WriteLine();
@@ -22,9 +32,11 @@ public static class MouseModelTests
         {
             var names = models.Select(m => m.Name).ToHashSet();
             var missing = golden.Keys.Where(k => !names.Contains(k)).ToList();
-            var extra = names.Where(n => !golden.ContainsKey(n)).ToList();
-            Harness.Assert(missing.Count == 0 && extra.Count == 0,
-                $"not ported: {string.Join(", ", missing)}; not in Windows: {string.Join(", ", extra)}");
+            var extra = names.Where(n => !golden.ContainsKey(n) && !LinuxOnly.ContainsKey(n)).ToList();
+            var stale = LinuxOnly.Keys.Where(k => !names.Contains(k) || golden.ContainsKey(k)).ToList();
+            Harness.Assert(missing.Count == 0 && extra.Count == 0 && stale.Count == 0,
+                $"not ported: {string.Join(", ", missing)}; not in Windows: {string.Join(", ", extra)}; "
+                + $"LinuxOnly out of date: {string.Join(", ", stale)}");
         });
 
         foreach (var model in models)
@@ -33,6 +45,11 @@ public static class MouseModelTests
             {
                 string actual = Quiet(() => MouseScenario.Run(model));
                 string expected = golden.GetValueOrDefault(model.Name, "");
+                if (LinuxOnly.TryGetValue(model.Name, out var twin))
+                {
+                    actual = WithoutIdentity(actual);
+                    expected = WithoutIdentity(golden[twin]);
+                }
                 Harness.Assert(actual == expected, FirstDifference(expected, actual));
             });
         }
