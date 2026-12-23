@@ -257,7 +257,7 @@ rec {
     # Mirrors build.sh, with its od/awk fallback instead of xxd.
     buildPhase = ''
       bpfDefine=""
-      if clang -O2 -g -Wall -target bpf -D__TARGET_ARCH_x86 \
+      if ${lib.getExe' clang.cc "clang"} -O2 -g -Wall -target bpf -D__TARGET_ARCH_x86 \
                -c bpf/ghelper_gpublock.bpf.c -o bpf/ghelper_gpublock.bpf.o; then
         {
           printf 'unsigned char gh_bpf_obj[] = {\n'
