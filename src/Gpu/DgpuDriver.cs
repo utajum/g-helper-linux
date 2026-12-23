@@ -624,7 +624,7 @@ internal static class DgpuDriver
     }
 
     /// <summary>True if the NVIDIA kernel module is loaded.</summary>
-    private static bool IsNvidiaGpu()
+    internal static bool IsNvidiaGpu()
     {
         return Directory.Exists(SysfsHelper.HostPath("/sys/module/nvidia"));
     }
@@ -780,13 +780,16 @@ internal static class DgpuDriver
         return false;
     }
 
-    private static void RestartNvidiaDaemons()
+    internal static void RestartNvidiaDaemons()
     {
         SysfsHelper.RunSudoOrPkexec(SysfsHelper.GpuHelperPath, new[] { "daemon", "reset-failed", "nvidia-persistenced" }, sudoTimeoutMs: 5000);
         var r1 = SysfsHelper.RunSudoOrPkexec(SysfsHelper.GpuHelperPath, new[] { "daemon", "start", "nvidia-persistenced" }, sudoTimeoutMs: 5000);
         Logger.WriteLine(r1 != null
             ? "GPUModeControl: started nvidia-persistenced"
             : "GPUModeControl: nvidia-persistenced start failed (unit missing or rate-limited)");
+
+        if (AppConfig.Is("nvidia_powerd_battery") && !(App.Power?.IsOnAcPower() ?? true))
+            return;
 
         SysfsHelper.RunSudoOrPkexec(SysfsHelper.GpuHelperPath, new[] { "daemon", "reset-failed", "nvidia-powerd" }, sudoTimeoutMs: 5000);
         var r2 = SysfsHelper.RunSudoOrPkexec(SysfsHelper.GpuHelperPath, new[] { "daemon", "start", "nvidia-powerd" }, sudoTimeoutMs: 5000);
