@@ -4,7 +4,7 @@ namespace GHelper.Linux.Display;
 /// Auto-detects the best display backend for the current session.
 ///
 /// Probe order:
-///   Wayland: wlr-randr → gdctl (GNOME 48+) → kscreen-doctor (KDE) → xrandr (XWayland fallback)
+///   Wayland: wlr-randr -> Mutter D-Bus (GNOME) -> kscreen-doctor (KDE) -> xrandr (XWayland fallback)
 ///   X11:     xrandr
 ///
 /// Each backend is probed once at startup. The first one that succeeds is used
@@ -43,17 +43,17 @@ public static class DisplayBackendFactory
 
         string? compositor = DetectCompositor();
 
-        // 2. Try gdctl (GNOME 48+, uses org.gnome.Mutter.DisplayConfig D-Bus)
+        // 2. Try Mutter (GNOME, org.gnome.Mutter.DisplayConfig D-Bus)
         if (compositor == "gnome-shell" || compositor == null)
         {
-            Helpers.Logger.WriteLine("Display: probing gdctl...");
-            if (GdctlBackend.Probe())
+            Helpers.Logger.WriteLine("Display: probing Mutter D-Bus...");
+            if (MutterBackend.Probe())
             {
-                Helpers.Logger.WriteLine("Display: Wayland session, using gdctl (GNOME)");
-                return new GdctlBackend();
+                Helpers.Logger.WriteLine("Display: Wayland session, using Mutter D-Bus (GNOME)");
+                return new MutterBackend();
             }
             if (compositor == "gnome-shell")
-                Helpers.Logger.WriteLine("Display: gdctl unavailable (GNOME < 48 or mutter-common-bin not installed)");
+                Helpers.Logger.WriteLine("Display: Mutter D-Bus unavailable (no answer through busctl)");
         }
 
         // 3. Try kscreen-doctor (KDE Wayland, including Plasma 5.x)

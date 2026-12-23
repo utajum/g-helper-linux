@@ -43,6 +43,7 @@ public static class Program
             ModeSlotTests.RunAll();
             HidIdleCloseTests.RunAll();
             PlasmaPanelLayoutTests.RunAll();
+            MutterBackendTests.RunAll();
             SpeechTests.RunAll();
             LenovoRgbTests.RunAll();
             LenovoKeyTests.RunAll();
