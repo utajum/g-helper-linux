@@ -399,6 +399,7 @@ internal static class GpuBootFiles
             // PCI Eco hid the NVIDIA Vulkan and EGL files; the driver is back.
             if (!SysfsHelper.IsTestMode)
                 DgpuDriver.ApplyVulkanIcd(dgpuAvailable: true);
+            FirmwareGpuBackend.ScheduleGpuTuningReapply();
             return true;
         }
         catch (Exception ex)
