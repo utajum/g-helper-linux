@@ -272,6 +272,12 @@ public class LinuxNvidiaGpuControl : IGpuControl
     /// </summary>
     public void ApplyGpuSettings(int powerW, int clockLockMhz) => ApplyAll(powerW, clockLockMhz, null, null);
 
+    /// <summary>True after this session set a GPU clock lock, until a reset.</summary>
+    public bool HasClockLock { get; private set; }
+
+    /// <summary>True after this session set clock offsets, until a reset to 0.</summary>
+    public bool HasClockOffsets { get; private set; }
+
     // interactive: false for auto-apply paths (startup, mode change) so a
     // broken sudoers degrades to a logged skip instead of an auth dialog.
     public void ApplyAll(int? powerW, int clockLockMhz, int? coreOffsetMhz, int? memOffsetMhz, bool interactive = true)
@@ -301,6 +307,7 @@ public class LinuxNvidiaGpuControl : IGpuControl
             cmdCount++;
             int lock_ = Math.Clamp(clockLockMhz, 200, 3000);
             var r = SysfsHelper.RunSudoOrPkexec(SysfsHelper.GpuHelperPath, new[] { "smi", "-lgc", $"0,{lock_}" }, allowPkexec: interactive);
+            HasClockLock |= r != null;
             if (r != null)
                 okCount++;
             else
@@ -310,6 +317,7 @@ public class LinuxNvidiaGpuControl : IGpuControl
         {
             cmdCount++;
             var r = SysfsHelper.RunSudoOrPkexec(SysfsHelper.GpuHelperPath, new[] { "smi", "-rgc" }, allowPkexec: interactive);
+            HasClockLock &= r == null;
             if (r != null)
                 okCount++;
             else
@@ -336,6 +344,7 @@ public class LinuxNvidiaGpuControl : IGpuControl
                     okCount++;
                     nvmlResult = stdout;
                     LastApplyResetRequired = false;
+                    HasClockOffsets = reqCore != 0 || reqMem != 0;
                     Helpers.Logger.WriteLine($"NVIDIA: nvml-clocks => {nvmlResult}");
                 }
                 else
@@ -387,6 +396,7 @@ public class LinuxNvidiaGpuControl : IGpuControl
     private void HandleResetRequired(int reqCore, int reqMem)
     {
         LastApplyResetRequired = true;
+        HasClockOffsets = false;
 
         if (reqCore != 0 || reqMem != 0)
         {

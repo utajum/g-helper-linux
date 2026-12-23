@@ -650,8 +650,9 @@ public class ModeControl
             int gpuClockCore = Helpers.AppConfig.GetMode("gpu_clock_core");
             int gpuClockMem = Helpers.AppConfig.GetMode("gpu_clock_mem");
             bool nvmlOk = nvCtl.IsClockOffsetSupported();
-            bool haveOffsets = nvmlOk && (gpuClockCore != 0 || gpuClockMem != 0);
-            if (gpuPowerLim > 0 || haveOffsets || gpuClockLock > 0)
+            // A mode with stock clocks resets the clocks of the mode before it.
+            bool haveOffsets = nvmlOk && (gpuClockCore != 0 || gpuClockMem != 0 || nvCtl.HasClockOffsets);
+            if (gpuPowerLim > 0 || haveOffsets || gpuClockLock > 0 || nvCtl.HasClockLock)
             {
                 nvCtl.ApplyAll(
                     gpuPowerLim > 0 ? gpuPowerLim : null,
