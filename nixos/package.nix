@@ -79,6 +79,7 @@ rec {
     runtimeId = "linux-x64";
     selfContainedBuild = true;
     executables = [ "ghelper" ];
+    dotnetFlags = [ "-p:Version=${version}" ];
 
     runtimeDeps = [
       fontconfig
