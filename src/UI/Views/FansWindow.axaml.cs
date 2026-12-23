@@ -425,7 +425,13 @@ public partial class FansWindow : Window
     }
 
     private void ButtonTabCpu_Click(object? sender, RoutedEventArgs e) => ToggleNavigation(0);
-    private void ButtonTabGpu_Click(object? sender, RoutedEventArgs e) => ToggleNavigation(1);
+    private async void ButtonTabGpu_Click(object? sender, RoutedEventArgs e)
+    {
+        ToggleNavigation(1);
+        // A dGPU that sleeps since the app start has not told yet which rows it supports
+        if (App.GpuControl is Gpu.NVidia.LinuxNvidiaGpuControl nv && await Task.Run(nv.WakeForInfo))
+            LoadGpuTuning();
+    }
     private void ButtonTabAdvanced_Click(object? sender, RoutedEventArgs e) => ToggleNavigation(2);
 
     /// <summary>Prefetch the nvidia-smi/NVML-backed values on a worker (each
