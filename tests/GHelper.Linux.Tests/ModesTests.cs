@@ -59,12 +59,14 @@ public static class ModesTests
             AppConfig.Set("app_profiles", "exe:steam|3\nsteam:570|13\nexe:/usr/bin/blender|1");
             AppConfig.Set("performance_0", 3);
             AppConfig.Set("performance_1", 13);
+            AppConfig.Set("performance_2", 3);
 
             Modes.Remove(3);
 
             Harness.AssertEqual("steam:570|13\nexe:/usr/bin/blender|1", AppConfig.GetString("app_profiles"), "only mode 3 rules dropped");
             Harness.AssertEqual(0, AppConfig.Get("performance_0"), "battery memory back to Balanced");
             Harness.AssertEqual(13, AppConfig.Get("performance_1"), "AC memory on another mode untouched");
+            Harness.AssertEqual(0, AppConfig.Get("performance_2"), "USB-C charger memory back to Balanced");
         });
 
         Harness.Scenario("Modes_SetBase_OnlyCustomModes", _ =>

@@ -983,8 +983,10 @@ public partial class FansWindow : Window
     {
         if (!Mode.Modes.IsCurrentCustom())
             return;
-        Mode.Modes.Remove(Mode.Modes.GetCurrent());
+        // Switch first: the reset of the power limits needs the base of the old mode
+        int mode = Mode.Modes.GetCurrent();
         SwitchMode(0);
+        Mode.Modes.Remove(mode);
         App.RefreshTrayMenu();
     }
 

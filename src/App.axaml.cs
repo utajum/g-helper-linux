@@ -902,7 +902,8 @@ public class App : Application
         // Performance modes
         foreach (var (id, name) in Modes.GetDictionary())
         {
-            var item = new NativeMenuItem(name);
+            // A tray menu reads one "_" as a shortcut mark
+            var item = new NativeMenuItem(name.Replace("_", "__"));
             item.Click += (_, _) => { Mode?.SetPerformanceMode(id, true); UpdateTrayIcon(); MainWindowInstance?.RefreshPerformanceMode(); };
             menu.Add(item);
         }

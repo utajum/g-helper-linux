@@ -193,7 +193,7 @@ public static class Modes
 
         // A mode added later reuses this slot: drop links to the old mode.
         AppProfiles.ForgetMode(mode);
-        foreach (var key in new[] { "performance_0", "performance_1" })
+        foreach (var key in new[] { "performance_0", "performance_1", "performance_2" })
             if (Helpers.AppConfig.Get(key, -1) == mode)
                 Helpers.AppConfig.Set(key, 0);
     }
