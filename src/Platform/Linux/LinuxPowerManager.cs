@@ -199,7 +199,9 @@ public class LinuxPowerManager : IPowerManager
                 }
             }
 
-            SysfsHelper.WriteAttribute(SysfsHelper.PlatformProfile, profile);
+            // The kernel refuses "custom" in the aggregated file (EINVAL): the gamezone class node takes it.
+            SysfsHelper.WriteAttribute(
+                profile == "custom" ? Lenovo.LenovoSysfs.ProfilePath() : SysfsHelper.PlatformProfile, profile);
             return;
         }
 

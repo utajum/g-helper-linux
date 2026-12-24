@@ -6,7 +6,8 @@ namespace GHelper.Linux.Platform.Linux.Lenovo;
 ///
 ///   Performance modes:
 ///     /sys/firmware/acpi/platform_profile (lenovo-wmi-gamezone on Legion/LOQ,
-///       DYTC via ideapad-laptop on IdeaPads)
+///       DYTC via ideapad-laptop on IdeaPads); the class node of gamezone tells
+///       the current mode
 ///     Fallback for pre-SmartFan models (Legion Y530/Y540, Y7000 2018-2019):
 ///       ideapad fan_mode (0=Super Silent, 1=Standard, 4=Efficient Thermal)
 ///
@@ -128,7 +129,7 @@ public class LinuxLenovoWmi : IHardwareControl
     public int GetThrottleThermalPolicy()
     {
         // Primary: platform_profile (gamezone or DYTC)
-        var profile = SysfsHelper.ReadAttribute(SysfsHelper.PlatformProfile);
+        var profile = SysfsHelper.ReadAttribute(LenovoSysfs.ProfilePath());
         if (profile != null)
             return MapProfileToMode(profile);
 
@@ -405,7 +406,7 @@ public class LinuxLenovoWmi : IHardwareControl
             return false;
 
         // Firmware rejects writes (-EBUSY) unless platform_profile is "custom"
-        var profile = SysfsHelper.ReadAttribute(SysfsHelper.PlatformProfile);
+        var profile = SysfsHelper.ReadAttribute(LenovoSysfs.ProfilePath());
         if (profile != null && profile != "custom")
         {
             if (!SwitchToCustomProfile(profile))
@@ -648,7 +649,7 @@ public class LinuxLenovoWmi : IHardwareControl
 
     private void ProfileWatchLoop()
     {
-        string? last = SysfsHelper.ReadAttribute(SysfsHelper.PlatformProfile);
+        string? last = SysfsHelper.ReadAttribute(LenovoSysfs.ProfilePath());
 
         while (_watching)
         {
@@ -657,7 +658,7 @@ public class LinuxLenovoWmi : IHardwareControl
             string? current;
             try
             {
-                current = SysfsHelper.ReadAttribute(SysfsHelper.PlatformProfile);
+                current = SysfsHelper.ReadAttribute(LenovoSysfs.ProfilePath());
             }
             catch
             {
