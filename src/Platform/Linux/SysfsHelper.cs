@@ -37,8 +37,8 @@ public static class SysfsHelper
     public const string CpuFreq = "/sys/devices/system/cpu/cpufreq";
     public const string IntelPstate = "/sys/devices/system/cpu/intel_pstate";
     public const string DmiId = "/sys/class/dmi/id";
-    public const string PlatformProfile = "/sys/firmware/acpi/platform_profile";
-    public const string PlatformProfileChoices = "/sys/firmware/acpi/platform_profile_choices";
+    public static readonly string PlatformProfile = HostPath("/sys/firmware/acpi/platform_profile");
+    public static readonly string PlatformProfileChoices = HostPath("/sys/firmware/acpi/platform_profile_choices");
     public const string PcieAspm = "/sys/module/pcie_aspm/parameters/policy";
 
     // Firmware-attributes path resolution cache

@@ -94,8 +94,18 @@ public static class LenovoDetection
         return false;
     }
 
-    /// <summary>Extreme mode: gamezone max-power profile (SmartFan >= 6).</summary>
-    public static bool HasExtremeProfile() => HasProfileChoice("max-power");
+    /// <summary>Profile of the Performance mode. With Extreme, gamezone of Linux 6.17 and 6.18 calls it
+    /// "balanced-performance"; LenovoLegionLinux 0.0.20 (has no low-power) uses that name for custom.</summary>
+    public static string PerformanceProfile() =>
+        LenovoSysfs.GamezoneProfilePath() != null && HasProfileChoice("low-power") && HasProfileChoice("balanced-performance")
+            ? "balanced-performance" : "performance";
+
+    /// <summary>Profile of the Extreme mode (SmartFan >= 6): max-power, "performance" on Linux 6.17
+    /// and 6.18, or null.</summary>
+    public static string? ExtremeProfile() =>
+        HasProfileChoice("max-power") ? "max-power" : PerformanceProfile() != "performance" ? "performance" : null;
+
+    public static bool HasExtremeProfile() => ExtremeProfile() != null;
 
     /// <summary>Custom (God-mode) profile - required for PPT writes.</summary>
     public static bool HasCustomProfile() => HasProfileChoice("custom");

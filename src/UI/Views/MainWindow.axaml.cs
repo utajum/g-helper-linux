@@ -337,7 +337,7 @@ public partial class MainWindow : Window
             ToolTip.SetTip(buttonSilent, "Quiet - power button LED: blue");
             ToolTip.SetTip(buttonBalanced, "Balanced - power button LED: white");
             ToolTip.SetTip(buttonTurbo,
-                Helpers.AppConfig.GetString("platform_profile_1") == "max-power"
+                Helpers.AppConfig.GetString("platform_profile_1", "") == Platform.Linux.Lenovo.LenovoDetection.ExtremeProfile()
                     ? "Extreme (max-power) - power button LED: purple"
                     : "Performance - power button LED: red");
         }
