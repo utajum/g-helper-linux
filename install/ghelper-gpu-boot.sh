@@ -355,16 +355,15 @@ dgpu_foreign_driver() {
     return 1
 }
 
-# True if a PCI device other than $1 has the internal panel (eDP) connected.
+# True if the internal panel (eDP) is on another PCI device and not on $1.
 panel_is_elsewhere() {
-    local other status
-    for other in "$PCI_DEVICES"/*; do
-        [[ "$other" != "$1" ]] || continue
-        for status in "$other"/drm/card*/card*-eDP-*/status; do
-            [[ "$(cat "$status" 2>/dev/null)" == "connected" ]] && return 0
-        done
+    local status elsewhere=1
+    for status in "$PCI_DEVICES"/*/drm/card*/card*-eDP-*/status; do
+        [[ "$(cat "$status" 2>/dev/null)" == "connected" ]] || continue
+        [[ "$status" != "$1"/* ]] || return 1
+        elsewhere=0
     done
-    return 1
+    return $elsewhere
 }
 
 # Bus address of the discrete GPU, for the ebpf backend.

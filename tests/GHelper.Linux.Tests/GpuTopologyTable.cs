@@ -60,7 +60,7 @@ public static class GpuTopologyTable
             Suspended(sb, Nvidia);
         }, true, false, Nvidia, Nvidia, "suspended", GpuBackendKind.Ebpf),
 
-        new("G14 MUX Ultimate, panel on NVIDIA", sb =>
+        new("AMD iGPU and NVIDIA both with boot_vga=1, panel on NVIDIA", sb =>
         {
             sb.WriteFakeAsusPlatform();
             sb.WriteFakeAmdIgpuDevice();
