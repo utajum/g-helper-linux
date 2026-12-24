@@ -299,6 +299,7 @@ public static class Scenarios
         LedTrigger_ListedActive();
         LedTrigger_ListedInactive();
         LedTrigger_NotListed();
+        BatteryHealth_ReadsEnergyOrCharge();
         Pkexec_FallsBackToRun0();
         Pkexec_Run0RefusalIsExit127();
     }
@@ -2470,6 +2471,25 @@ public static class Scenarios
             Assert(!t.Listed, "not listed");
             Assert(!t.Active, "not active");
             Assert(!SysfsHelper.ParseLedTrigger(null, "ideapad-auto").Listed, "no file");
+        });
+
+    // Firmware with the mA power unit in _BIX: charge_* files, no energy_* files.
+
+    static void BatteryHealth_ReadsEnergyOrCharge()
+        => Scenario(nameof(BatteryHealth_ReadsEnergyOrCharge), sb =>
+        {
+            string bat = Path.Combine(sb.ConfigDir, "BAT0");
+            Directory.CreateDirectory(bat);
+            var power = new LinuxPowerManager();
+            typeof(LinuxPowerManager).GetField("_batteryDir", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)!.SetValue(power, bat);
+
+            File.WriteAllText(Path.Combine(bat, "charge_full"), "4326000\n");
+            File.WriteAllText(Path.Combine(bat, "charge_full_design"), "4880000\n");
+            AssertEqual(88, power.GetBatteryHealth(), "charge");
+
+            File.WriteAllText(Path.Combine(bat, "energy_full"), "73000000\n");
+            File.WriteAllText(Path.Combine(bat, "energy_full_design"), "90000000\n");
+            AssertEqual(81, power.GetBatteryHealth(), "energy");
         });
 
     // openSUSE Tumbleweed: pkexec is an optional package, run0 is installed.

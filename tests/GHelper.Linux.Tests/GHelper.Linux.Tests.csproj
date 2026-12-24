@@ -92,6 +92,8 @@
     <Compile Include="../../src/Mode/PowerLimitBounds.cs" />
     <Compile Include="../../src/Mode/CpuPowerLimitSupport.cs" />
     <Compile Include="../../src/Platform/Linux/SysfsHelper.cs" />
+    <Compile Include="../../src/Platform/Linux/LinuxPowerManager.cs" />
+    <Compile Include="../../src/Platform/Linux/Cosmic.cs" />
     <!-- PlasmaPanelLayout: KDE panel list parsing and work area maths, no desktop needed. -->
     <Compile Include="../../src/Platform/Linux/PlasmaPanelLayout.cs" />
     <Compile Include="../../src/Platform/Linux/Cs35l56SoftVolume.cs" />

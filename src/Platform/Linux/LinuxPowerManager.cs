@@ -414,8 +414,7 @@ public class LinuxPowerManager : IPowerManager
         if (_batteryDir == null)
             return -1;
 
-        int fullCharge = SysfsHelper.ReadInt(Path.Combine(_batteryDir, "energy_full"), -1);
-        int designCapacity = SysfsHelper.ReadInt(Path.Combine(_batteryDir, "energy_full_design"), -1);
+        var (fullCharge, designCapacity, _) = SysfsHelper.ReadBatteryCapacity(_batteryDir);
 
         if (fullCharge < 0 || designCapacity <= 0)
             return -1;
