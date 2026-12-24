@@ -29,7 +29,7 @@ public static class SysfsHelper
     public const string AsusWmiPlatform = "/sys/devices/platform/asus-nb-wmi";
     public const string AsusBusPlatform = "/sys/bus/platform/devices/asus-nb-wmi";
     public const string FirmwareAttributes = "/sys/class/firmware-attributes/asus-armoury/attributes";
-    public const string PowerSupply = "/sys/class/power_supply";
+    public static readonly string PowerSupply = HostPath("/sys/class/power_supply");
     public const string Backlight = "/sys/class/backlight";
     public const string Leds = "/sys/class/leds";
     public const string Thermal = "/sys/class/thermal";

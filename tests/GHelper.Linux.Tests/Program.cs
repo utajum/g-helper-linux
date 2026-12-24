@@ -52,6 +52,7 @@ public static class Program
             HotkeyMapTests.RunAll();
             Cs35l56SoftVolumeTests.RunAll();
             HeadsetModelTests.RunAll();
+            ThinkPadChargeTests.RunAll();
             CliTests.RunAll();
             MatrixTextTests.RunAll();
             KeyboardTests.RunAll();

@@ -311,6 +311,10 @@ ACTION=="add|change", SUBSYSTEM=="module", KERNEL=="lenovo_wmi_other", \
 SUBSYSTEM=="power_supply", ATTR{type}=="Battery", \
   RUN+="/bin/sh -c '[ ! -f $sys$devpath/charge_types ] || chmod 0666 $sys$devpath/charge_types'"
 
+# ThinkPad battery: the end threshold cannot go below this start threshold
+SUBSYSTEM=="power_supply", ATTR{type}=="Battery", \
+  RUN+="/bin/sh -c '[ ! -f $sys$devpath/charge_control_start_threshold ] || chmod 0666 $sys$devpath/charge_control_start_threshold'"
+
 # lenovo_wmi_other hwmon: manual fan target RPM (kernel 7.0+).
 # fanN_target is RW (0 = auto); min/max/div stay read-only.
 SUBSYSTEM=="hwmon", ATTR{name}=="lenovo_wmi_other", \

@@ -276,7 +276,17 @@ public class LinuxLenovoWmi : IHardwareControl
         {
             string path = Path.Combine(_batteryDir, "charge_control_end_threshold");
             if (File.Exists(path))
-                return SysfsHelper.WriteInt(path, percent);
+            {
+                // ThinkPad: charging begins below the start threshold, and the kernel refuses an end threshold below it.
+                string startPath = Path.Combine(_batteryDir, "charge_control_start_threshold");
+                int start = SysfsHelper.ReadInt(startPath, 0);
+                if (start >= percent)
+                    SysfsHelper.WriteInt(startPath, percent - 5);
+                bool ok = SysfsHelper.WriteInt(path, percent);
+                if (ok && percent == 100 && start > 0)
+                    SysfsHelper.WriteInt(startPath, 95);
+                return ok;
+            }
         }
 
         // Conservation mode is a fixed cap: enable it for any requested limit
