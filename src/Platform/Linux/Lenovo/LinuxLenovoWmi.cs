@@ -285,7 +285,12 @@ public class LinuxLenovoWmi : IHardwareControl
 
         var chargeTypes = LenovoSysfs.BatteryChargeTypes();
         if (chargeTypes != null)
+        {
+            // Rapid charge has no cap: "Standard" would only switch it off.
+            if (!conserve && SysfsHelper.ReadAttribute(chargeTypes)?.Contains("[Fast]") == true)
+                return true;
             return SysfsHelper.WriteAttribute(chargeTypes, conserve ? "Long_Life" : "Standard");
+        }
 
         var conservation = LenovoSysfs.IdeapadAttr("conservation_mode");
         if (conservation != null)
