@@ -1331,6 +1331,14 @@ public class App : Application
 
             GHelper.Linux.Display.MiniLed.Reapply(Wmi);
 
+            // TUF keyboards on I2C stay dark after sleep until they get this report again.
+            if (AppConfig.IsTUF())
+                Task.Run(() =>
+                {
+                    for (int i = 0; i < 5 && !USB.HidrawHelper.DisableBacklightOobe(); i++)
+                        Thread.Sleep(1000);
+                });
+
             // Restore keyboard brightness (firmware may reset on suspend).
             try
             { USB.Aura.ApplyConfiguredBrightness("Resume"); }
