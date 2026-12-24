@@ -31,7 +31,8 @@ public class LinuxNvidiaGpuControl : IGpuControl
     {
         _hwmonDir = SysfsHelper.FindHwmonByName("nvidia");
         _gpuName = ReadGpuName();
-        _available = !string.IsNullOrEmpty(_gpuName);
+        // Without nvidia-smi the GPU load poll fails until GpuQueryGate holds every GPU query.
+        _available = !string.IsNullOrEmpty(_gpuName) && HasNvidiaSmi();
 
         if (_available)
         {
@@ -39,7 +40,7 @@ public class LinuxNvidiaGpuControl : IGpuControl
         }
         else
         {
-            Helpers.Logger.WriteLine("NVIDIA GPU not available (driver not loaded or no GPU)");
+            Helpers.Logger.WriteLine("NVIDIA GPU not available (driver not loaded, nvidia-smi not found or no GPU)");
         }
     }
 
@@ -781,6 +782,10 @@ public class LinuxNvidiaGpuControl : IGpuControl
         }
         return null;
     }
+
+    private static bool HasNvidiaSmi() =>
+        (Environment.GetEnvironmentVariable("PATH") ?? "").Split(':')
+            .Any(dir => dir.Length > 0 && File.Exists(Path.Combine(dir, "nvidia-smi")));
 
     // Circuit breaker: when the dGPU is wedged/absent, nvidia-smi hangs until its
     // timeout on every call. Without this, pollers (tray, Fans live readout) keep
