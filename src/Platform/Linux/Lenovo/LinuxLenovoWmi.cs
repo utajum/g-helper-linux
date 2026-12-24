@@ -11,7 +11,7 @@ namespace GHelper.Linux.Platform.Linux.Lenovo;
 ///     Fallback for pre-SmartFan models (Legion Y530/Y540, Y7000 2018-2019):
 ///       ideapad fan_mode (0=Super Silent, 1=Standard, 4=Efficient Thermal)
 ///
-///   Fan RPM: hwmon lenovo_wmi_other / yogafan / acpi_fan (fan{N}_input).
+///   Fan RPM: hwmon in LenovoSysfs.FanHwmonNames (fan{N}_input).
 ///   Fan curves: no mainline interface - reported unsupported.
 ///
 ///   Battery: charge_control_end_threshold when present, else the battery
