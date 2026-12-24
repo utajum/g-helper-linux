@@ -26,6 +26,7 @@ export PATH
 
 MODPROBE_DEST="/etc/modprobe.d/ghelper-gpu-block.conf"
 UDEV_DEST="/etc/udev/rules.d/50-ghelper-remove-dgpu.rules"
+PCI_DEVICES="/sys/bus/pci/devices"
 TRIGGER_DIR="/etc/ghelper"
 TRIGGER_DEST="$TRIGGER_DIR/pending-gpu-mode"
 PERSISTENT_DEST="$TRIGGER_DIR/persistent-gpu-mode"
@@ -69,9 +70,12 @@ install nvidia_uvm /bin/false
 install nvidia_wmi_ec_backlight /bin/false
 # Open-source NVIDIA driver
 install nouveau /bin/false
-# AMD dGPU driver
-install amdgpu /bin/false
 GHELPER_EOF
+            # amdgpu also drives AMD iGPUs: block it only for an AMD dGPU on the bus.
+            if [[ $(grep -ls ^0x03 "$PCI_DEVICES"/*/class | wc -l) -gt 1 ]] \
+                && ! grep -qs 0x10de "$PCI_DEVICES"/*/vendor; then
+                printf '# AMD dGPU driver\ninstall amdgpu /bin/false\n' >> "$MODPROBE_DEST"
+            fi
             chmod 644 "$MODPROBE_DEST"
 
             # Udev rule: remove dGPU PCI devices from bus on add.

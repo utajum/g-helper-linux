@@ -646,6 +646,40 @@ test_31_dgpu_missing_boot_vga() {
     expect_log_contains "amdgpu drives dGPU" || return 1
 }
 
+# AMD GPU of class 0x0380: no boot_vga file. Args: <bdf> <eDP status>
+add_amd_0380() {
+    add_pci_device "$1" 0x1002 0 amdgpu 0x038000
+    local dev="$SANDBOX/sys/bus/pci/devices/$1"
+    rm -f "$dev/boot_vga"
+    mkdir -p "$dev/drm/card1/card1-eDP-1"
+    echo "$2" > "$dev/drm/card1/card1-eDP-1/status"
+}
+
+# 123: Radeon 890M iGPU (class 0x0380) drives the panel -> not a dGPU, Eco applies.
+test_123_igpu_0380_with_panel() {
+    set_legacy_dgpu 0
+    set_legacy_mux  1
+    add_module amdgpu
+    add_amd_0380 0000:65:00.0 connected
+    set_trigger eco
+    run_boot_script || return 1
+    expect_log_NOT_contains "amdgpu drives dGPU" || return 1
+    expect_log_contains "dgpu_disable=1 confirmed" || return 1
+}
+
+# 124: AMD dGPU of class 0x0380, its MUX panel link is off -> still refused.
+test_124_amd_dgpu_0380_without_panel() {
+    set_legacy_dgpu 0
+    set_legacy_mux  1
+    add_module amdgpu
+    add_pci_device 0000:65:00.0 0x1002 1 amdgpu
+    add_amd_0380 0000:03:00.0 disconnected
+    set_trigger eco
+    run_boot_script || return 1
+    expect_log_contains "amdgpu drives dGPU" || return 1
+    expect_log_NOT_contains "dgpu_disable=1 confirmed" || return 1
+}
+
 # 32: dGPU has driver bound but vendor file is missing. Probe skips silently.
 test_32_dgpu_missing_vendor() {
     set_legacy_dgpu 0
@@ -2109,6 +2143,8 @@ for name in \
     30_multiple_nv_dgpus \
     125_release_nvidia_on_any_bus \
     31_dgpu_missing_boot_vga \
+    123_igpu_0380_with_panel \
+    124_amd_dgpu_0380_without_panel \
     32_dgpu_missing_vendor \
     33_trigger_with_whitespace \
     34_trigger_newline_only \
