@@ -505,6 +505,11 @@ public static class Spanish
         ["undervolt_locked"] = "El undervolting está bloqueado por la BIOS en este portátil.",
         ["undervolt_cpu"] = "CPU",
         ["undervolt_auto_apply"] = "Aplicar automáticamente al cambiar de modo",
+        ["undervolt_per_core"] = "Por núcleo (avanzado)",
+        ["undervolt_per_core_unavailable"] = "El ajuste por núcleo no está disponible: no se pudieron identificar los núcleos de la CPU.",
+        ["undervolt_per_core_refused"] = "La CPU {0} no aceptó {1}, así que todos los núcleos se pusieron a 0.",
+        ["undervolt_per_core_reset_failed"] = "La CPU {0} no aceptó {1} y no se pudo restablecer a 0. Reinicia el ordenador.",
+        ["undervolt_fastest_core"] = "La CPU clasifica este núcleo entre los más rápidos.",
 
         // BATTERY INFO WINDOW
         ["battery_info_title"] = "Información de la batería",

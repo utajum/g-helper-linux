@@ -249,6 +249,8 @@ internal static class Hungarian
         ["FansWindow.sliderRyzenMinGfx"] = "Az integrált GPU legkisebb órajele.",
         ["FansWindow.buttonRyzenApply"] = "Most beírja a kijelölt AMD korlátokat a processzorba a ryzenadj-en át.",
         ["FansWindow.sliderCpuUV"] = "CPU alulfeszültség. A negatívabb alacsonyabb feszültséget jelent: hűvösebb és halkabb. A túl sok összeomlást vagy lefagyást okozhat. Kezdd kicsiben; újraindításkor visszaáll.",
+        ["FansWindow.checkPerCoreUV"] = "Külön eltolás minden maghoz a közös érték helyett. Egyes magok alacsonyabbra mehetnek, mint mások: egyszerre csak egyet módosítson, és tesztelje.",
+        ["coreUV"] = "Ennek a magnak az alulfeszültsége. Ugyanazok a kockázatok, mint a CPU alulfeszültségnél.",
         ["FansWindow.sliderIgpuUV"] = "Az integrált GPU alulfeszültsége. Ugyanazok a kockázatok, mint a CPU alulfeszültségnél.",
         ["FansWindow.sliderCpuTemp"] = "A CPU célhőmérséklete. A CPU lassít, hogy alatta maradjon. Az Alkalmaz gombbal érvényesül.",
         ["FansWindow.buttonApplyUV"] = "Most beírja az alulfeszültséget és a célhőmérsékletet a processzorba.",

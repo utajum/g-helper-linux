@@ -508,6 +508,11 @@ public static class Greek
         ["undervolt_locked"] = "Το undervolting είναι κλειδωμένο από το BIOS σε αυτόν τον φορητό.",
         ["undervolt_cpu"] = "CPU",
         ["undervolt_auto_apply"] = "Αυτόματη εφαρμογή στην αλλαγή λειτουργίας",
+        ["undervolt_per_core"] = "Ανά πυρήνα (για προχωρημένους)",
+        ["undervolt_per_core_unavailable"] = "Η ρύθμιση ανά πυρήνα δεν είναι διαθέσιμη: δεν ήταν δυνατή η αναγνώριση των πυρήνων της CPU.",
+        ["undervolt_per_core_refused"] = "Η CPU {0} δεν δέχτηκε την τιμή {1}, γι' αυτό όλοι οι πυρήνες ορίστηκαν στο 0.",
+        ["undervolt_per_core_reset_failed"] = "Η CPU {0} δεν δέχτηκε την τιμή {1} και η επαναφορά στο 0 απέτυχε. Κάντε επανεκκίνηση του υπολογιστή.",
+        ["undervolt_fastest_core"] = "Η CPU κατατάσσει αυτόν τον πυρήνα στους ταχύτερούς της.",
 
         // BATTERY INFO WINDOW
         ["battery_info_title"] = "Πληροφορίες μπαταρίας",

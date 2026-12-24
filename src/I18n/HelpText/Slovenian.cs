@@ -249,6 +249,8 @@ internal static class Slovenian
         ["FansWindow.sliderRyzenMinGfx"] = "Najmanjši takt vgrajene GPU.",
         ["FansWindow.buttonRyzenApply"] = "Zdaj zapiše v CPU izbrane omejitve AMD prek ryzenadj.",
         ["FansWindow.sliderCpuUV"] = "Znižanje napetosti CPU. Bolj negativno pomeni nižjo napetost: hladneje in tišje. Preveč lahko sistem sesuje ali zamrzne. Začnite rahlo; po ponovnem zagonu se ponastavi.",
+        ["FansWindow.checkPerCoreUV"] = "Odmik za vsako jedro namesto enega za vsa. Nekatera jedra prenesejo nižje vrednosti kot druga: spreminjajte po eno in ga preizkusite.",
+        ["coreUV"] = "Znižanje napetosti tega jedra. Enaka tveganja kot pri znižanju napetosti CPU.",
         ["FansWindow.sliderIgpuUV"] = "Znižanje napetosti vgrajene GPU. Enaka tveganja kot pri znižanju napetosti CPU.",
         ["FansWindow.sliderCpuTemp"] = "Ciljna temperatura CPU. CPU se upočasni, da ostane pod njo. Uporabi se z gumbom Uporabi.",
         ["FansWindow.buttonApplyUV"] = "Zdaj zapiše v CPU znižanje napetosti in ciljno temperaturo.",

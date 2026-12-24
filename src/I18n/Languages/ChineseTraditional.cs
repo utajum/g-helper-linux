@@ -508,6 +508,11 @@ public static class ChineseTraditional
         ["undervolt_locked"] = "此筆電的 BIOS 已鎖定降壓。",
         ["undervolt_cpu"] = "CPU",
         ["undervolt_auto_apply"] = "模式切換時自動套用",
+        ["undervolt_per_core"] = "依核心設定（進階）",
+        ["undervolt_per_core_unavailable"] = "無法依核心設定：未能識別 CPU 核心。",
+        ["undervolt_per_core_refused"] = "CPU {0} 未接受 {1}，因此所有核心已設為 0。",
+        ["undervolt_per_core_reset_failed"] = "CPU {0} 未接受 {1}，且重設為 0 失敗。請重新開機。",
+        ["undervolt_fastest_core"] = "CPU 將此核心評為最快的核心之一。",
 
         // BATTERY INFO WINDOW
         ["battery_info_title"] = "電池資訊",

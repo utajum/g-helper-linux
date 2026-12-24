@@ -249,6 +249,8 @@ internal static class Spanish
         ["FansWindow.sliderRyzenMinGfx"] = "Frecuencia mínima de la GPU integrada.",
         ["FansWindow.buttonRyzenApply"] = "Escribe ahora en la CPU los límites AMD seleccionados mediante ryzenadj.",
         ["FansWindow.sliderCpuUV"] = "Undervolt de la CPU. Más negativo es menos voltaje: más fresca y silenciosa. Demasiado puede colgar o congelar el sistema. Empieza poco a poco; se reinicia al reiniciar.",
+        ["FansWindow.checkPerCoreUV"] = "Un offset para cada núcleo en lugar de uno para todos. Algunos núcleos pueden bajar más que otros: cambia uno cada vez y pruébalo.",
+        ["coreUV"] = "Undervolt de este núcleo. Mismos riesgos que el undervolt de la CPU.",
         ["FansWindow.sliderIgpuUV"] = "Undervolt de la GPU integrada. Mismos riesgos que el undervolt de la CPU.",
         ["FansWindow.sliderCpuTemp"] = "Temperatura objetivo de la CPU. La CPU se ralentiza para quedarse por debajo. Se aplica con Aplicar.",
         ["FansWindow.buttonApplyUV"] = "Escribe ahora el undervolt y la temperatura objetivo en la CPU.",

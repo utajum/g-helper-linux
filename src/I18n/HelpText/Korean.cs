@@ -249,6 +249,8 @@ internal static class Korean
         ["FansWindow.sliderRyzenMinGfx"] = "내장 GPU의 최소 클럭.",
         ["FansWindow.buttonRyzenApply"] = "선택한 AMD 제한을 지금 ryzenadj로 CPU에 기록합니다.",
         ["FansWindow.sliderCpuUV"] = "CPU 언더볼트. 음수가 클수록 전압이 낮아져 더 시원하고 조용해집니다. 너무 낮추면 시스템이 충돌하거나 멈출 수 있습니다. 조금씩 시작하세요. 재부팅하면 초기화됩니다.",
+        ["FansWindow.checkPerCoreUV"] = "모든 코어에 하나가 아니라 코어마다 오프셋을 설정합니다. 다른 코어보다 더 낮출 수 있는 코어도 있습니다. 한 번에 하나씩 바꾸고 테스트하세요.",
+        ["coreUV"] = "이 코어의 언더볼트. CPU 언더볼트와 같은 위험이 있습니다.",
         ["FansWindow.sliderIgpuUV"] = "내장 GPU의 언더볼트. CPU 언더볼트와 같은 위험이 있습니다.",
         ["FansWindow.sliderCpuTemp"] = "CPU 목표 온도. CPU가 이 온도 아래로 유지되도록 느려집니다. 적용을 누르면 적용됩니다.",
         ["FansWindow.buttonApplyUV"] = "언더볼트와 목표 온도를 지금 CPU에 기록합니다.",

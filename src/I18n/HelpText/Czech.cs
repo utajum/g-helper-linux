@@ -249,6 +249,8 @@ internal static class Czech
         ["FansWindow.sliderRyzenMinGfx"] = "Minimální takt integrované GPU.",
         ["FansWindow.buttonRyzenApply"] = "Zapíše teď do CPU vybrané limity AMD přes ryzenadj.",
         ["FansWindow.sliderCpuUV"] = "Podvoltování CPU. Zápornější hodnota znamená nižší napětí: chladnější a tišší. Příliš moc může systém shodit nebo zamrazit. Začněte zlehka; po restartu se vrátí.",
+        ["FansWindow.checkPerCoreUV"] = "Offset pro každé jádro místo jednoho pro všechna. Některá jádra snesou nižší hodnoty než jiná: měňte vždy jen jedno a otestujte ho.",
+        ["coreUV"] = "Podvoltování tohoto jádra. Stejná rizika jako u podvoltování CPU.",
         ["FansWindow.sliderIgpuUV"] = "Podvoltování integrované GPU. Stejná rizika jako u podvoltování CPU.",
         ["FansWindow.sliderCpuTemp"] = "Cílová teplota CPU. CPU zpomalí, aby zůstal pod ní. Použije se tlačítkem Použít.",
         ["FansWindow.buttonApplyUV"] = "Zapíše teď do CPU podvoltování a cílovou teplotu.",

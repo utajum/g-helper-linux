@@ -249,6 +249,8 @@ internal static class Dutch
         ["FansWindow.sliderRyzenMinGfx"] = "Minimale kloksnelheid van de geïntegreerde GPU.",
         ["FansWindow.buttonRyzenApply"] = "Schrijft nu de geselecteerde AMD-limieten via ryzenadj naar de CPU.",
         ["FansWindow.sliderCpuUV"] = "CPU-undervolt. Negatiever betekent lagere spanning: koeler en stiller. Te ver kan het systeem laten crashen of vastlopen. Begin klein; wordt bij herstart teruggezet.",
+        ["FansWindow.checkPerCoreUV"] = "Een offset per core in plaats van één voor alle cores. Sommige cores kunnen lager dan andere: wijzig er één tegelijk en test die.",
+        ["coreUV"] = "Undervolt van deze core. Dezelfde risico's als de CPU-undervolt.",
         ["FansWindow.sliderIgpuUV"] = "Undervolt van de geïntegreerde GPU. Dezelfde risico's als de CPU-undervolt.",
         ["FansWindow.sliderCpuTemp"] = "Doeltemperatuur van de CPU. De CPU vertraagt om eronder te blijven. Wordt met Toepassen gezet.",
         ["FansWindow.buttonApplyUV"] = "Schrijft de undervolt en doeltemperatuur nu naar de CPU.",

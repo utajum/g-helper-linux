@@ -249,6 +249,8 @@ internal static class Turkish
         ["FansWindow.sliderRyzenMinGfx"] = "Dahili GPU'nun en düşük saat hızı.",
         ["FansWindow.buttonRyzenApply"] = "Seçili AMD sınırlarını şimdi ryzenadj üzerinden CPU'ya yazar.",
         ["FansWindow.sliderCpuUV"] = "CPU voltaj düşürme. Daha negatif daha düşük voltaj demektir: daha serin ve sessiz. Fazlası sistemi çökertebilir veya dondurabilir. Küçük başla; yeniden başlatmada sıfırlanır.",
+        ["FansWindow.checkPerCoreUV"] = "Hepsi için tek değer yerine her çekirdek için ayrı ofset. Bazı çekirdekler diğerlerinden daha düşüğe inebilir: her seferinde birini değiştirip test edin.",
+        ["coreUV"] = "Bu çekirdeğin voltaj düşürmesi. CPU voltaj düşürmesiyle aynı riskler.",
         ["FansWindow.sliderIgpuUV"] = "Dahili GPU'nun voltaj düşürmesi. CPU voltaj düşürmesiyle aynı riskler.",
         ["FansWindow.sliderCpuTemp"] = "CPU hedef sıcaklığı. CPU altında kalmak için yavaşlar. Uygula ile uygulanır.",
         ["FansWindow.buttonApplyUV"] = "Voltaj düşürmeyi ve hedef sıcaklığı şimdi CPU'ya yazar.",

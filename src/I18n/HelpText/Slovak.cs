@@ -249,6 +249,8 @@ internal static class Slovak
         ["FansWindow.sliderRyzenMinGfx"] = "Minimálny takt integrovanej GPU.",
         ["FansWindow.buttonRyzenApply"] = "Zapíše teraz do CPU vybrané limity AMD cez ryzenadj.",
         ["FansWindow.sliderCpuUV"] = "Podpätie CPU. Zápornejšia hodnota znamená nižšie napätie: chladnejší a tichší. Priveľa môže systém zhodiť alebo zamraziť. Začnite zľahka; po reštarte sa vráti.",
+        ["FansWindow.checkPerCoreUV"] = "Offset pre každé jadro namiesto jedného pre všetky. Niektoré jadrá znesú nižšie hodnoty ako iné: meňte vždy len jedno a otestujte ho.",
+        ["coreUV"] = "Podpätie tohto jadra. Rovnaké riziká ako pri podpätí CPU.",
         ["FansWindow.sliderIgpuUV"] = "Podpätie integrovanej GPU. Rovnaké riziká ako pri podpätí CPU.",
         ["FansWindow.sliderCpuTemp"] = "Cieľová teplota CPU. CPU spomalí, aby zostal pod ňou. Použije sa tlačidlom Použiť.",
         ["FansWindow.buttonApplyUV"] = "Zapíše teraz do CPU podpätie a cieľovú teplotu.",

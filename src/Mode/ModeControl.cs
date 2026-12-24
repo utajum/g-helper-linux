@@ -730,44 +730,82 @@ public class ModeControl
     // (IntelUndervolt, millivolts). Exactly one backend is available per machine.
 
     // Last offset the app applied (Windows _cpuUV/_igpuUV); auto mode resets only these, so a BIOS offset stays.
+    // _cpuUV is -1 when the offsets differ per core or are not certain.
     private static int _cpuUV, _igpuUV;
+
+    // Not SmuLock on Intel: its helper can wait for a password, and the Fans window takes SmuLock on the UI thread.
+    private static readonly object _intelUvLock = new();
+    private static object UndervoltLock =>
+        App.IntelUv?.IsAvailable == true ? _intelUvLock : Platform.Linux.RyzenPower.Shared.SmuLock;
+
+    /// <summary>Set after a core did not take its offset, until the next undervolt or reset that works.</summary>
+    public string? UndervoltWarning { get; private set; }
+
+    /// <summary>Raised off the UI thread.</summary>
+    public event Action? UndervoltWarningChanged;
+
+    private void SetUndervoltWarning(Platform.Linux.RyzenSmu.RefusedOffset? refused)
+    {
+        string? text = refused is { } r
+            ? Labels.Format(r.ResetOk ? "undervolt_per_core_refused" : "undervolt_per_core_reset_failed", r.Core.Cpu, r.Offset)
+            : null;
+        if (text == UndervoltWarning)
+            return;
+        UndervoltWarning = text;
+        UndervoltWarningChanged?.Invoke();
+        if (text != null)
+            Task.Run(() => App.System?.ShowNotification(Labels.Get("undervolt_header"), text, "dialog-warning"));
+    }
 
     /// <summary>Apply or reset CPU undervolt for the current mode (the "auto_uv" flag).</summary>
     public void AutoCpuUndervolt()
     {
-        if (App.IntelUv?.IsAvailable == true)
+        if (App.IntelUv?.IsAvailable != true)
         {
-            if (Helpers.AppConfig.IsMode("auto_uv"))
-                SetIntelUv();
-            else if (_cpuUV != 0)
-                ResetIntelUv();
+            AutoRyzen();
             return;
         }
-        AutoRyzen();
+        lock (UndervoltLock)
+        {
+            int mode = Modes.GetCurrent();
+            if (Helpers.AppConfig.Is($"auto_uv_{mode}"))
+                SetIntelUv(mode);
+            else if (_cpuUV != 0)
+                ResetIntelUv();
+        }
     }
 
-    /// <summary>Apply the current mode's saved CPU undervolt (UI "Apply" button).</summary>
-    public void ApplyCpuUndervolt()
+    /// <summary>Apply the saved CPU undervolt of this mode (UI "Apply" button), unless the mode has
+    /// changed since the click.</summary>
+    public void ApplyCpuUndervolt(int mode)
     {
-        if (App.IntelUv?.IsAvailable == true)
-            SetIntelUv();
-        else
-            SetRyzen();
+        lock (UndervoltLock)
+        {
+            if (mode != Modes.GetCurrent())
+                return;
+            if (App.IntelUv?.IsAvailable == true)
+                SetIntelUv(mode);
+            else
+                SetRyzen(mode);
+        }
     }
 
     /// <summary>Reset CPU undervolt to stock voltage (UI "Reset" button).</summary>
     public void ResetCpuUndervolt()
     {
-        if (App.IntelUv?.IsAvailable == true)
-            ResetIntelUv();
-        else
-            ResetRyzen(force: true);
+        lock (UndervoltLock)
+        {
+            if (App.IntelUv?.IsAvailable == true)
+                ResetIntelUv();
+            else
+                ResetRyzen(force: true);
+        }
     }
 
-    /// <summary>Apply the current mode's saved cpu_uv_mv offset via the Intel mailbox.</summary>
-    private void SetIntelUv()
+    /// <summary>Apply the saved cpu_uv_mv offset of this mode via the Intel mailbox.</summary>
+    private void SetIntelUv(int mode)
     {
-        int mv = Helpers.AppConfig.GetMode("cpu_uv_mv", 0);
+        int mv = Helpers.AppConfig.Get($"cpu_uv_mv_{mode}", 0);
         mv = Math.Clamp(mv, Platform.Linux.IntelUndervolt.MinOffsetMv, Platform.Linux.IntelUndervolt.MaxOffsetMv);
         if (App.IntelUv?.Apply(mv) == true)
         {
@@ -791,20 +829,30 @@ public class ModeControl
     {
         if (App.Smu == null || !App.Smu.IsAvailable)
             return;
-        if (Helpers.AppConfig.IsMode("auto_uv"))
-            SetRyzen();
-        else
-            ResetRyzen();
+        // Locked from the config read to the last write: a late rescue pass must not write old values.
+        lock (Platform.Linux.RyzenPower.Shared.SmuLock)
+        {
+            int mode = Modes.GetCurrent(); // once: it can change meanwhile, and the values must be of one mode
+            if (Helpers.AppConfig.Is($"auto_uv_{mode}"))
+                SetRyzen(mode);
+            else
+                ResetRyzen();
+        }
     }
 
-    /// <summary>Apply the current mode's saved cpu_uv value to the SMU.</summary>
-    public void SetRyzen()
+    /// <summary>Apply the saved undervolt of this mode to the SMU: cpu_uv, or one offset per core.</summary>
+    private void SetRyzen(int mode)
     {
-        int cpuUV = Helpers.AppConfig.GetMode("cpu_uv", 0);
-        SetUV(cpuUV);
+        lock (Platform.Linux.RyzenPower.Shared.SmuLock)
+        {
+            if (App.Smu?.IsPerCoreSupported == true && Helpers.AppConfig.Is($"cpu_uv_per_core_{mode}"))
+                SetUVPerCore(App.Smu, mode);
+            else
+                SetUV(Helpers.AppConfig.Get($"cpu_uv_{mode}", 0));
+        }
         if (App.Smu?.IsIGpuSupported == true)
         {
-            int igpuUV = Helpers.AppConfig.GetMode("igpu_uv", 0);
+            int igpuUV = Helpers.AppConfig.Get($"igpu_uv_{mode}", 0);
             if (igpuUV != 0)
             {
                 if (App.Smu.SetIGpuCoAll(igpuUV))
@@ -821,22 +869,59 @@ public class ModeControl
     /// <summary>Reset CPU undervolt to 0 (stock voltage). Without force, only what the app applied.</summary>
     public void ResetRyzen(bool force = false)
     {
-        if (force || _cpuUV != 0)
-            SetUV(0);
+        lock (Platform.Linux.RyzenPower.Shared.SmuLock)
+        {
+            if (force)
+                _cpuUV = -1; // if this write fails, the next reset must write
+            if (_cpuUV != 0)
+                SetUV(0);
+        }
         if (App.Smu?.IsIGpuSupported == true && (force || _igpuUV != 0) && App.Smu.SetIGpuCoAll(0))
             _igpuUV = 0;
     }
 
-    private static void SetUV(int cpuUV)
+    private void SetUVPerCore(Platform.Linux.RyzenSmu smu, int mode)
+    {
+        var cores = smu.FindCores();
+        if (mode != Modes.GetCurrent())
+        {
+            // The first search takes a while, and these offsets are not for the new mode.
+            Helpers.Logger.WriteLine("Ryzen UV: the mode has changed, per-core offsets not applied");
+            return;
+        }
+        _cpuUV = -1; // not 0 from the first write on: a later reset must write, also after a failure
+        var offsets = cores == null ? null : Platform.Linux.RyzenSmu.ParseOffsets(
+            Helpers.AppConfig.GetString($"cpu_uv_cores_{mode}"), cores, Helpers.AppConfig.Get($"cpu_uv_{mode}", 0));
+        if (offsets == null)
+        {
+            Helpers.Logger.WriteLine("Ryzen UV: no per-core offsets that fit this CPU, going to 0");
+            ResetRyzen();
+            return;
+        }
+        bool ok = smu.SetCoPerCore(offsets, out var refused);
+        Helpers.Logger.WriteLine($"Ryzen UV: per core {(ok ? "applied" : "apply FAILED")}");
+        SetUndervoltWarning(refused);
+    }
+
+    private void SetUV(int cpuUV)
     {
         cpuUV = Math.Clamp(cpuUV, Platform.Linux.RyzenSmu.MinCPUUV, Platform.Linux.RyzenSmu.MaxCPUUV);
-        if (App.Smu?.SetCoAll(cpuUV) == true)
+        Platform.Linux.RyzenSmu.RefusedOffset? refused = null;
+        if (App.Smu is { } smu && smu.SetCoAll(cpuUV, out refused))
         {
             _cpuUV = cpuUV;
+            SetUndervoltWarning(null);
             Helpers.Logger.WriteLine($"Ryzen UV: cpu_uv={cpuUV} applied");
         }
         else
+        {
+            if (refused != null)
+            {
+                _cpuUV = -1; // not certain: the next reset must write
+                SetUndervoltWarning(refused);
+            }
             Helpers.Logger.WriteLine($"Ryzen UV: cpu_uv={cpuUV} apply FAILED");
+        }
     }
 
     /// <summary>

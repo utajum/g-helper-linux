@@ -505,6 +505,11 @@ public static class Dutch
         ["undervolt_locked"] = "Undervolting is op deze laptop vergrendeld door het BIOS.",
         ["undervolt_cpu"] = "CPU",
         ["undervolt_auto_apply"] = "Automatisch toepassen bij moduswissel",
+        ["undervolt_per_core"] = "Per core (geavanceerd)",
+        ["undervolt_per_core_unavailable"] = "Per core is niet beschikbaar: de CPU-cores konden niet worden herkend.",
+        ["undervolt_per_core_refused"] = "CPU {0} nam {1} niet over, daarom zijn alle cores op 0 gezet.",
+        ["undervolt_per_core_reset_failed"] = "CPU {0} nam {1} niet over en het terugzetten naar 0 is mislukt. Herstart de computer.",
+        ["undervolt_fastest_core"] = "De CPU rekent deze core tot zijn snelste.",
 
         // BATTERY INFO WINDOW
         ["battery_info_title"] = "Accu-informatie",

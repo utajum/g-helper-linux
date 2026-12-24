@@ -508,6 +508,11 @@ public static class Arabic
         ["undervolt_locked"] = "خفض الجهد مقفل من BIOS في هذا الحاسوب المحمول.",
         ["undervolt_cpu"] = "CPU",
         ["undervolt_auto_apply"] = "تطبيق تلقائي عند تغيير الوضع",
+        ["undervolt_per_core"] = "لكل نواة (متقدم)",
+        ["undervolt_per_core_unavailable"] = "الضبط لكل نواة غير متاح: تعذّر التعرّف على أنوية CPU.",
+        ["undervolt_per_core_refused"] = "لم يقبل CPU {0} القيمة {1}، لذلك ضُبطت كل الأنوية على 0.",
+        ["undervolt_per_core_reset_failed"] = "لم يقبل CPU {0} القيمة {1}، وفشلت إعادة الضبط إلى 0. أعد تشغيل الحاسوب.",
+        ["undervolt_fastest_core"] = "يصنّف CPU هذه النواة ضمن أسرع أنويته.",
 
         // BATTERY INFO WINDOW
         ["battery_info_title"] = "معلومات البطارية",

@@ -249,6 +249,8 @@ internal static class ChineseSimplified
         ["FansWindow.sliderRyzenMinGfx"] = "集成 GPU 的最低频率。",
         ["FansWindow.buttonRyzenApply"] = "立即通过 ryzenadj 将选中的 AMD 限制写入 CPU。",
         ["FansWindow.sliderCpuUV"] = "CPU 降压。负值越大电压越低：更凉、更安静。降得太多可能导致系统崩溃或卡死。从小幅开始；重启后会重置。",
+        ["FansWindow.checkPerCoreUV"] = "每个核心单独设置偏移，而不是所有核心共用一个。有些核心能比其他核心降得更低：每次只改一个并进行测试。",
+        ["coreUV"] = "此核心的降压。风险与 CPU 降压相同。",
         ["FansWindow.sliderIgpuUV"] = "集成 GPU 的降压。风险与 CPU 降压相同。",
         ["FansWindow.sliderCpuTemp"] = "CPU 目标温度。CPU 会降频以保持在此温度以下。点击应用后生效。",
         ["FansWindow.buttonApplyUV"] = "立即将降压和目标温度写入 CPU。",

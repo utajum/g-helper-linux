@@ -505,6 +505,11 @@ public static class Czech
         ["undervolt_locked"] = "Podpětí je na tomto notebooku zamčeno v BIOSu.",
         ["undervolt_cpu"] = "CPU",
         ["undervolt_auto_apply"] = "Automaticky použít při změně režimu",
+        ["undervolt_per_core"] = "Po jádrech (pokročilé)",
+        ["undervolt_per_core_unavailable"] = "Nastavení po jádrech není dostupné: jádra CPU se nepodařilo rozpoznat.",
+        ["undervolt_per_core_refused"] = "CPU {0} nepřijalo hodnotu {1}, proto byla všechna jádra nastavena na 0.",
+        ["undervolt_per_core_reset_failed"] = "CPU {0} nepřijalo hodnotu {1} a reset na 0 selhal. Restartujte počítač.",
+        ["undervolt_fastest_core"] = "CPU řadí toto jádro mezi svá nejrychlejší.",
 
         // BATTERY INFO WINDOW
         ["battery_info_title"] = "Informace o baterii",

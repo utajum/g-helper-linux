@@ -249,6 +249,8 @@ internal static class Lithuanian
         ["FansWindow.sliderRyzenMinGfx"] = "Integruoto GPU mažiausias dažnis.",
         ["FansWindow.buttonRyzenApply"] = "Dabar įrašo pasirinktas AMD ribas į CPU per ryzenadj.",
         ["FansWindow.sliderCpuUV"] = "CPU įtampos mažinimas. Neigiamesnė reikšmė reiškia mažesnę įtampą: vėsiau ir tyliau. Per daug gali sukelti strigtį ar sistemos užšalimą. Pradėkite nuo mažai; atstatoma paleidus iš naujo.",
+        ["FansWindow.checkPerCoreUV"] = "Poslinkis kiekvienam branduoliui, o ne vienas visiems. Kai kurie branduoliai atlaiko mažesnes reikšmes nei kiti: keiskite po vieną ir išbandykite.",
+        ["coreUV"] = "Šio branduolio įtampos mažinimas. Tokia pati rizika kaip CPU įtampos mažinimo.",
         ["FansWindow.sliderIgpuUV"] = "Integruoto GPU įtampos mažinimas. Tokia pati rizika kaip CPU įtampos mažinimo.",
         ["FansWindow.sliderCpuTemp"] = "CPU tikslinė temperatūra. CPU sulėtėja, kad liktų žemiau jos. Taikoma mygtuku Taikyti.",
         ["FansWindow.buttonApplyUV"] = "Dabar įrašo įtampos mažinimą ir tikslinę temperatūrą į CPU.",

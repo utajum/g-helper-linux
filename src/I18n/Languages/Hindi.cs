@@ -676,6 +676,11 @@ public static class Hindi
         ["undervolt_locked"] = "इस लैपटॉप पर BIOS ने अंडरवोल्टिंग लॉक की है।",
         ["undervolt_cpu"] = "CPU",
         ["undervolt_auto_apply"] = "मोड परिवर्तन पर स्वतः लागू करें",
+        ["undervolt_per_core"] = "प्रति कोर (उन्नत)",
+        ["undervolt_per_core_unavailable"] = "प्रति कोर सेटिंग उपलब्ध नहीं है: CPU कोर पहचाने नहीं जा सके।",
+        ["undervolt_per_core_refused"] = "CPU {0} ने {1} स्वीकार नहीं किया, इसलिए सभी कोर 0 पर सेट किए गए।",
+        ["undervolt_per_core_reset_failed"] = "CPU {0} ने {1} स्वीकार नहीं किया, और 0 पर रीसेट विफल रहा। कंप्यूटर रीबूट करें।",
+        ["undervolt_fastest_core"] = "CPU इस कोर को अपने सबसे तेज़ कोर में गिनता है।",
 
         // BATTERY INFO WINDOW
         ["battery_info_title"] = "बैटरी जानकारी",
