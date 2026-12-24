@@ -505,7 +505,7 @@ g-helper-linux/
       XrandrBackend.cs                    # X11 xrandr
       WlrRandrBackend.cs                  # wlroots Wayland
       KScreenBackend.cs                   # KDE Wayland
-      GdctlBackend.cs                     # GNOME display control
+      MutterBackend.cs                    # GNOME display control
       MiniLed.cs                          # MiniLED zone control
       OptimalBrightness.cs                # Ambient-adaptive brightness
     Input/
@@ -610,7 +610,7 @@ g-helper-linux/
 | `\\.\ATKACPI` DeviceIoControl | `/sys/devices/platform/asus-nb-wmi/` sysfs |
 | DSTS (read) / DEVS (write) | `cat` / `echo >` sysfs attributes |
 | WMI `Win32_*` queries | `/sys/class/dmi/id/` sysfs |
-| `user32.dll` EnumDisplaySettings | xrandr / wlr-randr / kscreen / gdctl (auto-detect) |
+| `user32.dll` EnumDisplaySettings | xrandr / wlr-randr / kscreen / Mutter D-Bus (auto-detect) |
 | NvAPIWrapper.Net | gpu-helper (NVML) + nvidia-smi fallback |
 | `atiadlxx.dll` (AMD ADL) | amdgpu hwmon sysfs + gpu-helper PCI ops |
 | NAudio / CoreAudio | audio-helper (PipeWire native C, real-time DSP) |

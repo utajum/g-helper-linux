@@ -2039,14 +2039,14 @@ public static class Diagnostics
         var session = Environment.GetEnvironmentVariable("XDG_SESSION_TYPE") ?? "?";
         sb.AppendLine($"  Session: {session} ({desktop})");
 
-        // Which backend ghelper uses for refresh control. We probe binary
+        // Which backend ghelper uses for refresh control. We probe
         // presence; the active app instance may have already picked one
         // but Diagnostics is static and may run pre-init.
         var backends = new List<string>();
         if (!string.IsNullOrEmpty(Platform.Linux.SysfsHelper.RunCommand("which", "kscreen-doctor")))
             backends.Add("kscreen-doctor");
-        if (!string.IsNullOrEmpty(Platform.Linux.SysfsHelper.RunCommand("which", "gdctl")))
-            backends.Add("gdctl");
+        if (Display.MutterBackend.Probe())
+            backends.Add("mutter");
         if (!string.IsNullOrEmpty(Platform.Linux.SysfsHelper.RunCommand("which", "wlr-randr")))
             backends.Add("wlr-randr");
         if (!string.IsNullOrEmpty(Platform.Linux.SysfsHelper.RunCommand("which", "xrandr")))
