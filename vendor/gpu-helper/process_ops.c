@@ -363,6 +363,9 @@ static void stop_service(int pid)
     char cgroup[CGROUP_BUF_SIZE];
     if (!read_cgroup(pid, cgroup, sizeof(cgroup)))
         return;
+    /* With uwsm, apps can run inside the compositor unit; its stop ends the session. */
+    if (strstr(cgroup, "/session.slice/") != NULL)
+        return;
     char unit[UNIT_BUF_SIZE];
     unsigned int uid = (unsigned int)-1;
     int kind = classify_service(cgroup, unit, sizeof(unit), &uid);
