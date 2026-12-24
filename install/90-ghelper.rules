@@ -298,6 +298,10 @@ ACTION=="add|change", SUBSYSTEM=="module", KERNEL=="lenovo_wmi_gamezone", \
 SUBSYSTEM=="leds", KERNEL=="platform::kbd_backlight*", \
   RUN+="/bin/sh -c 'chmod 0666 /sys/class/leds/%k/brightness /sys/class/leds/%k/trigger 2>/dev/null || true'"
 
+# ThinkPad keyboard backlight LED
+SUBSYSTEM=="leds", KERNEL=="tpacpi::kbd_backlight", \
+  RUN+="/bin/chmod 0666 /sys%p/brightness"
+
 # lenovo-wmi-other firmware-attributes (PPT power limit tunables)
 ACTION=="add|change", SUBSYSTEM=="firmware-attributes", KERNEL=="lenovo-wmi-other*", \
   RUN+="/bin/sh -c 'for f in $sys$devpath/attributes/*/current_value; do [ ! -f \"$$f\" ] || chmod 0666 \"$$f\"; done'"
