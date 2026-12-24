@@ -355,6 +355,17 @@ dgpu_foreign_driver() {
     return 1
 }
 
+# True if the internal panel (eDP) is on another PCI device and not on $1.
+panel_is_elsewhere() {
+    local status elsewhere=1
+    for status in "$PCI_DEVICES"/*/drm/card*/card*-eDP-*/status; do
+        [[ "$(cat "$status" 2>/dev/null)" == "connected" ]] || continue
+        [[ "$status" != "$1"/* ]] || return 1
+        elsewhere=0
+    done
+    return $elsewhere
+}
+
 # Bus address of the discrete GPU, for the ebpf backend.
 dgpu_pci_address() {
     [[ -d "$PCI_DEVICES" ]] || return 1
@@ -366,9 +377,12 @@ dgpu_pci_address() {
             0x0300*|0x0302*) ;;
             *) continue ;;
         esac
-        boot_vga=$(cat "$dev/boot_vga" 2>/dev/null || echo "0")
-        [[ "$boot_vga" != "1" ]] || continue
         vendor=$(cat "$dev/vendor" 2>/dev/null || echo "")
+        boot_vga=$(cat "$dev/boot_vga" 2>/dev/null || echo "0")
+        # Some hybrid laptops report boot_vga=1 on the NVIDIA dGPU.
+        if [[ "$boot_vga" == "1" ]]; then
+            [[ "$vendor" == "0x10de" ]] && panel_is_elsewhere "$dev" || continue
+        fi
         case "$vendor" in
             0x10de|0x1002|0x8086) ;;
             *) continue ;;
