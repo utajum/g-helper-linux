@@ -148,7 +148,7 @@ public class ModeControl
         string profile = Helpers.AppConfig.GetString($"platform_profile_{baseMode}") ?? baseMode switch
         {
             0 => "balanced",
-            1 => "performance",
+            1 => Platform.Linux.Lenovo.LenovoDetection.PerformanceProfile(),
             2 => "low-power",
             _ => "balanced"
         };

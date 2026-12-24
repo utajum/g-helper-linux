@@ -234,18 +234,16 @@ public static class LenovoSysfs
     // and unconditionally rejects writes of "custom" (EINVAL). The per-device
     // class node bypasses that restriction.
 
-    private const string PlatformProfileClass = "/sys/class/platform-profile";
+    private static readonly string PlatformProfileClass = SysfsHelper.HostPath("/sys/class/platform-profile");
 
     private static string? _gamezoneProfilePath;
-    private static bool _gamezoneProfileResolved;
 
     /// <summary>Per-device profile sysfs path for the gamezone provider, or null.
     /// Writing "custom" here succeeds even though the legacy aggregated path rejects it.</summary>
     public static string? GamezoneProfilePath()
     {
-        if (_gamezoneProfileResolved)
+        if (_gamezoneProfilePath != null)
             return _gamezoneProfilePath;
-        _gamezoneProfileResolved = true;
 
         try
         {

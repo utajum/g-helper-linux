@@ -170,7 +170,7 @@ public class LinuxPowerManager : IPowerManager
 
             // Legion 5 Pro 16IAH7H (J2CN BIOS): switching low-power directly to
             // performance is unreliable in firmware - bounce through balanced.
-            if (profile == "performance"
+            if (profile is "performance" or "balanced-performance"
                 && Helpers.AppConfig.IsLenovoDevice()
                 && Lenovo.LenovoDetection.HasQuietToPerformanceBug())
             {
@@ -232,6 +232,8 @@ public class LinuxPowerManager : IPowerManager
             "low-power" when available.Contains("balanced") => "balanced",
             "quiet" when available.Contains("low-power") => "low-power",
             "balanced" when available.Contains("balanced-performance") => "balanced-performance",
+            // Lenovo: Linux 6.19 renamed this profile to "performance" and Extreme to "max-power".
+            "balanced-performance" when available.Contains("max-power") => "performance",
             "balanced-performance" when available.Contains("balanced") => "balanced",
             "performance" when available.Contains("balanced") => "balanced",
             _ => null,
