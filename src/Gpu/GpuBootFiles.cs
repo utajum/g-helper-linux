@@ -389,6 +389,9 @@ internal static class GpuBootFiles
                         "modprobe amdgpu 2>/dev/null || true";
                     SysfsHelper.RunPkexecBash(script);
                 }
+                // PCI Eco stopped the NVIDIA daemons.
+                if (DgpuDriver.HasNvidiaDaemonsInstalled() && DgpuDriver.IsNvidiaGpu())
+                    DgpuDriver.RestartNvidiaDaemons();
             }
 
             // Verify the recovery actually happened. The helper script
