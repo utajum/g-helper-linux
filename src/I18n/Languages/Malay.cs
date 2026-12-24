@@ -534,7 +534,7 @@ public static class Malay
         ["dgpu_status_tray"] = "Tunjuk status dGPU",
         ["dgpu_status_tray_hint"] = "Hijau = aktif, kelabu = digantung, kosong = mati",
         ["dgpu_monitor"] = "Pemantauan suhu dGPU",
-        ["dgpu_monitor_hint"] = "Nyahaktifkan untuk membenarkan dGPU masuk mod tidur (RTD3)",
+        ["dgpu_monitor_hint"] = "Nyahaktifkan supaya dGPU masuk mod tidur lebih awal (RTD3)",
         ["tray_bg_color"] = "Warna latar belakang",
         ["tray_text_color"] = "Warna teks",
         ["tray_bg_transparent"] = "Lutsinar",

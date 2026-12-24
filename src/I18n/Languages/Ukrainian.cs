@@ -363,7 +363,7 @@ public static class Ukrainian
         ["dgpu_status_tray"] = "Показувати стан dGPU",
         ["dgpu_status_tray_hint"] = "Зелений = активна, сірий = призупинена, контур = вимк",
         ["dgpu_monitor"] = "Моніторинг температури dGPU",
-        ["dgpu_monitor_hint"] = "Вимкніть, щоб dGPU могла переходити у сон (RTD3)",
+        ["dgpu_monitor_hint"] = "Вимкніть, щоб dGPU швидше переходила у сон (RTD3)",
         ["tray_bg_color"] = "Колір фону",
         ["tray_text_color"] = "Колір тексту",
         ["tray_bg_transparent"] = "Прозорий",

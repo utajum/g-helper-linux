@@ -122,7 +122,7 @@ internal static class Lithuanian
 
         // Extra window: GPU
         ["ExtraWindow.checkEcoPersistent"] = "Kiekvieno paleidimo metu vėl nustato Eco. Kai kuri programinė aparatinė įranga po paleidimo iš naujo pamiršta Eco nustatymą.",
-        ["ExtraWindow.checkDgpuMonitor"] = "Nuskaito dGPU temperatūrą pagrindiniam langui ir dėklui. Išjunkite, kad dGPU galėtų užmigti (RTD3), nes nuskaitymas jį pažadina.",
+        ["ExtraWindow.checkDgpuMonitor"] = "Nuskaito dGPU temperatūrą pagrindiniam langui ir dėklui. Išjunkite, kad dGPU greičiau užmigtų (RTD3).",
         ["ExtraWindow.checkPciGpuBackend"] = "Išjungia dGPU branduolio įrankiais: tvarkyklės blokavimo sąrašas ir udev taisyklė, kuri pašalina plokštę. Naudokite ten, kur eBPF negali veikti.",
         ["ExtraWindow.checkBpfOptimized"] = "Prideda režimo Optimizuotas mygtuką: Eco su baterija, Standartinis su tinklo maitinimu.",
         ["ExtraWindow.buttonGpuApps"] = "Atidaro sąrašą programų, kurios vis dar gali naudoti dGPU, kol eBPF blokavimas jį slepia.",

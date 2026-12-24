@@ -363,7 +363,7 @@ public static class Hungarian
         ["dgpu_status_tray"] = "dGPU állapot megjelenítése",
         ["dgpu_status_tray_hint"] = "Zöld = aktív, szürke = felfüggesztve, üres = kikapcsolva",
         ["dgpu_monitor"] = "dGPU homerseklet-figyelés",
-        ["dgpu_monitor_hint"] = "Kikapcsolás a dGPU alvásba lépéséhez (RTD3)",
+        ["dgpu_monitor_hint"] = "Kikapcsolás a dGPU gyorsabb alvásba lépéséhez (RTD3)",
         ["tray_bg_color"] = "Háttérszín",
         ["tray_text_color"] = "Szövegszín",
         ["tray_bg_transparent"] = "Átlátszó",

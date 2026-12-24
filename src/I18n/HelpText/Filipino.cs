@@ -122,7 +122,7 @@ internal static class Filipino
 
         // Extra window: GPU
         ["ExtraWindow.checkEcoPersistent"] = "Itinatakda ulit ang Eco sa bawat pagbukas. May firmware na nakakalimot sa Eco setting pagkatapos ng reboot.",
-        ["ExtraWindow.checkDgpuMonitor"] = "Binabasa ang temperatura ng dGPU para sa main window at tray. I-off para makatulog ang dGPU (RTD3), dahil ginigising ito ng pagbasa.",
+        ["ExtraWindow.checkDgpuMonitor"] = "Binabasa ang temperatura ng dGPU para sa main window at tray. I-off para mas maagang makatulog ang dGPU (RTD3).",
         ["ExtraWindow.checkPciGpuBackend"] = "Pinapatay ang dGPU gamit ang kernel tools: driver block list at udev rule na nag-aalis ng card. Gamitin ito kung saan hindi gumagana ang eBPF.",
         ["ExtraWindow.checkBpfOptimized"] = "Idinadagdag ang button ng Optimized na mode: Eco sa baterya, Standard kapag naka-saksak.",
         ["ExtraWindow.buttonGpuApps"] = "Binubuksan ang listahan ng mga app na puwede pang gumamit ng dGPU habang nakatago ito dahil sa eBPF block.",

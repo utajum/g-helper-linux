@@ -366,7 +366,7 @@ public static class Arabic
         ["dgpu_status_tray"] = "عرض حالة dGPU",
         ["dgpu_status_tray_hint"] = "أخضر = نشطة، رمادي = معلّقة، مجوّف = متوقفة",
         ["dgpu_monitor"] = "مراقبة حرارة dGPU",
-        ["dgpu_monitor_hint"] = "تعطيل للسماح لـ dGPU بالدخول في وضع السكون (RTD3)",
+        ["dgpu_monitor_hint"] = "تعطيل ليدخل dGPU في وضع السكون (RTD3) أسرع",
         ["tray_bg_color"] = "لون الخلفية",
         ["tray_text_color"] = "لون النص",
         ["tray_bg_transparent"] = "شفاف",

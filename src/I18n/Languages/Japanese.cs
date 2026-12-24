@@ -366,7 +366,7 @@ public static class Japanese
         ["dgpu_status_tray"] = "dGPU の状態を表示",
         ["dgpu_status_tray_hint"] = "緑 = 動作中、グレー = 休止、白抜き = オフ",
         ["dgpu_monitor"] = "dGPU 温度モニタリング",
-        ["dgpu_monitor_hint"] = "無効にすると dGPU がランタイムサスペンド (RTD3) に移行します",
+        ["dgpu_monitor_hint"] = "無効にすると dGPU がより早くランタイムサスペンド (RTD3) に移行します",
         ["tray_bg_color"] = "背景色",
         ["tray_text_color"] = "文字色",
         ["tray_bg_transparent"] = "透明",

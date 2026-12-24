@@ -122,7 +122,7 @@ internal static class Thai
 
         // Extra window: GPU
         ["ExtraWindow.checkEcoPersistent"] = "ตั้งโหมดประหยัดใหม่ทุกครั้งที่เริ่มเครื่อง เฟิร์มแวร์บางตัวลืมการตั้งค่าประหยัดหลังรีบูต",
-        ["ExtraWindow.checkDgpuMonitor"] = "อ่านอุณหภูมิ dGPU สำหรับหน้าต่างหลักและถาดระบบ ปิดเพื่อให้ dGPU พักได้ (RTD3) เพราะการอ่านจะปลุก dGPU",
+        ["ExtraWindow.checkDgpuMonitor"] = "อ่านอุณหภูมิ dGPU สำหรับหน้าต่างหลักและถาดระบบ ปิดเพื่อให้ dGPU พักได้เร็วขึ้น (RTD3)",
         ["ExtraWindow.checkPciGpuBackend"] = "ปิด dGPU ด้วยเครื่องมือของเคอร์เนล: รายการบล็อกไดรเวอร์และกฎ udev ที่ถอดการ์ดออก ใช้ในกรณีที่ eBPF ทำงานไม่ได้",
         ["ExtraWindow.checkBpfOptimized"] = "เพิ่มปุ่มโหมดปรับแต่งอัตโนมัติ: ประหยัดเมื่อใช้แบตเตอรี่ มาตรฐานเมื่อเสียบไฟ",
         ["ExtraWindow.buttonGpuApps"] = "เปิดรายการแอปที่ยังใช้ dGPU ได้ขณะที่การบล็อก eBPF ซ่อน dGPU อยู่",

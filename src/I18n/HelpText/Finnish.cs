@@ -122,7 +122,7 @@ internal static class Finnish
 
         // Extra window: GPU
         ["ExtraWindow.checkEcoPersistent"] = "Asettaa Ekon uudelleen jokaisessa käynnistyksessä. Jotkin laiteohjelmistot unohtavat Eko-asetuksen uudelleenkäynnistyksen jälkeen.",
-        ["ExtraWindow.checkDgpuMonitor"] = "Lukee dGPU:n lämpötilan pääikkunaan ja ilmoitusalueelle. Poista käytöstä, jotta dGPU voi nukkua (RTD3), koska lukeminen herättää sen.",
+        ["ExtraWindow.checkDgpuMonitor"] = "Lukee dGPU:n lämpötilan pääikkunaan ja ilmoitusalueelle. Poista käytöstä, jotta dGPU nukahtaa nopeammin (RTD3).",
         ["ExtraWindow.checkPciGpuBackend"] = "Sammuttaa dGPU:n ytimen työkaluilla: ajurin estoluettelo ja udev-sääntö, joka poistaa kortin. Käytä tätä, kun eBPF ei voi toimia.",
         ["ExtraWindow.checkBpfOptimized"] = "Lisää Optimoitu-tilan painikkeen: Eko akulla, Standardi verkkovirralla.",
         ["ExtraWindow.buttonGpuApps"] = "Avaa luettelon sovelluksista, jotka voivat yhä käyttää dGPU:ta, kun eBPF-esto piilottaa sen.",

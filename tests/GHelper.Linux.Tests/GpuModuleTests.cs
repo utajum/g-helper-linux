@@ -1,6 +1,8 @@
 // Regressions found while splitting GPUModeControl into modules.
 
+using System.Reflection;
 using GHelper.Linux.Gpu;
+using GHelper.Linux.Gpu.NVidia;
 
 namespace GHelper.Linux.Tests;
 
@@ -66,6 +68,41 @@ public static class GpuModuleTests
                 Harness.Assert(silent == (notice == null), $"{r}: notice {(notice == null ? "missing" : "unexpected")}");
                 if (notice is { } n)
                     Harness.Assert(n.Text.Length > 0 && n.Icon.Length > 0, $"{r}: empty notice");
+            }
+        });
+
+        // Arch and Fedora kernels have no power/runtime_usage.
+        Harness.Scenario("DgpuPoll_WithoutRuntimeUsage_PausesSoTheDgpuCanSleep", sb =>
+        {
+            string power = Path.Combine(sb.ConfigDir, "power");
+            Directory.CreateDirectory(power);
+            void Set(string attr, string value) => File.WriteAllText(Path.Combine(power, attr), value + "\n");
+            var path = typeof(LinuxNvidiaGpuControl).GetField("_rtStatusPath", BindingFlags.NonPublic | BindingFlags.Static)!;
+            object? before = path.GetValue(null);
+            path.SetValue(null, Path.Combine(power, "runtime_status"));
+            try
+            {
+                long now = 1_000_000;
+                bool Skip(int seconds) => LinuxNvidiaGpuControl.ShouldSkipDgpuPoll(now + seconds * 1000L);
+                Set("control", "auto");
+                Set("runtime_status", "suspended");
+                Harness.Assert(Skip(0), "asleep");
+                Set("runtime_status", "active");
+                Harness.Assert(Skip(1) && Skip(30), "paused for 30 s after it wakes");
+                Harness.Assert(!Skip(31) && !Skip(90), "still awake: poll for 60 s");
+                Harness.Assert(Skip(91) && Skip(120), "no load: pause");
+                Harness.Assert(!Skip(121) && !Skip(240), "still awake: poll for 120 s");
+                LinuxNvidiaGpuControl.NoteDgpuLoad(now + 240_000);
+                Harness.Assert(!Skip(241) && !Skip(479), "load: no pause");
+                Harness.Assert(Skip(480), "pause after the load");
+                Set("runtime_usage", "1");
+                Harness.Assert(!Skip(481), "in use");
+                Set("runtime_usage", "0");
+                Harness.Assert(Skip(520), "idle");
+            }
+            finally
+            {
+                path.SetValue(null, before);
             }
         });
     }

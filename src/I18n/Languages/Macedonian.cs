@@ -366,7 +366,7 @@ public static class Macedonian
         ["dgpu_status_tray"] = "Прикажи статус на dGPU",
         ["dgpu_status_tray_hint"] = "Зелено = активна, сиво = во мирување, шупливо = исклучено",
         ["dgpu_monitor"] = "Следење на температура на dGPU",
-        ["dgpu_monitor_hint"] = "Исклучете за да дозволите dGPU да премине во мирување (RTD3)",
+        ["dgpu_monitor_hint"] = "Исклучете за dGPU побрзо да премине во мирување (RTD3)",
         ["tray_bg_color"] = "Боја на позадина",
         ["tray_text_color"] = "Боја на текст",
         ["tray_bg_transparent"] = "Проѕирно",

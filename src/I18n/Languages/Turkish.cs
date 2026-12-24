@@ -363,7 +363,7 @@ public static class Turkish
         ["dgpu_status_tray"] = "dGPU durumunu göster",
         ["dgpu_status_tray_hint"] = "Yeşil = etkin, gri = askıda, boş = kapalı",
         ["dgpu_monitor"] = "dGPU sıcaklık izleme",
-        ["dgpu_monitor_hint"] = "dGPU uyku moduna (RTD3) geçebilmesi için devre dışı bırakın",
+        ["dgpu_monitor_hint"] = "dGPU'nun uyku moduna (RTD3) daha erken geçmesi için devre dışı bırakın",
         ["tray_bg_color"] = "Arka plan rengi",
         ["tray_text_color"] = "Yazı rengi",
         ["tray_bg_transparent"] = "Şeffaf",

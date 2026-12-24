@@ -122,7 +122,7 @@ internal static class Slovak
 
         // Extra window: GPU
         ["ExtraWindow.checkEcoPersistent"] = "Nastaví Eco znova pri každom spustení. Niektorý firmvér po reštarte nastavenie Eco zabudne.",
-        ["ExtraWindow.checkDgpuMonitor"] = "Číta teplotu dGPU pre hlavné okno a oblasť oznámení. Vypnutím necháte dGPU spať (RTD3), pretože čítanie ju budí.",
+        ["ExtraWindow.checkDgpuMonitor"] = "Číta teplotu dGPU pre hlavné okno a oblasť oznámení. Vypnutím necháte dGPU zaspať skôr (RTD3).",
         ["ExtraWindow.checkPciGpuBackend"] = "Vypne dGPU nástrojmi jadra: zoznamom blokovaných ovládačov a pravidlom udev, ktoré kartu odoberie. Použite ho tam, kde eBPF nemôže bežať.",
         ["ExtraWindow.checkBpfOptimized"] = "Pridá tlačidlo režimu Optimalizovaný: Eco na batérii, Štandardný na sieti.",
         ["ExtraWindow.buttonGpuApps"] = "Otvorí zoznam aplikácií, ktoré môžu dGPU ďalej používať, kým ju blokovanie eBPF skrýva.",

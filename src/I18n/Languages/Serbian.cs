@@ -366,7 +366,7 @@ public static class Serbian
         ["dgpu_status_tray"] = "Прикажи статус dGPU",
         ["dgpu_status_tray_hint"] = "Зелено = активна, сиво = суспендована, шупље = искључено",
         ["dgpu_monitor"] = "Надзор температуре dGPU",
-        ["dgpu_monitor_hint"] = "Искључите да дозволите dGPU да уђе у стање мировања (RTD3)",
+        ["dgpu_monitor_hint"] = "Искључите да dGPU брже уђе у стање мировања (RTD3)",
         ["tray_bg_color"] = "Боја позадине",
         ["tray_text_color"] = "Боја текста",
         ["tray_bg_transparent"] = "Провидно",

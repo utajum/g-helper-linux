@@ -718,7 +718,7 @@ public class LinuxLenovoWmi : IHardwareControl
         // runtime PM on: probing it (hwmon/NVML/nvidia-smi) wakes it or keeps
         // resetting its autosuspend timer. Fall through to the APU/amdgpu
         // sensor instead.
-        bool nvSkip = Gpu.NVidia.LinuxNvidiaGpuControl.ShouldSkipDgpuTelemetry();
+        bool nvSkip = Gpu.NVidia.LinuxNvidiaGpuControl.ShouldSkipDgpuPoll();
 
         var nvidiaHwmon = nvSkip ? null : SysfsHelper.FindHwmonByName("nvidia");
         if (nvidiaHwmon != null)

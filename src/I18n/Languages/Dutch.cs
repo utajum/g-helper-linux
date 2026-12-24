@@ -363,7 +363,7 @@ public static class Dutch
         ["dgpu_status_tray"] = "dGPU-status tonen",
         ["dgpu_status_tray_hint"] = "Groen = actief, grijs = onderbroken, hol = uit",
         ["dgpu_monitor"] = "dGPU-temperatuurbewaking",
-        ["dgpu_monitor_hint"] = "Uitschakelen om dGPU in slaapstand (RTD3) te laten gaan",
+        ["dgpu_monitor_hint"] = "Uitschakelen om dGPU eerder in slaapstand (RTD3) te laten gaan",
         ["tray_bg_color"] = "Achtergrondkleur",
         ["tray_text_color"] = "Tekstkleur",
         ["tray_bg_transparent"] = "Transparant",

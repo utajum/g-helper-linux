@@ -363,7 +363,7 @@ public static class Spanish
         ["dgpu_status_tray"] = "Mostrar estado de dGPU",
         ["dgpu_status_tray_hint"] = "Verde = activo, gris = suspendido, hueco = apagado",
         ["dgpu_monitor"] = "Monitoreo de temperatura de dGPU",
-        ["dgpu_monitor_hint"] = "Desactivar para permitir la suspensión de la dGPU (RTD3)",
+        ["dgpu_monitor_hint"] = "Desactivar para que la dGPU se suspenda antes (RTD3)",
         ["tray_bg_color"] = "Color de fondo",
         ["tray_text_color"] = "Color de texto",
         ["tray_bg_transparent"] = "Transparente",

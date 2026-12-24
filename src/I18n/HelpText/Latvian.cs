@@ -122,7 +122,7 @@ internal static class Latvian
 
         // Extra window: GPU
         ["ExtraWindow.checkEcoPersistent"] = "Katrā palaišanā atkal iestata Eco. Dažas aparātprogrammatūras pēc restarta aizmirst Eco iestatījumu.",
-        ["ExtraWindow.checkDgpuMonitor"] = "Nolasa dGPU temperatūru galvenajam logam un teknei. Izslēdziet, lai dGPU varētu aizmigt (RTD3), jo nolasīšana to pamodina.",
+        ["ExtraWindow.checkDgpuMonitor"] = "Nolasa dGPU temperatūru galvenajam logam un teknei. Izslēdziet, lai dGPU ātrāk aizmigtu (RTD3).",
         ["ExtraWindow.checkPciGpuBackend"] = "Izslēdz dGPU ar kodola rīkiem: draivera bloķēšanas saraksts un udev noteikums, kas noņem karti. Izmantojiet to tur, kur eBPF nevar darboties.",
         ["ExtraWindow.checkBpfOptimized"] = "Pievieno režīma Optimizēts pogu: Eco no akumulatora, Standarta no tīkla.",
         ["ExtraWindow.buttonGpuApps"] = "Atver to lietotņu sarakstu, kas joprojām var izmantot dGPU, kamēr eBPF bloķēšana to slēpj.",

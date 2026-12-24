@@ -366,7 +366,7 @@ public static class Danish
         ["dgpu_status_tray"] = "Vis dGPU-status",
         ["dgpu_status_tray_hint"] = "Grøn = aktiv, grå = suspenderet, hul = slukket",
         ["dgpu_monitor"] = "dGPU-temperaturovervågning",
-        ["dgpu_monitor_hint"] = "Deaktiver for at lade dGPU gå i dvale (RTD3)",
+        ["dgpu_monitor_hint"] = "Deaktiver for at lade dGPU gå hurtigere i dvale (RTD3)",
         ["tray_bg_color"] = "Baggrundsfarve",
         ["tray_text_color"] = "Tekstfarve",
         ["tray_bg_transparent"] = "Gennemsigtig",

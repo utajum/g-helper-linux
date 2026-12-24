@@ -366,7 +366,7 @@ public static class Indonesian
         ["dgpu_status_tray"] = "Tampilkan status dGPU",
         ["dgpu_status_tray_hint"] = "Hijau = aktif, abu-abu = ditangguhkan, kosong = mati",
         ["dgpu_monitor"] = "Pemantauan suhu dGPU",
-        ["dgpu_monitor_hint"] = "Nonaktifkan agar dGPU dapat masuk mode tidur (RTD3)",
+        ["dgpu_monitor_hint"] = "Nonaktifkan agar dGPU lebih cepat masuk mode tidur (RTD3)",
         ["tray_bg_color"] = "Warna latar belakang",
         ["tray_text_color"] = "Warna teks",
         ["tray_bg_transparent"] = "Transparan",

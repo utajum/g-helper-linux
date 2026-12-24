@@ -366,7 +366,7 @@ public static class ChineseSimplified
         ["dgpu_status_tray"] = "显示 dGPU 状态",
         ["dgpu_status_tray_hint"] = "绿色 = 活动，灰色 = 挂起，空心 = 关闭",
         ["dgpu_monitor"] = "dGPU 温度监控",
-        ["dgpu_monitor_hint"] = "禁用以允许 dGPU 进入运行时挂起 (RTD3)",
+        ["dgpu_monitor_hint"] = "禁用可让 dGPU 更快进入运行时挂起 (RTD3)",
         ["tray_bg_color"] = "背景颜色",
         ["tray_text_color"] = "文字颜色",
         ["tray_bg_transparent"] = "透明",

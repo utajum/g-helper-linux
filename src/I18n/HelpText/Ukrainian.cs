@@ -122,7 +122,7 @@ internal static class Ukrainian
 
         // Extra window: GPU
         ["ExtraWindow.checkEcoPersistent"] = "Знову вмикає Еко під час кожного запуску. Деякі прошивки забувають налаштування Еко після перезавантаження.",
-        ["ExtraWindow.checkDgpuMonitor"] = "Читає температуру dGPU для головного вікна та трея. Вимкніть, щоб dGPU могла спати (RTD3), бо читання будить її.",
+        ["ExtraWindow.checkDgpuMonitor"] = "Читає температуру dGPU для головного вікна та трея. Вимкніть, щоб dGPU швидше засинала (RTD3).",
         ["ExtraWindow.checkPciGpuBackend"] = "Вимикає dGPU засобами ядра: чорний список драйвера та правило udev, що видаляє карту. Використовуйте там, де eBPF не може працювати.",
         ["ExtraWindow.checkBpfOptimized"] = "Додає кнопку режиму Оптимізований: Еко від батареї, Стандарт від мережі.",
         ["ExtraWindow.buttonGpuApps"] = "Відкриває список програм, що досі можуть використовувати dGPU, поки блокування eBPF її ховає.",

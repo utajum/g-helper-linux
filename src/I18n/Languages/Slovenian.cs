@@ -534,7 +534,7 @@ public static class Slovenian
         ["dgpu_status_tray"] = "Pokaži stanje dGPU",
         ["dgpu_status_tray_hint"] = "Zelena = aktivna, siva = v pripravljenosti, obris = izklopljeno",
         ["dgpu_monitor"] = "Spremljanje temperature dGPU",
-        ["dgpu_monitor_hint"] = "Onemogočite, da dGPU preide v stanje mirovanja (RTD3)",
+        ["dgpu_monitor_hint"] = "Onemogočite, da dGPU prej preide v stanje mirovanja (RTD3)",
         ["tray_bg_color"] = "Barva ozadja",
         ["tray_text_color"] = "Barva besedila",
         ["tray_bg_transparent"] = "Prosojno",

@@ -366,7 +366,7 @@ public static class Finnish
         ["dgpu_status_tray"] = "Näytä dGPU-tila",
         ["dgpu_status_tray_hint"] = "Vihreä = aktiivinen, harmaa = lepotilassa, ontto = pois",
         ["dgpu_monitor"] = "dGPU:n lämpötilavalvonta",
-        ["dgpu_monitor_hint"] = "Poista käytöstä, jotta dGPU voi siirtyä lepotilaan (RTD3)",
+        ["dgpu_monitor_hint"] = "Poista käytöstä, jotta dGPU siirtyy lepotilaan nopeammin (RTD3)",
         ["tray_bg_color"] = "Taustaväri",
         ["tray_text_color"] = "Tekstin väri",
         ["tray_bg_transparent"] = "Läpinäkyvä",

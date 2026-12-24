@@ -122,7 +122,7 @@ internal static class Dutch
 
         // Extra window: GPU
         ["ExtraWindow.checkEcoPersistent"] = "Zet Eco bij elke start opnieuw. Sommige firmware vergeet de Eco-instelling na een herstart.",
-        ["ExtraWindow.checkDgpuMonitor"] = "Leest de dGPU-temperatuur voor het hoofdvenster en het systeemvak. Zet uit om de dGPU te laten slapen (RTD3), want uitlezen maakt hem wakker.",
+        ["ExtraWindow.checkDgpuMonitor"] = "Leest de dGPU-temperatuur voor het hoofdvenster en het systeemvak. Zet uit om de dGPU eerder te laten slapen (RTD3).",
         ["ExtraWindow.checkPciGpuBackend"] = "Zet de dGPU uit met kerneltools: een blokkadelijst voor het stuurprogramma plus een udev-regel die de kaart verwijdert. Gebruik dit waar eBPF niet kan draaien.",
         ["ExtraWindow.checkBpfOptimized"] = "Voegt de knop voor de modus Geoptimaliseerd toe: Eco op de accu, Standaard op netstroom.",
         ["ExtraWindow.buttonGpuApps"] = "Opent de lijst met apps die de dGPU nog mogen gebruiken terwijl de eBPF-blokkade hem verbergt.",

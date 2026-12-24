@@ -122,7 +122,7 @@ internal static class Vietnamese
 
         // Extra window: GPU
         ["ExtraWindow.checkEcoPersistent"] = "Đặt lại Tiết kiệm mỗi lần khởi động. Một số firmware quên cài đặt Tiết kiệm sau khi khởi động lại.",
-        ["ExtraWindow.checkDgpuMonitor"] = "Đọc nhiệt độ dGPU cho cửa sổ chính và khay. Tắt để dGPU có thể ngủ (RTD3), vì việc đọc sẽ đánh thức nó.",
+        ["ExtraWindow.checkDgpuMonitor"] = "Đọc nhiệt độ dGPU cho cửa sổ chính và khay. Tắt để dGPU ngủ sớm hơn (RTD3).",
         ["ExtraWindow.checkPciGpuBackend"] = "Tắt dGPU bằng công cụ của kernel: danh sách chặn trình điều khiển cùng một quy tắc udev gỡ card ra. Dùng ở nơi eBPF không thể chạy.",
         ["ExtraWindow.checkBpfOptimized"] = "Thêm nút chế độ Tối ưu: Tiết kiệm khi dùng pin, Tiêu chuẩn khi cắm điện.",
         ["ExtraWindow.buttonGpuApps"] = "Mở danh sách ứng dụng vẫn có thể dùng dGPU khi nó bị ẩn bởi chặn eBPF.",

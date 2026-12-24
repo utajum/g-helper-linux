@@ -122,7 +122,7 @@ internal static class Arabic
 
         // Extra window: GPU
         ["ExtraWindow.checkEcoPersistent"] = "يضبط بيئي مجددًا عند كل تشغيل. بعض البرامج الثابتة تنسى إعداد بيئي بعد إعادة التشغيل.",
-        ["ExtraWindow.checkDgpuMonitor"] = "يقرأ حرارة dGPU للنافذة الرئيسية وشريط النظام. أطفئه لتسمح لوحدة dGPU بالسكون (RTD3)، لأن القراءة توقظها.",
+        ["ExtraWindow.checkDgpuMonitor"] = "يقرأ حرارة dGPU للنافذة الرئيسية وشريط النظام. أطفئه لتسكن وحدة dGPU أسرع (RTD3).",
         ["ExtraWindow.checkPciGpuBackend"] = "يطفئ dGPU بأدوات النواة: قائمة حظر لبرنامج التشغيل وقاعدة udev تزيل البطاقة. استخدمه حيث لا يمكن تشغيل eBPF.",
         ["ExtraWindow.checkBpfOptimized"] = "يضيف زر الوضع المُحسَّن: بيئي على البطارية، وقياسي عند التوصيل بالكهرباء.",
         ["ExtraWindow.buttonGpuApps"] = "يفتح قائمة التطبيقات التي ما زال بإمكانها استخدام dGPU أثناء إخفائها بحظر eBPF.",

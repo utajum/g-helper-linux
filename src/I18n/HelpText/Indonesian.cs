@@ -122,7 +122,7 @@ internal static class Indonesian
 
         // Extra window: GPU
         ["ExtraWindow.checkEcoPersistent"] = "Mengatur Hemat lagi setiap startup. Beberapa firmware lupa pengaturan Hemat setelah reboot.",
-        ["ExtraWindow.checkDgpuMonitor"] = "Membaca suhu dGPU untuk jendela utama dan tray. Matikan agar dGPU bisa tidur (RTD3), karena pembacaan membangunkannya.",
+        ["ExtraWindow.checkDgpuMonitor"] = "Membaca suhu dGPU untuk jendela utama dan tray. Matikan agar dGPU lebih cepat tidur (RTD3).",
         ["ExtraWindow.checkPciGpuBackend"] = "Mematikan dGPU dengan alat kernel: daftar blokir driver dan aturan udev yang melepas kartu. Gunakan jika eBPF tidak dapat berjalan.",
         ["ExtraWindow.checkBpfOptimized"] = "Menambahkan tombol mode Dioptimalkan: Hemat saat baterai, Standar saat tersambung listrik.",
         ["ExtraWindow.buttonGpuApps"] = "Membuka daftar aplikasi yang masih bisa memakai dGPU saat disembunyikan oleh blokir eBPF.",

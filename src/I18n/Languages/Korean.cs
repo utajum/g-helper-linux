@@ -366,7 +366,7 @@ public static class Korean
         ["dgpu_status_tray"] = "dGPU 상태 표시",
         ["dgpu_status_tray_hint"] = "녹색 = 활성, 회색 = 절전, 빈 원 = 꺼짐",
         ["dgpu_monitor"] = "dGPU 온도 모니터링",
-        ["dgpu_monitor_hint"] = "비활성화하면 dGPU가 런타임 절전(RTD3)에 진입합니다",
+        ["dgpu_monitor_hint"] = "비활성화하면 dGPU가 런타임 절전(RTD3)에 더 빨리 진입합니다",
         ["tray_bg_color"] = "배경색",
         ["tray_text_color"] = "글자색",
         ["tray_bg_transparent"] = "투명",

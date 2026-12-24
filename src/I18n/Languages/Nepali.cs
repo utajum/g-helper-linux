@@ -534,7 +534,7 @@ public static class Nepali
         ["dgpu_status_tray"] = "dGPU स्थिति देखाउनुहोस्",
         ["dgpu_status_tray_hint"] = "हरियो = सक्रिय, खैरो = निलम्बित, खोक्रो = बन्द",
         ["dgpu_monitor"] = "dGPU तापक्रम निगरानी",
-        ["dgpu_monitor_hint"] = "dGPU लाई रनटाइम सस्पेन्ड (RTD3) मा जान दिन अक्षम गर्नुहोस्",
+        ["dgpu_monitor_hint"] = "dGPU लाई रनटाइम सस्पेन्ड (RTD3) मा छिटो जान दिन अक्षम गर्नुहोस्",
         ["tray_bg_color"] = "पृष्ठभूमि रङ",
         ["tray_text_color"] = "पाठ रङ",
         ["tray_bg_transparent"] = "पारदर्शी",
