@@ -630,6 +630,15 @@ public static class SysfsHelper
         return null;
     }
 
+    /// <summary>Full and design capacity of a battery. A battery reports energy
+    /// (uWh) or charge (uAh), never both. -1 when missing.</summary>
+    public static (int Full, int Design, string Unit) ReadBatteryCapacity(string batteryDir)
+    {
+        bool energy = File.Exists(Path.Combine(batteryDir, "energy_full"));
+        string name = Path.Combine(batteryDir, energy ? "energy_full" : "charge_full");
+        return (ReadInt(name), ReadInt(name + "_design"), energy ? "Wh" : "Ah");
+    }
+
     /// <summary>
     /// Find the AC adapter in /sys/class/power_supply/.
     /// </summary>
