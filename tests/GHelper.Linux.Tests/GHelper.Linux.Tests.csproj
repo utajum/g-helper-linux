@@ -124,6 +124,9 @@
     <Compile Include="../../src/Input/NumberPadPointer.cs" />
     <Compile Include="../../src/Input/NumberPad.cs" />
     <Compile Include="../../src/Input/EvdevInterop.cs" />
+    <Compile Include="../../src/Input/FnLockKeymap.cs" />
+    <Compile Include="../../src/Input/FnLockRemapper.cs" />
+    <Compile Include="../../src/Input/FnLockTarget.cs" />
     <Compile Include="../../src/Input/OskUinput.cs" />
     <Compile Include="../../src/Input/KeyState.cs" />
     <Compile Include="../../src/Input/KwinFakeInput.cs" />
