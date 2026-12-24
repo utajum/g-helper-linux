@@ -28,7 +28,7 @@ namespace GHelper.Linux.Platform.Linux.Lenovo;
 /// </summary>
 public class LinuxLenovoWmi : IHardwareControl
 {
-    private readonly string? _fanHwmonDir;
+    private readonly string[] _fanInputs = [];
     private readonly string? _cpuTempHwmonDir;
     private readonly string? _batteryDir;
     private readonly string? _kbdLedDir;
@@ -58,7 +58,6 @@ public class LinuxLenovoWmi : IHardwareControl
 
     public LinuxLenovoWmi()
     {
-        _fanHwmonDir = LenovoSysfs.FanHwmon();
         _cpuTempHwmonDir = SysfsHelper.FindHwmonByName("coretemp")
                         ?? SysfsHelper.FindHwmonByName("k10temp");
         _batteryDir = SysfsHelper.FindBattery();
@@ -71,13 +70,10 @@ public class LinuxLenovoWmi : IHardwareControl
             _kbdHasAuto = KbdAutoTrigger().Listed;
         }
 
-        if (_fanHwmonDir != null)
+        if (LenovoSysfs.FanHwmon() is { } fanHwmonDir)
         {
-            int fans = 0;
-            for (int i = 1; i <= 4; i++)
-                if (File.Exists(Path.Combine(_fanHwmonDir, $"fan{i}_input")))
-                    fans = i;
-            FanCount = Math.Clamp(fans, 1, 3);
+            _fanInputs = LenovoSysfs.FanInputs(fanHwmonDir);
+            FanCount = Math.Clamp(_fanInputs.Length, 1, 3);
         }
 
         SysfsHelper.LogAllHwmon();
@@ -198,10 +194,9 @@ public class LinuxLenovoWmi : IHardwareControl
 
     public int GetFanRpm(int fanIndex)
     {
-        if (_fanHwmonDir == null)
+        if (fanIndex >= _fanInputs.Length)
             return -1;
-        return SysfsHelper.ReadInt(
-            Path.Combine(_fanHwmonDir, $"fan{fanIndex + 1}_input"), -1);
+        return SysfsHelper.ReadInt(_fanInputs[fanIndex], -1);
     }
 
     public byte[]? GetFanCurve(int fanIndex) => null;
