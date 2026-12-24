@@ -234,18 +234,16 @@ public static class LenovoSysfs
     // and unconditionally rejects writes of "custom" (EINVAL). The per-device
     // class node bypasses that restriction.
 
-    private const string PlatformProfileClass = "/sys/class/platform-profile";
+    private static readonly string PlatformProfileClass = SysfsHelper.HostPath("/sys/class/platform-profile");
 
     private static string? _gamezoneProfilePath;
-    private static bool _gamezoneProfileResolved;
 
     /// <summary>Per-device profile sysfs path for the gamezone provider, or null.
     /// Writing "custom" here succeeds even though the legacy aggregated path rejects it.</summary>
     public static string? GamezoneProfilePath()
     {
-        if (_gamezoneProfileResolved)
+        if (_gamezoneProfilePath != null)
             return _gamezoneProfilePath;
-        _gamezoneProfileResolved = true;
 
         try
         {
@@ -269,6 +267,10 @@ public static class LenovoSysfs
         catch { }
         return null;
     }
+
+    /// <summary>File with the firmware profile: the gamezone class node, else the aggregated file,
+    /// which reads "custom" while a second provider (amd-pmf) has another profile.</summary>
+    public static string ProfilePath() => GamezoneProfilePath() ?? SysfsHelper.PlatformProfile;
 
     //  Flip to Start UEFI variable (FBSWIF) 
     // 4-byte payload: byte0 = enabled, rest reserved. efivarfs prepends a
