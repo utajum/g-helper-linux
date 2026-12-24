@@ -304,7 +304,11 @@ public class LinuxSystemIntegration : ISystemIntegration
 
     // Lenovo: the EC-level ideapad camera_power attr (true hardware power gate) wins over the USB port.
     private static bool LenovoCameraGate =>
-        Helpers.AppConfig.IsLenovoDevice() && Lenovo.LenovoDetection.HasCameraPower();
+        Helpers.AppConfig.IsLenovoDevice() && Lenovo.LenovoDetection.HasCameraPower()
+        && (_cameraGateWorks ??= Lenovo.LenovoDetection.CameraPowerWorks(Lenovo.LenovoFeatures.GetCameraPower(),
+            File.Exists(CameraOffState), "/sys/bus/usb/devices")) != false;
+
+    private static bool? _cameraGateWorks;
 
     /// <summary>False while the Lenovo camera gate is off, or while a camera USB port
     /// that G-Helper turned off has no device on it.</summary>
