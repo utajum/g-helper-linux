@@ -46,6 +46,7 @@ public static class Program
             PlasmaPanelLayoutTests.RunAll();
             SpeechTests.RunAll();
             LenovoRgbTests.RunAll();
+            LenovoConservationTests.RunAll();
             LenovoKeyTests.RunAll();
             HotkeyMapTests.RunAll();
             Cs35l56SoftVolumeTests.RunAll();

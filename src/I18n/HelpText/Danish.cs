@@ -111,7 +111,7 @@ internal static class Danish
         ["ExtraWindow.buttonAppProfileAdd"] = "Tilføjer det valgte program til app-profilerne. Mens det kører, bruger G-Helper den tilstand, du vælger for det.",
         ["ExtraWindow.buttonAppProfileBrowse"] = "Vælg en programfil på disken, der skal tilføjes som app-profil.",
         ["ExtraWindow.buttonBatteryInfo"] = "Åbner batteridetaljer: tilstand, design- og fuld kapacitet, opladningscyklusser og forbrug.",
-        ["ExtraWindow.checkLenovoConservation"] = "Stopper opladningen ved cirka 60% for at beskytte batteriet, når den bærbare næsten altid er tilsluttet.",
+        ["ExtraWindow.checkLenovoConservation"] = "Stopper opladningen ved cirka 60-80% for at beskytte batteriet, når den bærbare næsten altid er tilsluttet.",
         ["ExtraWindow.checkLenovoRapidCharge"] = "Oplader batteriet hurtigere. Firmwaren slår skånetilstanden fra, når denne er slået til.",
         ["ExtraWindow.checkLenovoUsbCharging"] = "Holder USB-portene strømførende, mens den bærbare sover eller er slukket, så du kan oplade en telefon.",
         ["ExtraWindow.checkNvidiaPowerdBattery"] = "Stopper tjenesten nvidia-powerd (NVIDIA Dynamic Boost) på batteri for at spare strøm. Den starter igen på netstrøm.",

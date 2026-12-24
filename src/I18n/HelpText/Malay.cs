@@ -111,7 +111,7 @@ internal static class Malay
         ["ExtraWindow.buttonAppProfileAdd"] = "Menambah program terpilih ke profil aplikasi. Semasa ia berjalan, G-Helper menggunakan mod yang anda pilih untuknya.",
         ["ExtraWindow.buttonAppProfileBrowse"] = "Pilih fail program dari cakera untuk ditambah sebagai profil aplikasi.",
         ["ExtraWindow.buttonBatteryInfo"] = "Membuka butiran bateri: kesihatan, kapasiti reka bentuk dan kapasiti cas penuh, kitaran cas dan penggunaan kuasa.",
-        ["ExtraWindow.checkLenovoConservation"] = "Menghentikan pengecasan pada kira-kira 60% untuk melindungi bateri jika komputer riba hampir selalu disambung ke kuasa.",
+        ["ExtraWindow.checkLenovoConservation"] = "Menghentikan pengecasan pada kira-kira 60-80% untuk melindungi bateri jika komputer riba hampir selalu disambung ke kuasa.",
         ["ExtraWindow.checkLenovoRapidCharge"] = "Mengecas bateri lebih pantas. Perisian tegar mematikan mod pemuliharaan apabila pilihan ini hidup.",
         ["ExtraWindow.checkLenovoUsbCharging"] = "Mengekalkan kuasa port USB semasa komputer riba tidur atau mati, supaya anda boleh mengecas telefon.",
         ["ExtraWindow.checkNvidiaPowerdBattery"] = "Menghentikan perkhidmatan nvidia-powerd (NVIDIA Dynamic Boost) semasa bateri untuk menjimatkan kuasa. Ia bermula semula semasa kuasa AC.",

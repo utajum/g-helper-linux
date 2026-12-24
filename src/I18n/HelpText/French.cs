@@ -111,7 +111,7 @@ internal static class French
         ["ExtraWindow.buttonAppProfileAdd"] = "Ajoute le programme choisi aux profils d'applications. Tant qu'il tourne, G-Helper utilise le mode que vous lui donnez.",
         ["ExtraWindow.buttonAppProfileBrowse"] = "Choisissez un fichier programme sur le disque à ajouter comme profil d'application.",
         ["ExtraWindow.buttonBatteryInfo"] = "Ouvre les détails de la batterie : santé, capacité nominale et de pleine charge, cycles de charge et consommation.",
-        ["ExtraWindow.checkLenovoConservation"] = "Arrête la charge vers 60% pour protéger la batterie quand le portable est presque toujours branché.",
+        ["ExtraWindow.checkLenovoConservation"] = "Arrête la charge vers 60-80% pour protéger la batterie quand le portable est presque toujours branché.",
         ["ExtraWindow.checkLenovoRapidCharge"] = "Charge la batterie plus vite. Le firmware désactive le mode conservation quand ceci est activé.",
         ["ExtraWindow.checkLenovoUsbCharging"] = "Garde les ports USB alimentés quand le portable est en veille ou éteint, pour charger un téléphone.",
         ["ExtraWindow.checkNvidiaPowerdBattery"] = "Arrête le service nvidia-powerd (NVIDIA Dynamic Boost) sur batterie pour économiser l'énergie. Il redémarre sur secteur.",

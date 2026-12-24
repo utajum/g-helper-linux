@@ -111,7 +111,7 @@ internal static class Thai
         ["ExtraWindow.buttonAppProfileAdd"] = "เพิ่มโปรแกรมที่เลือกลงในโปรไฟล์แอป ขณะโปรแกรมทำงาน G-Helper จะใช้โหมดที่คุณเลือกให้",
         ["ExtraWindow.buttonAppProfileBrowse"] = "เลือกไฟล์โปรแกรมจากดิสก์เพื่อเพิ่มเป็นโปรไฟล์แอป",
         ["ExtraWindow.buttonBatteryInfo"] = "เปิดรายละเอียดแบตเตอรี่: สุขภาพ ความจุออกแบบและความจุเต็ม รอบการชาร์จ และการใช้พลังงาน",
-        ["ExtraWindow.checkLenovoConservation"] = "หยุดชาร์จที่ประมาณ 60% เพื่อถนอมแบตเตอรี่เมื่อโน้ตบุ๊กเสียบไฟเกือบตลอดเวลา",
+        ["ExtraWindow.checkLenovoConservation"] = "หยุดชาร์จที่ประมาณ 60-80% เพื่อถนอมแบตเตอรี่เมื่อโน้ตบุ๊กเสียบไฟเกือบตลอดเวลา",
         ["ExtraWindow.checkLenovoRapidCharge"] = "ชาร์จแบตเตอรี่เร็วขึ้น เฟิร์มแวร์จะปิดโหมดถนอมแบตเตอรี่เมื่อเปิดตัวเลือกนี้",
         ["ExtraWindow.checkLenovoUsbCharging"] = "จ่ายไฟให้พอร์ต USB ขณะโน้ตบุ๊กพักเครื่องหรือปิดอยู่ เพื่อให้ชาร์จโทรศัพท์ได้",
         ["ExtraWindow.checkNvidiaPowerdBattery"] = "หยุดบริการ nvidia-powerd (NVIDIA Dynamic Boost) เมื่อใช้แบตเตอรี่เพื่อประหยัดพลังงาน จะเริ่มใหม่เมื่อเสียบไฟ",

@@ -111,7 +111,7 @@ internal static class Polish
         ["ExtraWindow.buttonAppProfileAdd"] = "Dodaje wybrany program do profili aplikacji. Gdy działa, G-Helper używa trybu, który dla niego wybierzesz.",
         ["ExtraWindow.buttonAppProfileBrowse"] = "Wybierz plik programu z dysku, aby dodać go jako profil aplikacji.",
         ["ExtraWindow.buttonBatteryInfo"] = "Otwiera szczegóły baterii: stan, pojemność projektową i pełnego naładowania, cykle ładowania i pobór mocy.",
-        ["ExtraWindow.checkLenovoConservation"] = "Zatrzymuje ładowanie około 60%, aby chronić baterię, gdy laptop jest prawie zawsze podłączony.",
+        ["ExtraWindow.checkLenovoConservation"] = "Zatrzymuje ładowanie około 60-80%, aby chronić baterię, gdy laptop jest prawie zawsze podłączony.",
         ["ExtraWindow.checkLenovoRapidCharge"] = "Ładuje baterię szybciej. Firmware wyłącza tryb oszczędzania baterii, gdy to jest włączone.",
         ["ExtraWindow.checkLenovoUsbCharging"] = "Utrzymuje zasilanie portów USB, gdy laptop śpi lub jest wyłączony, aby naładować telefon.",
         ["ExtraWindow.checkNvidiaPowerdBattery"] = "Zatrzymuje usługę nvidia-powerd (NVIDIA Dynamic Boost) na baterii, aby oszczędzać energię. Uruchamia się ponownie na zasilaczu.",

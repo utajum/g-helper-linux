@@ -112,7 +112,7 @@ internal static class English
         ["ExtraWindow.buttonAppProfileAdd"] = "Adds the selected program to the app profiles. While it runs, G-Helper uses the mode you choose for it.",
         ["ExtraWindow.buttonAppProfileBrowse"] = "Pick a program file from disk to add as an app profile.",
         ["ExtraWindow.buttonBatteryInfo"] = "Opens battery details: health, design and full charge capacity, charge cycles and power draw.",
-        ["ExtraWindow.checkLenovoConservation"] = "Stops charging at about 60% to protect the battery when the laptop is plugged in most of the time.",
+        ["ExtraWindow.checkLenovoConservation"] = "Stops charging at about 60-80% to protect the battery when the laptop is plugged in most of the time.",
         ["ExtraWindow.checkLenovoRapidCharge"] = "Charges the battery faster. The firmware turns off conservation mode when this is on.",
         ["ExtraWindow.checkLenovoUsbCharging"] = "Keeps USB ports powered while the laptop sleeps or is off, so you can charge a phone.",
         ["ExtraWindow.checkNvidiaPowerdBattery"] = "Stops the nvidia-powerd service (NVIDIA Dynamic Boost) on battery to save power. It starts again on AC power.",

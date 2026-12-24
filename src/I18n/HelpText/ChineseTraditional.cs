@@ -111,7 +111,7 @@ internal static class ChineseTraditional
         ["ExtraWindow.buttonAppProfileAdd"] = "將所選程式新增到應用程式設定檔。程式執行時，G-Helper 使用你為它選擇的模式。",
         ["ExtraWindow.buttonAppProfileBrowse"] = "從磁碟選擇一個程式檔案，新增為應用程式設定檔。",
         ["ExtraWindow.buttonBatteryInfo"] = "開啟電池詳細資訊：健康度、設計容量和完全充電容量、充電循環次數和耗電量。",
-        ["ExtraWindow.checkLenovoConservation"] = "在約 60% 時停止充電，以便在筆電大部分時間接上電源時保護電池。",
+        ["ExtraWindow.checkLenovoConservation"] = "在約 60-80% 時停止充電，以便在筆電大部分時間接上電源時保護電池。",
         ["ExtraWindow.checkLenovoRapidCharge"] = "更快地為電池充電。開啟此項時，韌體會關閉保護模式。",
         ["ExtraWindow.checkLenovoUsbCharging"] = "筆電睡眠或關機時仍為 USB 連接埠供電，方便為手機充電。",
         ["ExtraWindow.checkNvidiaPowerdBattery"] = "使用電池時停止 nvidia-powerd 服務（NVIDIA Dynamic Boost）以節省電力。接上電源時會重新啟動。",

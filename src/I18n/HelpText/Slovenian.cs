@@ -111,7 +111,7 @@ internal static class Slovenian
         ["ExtraWindow.buttonAppProfileAdd"] = "Doda izbrani program v profile aplikacij. Ko teče, G-Helper uporablja način, ki ga izberete zanj.",
         ["ExtraWindow.buttonAppProfileBrowse"] = "Izberite datoteko programa na disku in jo dodajte kot profil aplikacije.",
         ["ExtraWindow.buttonBatteryInfo"] = "Odpre podrobnosti o bateriji: stanje, načrtovano in polno zmogljivost, cikle polnjenja in porabo.",
-        ["ExtraWindow.checkLenovoConservation"] = "Ustavi polnjenje pri približno 60%, da zaščiti baterijo, ko je prenosnik skoraj vedno priklopljen.",
+        ["ExtraWindow.checkLenovoConservation"] = "Ustavi polnjenje pri približno 60-80%, da zaščiti baterijo, ko je prenosnik skoraj vedno priklopljen.",
         ["ExtraWindow.checkLenovoRapidCharge"] = "Polni baterijo hitreje. Strojna programska oprema izklopi varčevalni način, ko je to vklopljeno.",
         ["ExtraWindow.checkLenovoUsbCharging"] = "Ohranja napajanje vrat USB, ko prenosnik spi ali je izklopljen, da lahko napolnite telefon.",
         ["ExtraWindow.checkNvidiaPowerdBattery"] = "Ustavi storitev nvidia-powerd (NVIDIA Dynamic Boost) na bateriji, da varčuje z energijo. Na omrežju se znova zažene.",

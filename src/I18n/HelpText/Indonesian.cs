@@ -111,7 +111,7 @@ internal static class Indonesian
         ["ExtraWindow.buttonAppProfileAdd"] = "Menambahkan program terpilih ke profil aplikasi. Selama program berjalan, G-Helper memakai mode yang Anda pilih untuknya.",
         ["ExtraWindow.buttonAppProfileBrowse"] = "Pilih file program dari disk untuk ditambahkan sebagai profil aplikasi.",
         ["ExtraWindow.buttonBatteryInfo"] = "Membuka detail baterai: kesehatan, kapasitas desain dan kapasitas penuh, siklus pengisian, dan pemakaian daya.",
-        ["ExtraWindow.checkLenovoConservation"] = "Menghentikan pengisian di sekitar 60% untuk melindungi baterai jika laptop hampir selalu tersambung listrik.",
+        ["ExtraWindow.checkLenovoConservation"] = "Menghentikan pengisian di sekitar 60-80% untuk melindungi baterai jika laptop hampir selalu tersambung listrik.",
         ["ExtraWindow.checkLenovoRapidCharge"] = "Mengisi baterai lebih cepat. Firmware mematikan mode konservasi saat opsi ini menyala.",
         ["ExtraWindow.checkLenovoUsbCharging"] = "Menjaga port USB tetap teraliri daya saat laptop tidur atau mati, agar Anda bisa mengisi ponsel.",
         ["ExtraWindow.checkNvidiaPowerdBattery"] = "Menghentikan layanan nvidia-powerd (NVIDIA Dynamic Boost) saat memakai baterai untuk menghemat daya. Layanan berjalan lagi saat tersambung listrik.",
