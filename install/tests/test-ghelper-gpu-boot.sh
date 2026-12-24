@@ -614,6 +614,22 @@ test_30_multiple_nv_dgpus() {
     expect_log_contains "dgpu_disable=1 confirmed" || return 1
 }
 
+# 125: NVIDIA GPU on bus 64 (GA403W) -> all its functions are released, no other device.
+test_125_release_nvidia_on_any_bus() {
+    set_legacy_dgpu 0
+    set_legacy_mux  1
+    add_module nvidia
+    add_pci_device 0000:00:02.0 0x8086 1 i915
+    add_pci_device 0000:64:00.0 0x10de 0 nvidia
+    add_pci_device 0000:64:00.1 0x10de 0 snd_hda_intel 0x040300
+    set_trigger eco
+    run_boot_script || return 1
+    expect_log_contains "dgpu_disable=1 confirmed" || return 1
+    local bound
+    bound=$(cd "$SANDBOX/sys/bus/pci/devices" && echo */driver)
+    [[ "$bound" == "0000:00:02.0/driver" ]] || { echo "  ASSERT FAIL: still bound: $bound"; return 1; }
+}
+
 # 31: dGPU has driver bound but boot_vga file is missing (broken / old kernel).
 # `cat boot_vga 2>/dev/null || echo "0"` should default to "0" → treated as dGPU.
 test_31_dgpu_missing_boot_vga() {
@@ -2091,6 +2107,7 @@ for name in \
     28_no_mux_hardware \
     29_vfio_pci_passthrough \
     30_multiple_nv_dgpus \
+    125_release_nvidia_on_any_bus \
     31_dgpu_missing_boot_vga \
     32_dgpu_missing_vendor \
     33_trigger_with_whitespace \

@@ -111,6 +111,14 @@ run_gpu_helper() {
     timeout "$secs" "$GPU_HELPER" "$@" 2>/dev/null
 }
 
+# PCI functions of the NVIDIA GPU: graphics, audio and USB, on any bus.
+nvidia_functions() {
+    local dev
+    for dev in "$PCI_DEVICES"/*; do
+        [[ "$(cat "$dev/vendor" 2>/dev/null)" == "0x10de" ]] && echo "$dev"
+    done
+}
+
 # Try to release nvidia so dgpu_disable can be written safely.
 # Mirrors the app's "Switch Now" flow (GpuModeController.TryReleaseNvidiaDriver):
 #   1. Reset GPU clocks (prevents D3cold stall on ACPI power-off)
@@ -130,8 +138,7 @@ try_release_nvidia() {
         log "test: try_release_nvidia - simulated success"
         # Remove driver symlinks from dGPU PCI devices.
         local d
-        for d in "$PCI_DEVICES"/0000:01:00.*; do
-            [[ -e "$d" ]] || continue
+        for d in $(nvidia_functions); do
             rm -f "$d/driver" 2>/dev/null
         done
         # Remove nvidia module dirs.
@@ -157,11 +164,8 @@ try_release_nvidia() {
     # Step 3: PCI unbind dGPU functions in reverse order (audio before
     # graphics). This drops the kernel-internal refcounts that prevent
     # rmmod from succeeding.
-    local dev bdf drv fns=()
-    for dev in "$PCI_DEVICES"/0000:01:00.*; do
-        [[ -e "$dev" ]] || continue
-        fns+=("$dev")
-    done
+    local dev bdf drv fns
+    fns=($(nvidia_functions))
 
     local i
     for (( i=${#fns[@]}-1; i>=0; i-- )); do
