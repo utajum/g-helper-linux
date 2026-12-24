@@ -277,6 +277,7 @@ public static class Scenarios
         PowerLimitBounds_Sanitize_AboveMax_ClampedDown();
         PowerLimitBounds_Sanitize_AboveTableMax_Dropped();
         PowerLimitBounds_Sanitize_InRange_Unchanged();
+        PowerLimitBounds_Save_OnBattery_KeepsAcLimit();
         CpuPowerLimitSupport_NoBackend_NothingOffered();
         CpuPowerLimitSupport_OnlySupportedLimitsOffered();
 
@@ -2596,6 +2597,20 @@ public static class Scenarios
             AssertEqual(28, b.Sanitize(28, TableMin), "firmware minimum itself is legal");
             AssertEqual(65, b.Sanitize(65, TableMin), "mid-range untouched");
             Assert(b.Contains(140) && !b.Contains(141), "Contains follows the bounds");
+        });
+
+    static void PowerLimitBounds_Save_OnBattery_KeepsAcLimit()
+        => Scenario(nameof(PowerLimitBounds_Save_OnBattery_KeepsAcLimit), _ =>
+        {
+            // FA401UV ppt_pl1_spl: 15-80 on AC, 25-35 on battery.
+            Helpers.AppConfig.SetMode("limit_slow", 80);
+            PowerLimitBounds.Save("limit_slow", 35, 25, 35);
+            AssertEqual(80, Helpers.AppConfig.GetMode("limit_slow"), "slider not moved on battery");
+            PowerLimitBounds.Save("limit_slow", 30, 25, 35);
+            AssertEqual(30, Helpers.AppConfig.GetMode("limit_slow"), "slider moved on battery");
+            Helpers.AppConfig.RemoveMode("limit_slow");
+            PowerLimitBounds.Save("limit_slow", 25, 25, 35);
+            AssertEqual(25, Helpers.AppConfig.GetMode("limit_slow"), "nothing saved before");
         });
 
     static void PowerLimitBounds_Sanitize_AboveTableMax_Dropped()
