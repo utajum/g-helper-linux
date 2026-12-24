@@ -3,6 +3,7 @@ using Avalonia.Interactivity;
 using Avalonia.Media;
 using Avalonia.Threading;
 using GHelper.Linux.I18n;
+using GHelper.Linux.UI.Controls;
 
 namespace GHelper.Linux.UI.Views;
 
@@ -19,6 +20,8 @@ public partial class FansWindow : Window
     private System.Timers.Timer? _plDebounce;
     private bool _updatingPLSliders;
     private bool _updatingUV;
+    private int _uvMode = -1; // the mode that the undervolt controls show
+    private static readonly Helpers.OrderedQueue _uvCommands = new("CPU undervolt");
     private bool _updatingAdvanced;
     private bool _updatingGpu;
     private bool _suppressModeCombo;
@@ -44,6 +47,10 @@ public partial class FansWindow : Window
         _sensorTimer.Tick += (_, _) =>
         {
             RefreshSensors();
+            if (_uvMode != Mode.Modes.GetCurrent())
+                LoadUV(); // the firmware can change the mode without ModeApplied
+            if (panelCoreUV.IsEffectivelyVisible && panelCoreUV.Children is [CoreMap map])
+                map.RefreshLive();
             if (++_dgpuProcessTick >= 4)
             {
                 _dgpuProcessTick = 0;
@@ -74,17 +81,32 @@ public partial class FansWindow : Window
         };
 
         if (App.Mode != null)
+        {
             App.Mode.ModeApplied += OnModeApplied;
+            App.Mode.UndervoltWarningChanged += OnUndervoltWarning;
+        }
 
         Activated += (_, _) => RefreshGpuTabVisibility();
 
         Closing += (_, _) =>
         {
             _sensorTimer.Stop();
+            Labels.LanguageChanged -= ApplyLabels;
             Fan.ManualFanService.StatusChanged -= OnManualFanStatus;
             if (App.Mode != null)
+            {
                 App.Mode.ModeApplied -= OnModeApplied;
+                App.Mode.UndervoltWarningChanged -= OnUndervoltWarning;
+            }
         };
+    }
+
+    private void OnUndervoltWarning() => Dispatcher.UIThread.Post(ShowUndervoltWarning);
+
+    private void ShowUndervoltWarning()
+    {
+        labelUVWarning.Text = App.Mode?.UndervoltWarning;
+        labelUVWarning.IsVisible = labelUVWarning.Text != null;
     }
 
     private void OnManualFanStatus(string text)
@@ -887,6 +909,8 @@ public partial class FansWindow : Window
     {
         headerFanCurves.Text = Labels.Get("fan_curves");
         InitModeCombo();
+        if (panelCoreUV.Children.Count > 0)
+            LoadCoreUV();
         Avalonia.Controls.ToolTip.SetTip(checkApplyFans, Labels.Get("auto_apply_fans_tooltip"));
         Avalonia.Controls.ToolTip.SetTip(checkApplyPower, Labels.Get("auto_apply_power_tooltip"));
         Avalonia.Controls.ToolTip.SetTip(checkApplyGpu, Labels.Get("auto_apply_gpu_tooltip"));
@@ -1802,6 +1826,9 @@ public partial class FansWindow : Window
 
     private void LoadUV()
     {
+        if (_uvMode != Mode.Modes.GetCurrent())
+            panelCoreUV.Children.Clear(); // the map of the old mode
+        _uvMode = Mode.Modes.GetCurrent();
         bool amd = App.Smu?.IsAvailable == true;
         bool intel = App.IntelUv?.IsAvailable == true;
         if (!amd && !intel)
@@ -1816,6 +1843,8 @@ public partial class FansWindow : Window
         bool locked = intel && App.IntelUv!.IsLocked;
         labelUndervoltLocked.IsVisible = locked;
         sliderCpuUV.IsEnabled = buttonApplyUV.IsEnabled = buttonResetUV.IsEnabled = checkApplyUV.IsEnabled = !locked;
+        LoadCoreUV();
+        ShowUndervoltWarning();
 
         _updatingUV = true;
         try
@@ -1868,40 +1897,126 @@ public partial class FansWindow : Window
             int intensity = Math.Clamp((int)e.NewValue, 0, -Platform.Linux.IntelUndervolt.MinOffsetMv);
             int mv = -intensity;
             labelCpuUV.Text = $"{mv} mV";
-            Helpers.AppConfig.SetMode("cpu_uv_mv", mv);
+            Helpers.AppConfig.Set($"cpu_uv_mv_{_uvMode}", mv); // the mode that the slider shows
             return;
         }
         int coIntensity = Math.Clamp((int)e.NewValue, -Platform.Linux.RyzenSmu.MaxCPUUV, -Platform.Linux.RyzenSmu.MinCPUUV);
         int cpuUV = -coIntensity;
         labelCpuUV.Text = cpuUV.ToString();
-        Helpers.AppConfig.SetMode("cpu_uv", cpuUV);
+        Helpers.AppConfig.Set($"cpu_uv_{_uvMode}", cpuUV);
     }
 
-    private void ButtonApplyUV_Click(object? sender, RoutedEventArgs e) => App.Mode?.ApplyCpuUndervolt();
+    /// <summary>The mode can change up to a second before the controls do. True if so: they are up to date
+    /// now, and the click was meant for the old mode.</summary>
+    private bool ShowsOtherMode()
+    {
+        if (_uvMode == Mode.Modes.GetCurrent())
+            return false;
+        LoadUV();
+        return true;
+    }
+
+    // One offset per core. Config: "cpu_uv_per_core" (on/off) and "cpu_uv_cores" (slot:offset,...) per mode.
+
+    /// <param name="turnedOn">The user has just ticked the box: untick it if the cores cannot be identified.</param>
+    private void LoadCoreUV(bool turnedOn = false)
+    {
+        var smu = App.Smu;
+        bool supported = smu?.IsPerCoreSupported == true;
+        checkPerCoreUV.IsVisible = supported;
+        labelPerCoreUVUnavailable.IsVisible = false;
+        if (!supported)
+            return;
+        ShowPerCore(Helpers.AppConfig.Is($"cpu_uv_per_core_{_uvMode}"));
+        if (checkPerCoreUV.IsChecked != true)
+            return;
+
+        // Off the UI thread: the first call asks the SMU, which can be busy with ryzenadj.
+        buttonApplyUV.IsEnabled = checkApplyUV.IsEnabled = false; // until the offsets are shown
+        int mode = _uvMode;
+        Task.Run(() =>
+        {
+            var cores = smu!.FindCores();
+            Dispatcher.UIThread.Post(() =>
+            {
+                if (turnedOn && cores == null)
+                    Helpers.AppConfig.Set($"cpu_uv_per_core_{mode}", 0);
+                if (mode != _uvMode || checkPerCoreUV.IsChecked != true)
+                    return;
+                buttonApplyUV.IsEnabled = checkApplyUV.IsEnabled = true;
+                labelPerCoreUVUnavailable.IsVisible = cores == null;
+                if (cores != null)
+                    BuildCoreMap(cores, mode);
+                else if (turnedOn)
+                    ShowPerCore(false);
+            });
+        });
+    }
+
+    private void ShowPerCore(bool on)
+    {
+        _updatingUV = true;
+        checkPerCoreUV.IsChecked = on;
+        _updatingUV = false;
+        sliderCpuUV.IsEnabled = !on;
+        panelCoreUV.IsVisible = on;
+        if (!on)
+        {
+            panelCoreUV.Children.Clear();
+            buttonApplyUV.IsEnabled = checkApplyUV.IsEnabled = true;
+        }
+    }
+
+    private void BuildCoreMap(IReadOnlyList<Platform.Linux.RyzenSmu.CpuCore> cores, int mode)
+    {
+        panelCoreUV.Children.Clear(); // first: this saves a number that is still being typed
+        string key = $"cpu_uv_cores_{mode}";
+        int allCore = Math.Clamp(Helpers.AppConfig.Get($"cpu_uv_{mode}", 0), Platform.Linux.RyzenSmu.MinCPUUV, Platform.Linux.RyzenSmu.MaxCPUUV);
+        // A list that does not fit this CPU is applied as 0.
+        var offsets = Platform.Linux.RyzenSmu.ParseOffsets(Helpers.AppConfig.GetString(key), cores, allCore)
+            ?? cores.ToDictionary(c => c.Slot, _ => 0);
+        panelCoreUV.Children.Add(new CoreMap(cores, offsets, () =>
+        {
+            // No list while all cores are at the all-core offset: they follow the slider.
+            if (offsets.Values.All(o => o == allCore))
+                Helpers.AppConfig.Remove(key);
+            else
+                Helpers.AppConfig.Set(key, Platform.Linux.RyzenSmu.FormatOffsets(offsets));
+        }));
+    }
+
+    private void CheckPerCoreUV_Changed(object? sender, RoutedEventArgs e)
+    {
+        if (_updatingUV || ShowsOtherMode())
+            return;
+        bool on = checkPerCoreUV.IsChecked == true;
+        Helpers.AppConfig.Set($"cpu_uv_per_core_{_uvMode}", on ? 1 : 0);
+        LoadCoreUV(turnedOn: on);
+    }
+
+    private void ButtonApplyUV_Click(object? sender, RoutedEventArgs e)
+    {
+        if (ShowsOtherMode())
+            return;
+        int mode = _uvMode;
+        _uvCommands.Run(() => App.Mode?.ApplyCpuUndervolt(mode));
+    }
 
     private void ButtonResetUV_Click(object? sender, RoutedEventArgs e)
     {
-        bool intel = App.IntelUv?.IsAvailable == true;
-        _updatingUV = true;
-        try
-        {
-            sliderCpuUV.Value = 0;
-            labelCpuUV.Text = intel ? "0 mV" : "0";
-        }
-        finally
-        {
-            _updatingUV = false;
-        }
-        Helpers.AppConfig.SetMode(intel ? "cpu_uv_mv" : "cpu_uv", 0);
-        App.Mode?.ResetCpuUndervolt();
+        panelCoreUV.Children.Clear(); // first: this saves a number that is still being typed
+        Helpers.AppConfig.Set($"{(App.IntelUv?.IsAvailable == true ? "cpu_uv_mv" : "cpu_uv")}_{_uvMode}", 0);
+        Helpers.AppConfig.Remove($"cpu_uv_cores_{_uvMode}");
+        LoadUV();
+        _uvCommands.Run(() => App.Mode?.ResetCpuUndervolt()); // in any mode: 0 is always safe
     }
 
     private void CheckApplyUV_Changed(object? sender, RoutedEventArgs e)
     {
-        if (_updatingUV)
+        if (_updatingUV || ShowsOtherMode())
             return;
-        Helpers.AppConfig.SetMode("auto_uv", checkApplyUV.IsChecked == true ? 1 : 0);
-        App.Mode?.AutoCpuUndervolt();
+        Helpers.AppConfig.Set($"auto_uv_{_uvMode}", checkApplyUV.IsChecked == true ? 1 : 0);
+        _uvCommands.Run(() => App.Mode?.AutoCpuUndervolt());
     }
 
     // Advanced: per-mode shell hook + reapply timer
@@ -2258,7 +2373,7 @@ public partial class FansWindow : Window
         int intensity = Math.Clamp((int)e.NewValue, 0, -Platform.Linux.RyzenSmu.MinCPUUV);
         int igpuUV = -intensity;
         labelIgpuUV.Text = igpuUV.ToString();
-        Helpers.AppConfig.SetMode("igpu_uv", igpuUV);
+        Helpers.AppConfig.Set($"igpu_uv_{_uvMode}", igpuUV);
     }
 
     private void SliderCpuTemp_ValueChanged(object? sender,

@@ -508,6 +508,11 @@ public static class Japanese
         ["undervolt_locked"] = "このノートパソコンでは BIOS がアンダーボルトをロックしています。",
         ["undervolt_cpu"] = "CPU",
         ["undervolt_auto_apply"] = "モード変更時に自動適用",
+        ["undervolt_per_core"] = "コアごと（詳細）",
+        ["undervolt_per_core_unavailable"] = "コアごとの設定は使えません: CPU コアを識別できませんでした。",
+        ["undervolt_per_core_refused"] = "CPU {0} に {1} を設定できなかったため、全コアを 0 にしました。",
+        ["undervolt_per_core_reset_failed"] = "CPU {0} に {1} を設定できず、0 へのリセットにも失敗しました。コンピューターを再起動してください。",
+        ["undervolt_fastest_core"] = "CPU はこのコアを最速のコアの 1 つと評価しています。",
 
         // BATTERY INFO WINDOW
         ["battery_info_title"] = "バッテリー情報",

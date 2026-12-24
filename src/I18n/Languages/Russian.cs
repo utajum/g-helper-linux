@@ -505,6 +505,11 @@ public static class Russian
         ["undervolt_locked"] = "Андервольтинг заблокирован в BIOS на этом ноутбуке.",
         ["undervolt_cpu"] = "CPU",
         ["undervolt_auto_apply"] = "Автоматически применять при смене режима",
+        ["undervolt_per_core"] = "По ядрам (расширенные)",
+        ["undervolt_per_core_unavailable"] = "Настройка по ядрам недоступна: не удалось определить ядра CPU.",
+        ["undervolt_per_core_refused"] = "CPU {0} не принял значение {1}, поэтому все ядра установлены на 0.",
+        ["undervolt_per_core_reset_failed"] = "CPU {0} не принял значение {1}, и сброс на 0 не удался. Перезагрузите компьютер.",
+        ["undervolt_fastest_core"] = "CPU относит это ядро к своим самым быстрым.",
 
         // BATTERY INFO WINDOW
         ["battery_info_title"] = "Информация о батарее",

@@ -505,6 +505,11 @@ public static class French
         ["undervolt_locked"] = "L'undervolting est verrouillé par le BIOS sur ce portable.",
         ["undervolt_cpu"] = "CPU",
         ["undervolt_auto_apply"] = "Appliquer automatiquement au changement de mode",
+        ["undervolt_per_core"] = "Par cœur (avancé)",
+        ["undervolt_per_core_unavailable"] = "Le réglage par cœur n'est pas disponible : les cœurs du CPU n'ont pas pu être identifiés.",
+        ["undervolt_per_core_refused"] = "CPU {0} n'a pas accepté {1}, tous les cœurs ont donc été remis à 0.",
+        ["undervolt_per_core_reset_failed"] = "CPU {0} n'a pas accepté {1}, et la remise à 0 a échoué. Redémarrez l'ordinateur.",
+        ["undervolt_fastest_core"] = "Le CPU classe ce cœur parmi ses plus rapides.",
 
         // BATTERY INFO WINDOW
         ["battery_info_title"] = "Informations batterie",

@@ -508,6 +508,11 @@ public static class Thai
         ["undervolt_locked"] = "BIOS ของแล็ปท็อปนี้ล็อก Undervolting ไว้",
         ["undervolt_cpu"] = "CPU",
         ["undervolt_auto_apply"] = "ใช้อัตโนมัติเมื่อเปลี่ยนโหมด",
+        ["undervolt_per_core"] = "แยกแต่ละคอร์ (ขั้นสูง)",
+        ["undervolt_per_core_unavailable"] = "ตั้งค่าแยกแต่ละคอร์ไม่ได้: ไม่สามารถระบุคอร์ของ CPU ได้",
+        ["undervolt_per_core_refused"] = "CPU {0} ไม่รับค่า {1} จึงตั้งทุกคอร์เป็น 0",
+        ["undervolt_per_core_reset_failed"] = "CPU {0} ไม่รับค่า {1} และรีเซ็ตเป็น 0 ไม่สำเร็จ โปรดรีบูตคอมพิวเตอร์",
+        ["undervolt_fastest_core"] = "CPU จัดให้คอร์นี้เป็นหนึ่งในคอร์ที่เร็วที่สุด",
 
         // BATTERY INFO WINDOW
         ["battery_info_title"] = "ข้อมูลแบตเตอรี่",

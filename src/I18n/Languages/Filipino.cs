@@ -676,6 +676,11 @@ public static class Filipino
         ["undervolt_locked"] = "Naka-lock ng BIOS ang undervolting sa laptop na ito.",
         ["undervolt_cpu"] = "CPU",
         ["undervolt_auto_apply"] = "Auto-apply sa pagbabago ng mode",
+        ["undervolt_per_core"] = "Bawat core (advanced)",
+        ["undervolt_per_core_unavailable"] = "Hindi available ang bawat core: hindi matukoy ang mga CPU core.",
+        ["undervolt_per_core_refused"] = "Hindi tinanggap ng CPU {0} ang {1}, kaya itinakda sa 0 ang lahat ng core.",
+        ["undervolt_per_core_reset_failed"] = "Hindi tinanggap ng CPU {0} ang {1}, at nabigo ang pag-reset sa 0. I-restart ang computer.",
+        ["undervolt_fastest_core"] = "Itinuturing ng CPU ang core na ito na isa sa pinakamabilis nito.",
 
         // BATTERY INFO WINDOW
         ["battery_info_title"] = "Impormasyon ng Baterya",

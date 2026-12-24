@@ -676,6 +676,11 @@ public static class Malay
         ["undervolt_locked"] = "Pengurangan voltan dikunci oleh BIOS pada komputer riba ini.",
         ["undervolt_cpu"] = "CPU",
         ["undervolt_auto_apply"] = "Auto guna semasa perubahan mod",
+        ["undervolt_per_core"] = "Setiap teras (lanjutan)",
+        ["undervolt_per_core_unavailable"] = "Tetapan setiap teras tidak tersedia: teras CPU tidak dapat dikenal pasti.",
+        ["undervolt_per_core_refused"] = "CPU {0} tidak menerima {1}, jadi semua teras ditetapkan ke 0.",
+        ["undervolt_per_core_reset_failed"] = "CPU {0} tidak menerima {1}, dan set semula ke 0 gagal. But semula komputer.",
+        ["undervolt_fastest_core"] = "CPU menilai teras ini sebagai salah satu yang terpantas.",
 
         // BATTERY INFO WINDOW
         ["battery_info_title"] = "Maklumat bateri",

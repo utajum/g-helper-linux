@@ -249,6 +249,8 @@ internal static class Latvian
         ["FansWindow.sliderRyzenMinGfx"] = "Integrētā GPU minimālā takts frekvence.",
         ["FansWindow.buttonRyzenApply"] = "Tūlīt ieraksta atlasītos AMD ierobežojumus CPU caur ryzenadj.",
         ["FansWindow.sliderCpuUV"] = "CPU sprieguma samazināšana. Negatīvāks nozīmē zemāku spriegumu: vēsāks un klusāks. Pārāk daudz var izraisīt avāriju vai sistēmas sastingšanu. Sāciet ar mazu; atiestatās pēc restarta.",
+        ["FansWindow.checkPerCoreUV"] = "Nobīde katram kodolam, nevis viena visiem. Daži kodoli iztur zemākas vērtības nekā citi: mainiet pa vienam un pārbaudiet.",
+        ["coreUV"] = "Šī kodola sprieguma samazināšana. Tie paši riski kā CPU sprieguma samazināšanai.",
         ["FansWindow.sliderIgpuUV"] = "Integrētā GPU sprieguma samazināšana. Tie paši riski kā CPU sprieguma samazināšanai.",
         ["FansWindow.sliderCpuTemp"] = "CPU mērķa temperatūra. CPU palēninās, lai paliktu zem tās. Tiek lietota ar Lietot.",
         ["FansWindow.buttonApplyUV"] = "Tūlīt ieraksta sprieguma samazināšanu un mērķa temperatūru CPU.",

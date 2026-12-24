@@ -508,6 +508,11 @@ public static class Serbian
         ["undervolt_locked"] = "BIOS је закључао андерволтинг на овом лаптопу.",
         ["undervolt_cpu"] = "CPU",
         ["undervolt_auto_apply"] = "Аутоматски примени при промени режима",
+        ["undervolt_per_core"] = "По језгру (напредно)",
+        ["undervolt_per_core_unavailable"] = "Подешавање по језгру није доступно: језгра CPU нису могла да се препознају.",
+        ["undervolt_per_core_refused"] = "CPU {0} није прихватио {1}, па су сва језгра постављена на 0.",
+        ["undervolt_per_core_reset_failed"] = "CPU {0} није прихватио {1}, а ресетовање на 0 није успело. Поново покрените рачунар.",
+        ["undervolt_fastest_core"] = "CPU сврстава ово језгро међу своја најбржа.",
 
         // BATTERY INFO WINDOW
         ["battery_info_title"] = "Информације о батерији",

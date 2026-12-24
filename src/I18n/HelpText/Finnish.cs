@@ -249,6 +249,8 @@ internal static class Finnish
         ["FansWindow.sliderRyzenMinGfx"] = "Integroidun GPU:n pienin kellotaajuus.",
         ["FansWindow.buttonRyzenApply"] = "Kirjoittaa nyt valitut AMD-rajat suorittimeen ryzenadj:n kautta.",
         ["FansWindow.sliderCpuUV"] = "CPU:n alijännitys. Negatiivisempi tarkoittaa matalampaa jännitettä: viileämpi ja hiljaisempi. Liian pitkälle voi kaataa tai jäädyttää järjestelmän. Aloita pienestä; nollautuu uudelleenkäynnistyksessä.",
+        ["FansWindow.checkPerCoreUV"] = "Oma offset jokaiselle ytimelle yhden yhteisen sijaan. Jotkin ytimet kestävät matalampia arvoja kuin toiset: muuta yhtä kerrallaan ja testaa se.",
+        ["coreUV"] = "Tämän ytimen alijännitys. Samat riskit kuin CPU:n alijännityksessä.",
         ["FansWindow.sliderIgpuUV"] = "Integroidun GPU:n alijännitys. Samat riskit kuin CPU:n alijännityksessä.",
         ["FansWindow.sliderCpuTemp"] = "CPU:n tavoitelämpötila. CPU hidastaa pysyäkseen sen alla. Otetaan käyttöön Käytä-painikkeella.",
         ["FansWindow.buttonApplyUV"] = "Kirjoittaa nyt alijännityksen ja tavoitelämpötilan suorittimeen.",

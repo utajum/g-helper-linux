@@ -508,6 +508,11 @@ public static class Danish
         ["undervolt_locked"] = "Undervolting er låst af BIOS på denne bærbare.",
         ["undervolt_cpu"] = "CPU",
         ["undervolt_auto_apply"] = "Anvend automatisk ved tilstandsændring",
+        ["undervolt_per_core"] = "Pr. kerne (avanceret)",
+        ["undervolt_per_core_unavailable"] = "Pr. kerne er ikke tilgængelig: CPU-kernerne kunne ikke identificeres.",
+        ["undervolt_per_core_refused"] = "CPU {0} tog ikke imod {1}, så alle kerner blev sat til 0.",
+        ["undervolt_per_core_reset_failed"] = "CPU {0} tog ikke imod {1}, og nulstillingen til 0 mislykkedes. Genstart computeren.",
+        ["undervolt_fastest_core"] = "CPU'en vurderer denne kerne som en af sine hurtigste.",
 
         // BATTERY INFO WINDOW
         ["battery_info_title"] = "Batterioplysninger",

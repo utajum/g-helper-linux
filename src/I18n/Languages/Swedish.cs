@@ -508,6 +508,11 @@ public static class Swedish
         ["undervolt_locked"] = "Undervolting är låst av BIOS på den här bärbara datorn.",
         ["undervolt_cpu"] = "CPU",
         ["undervolt_auto_apply"] = "Tillämpa automatiskt vid lägesändring",
+        ["undervolt_per_core"] = "Per kärna (avancerat)",
+        ["undervolt_per_core_unavailable"] = "Per kärna är inte tillgängligt: CPU-kärnorna kunde inte identifieras.",
+        ["undervolt_per_core_refused"] = "CPU {0} tog inte emot {1}, så alla kärnor sattes till 0.",
+        ["undervolt_per_core_reset_failed"] = "CPU {0} tog inte emot {1}, och återställningen till 0 misslyckades. Starta om datorn.",
+        ["undervolt_fastest_core"] = "CPU:n rankar den här kärnan som en av sina snabbaste.",
 
         // BATTERY INFO WINDOW
         ["battery_info_title"] = "Batteriinformation",

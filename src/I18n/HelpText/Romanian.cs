@@ -249,6 +249,8 @@ internal static class Romanian
         ["FansWindow.sliderRyzenMinGfx"] = "Frecvența minimă a GPU-ului integrat.",
         ["FansWindow.buttonRyzenApply"] = "Scrie acum în CPU limitele AMD selectate prin ryzenadj.",
         ["FansWindow.sliderCpuUV"] = "Undervolt CPU. Mai negativ înseamnă tensiune mai mică: mai rece și mai silențios. Prea mult poate bloca sau îngheța sistemul. Începe cu puțin; se resetează la repornire.",
+        ["FansWindow.checkPerCoreUV"] = "Un offset pentru fiecare nucleu în loc de unul pentru toate. Unele nuclee pot coborî mai mult decât altele: modificați câte unul și testați-l.",
+        ["coreUV"] = "Undervolt pentru acest nucleu. Aceleași riscuri ca la undervolt CPU.",
         ["FansWindow.sliderIgpuUV"] = "Undervolt pentru GPU-ul integrat. Aceleași riscuri ca la undervolt CPU.",
         ["FansWindow.sliderCpuTemp"] = "Temperatura țintă a CPU. CPU-ul încetinește ca să rămână sub ea. Se aplică cu Aplică.",
         ["FansWindow.buttonApplyUV"] = "Scrie acum în CPU undervolt-ul și temperatura țintă.",

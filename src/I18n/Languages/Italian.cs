@@ -505,6 +505,11 @@ public static class Italian
         ["undervolt_locked"] = "L'undervolting è bloccato dal BIOS su questo portatile.",
         ["undervolt_cpu"] = "CPU",
         ["undervolt_auto_apply"] = "Applica automaticamente al cambio modalità",
+        ["undervolt_per_core"] = "Per core (avanzato)",
+        ["undervolt_per_core_unavailable"] = "La regolazione per core non è disponibile: non è stato possibile identificare i core della CPU.",
+        ["undervolt_per_core_refused"] = "CPU {0} non ha accettato {1}, quindi tutti i core sono stati impostati a 0.",
+        ["undervolt_per_core_reset_failed"] = "CPU {0} non ha accettato {1} e il ripristino a 0 non è riuscito. Riavvia il computer.",
+        ["undervolt_fastest_core"] = "La CPU classifica questo core tra i suoi più veloci.",
 
         // BATTERY INFO WINDOW
         ["battery_info_title"] = "Informazioni batteria",

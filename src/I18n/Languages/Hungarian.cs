@@ -505,6 +505,11 @@ public static class Hungarian
         ["undervolt_locked"] = "Ezen a laptopon a BIOS zárolja az alulfeszültséget.",
         ["undervolt_cpu"] = "CPU",
         ["undervolt_auto_apply"] = "Automatikus alkalmazás módváltáskor",
+        ["undervolt_per_core"] = "Magonként (speciális)",
+        ["undervolt_per_core_unavailable"] = "A magonkénti beállítás nem érhető el: a CPU magjait nem sikerült azonosítani.",
+        ["undervolt_per_core_refused"] = "A CPU {0} nem fogadta el ezt az értéket: {1}, ezért minden mag 0-ra lett állítva.",
+        ["undervolt_per_core_reset_failed"] = "A CPU {0} nem fogadta el ezt az értéket: {1}, és a 0-ra állítás sem sikerült. Indítsa újra a számítógépet.",
+        ["undervolt_fastest_core"] = "A CPU ezt a magot a leggyorsabbjai közé sorolja.",
 
         // BATTERY INFO WINDOW
         ["battery_info_title"] = "Akkumulátor információ",

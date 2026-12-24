@@ -676,6 +676,11 @@ public static class Nepali
         ["undervolt_locked"] = "यो ल्यापटपमा BIOS ले अन्डरभोल्टिङ लक गरेको छ।",
         ["undervolt_cpu"] = "CPU",
         ["undervolt_auto_apply"] = "मोड परिवर्तनमा स्वतः लागू गर्नुहोस्",
+        ["undervolt_per_core"] = "प्रति कोर (उन्नत)",
+        ["undervolt_per_core_unavailable"] = "प्रति कोर सेटिङ उपलब्ध छैन: CPU कोरहरू पहिचान गर्न सकिएन।",
+        ["undervolt_per_core_refused"] = "CPU {0} ले {1} स्वीकार गरेन, त्यसैले सबै कोर 0 मा सेट गरियो।",
+        ["undervolt_per_core_reset_failed"] = "CPU {0} ले {1} स्वीकार गरेन, र 0 मा रिसेट असफल भयो। कम्प्युटर रिबुट गर्नुहोस्।",
+        ["undervolt_fastest_core"] = "CPU ले यो कोरलाई आफ्नो सबैभन्दा छिटो कोरमध्ये एक मान्छ।",
 
         // BATTERY INFO WINDOW
         ["battery_info_title"] = "ब्याट्री जानकारी",
