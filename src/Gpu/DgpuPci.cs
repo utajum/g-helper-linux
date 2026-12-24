@@ -59,9 +59,20 @@ internal static class DgpuPci
         return cls.StartsWith("0x0300", StringComparison.Ordinal) || cls.StartsWith("0x0302", StringComparison.Ordinal);
     }
 
-    // Boot display or internal panel: the iGPU, or the dGPU in Ultimate.
+    // Internal panel, or boot display. NVIDIA loses the boot display rule when another GPU has the panel.
+    // Some hybrid laptops report boot_vga=1 on the dGPU with the panel on the iGPU.
     private static bool DrivesPanel(string dev)
-        => SysfsHelper.ReadInt(Path.Combine(dev, "boot_vga"), 0) == 1 || SysfsHelper.HasInternalDisplay(dev);
+        => SysfsHelper.HasInternalDisplay(dev)
+           || (SysfsHelper.ReadInt(Path.Combine(dev, "boot_vga"), 0) == 1 && !(IsNvidia(dev) && PanelIsElsewhere(dev)));
+
+    // NVIDIA is never the iGPU here; AMD and Intel keep the boot_vga protection.
+    private static bool IsNvidia(string dev)
+        => "0x10de".Equals(SysfsHelper.ReadAttribute(Path.Combine(dev, "vendor")), StringComparison.OrdinalIgnoreCase);
+
+    // Every other PCI device counts: the iGPU may use class 0x0380, which IsGraphics skips.
+    private static bool PanelIsElsewhere(string dev)
+        => Directory.EnumerateDirectories(SysfsHelper.HostPath("/sys/bus/pci/devices"))
+            .Any(other => other != dev && SysfsHelper.HasInternalDisplay(other));
 
     /// <summary>First graphics function that drives no display, any vendor: what the eBPF block may hide.</summary>
     internal static string? FindHideable()

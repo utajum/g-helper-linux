@@ -1862,6 +1862,20 @@ test_110_pci_standard_resets_counter() {
 # The filter itself cannot run in a sandbox, so these assert the branch taken
 # (run_gpu_helper logs "test: would gpu-helper ..." instead of executing).
 
+# 122: hybrid with boot_vga=1 on NVIDIA and the panel on a 0x038000 iGPU -> block NVIDIA
+test_122_ebpf_nvidia_boot_vga_hybrid() {
+    set_backend ebpf
+    set_legacy_mux 1
+    set_trigger eco
+    add_pci_device 0000:64:00.0 0x10de 1 nvidia
+    add_pci_device 0000:65:00.0 0x1002 0 amdgpu 0x038000
+    local conn="$SANDBOX/sys/bus/pci/devices/0000:65:00.0/drm/card0/card0-eDP-1"
+    mkdir -p "$conn"
+    echo connected > "$conn/status"
+    run_boot_script || return 1
+    expect_log_contains "would gpu-helper bpf-block on 0000:64:00.0"
+}
+
 # 111: ebpf eco -> attach the filter, never touch the driver or dgpu_disable
 test_111_ebpf_eco_attaches() {
     set_backend ebpf
@@ -2148,6 +2162,7 @@ for name in \
     119_ebpf_persistent_optimized_ac \
     120_ebpf_optimized_no_mains_treated_as_ac \
     121_ebpf_eco_attach_fails \
+    122_ebpf_nvidia_boot_vga_hybrid \
 ; do
     scenario "$name"
 done
