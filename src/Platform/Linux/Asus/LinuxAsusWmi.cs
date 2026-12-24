@@ -905,7 +905,9 @@ public class LinuxAsusWmi : IHardwareControl
         }
 
         // Thread.Sleep(500);
-        SysfsHelper.WriteInt(path, desired);
+        // asus-armoury (Linux 7.3.6+) returns EBUSY while WMI 0x00120097 is not 0, and many models report the GPU temperature there.
+        if (!SysfsHelper.WriteInt(path, desired) && enabled)
+            SysfsHelper.WriteInt(Path.Combine(SysfsHelper.AsusBusPlatform, AsusAttributes.DgpuDisable.LegacyName), desired);
 
         if (!enabled)
         {
