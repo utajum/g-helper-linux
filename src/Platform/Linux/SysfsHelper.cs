@@ -1,3 +1,5 @@
+using System.Text.RegularExpressions;
+
 namespace GHelper.Linux.Platform.Linux;
 
 /// <summary>
@@ -342,6 +344,16 @@ public static class SysfsHelper
             return File.ReadAllText(path).Trim();
         }
         catch { return null; }
+    }
+
+    /// <summary>Text that a firmware gives as a byte buffer: the kernel shows "SMP" as "0x53 0x4D 0x50 0x00",
+    /// cut at 63 characters. Other text stays as it is.</summary>
+    internal static string? DecodeHexBytes(string? text)
+    {
+        if (text == null || !Regex.IsMatch(text, "^0x[0-9A-F]{2}( 0x[0-9A-F]{2})*( 0?x?[0-9A-F]?)?$"))
+            return text;
+        var bytes = Regex.Matches(text, "0x([0-9A-F]{2})").Select(m => (char)Convert.ToByte(m.Groups[1].Value, 16));
+        return new string(bytes.TakeWhile(c => c != 0).ToArray()).Trim();
     }
 
     /// <summary>
