@@ -354,7 +354,7 @@ public class LinuxAsusWmi : IHardwareControl
                 Path.Combine(_asusFanCurveHwmonDir, $"pwm{pwmIndex}_auto_point{i + 1}_pwm"), -1);
             if (pwm < 0)
                 return null;
-            curve[8 + i] = (byte)(pwm * 100 / 255);
+            curve[8 + i] = (byte)PwmToPercent(pwm);
         }
 
         // The kernel's default fan curves for CPU/GPU often have all-zero temperatures
@@ -384,6 +384,10 @@ public class LinuxAsusWmi : IHardwareControl
         return curve;
     }
 
+    // The kernel rounds down in both directions, so round up here and round to nearest on read.
+    internal static int PercentToPwm(int percent) => (percent * 255 + 99) / 100;
+    internal static int PwmToPercent(int pwm) => (pwm * 100 + 127) / 255;
+
     public void SetFanCurve(int fanIndex, byte[] curve)
     {
         if (_asusFanCurveHwmonDir == null || curve.Length != 16)
@@ -408,7 +412,7 @@ public class LinuxAsusWmi : IHardwareControl
             // Percentage 0-100 → PWM 0-255
             SysfsHelper.WriteInt(
                 Path.Combine(_asusFanCurveHwmonDir, $"pwm{pwmIndex}_auto_point{i + 1}_pwm"),
-                fan * 255 / 100);
+                PercentToPwm(fan));
         }
 
         // Enable custom curve: pwm_enable=1 sets data->enabled=true and calls

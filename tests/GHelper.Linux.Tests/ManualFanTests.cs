@@ -141,6 +141,17 @@ public static class ManualFanTests
             Harness.Assert(s3.GiveBack, "third miss gives back");
         });
 
+        Harness.Scenario("AsusCurve_PercentSurvivesKernelRounding", _ =>
+        {
+            for (int pct = 0; pct <= 100; pct++)
+            {
+                int pwm = Platform.Linux.LinuxAsusWmi.PercentToPwm(pct);
+                Harness.AssertEqual(pct, 100 * pwm / 255, $"{pct}% to the firmware");
+                Harness.AssertEqual(pct, Platform.Linux.LinuxAsusWmi.PwmToPercent(pwm), $"{pct}% read back");
+                Harness.AssertEqual(pct, Platform.Linux.LinuxAsusWmi.PwmToPercent(255 * pct / 100), $"{pct}% firmware default");
+            }
+        });
+
         Console.WriteLine();
         Console.WriteLine("--- EcProbe ---");
 
