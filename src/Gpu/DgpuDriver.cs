@@ -782,13 +782,18 @@ internal static class DgpuDriver
 
     internal static void RestartNvidiaDaemons()
     {
-        SysfsHelper.RunSudoOrPkexec(SysfsHelper.GpuHelperPath, new[] { "daemon", "reset-failed", "nvidia-persistenced" }, sudoTimeoutMs: 5000);
-        var r1 = SysfsHelper.RunSudoOrPkexec(SysfsHelper.GpuHelperPath, new[] { "daemon", "start", "nvidia-persistenced" }, sudoTimeoutMs: 5000);
-        Logger.WriteLine(r1 != null
-            ? "GPUModeControl: started nvidia-persistenced"
-            : "GPUModeControl: nvidia-persistenced start failed (unit missing or rate-limited)");
+        // A daemon that the user disabled stays off.
+        if (SysfsHelper.RunCommand("systemctl", "is-enabled nvidia-persistenced") != null)
+        {
+            SysfsHelper.RunSudoOrPkexec(SysfsHelper.GpuHelperPath, new[] { "daemon", "reset-failed", "nvidia-persistenced" }, sudoTimeoutMs: 5000);
+            var r1 = SysfsHelper.RunSudoOrPkexec(SysfsHelper.GpuHelperPath, new[] { "daemon", "start", "nvidia-persistenced" }, sudoTimeoutMs: 5000);
+            Logger.WriteLine(r1 != null
+                ? "GPUModeControl: started nvidia-persistenced"
+                : "GPUModeControl: nvidia-persistenced start failed (unit missing or rate-limited)");
+        }
 
-        if (AppConfig.Is("nvidia_powerd_battery") && !(App.Power?.IsOnAcPower() ?? true))
+        if (SysfsHelper.RunCommand("systemctl", "is-enabled nvidia-powerd") == null
+            || (AppConfig.Is("nvidia_powerd_battery") && !(App.Power?.IsOnAcPower() ?? true)))
             return;
 
         SysfsHelper.RunSudoOrPkexec(SysfsHelper.GpuHelperPath, new[] { "daemon", "reset-failed", "nvidia-powerd" }, sudoTimeoutMs: 5000);
