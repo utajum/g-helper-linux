@@ -987,7 +987,8 @@ public partial class FansWindow : Window
             chartGrid.RowDefinitions[2].Height = new Avalonia.Controls.GridLength(1, Avalonia.Controls.GridUnitType.Star);
             // Keep in sync with the XAML Height so the GPU tab isn't truncated
             // when a third fan is present.
-            this.Height = 800;
+            if (chartGrid.IsVisible)
+                this.Height = 800;
 
             Helpers.AppConfig.Set("mid_fan", 1);
         }
