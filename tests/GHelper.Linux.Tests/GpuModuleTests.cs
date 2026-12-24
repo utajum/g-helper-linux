@@ -40,6 +40,21 @@ public static class GpuModuleTests
             }
         });
 
+        Harness.Scenario("NvidiaControl_DgpuAsleepAtStart_IsFound", sb =>
+        {
+            // nvidia-smi is not asked while the dGPU sleeps, so the name must come from the driver.
+            string gpu = Path.Combine(sb.TempRoot, "proc", "driver", "nvidia", "gpus", "0000:01:00.0");
+            Directory.CreateDirectory(gpu);
+            File.WriteAllText(Path.Combine(gpu, "information"),
+                "Model: \t\t NVIDIA GeForce RTX 5090 Laptop GPU\nIRQ:   \t\t 86\n");
+            var nvidia = new Gpu.NVidia.LinuxNvidiaGpuControl();
+            Directory.Delete(Path.Combine(sb.TempRoot, "proc", "driver"), true);
+
+            Harness.AssertEqual("NVIDIA GeForce RTX 5090 Laptop GPU", nvidia.GetGpuName(), "name");
+            Harness.Assert(nvidia.IsAvailable(), "available");
+            Harness.Assert(!new Gpu.NVidia.LinuxNvidiaGpuControl().IsAvailable(), "no driver, no control");
+        });
+
         Harness.Scenario("Notice_EveryResultTheUserMustSee_HasText", sb =>
         {
             // Tray and main window share this map; a failed re-enable gets a dialog, not a notice.

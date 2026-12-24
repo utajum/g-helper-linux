@@ -642,13 +642,16 @@ public class ModeControl
         if (nvAttrWritten)
             Gpu.DgpuDriver.RefreshNvidiaPowerd();
 
-        if (nvCtl != null && nvCtl.IsAvailable())
+        // eBPF Eco: the dGPU stays asleep, the switch back applies the tuning.
+        if (nvCtl != null && nvCtl.IsAvailable() && !Gpu.Block.GpuBlockControl.IsActiveFast())
         {
             int gpuPowerLim = Helpers.AppConfig.GetMode("gpu_power_lim");
             int gpuClockLock = Helpers.AppConfig.GetMode("gpu_clock_lock");
             int gpuMemLock = Helpers.AppConfig.GetMode("gpu_mem_clock_lock");
-            int gpuClockCore = Helpers.AppConfig.GetMode("gpu_clock_core");
-            int gpuClockMem = Helpers.AppConfig.GetMode("gpu_clock_mem");
+            int gpuClockCore = Helpers.AppConfig.GetMode("gpu_clock_core", 0);
+            int gpuClockMem = Helpers.AppConfig.GetMode("gpu_clock_mem", 0);
+            if (gpuPowerLim > 0 || gpuClockCore != 0 || gpuClockMem != 0)
+                nvCtl.WakeForInfo();
             bool nvmlOk = nvCtl.IsClockOffsetSupported();
             // A mode with stock clocks resets the clocks of the mode before it.
             bool haveOffsets = nvmlOk && (gpuClockCore != 0 || gpuClockMem != 0 || nvCtl.HasClockOffsets);

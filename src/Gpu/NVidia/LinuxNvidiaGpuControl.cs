@@ -30,7 +30,7 @@ public class LinuxNvidiaGpuControl : IGpuControl
     public LinuxNvidiaGpuControl()
     {
         _hwmonDir = SysfsHelper.FindHwmonByName("nvidia");
-        _gpuName = QueryGpuName();
+        _gpuName = ReadGpuName();
         _available = !string.IsNullOrEmpty(_gpuName);
 
         if (_available)
@@ -39,7 +39,7 @@ public class LinuxNvidiaGpuControl : IGpuControl
         }
         else
         {
-            Helpers.Logger.WriteLine("NVIDIA GPU not available (nvidia-smi not found or no GPU)");
+            Helpers.Logger.WriteLine("NVIDIA GPU not available (driver not loaded or no GPU)");
         }
     }
 
@@ -447,7 +447,10 @@ public class LinuxNvidiaGpuControl : IGpuControl
 
     public void InvalidateNvmlCache() => _nvmlCacheAt = DateTime.MinValue;
 
-    private NvmlInfo? QueryNvmlInfo()
+    /// <summary>Wakes a sleeping dGPU once to read what it supports. False when that is known already, or the dGPU is hidden.</summary>
+    public bool WakeForInfo() => _nvmlCache == null && !GpuQueryGate.IsPaused && QueryNvmlInfo(wake: true) != null;
+
+    private NvmlInfo? QueryNvmlInfo(bool wake = false)
     {
         if (!_available)
             return null;
@@ -455,7 +458,7 @@ public class LinuxNvidiaGpuControl : IGpuControl
             return _nvmlCache;
         // Don't wake a suspended or idle dGPU to refresh NVML info; serve the
         // last cache (applied offsets/ranges stay valid across suspend) or null.
-        if (ShouldSkipDgpuTelemetry())
+        if (!wake && ShouldSkipDgpuTelemetry())
             return _nvmlCache;
         if (!NvidiaProcessScanner.EnsureHelper())
             return null;
@@ -759,10 +762,24 @@ public class LinuxNvidiaGpuControl : IGpuControl
 
     // Private helpers
 
-    private string? QueryGpuName()
+    /// <summary>GPU name from the driver's /proc entry: it is there while the dGPU sleeps, and reading it does not wake the dGPU.</summary>
+    private static string? ReadGpuName()
     {
-        var output = RunNvidiaSmi("--query-gpu=name", "--format=csv,noheader");
-        return output?.Trim();
+        try
+        {
+            string root = SysfsHelper.HostPath("/proc/driver/nvidia/gpus");
+            if (!Directory.Exists(root))
+                return null;
+            foreach (string gpu in Directory.GetDirectories(root).Order())
+                foreach (string line in File.ReadLines(Path.Combine(gpu, "information")))
+                    if (line.StartsWith("Model:", StringComparison.Ordinal))
+                        return line["Model:".Length..].Trim();
+        }
+        catch (Exception ex)
+        {
+            Helpers.Logger.WriteLine($"NVIDIA: GPU name not readable: {ex.Message}");
+        }
+        return null;
     }
 
     // Circuit breaker: when the dGPU is wedged/absent, nvidia-smi hangs until its

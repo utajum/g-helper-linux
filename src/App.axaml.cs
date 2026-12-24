@@ -647,7 +647,7 @@ public class App : Application
 
     public static void RefreshGpuControlIfMissing()
     {
-        if (GpuControl != null && GpuControl.IsAvailable())
+        if (GpuControl is LinuxNvidiaGpuControl)
             return;
         try
         {
@@ -658,6 +658,9 @@ public class App : Application
                 Logger.WriteLine($"GPU Control: re-detected NVIDIA - {nvidia.GetGpuName() ?? "Unknown"}");
                 return;
             }
+            // Without the NVIDIA driver at startup this is the iGPU
+            if (GpuControl?.IsAvailable() == true)
+                return;
             var amd = new LinuxAmdGpuControl();
             if (amd.IsAvailable())
             {
