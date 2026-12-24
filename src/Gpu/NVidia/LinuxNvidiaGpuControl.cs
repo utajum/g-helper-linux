@@ -335,6 +335,8 @@ public class LinuxNvidiaGpuControl : IGpuControl
                 cmdCount++;
                 int reqCore = ClampCore(coreOffsetMhz ?? 0);
                 int reqMem = ClampMem(memOffsetMhz ?? 0);
+                // The core offset stays set when the GPU refuses the memory offset.
+                HasClockOffsets |= reqCore != 0 || reqMem != 0;
                 var (stdout, stderr, _) = SysfsHelper.RunSudoOrPkexecEx(
                     SysfsHelper.GpuHelperPath,
                     new[] { "nvml-clocks", reqCore.ToString(), reqMem.ToString() },
