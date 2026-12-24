@@ -1346,6 +1346,10 @@ public class App : Application
             { Task.Run(GHelper.Linux.Input.MKeyControl.ApplyAll); }
             catch { }
 
+            // The CPU loses the undervolt in sleep.
+            if (AppConfig.IsMode("auto_uv"))
+                Task.Run(() => Mode?.AutoCpuUndervolt());
+
             // Resume can reset the codec controls.
             if (AppConfig.Is(Platform.Linux.Cs35l56SoftVolume.ConfigKey))
                 Task.Run(Platform.Linux.Cs35l56SoftVolume.Sync);
