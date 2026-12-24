@@ -258,10 +258,11 @@ GHELPER_EOF
     cat > "$UDEV_BLOCK" 2>/dev/null << 'GHELPER_EOF' || true
 # ghelper: remove dGPU PCI devices so no driver can bind
 # boot_vga guard: skip removal when dGPU is the sole display (MUX=0/Ultimate)
+# 3D controllers (0x030200) have no boot_vga file; udev never matches a missing file
 ACTION=="add", SUBSYSTEM=="pci", ATTR{vendor}=="0x10de", ATTR{class}=="0x030000", ATTR{boot_vga}!="1", ATTR{power/control}="auto", ATTR{remove}="1"
-ACTION=="add", SUBSYSTEM=="pci", ATTR{vendor}=="0x10de", ATTR{class}=="0x030200", ATTR{boot_vga}!="1", ATTR{power/control}="auto", ATTR{remove}="1"
+ACTION=="add", SUBSYSTEM=="pci", ATTR{vendor}=="0x10de", ATTR{class}=="0x030200", ATTR{power/control}="auto", ATTR{remove}="1"
 ACTION=="add", SUBSYSTEM=="pci", ATTR{vendor}=="0x1002", ATTR{class}=="0x030000", ATTR{boot_vga}!="1", ATTR{power/control}="auto", ATTR{remove}="1"
-ACTION=="add", SUBSYSTEM=="pci", ATTR{vendor}=="0x1002", ATTR{class}=="0x030200", ATTR{boot_vga}!="1", ATTR{power/control}="auto", ATTR{remove}="1"
+ACTION=="add", SUBSYSTEM=="pci", ATTR{vendor}=="0x1002", ATTR{class}=="0x030200", ATTR{power/control}="auto", ATTR{remove}="1"
 GHELPER_EOF
     chmod 644 "$UDEV_BLOCK" 2>/dev/null || true
     udevadm_reload

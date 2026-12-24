@@ -258,7 +258,7 @@ test_write_eco_udev_display_rules_keep_boot_vga() {
     helper write eco asus-wmi
     local line
     while IFS= read -r line; do
-        if [[ "$line" =~ ATTR\{class\}==\"0x030[02]00\" ]]; then
+        if [[ "$line" =~ ATTR\{class\}==\"0x030000\" ]]; then
             [[ "$line" == *'ATTR{boot_vga}!="1"'* ]] || { fail "display rule can remove the boot GPU: $line"; return 1; }
         fi
     done < <(udev_rules)
@@ -552,8 +552,15 @@ test_contract_boot_udev_display_rules_keep_boot_vga() {
     while IFS= read -r line; do
         n=$((n + 1))
         [[ "$line" == *'ATTR{boot_vga}!="1"'* ]] || { fail "boot script display rule can remove the boot GPU: $line"; return 1; }
-    done < <(sed -n '/^install_block_artifacts()/,/^}/p' "$BOOT_SCRIPT" | grep -E '^ACTION==.*ATTR\{class\}=="0x030[02]00"')
+    done < <(sed -n '/^install_block_artifacts()/,/^}/p' "$BOOT_SCRIPT" | grep -E '^ACTION==.*ATTR\{class\}=="0x030000"')
     [[ "$n" -gt 0 ]] || fail "no display rules found in the boot script"
+}
+
+test_contract_3d_controller_rules_skip_boot_vga() {
+    # Only class 0x0300 has a boot_vga file, and udev never matches a missing file.
+    helper write eco asus-wmi
+    ! grep -h 'ACTION==.*0x030200.*boot_vga' "$SB$UDEV" "$BOOT_SCRIPT" "$GPU_MODE_CS" > "$SB/out" \
+        || fail "rule never matches a 3D controller"
 }
 
 test_contract_app_udev_vendor_class_set_matches_helper() {
@@ -731,6 +738,7 @@ for name in \
     contract_marker_paths \
     contract_modprobe_modules_match \
     contract_boot_udev_display_rules_keep_boot_vga \
+    contract_3d_controller_rules_skip_boot_vga \
     contract_app_udev_vendor_class_set_matches_helper \
     contract_app_finds_installed_helper \
     contract_gpu_helper_path \
