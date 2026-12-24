@@ -37,6 +37,10 @@ public static class LenovoDetection
 
     public static bool HasFanMode() => LenovoSysfs.IdeapadAttr("fan_mode") != null;
 
+    /// <summary>fan_mode that ends dust cleaning. The firmware can read back codes the kernel refuses to
+    /// write (133 for 0, 3 for 1), so only 1 and 4 are put back.</summary>
+    internal static int FanModeAfterCleaning(int before) => before is 1 or 4 ? before : 0;
+
     public static bool HasConservationMode() => LenovoSysfs.IdeapadAttr("conservation_mode") != null;
 
     public static bool HasChargeTypes() => LenovoSysfs.BatteryChargeTypes() != null;

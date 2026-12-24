@@ -38,6 +38,7 @@ public static class Program
             LenovoCatalogTests.RunAll();
             HoverHelpTests.RunAll();
             MouseModelTests.RunAll();
+            LenovoDustCleanTests.RunAll();
             ComboItemsTests.RunAll();
             Z13KeyboardTests.RunAll();
             ModeSlotTests.RunAll();
