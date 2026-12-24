@@ -1,6 +1,7 @@
 // Manual fan follower math tests. Pure functions, no sandbox state.
 
 using GHelper.Linux.Fan;
+using GHelper.Linux.UI.Controls;
 
 namespace GHelper.Linux.Tests;
 
@@ -139,6 +140,34 @@ public static class ManualFanTests
             var s3 = p.Next(0, 50, 1, own, _ => Curve());
             Harness.Assert(s1.Duty == null && !s1.GiveBack && !s2.GiveBack, "two misses hold");
             Harness.Assert(s3.GiveBack, "third miss gives back");
+        });
+
+        Harness.Scenario("FanCurve_MoveThroughFlatSection_PushesOnlyCrossedPoints", _ =>
+        {
+            var curve = Curve();
+            var moved = FanCurveChart.MovePoint(curve, 3, 75, 60, false);
+            Harness.AssertEqual("30,40,50,75,76,80,90,100,10,20,40,60,60,60,60,60",
+                string.Join(",", moved), "move up and right");
+            Harness.Assert(curve.SequenceEqual(Curve()), "preview changed the saved curve");
+        });
+
+        Harness.Scenario("FanCurve_MovePastEdges_LeavesRoomForOtherPoints", _ =>
+        {
+            var low = FanCurveChart.MovePoint(Curve(), 3, 0, -10, false);
+            Harness.AssertEqual("20,21,22,23,70,80,90,100,0,0,0,0,40,40,40,40",
+                string.Join(",", low), "lower left");
+            var high = FanCurveChart.MovePoint(Curve(), 3, 120, 110, false);
+            Harness.AssertEqual("30,40,50,96,97,98,99,100,10,20,40,100,100,100,100,100",
+                string.Join(",", high), "upper right");
+        });
+
+        Harness.Scenario("FanCurve_MoveSpeedOnly_KeepsEqualTemperatures", _ =>
+        {
+            var c = new byte[] { 30, 40, 40, 60, 70, 80, 100, 100, 10, 20, 35, 40, 40, 40, 40, 40 };
+            Harness.AssertEqual("30,40,40,60,70,80,100,100,10,20,38,40,40,40,40,40",
+                string.Join(",", FanCurveChart.MovePoint(c, 2, 40, 38, false)), "third point");
+            Harness.AssertEqual("30,40,40,60,70,80,100,100,10,20,35,40,40,40,50,50",
+                string.Join(",", FanCurveChart.MovePoint(c, 6, 100, 50, false)), "point at the right edge");
         });
 
         Harness.Scenario("AsusCurve_PercentSurvivesKernelRounding", _ =>
