@@ -111,7 +111,7 @@ internal static class Dutch
         ["ExtraWindow.buttonAppProfileAdd"] = "Voegt het gekozen programma toe aan de app-profielen. Zolang het draait, gebruikt G-Helper de modus die je ervoor kiest.",
         ["ExtraWindow.buttonAppProfileBrowse"] = "Kies een programmabestand op de schijf om als app-profiel toe te voegen.",
         ["ExtraWindow.buttonBatteryInfo"] = "Opent accudetails: gezondheid, ontwerp- en volle capaciteit, laadcycli en verbruik.",
-        ["ExtraWindow.checkLenovoConservation"] = "Stopt het laden rond 60% om de accu te beschermen als de laptop meestal aan het net hangt.",
+        ["ExtraWindow.checkLenovoConservation"] = "Stopt het laden rond 60-80% om de accu te beschermen als de laptop meestal aan het net hangt.",
         ["ExtraWindow.checkLenovoRapidCharge"] = "Laadt de accu sneller. De firmware zet de spaarstand uit als dit aan staat.",
         ["ExtraWindow.checkLenovoUsbCharging"] = "Houdt de USB-poorten onder stroom terwijl de laptop slaapt of uit is, zodat je een telefoon kunt laden.",
         ["ExtraWindow.checkNvidiaPowerdBattery"] = "Stopt de dienst nvidia-powerd (NVIDIA Dynamic Boost) op de accu om stroom te sparen. Op netstroom start hij weer.",

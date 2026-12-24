@@ -111,7 +111,7 @@ internal static class Japanese
         ["ExtraWindow.buttonAppProfileAdd"] = "選んだプログラムをアプリプロファイルに追加します。そのプログラムの実行中、G-Helper は選んだモードを使います。",
         ["ExtraWindow.buttonAppProfileBrowse"] = "アプリプロファイルとして追加するプログラムファイルをディスクから選びます。",
         ["ExtraWindow.buttonBatteryInfo"] = "バッテリーの詳細を開きます: 状態、設計容量と満充電容量、充電サイクル、消費電力。",
-        ["ExtraWindow.checkLenovoConservation"] = "ノート PC をほとんど電源につないで使う場合、バッテリーを守るため約 60% で充電を止めます。",
+        ["ExtraWindow.checkLenovoConservation"] = "ノート PC をほとんど電源につないで使う場合、バッテリーを守るため約 60-80% で充電を止めます。",
         ["ExtraWindow.checkLenovoRapidCharge"] = "バッテリーを速く充電します。これがオンのとき、ファームウェアは保護モードをオフにします。",
         ["ExtraWindow.checkLenovoUsbCharging"] = "ノート PC のスリープ中や電源オフ中も USB ポートに給電し、スマートフォンを充電できるようにします。",
         ["ExtraWindow.checkNvidiaPowerdBattery"] = "電力を節約するため、バッテリーでは nvidia-powerd サービス (NVIDIA Dynamic Boost) を止めます。AC 電源では再び起動します。",

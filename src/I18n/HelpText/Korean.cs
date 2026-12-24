@@ -111,7 +111,7 @@ internal static class Korean
         ["ExtraWindow.buttonAppProfileAdd"] = "선택한 프로그램을 앱 프로필에 추가합니다. 프로그램이 실행되는 동안 G-Helper는 선택한 모드를 사용합니다.",
         ["ExtraWindow.buttonAppProfileBrowse"] = "앱 프로필로 추가할 프로그램 파일을 디스크에서 고릅니다.",
         ["ExtraWindow.buttonBatteryInfo"] = "배터리 세부 정보를 엽니다: 상태, 설계 용량과 완전 충전 용량, 충전 횟수, 소비 전력.",
-        ["ExtraWindow.checkLenovoConservation"] = "노트북을 대부분 전원에 연결해 쓸 때 배터리를 보호하기 위해 약 60%에서 충전을 멈춥니다.",
+        ["ExtraWindow.checkLenovoConservation"] = "노트북을 대부분 전원에 연결해 쓸 때 배터리를 보호하기 위해 약 60-80%에서 충전을 멈춥니다.",
         ["ExtraWindow.checkLenovoRapidCharge"] = "배터리를 더 빨리 충전합니다. 이 옵션이 켜져 있으면 펌웨어가 보호 모드를 끕니다.",
         ["ExtraWindow.checkLenovoUsbCharging"] = "노트북이 절전 중이거나 꺼져 있어도 USB 포트에 전원을 공급해 휴대폰을 충전할 수 있게 합니다.",
         ["ExtraWindow.checkNvidiaPowerdBattery"] = "전력을 아끼기 위해 배터리에서는 nvidia-powerd 서비스(NVIDIA Dynamic Boost)를 멈춥니다. AC 전원에서 다시 시작합니다.",

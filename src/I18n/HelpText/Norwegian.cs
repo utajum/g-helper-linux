@@ -111,7 +111,7 @@ internal static class Norwegian
         ["ExtraWindow.buttonAppProfileAdd"] = "Legger det valgte programmet til appprofilene. Mens det kjører, bruker G-Helper modusen du velger for det.",
         ["ExtraWindow.buttonAppProfileBrowse"] = "Velg en programfil på disken som skal legges til som appprofil.",
         ["ExtraWindow.buttonBatteryInfo"] = "Åpner batteridetaljer: helse, design- og full kapasitet, ladesykluser og forbruk.",
-        ["ExtraWindow.checkLenovoConservation"] = "Stopper ladingen rundt 60% for å beskytte batteriet når den bærbare nesten alltid er koblet til.",
+        ["ExtraWindow.checkLenovoConservation"] = "Stopper ladingen rundt 60-80% for å beskytte batteriet når den bærbare nesten alltid er koblet til.",
         ["ExtraWindow.checkLenovoRapidCharge"] = "Lader batteriet raskere. Fastvaren slår av skånemodus når dette er på.",
         ["ExtraWindow.checkLenovoUsbCharging"] = "Holder USB-portene strømførende mens den bærbare sover eller er av, så du kan lade en telefon.",
         ["ExtraWindow.checkNvidiaPowerdBattery"] = "Stopper tjenesten nvidia-powerd (NVIDIA Dynamic Boost) på batteri for å spare strøm. Den starter igjen på strømnettet.",

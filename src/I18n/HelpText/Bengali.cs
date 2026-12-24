@@ -111,7 +111,7 @@ internal static class Bengali
         ["ExtraWindow.buttonAppProfileAdd"] = "বাছাই করা প্রোগ্রাম অ্যাপ প্রোফাইলে যোগ করে। এটি চলার সময় G-Helper আপনার বাছাই করা মোড ব্যবহার করে।",
         ["ExtraWindow.buttonAppProfileBrowse"] = "অ্যাপ প্রোফাইল হিসেবে যোগ করতে ডিস্ক থেকে একটি প্রোগ্রাম ফাইল বাছুন।",
         ["ExtraWindow.buttonBatteryInfo"] = "ব্যাটারির বিবরণ খোলে: স্বাস্থ্য, ডিজাইন ও পূর্ণ চার্জ ক্ষমতা, চার্জ চক্র এবং বিদ্যুৎ খরচ।",
-        ["ExtraWindow.checkLenovoConservation"] = "ল্যাপটপ বেশিরভাগ সময় প্লাগে থাকলে ব্যাটারি রক্ষায় প্রায় 60%-এ চার্জ থামায়।",
+        ["ExtraWindow.checkLenovoConservation"] = "ল্যাপটপ বেশিরভাগ সময় প্লাগে থাকলে ব্যাটারি রক্ষায় প্রায় 60-80%-এ চার্জ থামায়।",
         ["ExtraWindow.checkLenovoRapidCharge"] = "ব্যাটারি দ্রুত চার্জ করে। এটি চালু থাকলে ফার্মওয়্যার সংরক্ষণ মোড বন্ধ করে।",
         ["ExtraWindow.checkLenovoUsbCharging"] = "ল্যাপটপ স্লিপে বা বন্ধ থাকলেও USB পোর্টে বিদ্যুৎ রাখে, যাতে আপনি ফোন চার্জ করতে পারেন।",
         ["ExtraWindow.checkNvidiaPowerdBattery"] = "বিদ্যুৎ বাঁচাতে ব্যাটারিতে nvidia-powerd সার্ভিস (NVIDIA Dynamic Boost) থামায়। AC পাওয়ারে এটি আবার চালু হয়।",

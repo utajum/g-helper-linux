@@ -111,7 +111,7 @@ internal static class Hungarian
         ["ExtraWindow.buttonAppProfileAdd"] = "Hozzáadja a kiválasztott programot az alkalmazásprofilokhoz. Amíg fut, a G-Helper az általad választott módot használja.",
         ["ExtraWindow.buttonAppProfileBrowse"] = "Válassz egy programfájlt a lemezről alkalmazásprofilként való hozzáadáshoz.",
         ["ExtraWindow.buttonBatteryInfo"] = "Megnyitja az akku részleteit: állapot, tervezett és teljes kapacitás, töltési ciklusok és fogyasztás.",
-        ["ExtraWindow.checkLenovoConservation"] = "Körülbelül 60%-nál leállítja a töltést az akku védelmére, ha a laptop szinte mindig hálózaton van.",
+        ["ExtraWindow.checkLenovoConservation"] = "Körülbelül 60-80%-nál leállítja a töltést az akku védelmére, ha a laptop szinte mindig hálózaton van.",
         ["ExtraWindow.checkLenovoRapidCharge"] = "Gyorsabban tölti az akkut. A firmware kikapcsolja a kímélő módot, ha ez be van kapcsolva.",
         ["ExtraWindow.checkLenovoUsbCharging"] = "Áram alatt tartja az USB-portokat, amíg a laptop alszik vagy ki van kapcsolva, hogy telefont tölthess.",
         ["ExtraWindow.checkNvidiaPowerdBattery"] = "Akkuról leállítja az nvidia-powerd szolgáltatást (NVIDIA Dynamic Boost) az energiatakarékosság érdekében. Hálózatról újraindul.",

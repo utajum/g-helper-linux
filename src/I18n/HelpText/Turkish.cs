@@ -111,7 +111,7 @@ internal static class Turkish
         ["ExtraWindow.buttonAppProfileAdd"] = "Seçilen programı uygulama profillerine ekler. Program çalışırken G-Helper onun için seçtiğin modu kullanır.",
         ["ExtraWindow.buttonAppProfileBrowse"] = "Uygulama profili olarak eklemek için diskten bir program dosyası seç.",
         ["ExtraWindow.buttonBatteryInfo"] = "Pil ayrıntılarını açar: sağlık, tasarım ve tam şarj kapasitesi, şarj döngüleri ve güç tüketimi.",
-        ["ExtraWindow.checkLenovoConservation"] = "Dizüstü çoğu zaman prize takılıyken pili korumak için şarjı yaklaşık %60'ta durdurur.",
+        ["ExtraWindow.checkLenovoConservation"] = "Dizüstü çoğu zaman prize takılıyken pili korumak için şarjı yaklaşık %60-80'de durdurur.",
         ["ExtraWindow.checkLenovoRapidCharge"] = "Pili daha hızlı şarj eder. Bu açıkken donanım yazılımı koruma modunu kapatır.",
         ["ExtraWindow.checkLenovoUsbCharging"] = "Dizüstü uykudayken veya kapalıyken USB bağlantı noktalarına güç verir, böylece telefon şarj edebilirsin.",
         ["ExtraWindow.checkNvidiaPowerdBattery"] = "Güç tasarrufu için pilde nvidia-powerd hizmetini (NVIDIA Dynamic Boost) durdurur. Prizde yeniden başlar.",

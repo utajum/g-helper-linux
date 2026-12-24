@@ -111,7 +111,7 @@ internal static class Serbian
         ["ExtraWindow.buttonAppProfileAdd"] = "Додаје изабрани програм у профиле апликација. Док ради, G-Helper користи режим који за њега изаберете.",
         ["ExtraWindow.buttonAppProfileBrowse"] = "Изаберите датотеку програма са диска да је додате као профил апликације.",
         ["ExtraWindow.buttonBatteryInfo"] = "Отвара детаље батерије: стање, пројектовани и пуни капацитет, циклусе пуњења и потрошњу.",
-        ["ExtraWindow.checkLenovoConservation"] = "Зауставља пуњење око 60% да заштити батерију када је лаптоп скоро стално на мрежи.",
+        ["ExtraWindow.checkLenovoConservation"] = "Зауставља пуњење око 60-80% да заштити батерију када је лаптоп скоро стално на мрежи.",
         ["ExtraWindow.checkLenovoRapidCharge"] = "Пуни батерију брже. Фирмвер искључује режим чувања батерије када је ово укључено.",
         ["ExtraWindow.checkLenovoUsbCharging"] = "Држи напајање USB портова док лаптоп спава или је искључен, да бисте могли да напуните телефон.",
         ["ExtraWindow.checkNvidiaPowerdBattery"] = "Зауставља сервис nvidia-powerd (NVIDIA Dynamic Boost) на батерији да штеди енергију. На мрежи се поново покреће.",

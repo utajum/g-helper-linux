@@ -111,7 +111,7 @@ internal static class Romanian
         ["ExtraWindow.buttonAppProfileAdd"] = "Adaugă programul ales la profilurile de aplicații. Cât timp rulează, G-Helper folosește modul pe care îl alegi pentru el.",
         ["ExtraWindow.buttonAppProfileBrowse"] = "Alege un fișier de program de pe disc pentru a-l adăuga ca profil de aplicație.",
         ["ExtraWindow.buttonBatteryInfo"] = "Deschide detaliile bateriei: sănătate, capacitate nominală și la încărcare completă, cicluri de încărcare și consum.",
-        ["ExtraWindow.checkLenovoConservation"] = "Oprește încărcarea în jur de 60% pentru a proteja bateria când laptopul e aproape mereu la priză.",
+        ["ExtraWindow.checkLenovoConservation"] = "Oprește încărcarea în jur de 60-80% pentru a proteja bateria când laptopul e aproape mereu la priză.",
         ["ExtraWindow.checkLenovoRapidCharge"] = "Încarcă bateria mai repede. Firmware-ul oprește modul de conservare când acesta e pornit.",
         ["ExtraWindow.checkLenovoUsbCharging"] = "Ține porturile USB alimentate cât laptopul doarme sau e oprit, ca să poți încărca un telefon.",
         ["ExtraWindow.checkNvidiaPowerdBattery"] = "Oprește serviciul nvidia-powerd (NVIDIA Dynamic Boost) pe baterie pentru a economisi energie. Repornește la priză.",

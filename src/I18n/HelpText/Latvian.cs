@@ -111,7 +111,7 @@ internal static class Latvian
         ["ExtraWindow.buttonAppProfileAdd"] = "Pievieno izvēlēto programmu lietotņu profiliem. Kamēr tā darbojas, G-Helper izmanto režīmu, ko tai izvēlējāties.",
         ["ExtraWindow.buttonAppProfileBrowse"] = "Izvēlieties programmas failu no diska, lai pievienotu to kā lietotnes profilu.",
         ["ExtraWindow.buttonBatteryInfo"] = "Atver akumulatora informāciju: stāvoklis, projektētā un pilnās uzlādes ietilpība, uzlādes cikli un patēriņš.",
-        ["ExtraWindow.checkLenovoConservation"] = "Aptur uzlādi aptuveni pie 60%, lai aizsargātu akumulatoru, ja klēpjdators lielāko daļu laika ir pieslēgts tīklam.",
+        ["ExtraWindow.checkLenovoConservation"] = "Aptur uzlādi aptuveni pie 60-80%, lai aizsargātu akumulatoru, ja klēpjdators lielāko daļu laika ir pieslēgts tīklam.",
         ["ExtraWindow.checkLenovoRapidCharge"] = "Uzlādē akumulatoru ātrāk. Aparātprogrammatūra izslēdz saudzēšanas režīmu, kad šis ir ieslēgts.",
         ["ExtraWindow.checkLenovoUsbCharging"] = "Uztur USB portu barošanu, kamēr klēpjdators guļ vai ir izslēgts, lai varētu uzlādēt tālruni.",
         ["ExtraWindow.checkNvidiaPowerdBattery"] = "Aptur nvidia-powerd pakalpojumu (NVIDIA Dynamic Boost), darbojoties no akumulatora, lai taupītu enerģiju. Tas atkal startē, kad pieslēgts tīklam.",

@@ -111,7 +111,7 @@ internal static class Czech
         ["ExtraWindow.buttonAppProfileAdd"] = "Přidá vybraný program do profilů aplikací. Dokud běží, G-Helper používá režim, který pro něj zvolíte.",
         ["ExtraWindow.buttonAppProfileBrowse"] = "Vyberte soubor programu na disku a přidejte ho jako profil aplikace.",
         ["ExtraWindow.buttonBatteryInfo"] = "Otevře podrobnosti o baterii: stav, návrhovou a plnou kapacitu, cykly nabití a odběr.",
-        ["ExtraWindow.checkLenovoConservation"] = "Zastaví nabíjení kolem 60%, aby chránil baterii, když je notebook skoro pořád v síti.",
+        ["ExtraWindow.checkLenovoConservation"] = "Zastaví nabíjení kolem 60-80%, aby chránil baterii, když je notebook skoro pořád v síti.",
         ["ExtraWindow.checkLenovoRapidCharge"] = "Nabíjí baterii rychleji. Firmware vypne režim šetření baterie, když je toto zapnuté.",
         ["ExtraWindow.checkLenovoUsbCharging"] = "Udržuje napájení portů USB, když notebook spí nebo je vypnutý, abyste mohli nabít telefon.",
         ["ExtraWindow.checkNvidiaPowerdBattery"] = "Zastaví službu nvidia-powerd (NVIDIA Dynamic Boost) na baterii, aby šetřil energii. Na síti se znovu spustí.",

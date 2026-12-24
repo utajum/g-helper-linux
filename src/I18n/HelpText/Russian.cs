@@ -111,7 +111,7 @@ internal static class Russian
         ["ExtraWindow.buttonAppProfileAdd"] = "Добавляет выбранную программу в профили приложений. Пока она работает, G-Helper использует режим, который вы для неё выбрали.",
         ["ExtraWindow.buttonAppProfileBrowse"] = "Выберите файл программы на диске, чтобы добавить его как профиль приложения.",
         ["ExtraWindow.buttonBatteryInfo"] = "Открывает сведения о батарее: состояние, проектную и полную ёмкость, циклы заряда и потребление.",
-        ["ExtraWindow.checkLenovoConservation"] = "Останавливает зарядку около 60%, чтобы беречь батарею, если ноутбук почти всегда подключён к сети.",
+        ["ExtraWindow.checkLenovoConservation"] = "Останавливает зарядку около 60-80%, чтобы беречь батарею, если ноутбук почти всегда подключён к сети.",
         ["ExtraWindow.checkLenovoRapidCharge"] = "Заряжает батарею быстрее. Прошивка выключает режим сбережения, когда это включено.",
         ["ExtraWindow.checkLenovoUsbCharging"] = "Держит питание на портах USB, пока ноутбук спит или выключен, чтобы можно было зарядить телефон.",
         ["ExtraWindow.checkNvidiaPowerdBattery"] = "Останавливает службу nvidia-powerd (NVIDIA Dynamic Boost) от батареи, чтобы экономить энергию. От сети она запускается снова.",

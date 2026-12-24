@@ -111,7 +111,7 @@ internal static class Lithuanian
         ["ExtraWindow.buttonAppProfileAdd"] = "Prideda pasirinktą programą prie programų profilių. Kol ji veikia, G-Helper naudoja jai pasirinktą režimą.",
         ["ExtraWindow.buttonAppProfileBrowse"] = "Pasirinkite programos failą diske, kad pridėtumėte jį kaip programos profilį.",
         ["ExtraWindow.buttonBatteryInfo"] = "Atidaro baterijos informaciją: būklė, projektinė ir pilno įkrovimo talpa, įkrovimo ciklai ir sąnaudos.",
-        ["ExtraWindow.checkLenovoConservation"] = "Sustabdo įkrovimą ties maždaug 60%, kad apsaugotų bateriją, kai nešiojamasis kompiuteris beveik visada prijungtas prie tinklo.",
+        ["ExtraWindow.checkLenovoConservation"] = "Sustabdo įkrovimą ties maždaug 60-80%, kad apsaugotų bateriją, kai nešiojamasis kompiuteris beveik visada prijungtas prie tinklo.",
         ["ExtraWindow.checkLenovoRapidCharge"] = "Įkrauna bateriją greičiau. Programinė aparatinė įranga išjungia tausojimo režimą, kai tai įjungta.",
         ["ExtraWindow.checkLenovoUsbCharging"] = "Palaiko USB prievadų maitinimą, kol nešiojamasis kompiuteris miega arba išjungtas, kad galėtumėte įkrauti telefoną.",
         ["ExtraWindow.checkNvidiaPowerdBattery"] = "Sustabdo nvidia-powerd paslaugą (NVIDIA Dynamic Boost) veikiant iš baterijos, kad taupytų energiją. Ji vėl paleidžiama su tinklo maitinimu.",

@@ -111,7 +111,7 @@ internal static class Hindi
         ["ExtraWindow.buttonAppProfileAdd"] = "चुने गए प्रोग्राम को ऐप प्रोफ़ाइल में जोड़ता है। उसके चलते समय G-Helper आपका चुना मोड उपयोग करता है।",
         ["ExtraWindow.buttonAppProfileBrowse"] = "ऐप प्रोफ़ाइल के रूप में जोड़ने के लिए डिस्क से एक प्रोग्राम फ़ाइल चुनें।",
         ["ExtraWindow.buttonBatteryInfo"] = "बैटरी विवरण खोलता है: स्वास्थ्य, डिज़ाइन और पूरी चार्ज क्षमता, चार्ज चक्र और बिजली खपत।",
-        ["ExtraWindow.checkLenovoConservation"] = "जब लैपटॉप ज़्यादातर समय प्लग में रहता है, तब बैटरी बचाने के लिए लगभग 60% पर चार्जिंग रोकता है।",
+        ["ExtraWindow.checkLenovoConservation"] = "जब लैपटॉप ज़्यादातर समय प्लग में रहता है, तब बैटरी बचाने के लिए लगभग 60-80% पर चार्जिंग रोकता है।",
         ["ExtraWindow.checkLenovoRapidCharge"] = "बैटरी तेज़ी से चार्ज करता है। यह चालू होने पर फ़र्मवेयर संरक्षण मोड बंद कर देता है।",
         ["ExtraWindow.checkLenovoUsbCharging"] = "लैपटॉप के सोते या बंद रहते USB पोर्ट को बिजली देता रहता है, ताकि आप फ़ोन चार्ज कर सकें।",
         ["ExtraWindow.checkNvidiaPowerdBattery"] = "बिजली बचाने के लिए बैटरी पर nvidia-powerd सेवा (NVIDIA Dynamic Boost) रोकता है। AC पावर पर यह फिर शुरू होती है।",

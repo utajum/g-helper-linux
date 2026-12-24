@@ -111,7 +111,7 @@ internal static class German
         ["ExtraWindow.buttonAppProfileAdd"] = "Fügt das gewählte Programm zu den App-Profilen hinzu. Solange es läuft, nutzt G-Helper den Modus, den du dafür wählst.",
         ["ExtraWindow.buttonAppProfileBrowse"] = "Wähle eine Programmdatei auf der Festplatte als App-Profil.",
         ["ExtraWindow.buttonBatteryInfo"] = "Öffnet die Akkudetails: Zustand, Nenn- und Vollladekapazität, Ladezyklen und Leistungsaufnahme.",
-        ["ExtraWindow.checkLenovoConservation"] = "Stoppt das Laden bei etwa 60%, um den Akku zu schonen, wenn der Laptop meist am Netz hängt.",
+        ["ExtraWindow.checkLenovoConservation"] = "Stoppt das Laden bei etwa 60-80%, um den Akku zu schonen, wenn der Laptop meist am Netz hängt.",
         ["ExtraWindow.checkLenovoRapidCharge"] = "Lädt den Akku schneller. Die Firmware schaltet den Schonmodus aus, wenn dies an ist.",
         ["ExtraWindow.checkLenovoUsbCharging"] = "Hält die USB-Anschlüsse unter Strom, während der Laptop schläft oder aus ist, damit du ein Handy laden kannst.",
         ["ExtraWindow.checkNvidiaPowerdBattery"] = "Stoppt den Dienst nvidia-powerd (NVIDIA Dynamic Boost) im Akkubetrieb, um Strom zu sparen. Am Netzteil startet er wieder.",

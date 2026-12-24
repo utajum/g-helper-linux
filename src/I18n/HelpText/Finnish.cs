@@ -111,7 +111,7 @@ internal static class Finnish
         ["ExtraWindow.buttonAppProfileAdd"] = "Lisää valitun ohjelman sovellusprofiileihin. Kun se on käynnissä, G-Helper käyttää sille valitsemaasi tilaa.",
         ["ExtraWindow.buttonAppProfileBrowse"] = "Valitse levyltä ohjelmatiedosto, joka lisätään sovellusprofiiliksi.",
         ["ExtraWindow.buttonBatteryInfo"] = "Avaa akun tiedot: kunto, suunniteltu ja täysi kapasiteetti, latauskerrat ja kulutus.",
-        ["ExtraWindow.checkLenovoConservation"] = "Pysäyttää latauksen noin 60 %:iin akun suojaamiseksi, kun kannettava on lähes aina kytkettynä.",
+        ["ExtraWindow.checkLenovoConservation"] = "Pysäyttää latauksen noin 60-80 %:iin akun suojaamiseksi, kun kannettava on lähes aina kytkettynä.",
         ["ExtraWindow.checkLenovoRapidCharge"] = "Lataa akkua nopeammin. Laiteohjelmisto poistaa säästötilan käytöstä, kun tämä on päällä.",
         ["ExtraWindow.checkLenovoUsbCharging"] = "Pitää USB-portit virrallisina kannettavan ollessa lepotilassa tai sammutettuna, jotta voit ladata puhelimen.",
         ["ExtraWindow.checkNvidiaPowerdBattery"] = "Pysäyttää nvidia-powerd-palvelun (NVIDIA Dynamic Boost) akulla virran säästämiseksi. Se käynnistyy uudelleen verkkovirralla.",

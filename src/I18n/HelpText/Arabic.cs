@@ -111,7 +111,7 @@ internal static class Arabic
         ["ExtraWindow.buttonAppProfileAdd"] = "يضيف البرنامج المختار إلى ملفات تعريف التطبيقات. أثناء تشغيله يستخدم G-Helper الوضع الذي اخترته له.",
         ["ExtraWindow.buttonAppProfileBrowse"] = "اختر ملف برنامج من القرص لإضافته كملف تعريف تطبيق.",
         ["ExtraWindow.buttonBatteryInfo"] = "يفتح تفاصيل البطارية: الصحة، والسعة التصميمية والكاملة، ودورات الشحن، واستهلاك الطاقة.",
-        ["ExtraWindow.checkLenovoConservation"] = "يوقف الشحن عند نحو 60% لحماية البطارية عندما يكون الحاسوب المحمول موصولًا بالكهرباء معظم الوقت.",
+        ["ExtraWindow.checkLenovoConservation"] = "يوقف الشحن عند نحو 60-80% لحماية البطارية عندما يكون الحاسوب المحمول موصولًا بالكهرباء معظم الوقت.",
         ["ExtraWindow.checkLenovoRapidCharge"] = "يشحن البطارية أسرع. يطفئ البرنامج الثابت وضع الحفاظ عند تشغيل هذا الخيار.",
         ["ExtraWindow.checkLenovoUsbCharging"] = "يُبقي منافذ USB مزودة بالطاقة أثناء سكون الحاسوب المحمول أو إطفائه، لتتمكن من شحن الهاتف.",
         ["ExtraWindow.checkNvidiaPowerdBattery"] = "يوقف خدمة nvidia-powerd (NVIDIA Dynamic Boost) على البطارية لتوفير الطاقة. تعمل مجددًا عند التوصيل بالكهرباء.",

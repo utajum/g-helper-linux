@@ -1,3 +1,5 @@
+using System.Text.RegularExpressions;
+
 namespace GHelper.Linux.Platform.Linux.Lenovo;
 
 /// <summary>
@@ -28,6 +30,13 @@ public static class LenovoDetection
     /// <summary>Legion 5 Pro 16IAH7H (J2CN): switching low-power directly to
     /// performance is unreliable; the setter must bounce through balanced.</summary>
     public static bool HasQuietToPerformanceBug() => BiosPrefix() == "J2CN";
+
+    /// <summary>Conservation mode stops at 80% on models from 2022, at 60% on older ones. Generation 7 is
+    /// 2022: the number after the platform letters in the DMI name ("LOQ 15AHP9" is 9). The Legion Go
+    /// ("Legion Go 8APU1") is from 2023.</summary>
+    internal static bool ConservesAt80(string? model) =>
+        model?.Contains("Legion Go") == true
+        || Regex.Match(model ?? "", @"[A-Z]{3}(\d{1,2})") is { Success: true } m && int.Parse(m.Groups[1].Value) >= 7;
 
     // Capability probes (presence of a sysfs node == capability)
 
