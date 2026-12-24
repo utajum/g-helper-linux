@@ -54,6 +54,7 @@ public static class Program
             HeadsetModelTests.RunAll();
             CliTests.RunAll();
             MatrixTextTests.RunAll();
+            LenovoFanNameTests.RunAll();
             KeyboardTests.RunAll();
             LaptopKeysTests.RunAll();
             RyzenPowerTests.RunAll();

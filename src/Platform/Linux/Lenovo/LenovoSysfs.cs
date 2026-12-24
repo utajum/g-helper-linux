@@ -16,8 +16,10 @@ public static class LenovoSysfs
     public const string LenovoFwAttrPrefix = "lenovo-wmi-other";
 
     // hwmon names, in preference order: lenovo-wmi-other fan channels (RPM),
-    // yogafan (read-only EC fans on Yoga/Legion/IdeaPad), acpi_fan (generic PNP0C0B)
-    private static readonly string[] FanHwmonNames = { "lenovo_wmi_other", "yogafan", "acpi_fan" };
+    // yogafan (read-only EC fans on Yoga/Legion/IdeaPad), acpi_fan (generic PNP0C0B),
+    // the LenovoLegionLinux module, thinkpad_acpi
+    internal static readonly string[] FanHwmonNames =
+        { "lenovo_wmi_other", "yogafan", "acpi_fan", "legion_hwmon", "thinkpad" };
 
     private static readonly string[] KbdBacklightLedNames =
         { "platform::kbd_backlight", "platform::kbd_backlight_1" };
@@ -111,7 +113,7 @@ public static class LenovoSysfs
     }
 
     /// <summary>hwmon dir with Lenovo fan RPM sensors, or null. Preference:
-    /// lenovo_wmi_other (Legion/LOQ WMI fans), yogafan, acpi_fan.</summary>
+    /// lenovo_wmi_other (Legion/LOQ WMI fans), then the other names in order.</summary>
     public static string? FanHwmon()
     {
         if (_fanHwmonResolved)
