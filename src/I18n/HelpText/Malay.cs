@@ -122,7 +122,7 @@ internal static class Malay
 
         // Extra window: GPU
         ["ExtraWindow.checkEcoPersistent"] = "Menetapkan Eco semula pada setiap permulaan. Sesetengah perisian tegar melupakan tetapan Eco selepas but semula.",
-        ["ExtraWindow.checkDgpuMonitor"] = "Membaca suhu dGPU untuk tetingkap utama dan dulang. Matikan supaya dGPU boleh tidur (RTD3), kerana bacaan membangunkannya.",
+        ["ExtraWindow.checkDgpuMonitor"] = "Membaca suhu dGPU untuk tetingkap utama dan dulang. Matikan supaya dGPU tidur lebih awal (RTD3).",
         ["ExtraWindow.checkPciGpuBackend"] = "Mematikan dGPU dengan alat kernel: senarai sekatan pemacu serta peraturan udev yang mengeluarkan kad. Gunakannya di mana eBPF tidak dapat berjalan.",
         ["ExtraWindow.checkBpfOptimized"] = "Menambah butang mod Dioptimumkan: Eco semasa bateri, Standard semasa kuasa AC.",
         ["ExtraWindow.buttonGpuApps"] = "Membuka senarai aplikasi yang masih boleh menggunakan dGPU semasa ia disembunyikan oleh sekatan eBPF.",

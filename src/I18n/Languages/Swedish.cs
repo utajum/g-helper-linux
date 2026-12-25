@@ -366,7 +366,7 @@ public static class Swedish
         ["dgpu_status_tray"] = "Visa dGPU-status",
         ["dgpu_status_tray_hint"] = "Grön = aktiv, grå = vilande, ihålig = av",
         ["dgpu_monitor"] = "dGPU-temperaturövervakning",
-        ["dgpu_monitor_hint"] = "Inaktivera för att låta dGPU gå i viloläge (RTD3)",
+        ["dgpu_monitor_hint"] = "Inaktivera för att låta dGPU gå i viloläge snabbare (RTD3)",
         ["tray_bg_color"] = "Bakgrundsfärg",
         ["tray_text_color"] = "Textfärg",
         ["tray_bg_transparent"] = "Transparent",

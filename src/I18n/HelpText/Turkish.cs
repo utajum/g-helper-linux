@@ -122,7 +122,7 @@ internal static class Turkish
 
         // Extra window: GPU
         ["ExtraWindow.checkEcoPersistent"] = "Her başlangıçta Eko'yu yeniden ayarlar. Bazı donanım yazılımları yeniden başlatmadan sonra Eko ayarını unutur.",
-        ["ExtraWindow.checkDgpuMonitor"] = "Ana pencere ve tepsi için dGPU sıcaklığını okur. dGPU'nun uyuyabilmesi (RTD3) için kapat, çünkü okuma onu uyandırır.",
+        ["ExtraWindow.checkDgpuMonitor"] = "Ana pencere ve tepsi için dGPU sıcaklığını okur. dGPU'nun daha erken uyuması (RTD3) için kapat.",
         ["ExtraWindow.checkPciGpuBackend"] = "dGPU'yu çekirdek araçlarıyla kapatır: bir sürücü engel listesi ve kartı kaldıran bir udev kuralı. eBPF'nin çalışamadığı yerlerde kullanın.",
         ["ExtraWindow.checkBpfOptimized"] = "Optimize mod düğmesini ekler: pilde Eko, prizde Standart.",
         ["ExtraWindow.buttonGpuApps"] = "eBPF engeli dGPU'yu gizlerken onu hâlâ kullanabilen uygulamaların listesini açar.",

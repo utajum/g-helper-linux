@@ -366,7 +366,7 @@ public static class Norwegian
         ["dgpu_status_tray"] = "Vis dGPU-status",
         ["dgpu_status_tray_hint"] = "Grønn = aktiv, grå = suspendert, hul = av",
         ["dgpu_monitor"] = "dGPU-temperaturovervåking",
-        ["dgpu_monitor_hint"] = "Deaktiver for å la dGPU gå i hvilemodus (RTD3)",
+        ["dgpu_monitor_hint"] = "Deaktiver for å la dGPU gå raskere i hvilemodus (RTD3)",
         ["tray_bg_color"] = "Bakgrunnsfarge",
         ["tray_text_color"] = "Tekstfarge",
         ["tray_bg_transparent"] = "Gjennomsiktig",

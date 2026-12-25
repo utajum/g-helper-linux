@@ -1239,7 +1239,7 @@ public class LinuxAsusWmi : IHardwareControl
         // runtime PM on: probing it (hwmon/NVML/nvidia-smi) wakes it or keeps
         // resetting its autosuspend timer. Fall through to the APU/amdgpu
         // sensor instead.
-        bool nvSkip = Gpu.NVidia.LinuxNvidiaGpuControl.ShouldSkipDgpuTelemetry();
+        bool nvSkip = Gpu.NVidia.LinuxNvidiaGpuControl.ShouldSkipDgpuPoll();
 
         // Readings at or above 125 C are sensor glitches, drop them.
         const int MaxValidTemp = 125;

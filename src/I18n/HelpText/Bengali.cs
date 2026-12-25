@@ -122,7 +122,7 @@ internal static class Bengali
 
         // Extra window: GPU
         ["ExtraWindow.checkEcoPersistent"] = "প্রতিবার চালুতে আবার Eco সেট করে। কিছু ফার্মওয়্যার রিবুটের পরে Eco সেটিং ভুলে যায়।",
-        ["ExtraWindow.checkDgpuMonitor"] = "মূল উইন্ডো ও ট্রের জন্য dGPU-র তাপমাত্রা পড়ে। dGPU-কে ঘুমাতে (RTD3) দিতে বন্ধ করুন, কারণ পড়লে এটি জেগে ওঠে।",
+        ["ExtraWindow.checkDgpuMonitor"] = "মূল উইন্ডো ও ট্রের জন্য dGPU-র তাপমাত্রা পড়ে। dGPU-কে আরও তাড়াতাড়ি ঘুমাতে (RTD3) দিতে বন্ধ করুন।",
         ["ExtraWindow.checkPciGpuBackend"] = "কার্নেল টুল দিয়ে dGPU বন্ধ করে: ড্রাইভার ব্লক তালিকা এবং কার্ড সরানোর একটি udev নিয়ম। যেখানে eBPF চলতে পারে না সেখানে এটি ব্যবহার করুন।",
         ["ExtraWindow.checkBpfOptimized"] = "অপ্টিমাইজড মোডের বোতাম যোগ করে: ব্যাটারিতে Eco, AC পাওয়ারে স্ট্যান্ডার্ড।",
         ["ExtraWindow.buttonGpuApps"] = "eBPF ব্লক dGPU লুকিয়ে রাখার সময়ও যেসব অ্যাপ এটি ব্যবহার করতে পারে তাদের তালিকা খোলে।",

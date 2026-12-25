@@ -363,7 +363,7 @@ public static class Romanian
         ["dgpu_status_tray"] = "Afișează starea dGPU",
         ["dgpu_status_tray_hint"] = "Verde = activ, gri = suspendat, gol = oprit",
         ["dgpu_monitor"] = "Monitorizare temperatură dGPU",
-        ["dgpu_monitor_hint"] = "Dezactivați pentru a permite dGPU să intre în suspendare (RTD3)",
+        ["dgpu_monitor_hint"] = "Dezactivați pentru ca dGPU să intre mai repede în suspendare (RTD3)",
         ["tray_bg_color"] = "Culoare fundal",
         ["tray_text_color"] = "Culoare text",
         ["tray_bg_transparent"] = "Transparent",

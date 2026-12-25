@@ -122,7 +122,7 @@ internal static class Danish
 
         // Extra window: GPU
         ["ExtraWindow.checkEcoPersistent"] = "Sætter Øko igen ved hver start. Nogle firmwares glemmer Øko-indstillingen efter en genstart.",
-        ["ExtraWindow.checkDgpuMonitor"] = "Læser dGPU-temperaturen til hovedvinduet og systembakken. Slå fra for at lade dGPU'en sove (RTD3), fordi aflæsningen vækker den.",
+        ["ExtraWindow.checkDgpuMonitor"] = "Læser dGPU-temperaturen til hovedvinduet og systembakken. Slå fra for at lade dGPU'en falde hurtigere i søvn (RTD3).",
         ["ExtraWindow.checkPciGpuBackend"] = "Slukker dGPU'en med kerneværktøjer: en driverblokliste plus en udev-regel, der fjerner kortet. Brug den, hvor eBPF ikke kan køre.",
         ["ExtraWindow.checkBpfOptimized"] = "Tilføjer knappen til tilstanden Optimeret: Øko på batteri, Standard på netstrøm.",
         ["ExtraWindow.buttonGpuApps"] = "Åbner listen over apps, der stadig må bruge dGPU'en, mens eBPF-blokeringen skjuler den.",

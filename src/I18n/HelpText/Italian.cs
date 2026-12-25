@@ -122,7 +122,7 @@ internal static class Italian
 
         // Extra window: GPU
         ["ExtraWindow.checkEcoPersistent"] = "Rimette Eco a ogni avvio. Alcuni firmware dimenticano l'impostazione Eco dopo un riavvio.",
-        ["ExtraWindow.checkDgpuMonitor"] = "Legge la temperatura della dGPU per la finestra principale e l'area di notifica. Disattiva per lasciar dormire la dGPU (RTD3), perché la lettura la sveglia.",
+        ["ExtraWindow.checkDgpuMonitor"] = "Legge la temperatura della dGPU per la finestra principale e l'area di notifica. Disattiva per far dormire prima la dGPU (RTD3).",
         ["ExtraWindow.checkPciGpuBackend"] = "Spegne la dGPU con strumenti del kernel: una blocklist del driver più una regola udev che rimuove la scheda. Usalo dove eBPF non può funzionare.",
         ["ExtraWindow.checkBpfOptimized"] = "Aggiunge il pulsante della modalità Ottimizzato: Eco a batteria, Standard con l'alimentatore.",
         ["ExtraWindow.buttonGpuApps"] = "Apre l'elenco delle app che possono ancora usare la dGPU mentre il blocco eBPF la nasconde.",

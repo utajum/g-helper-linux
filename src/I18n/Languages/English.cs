@@ -537,7 +537,7 @@ public static class English
         ["dgpu_status_tray"] = "Show dGPU status",
         ["dgpu_status_tray_hint"] = "Green = active, gray = suspended, hollow = off",
         ["dgpu_monitor"] = "dGPU temperature monitoring",
-        ["dgpu_monitor_hint"] = "Disable to let dGPU enter runtime suspend (RTD3)",
+        ["dgpu_monitor_hint"] = "Disable to let dGPU enter runtime suspend (RTD3) sooner",
         ["tray_bg_color"] = "Background color",
         ["tray_text_color"] = "Text color",
         ["tray_bg_transparent"] = "Transparent",

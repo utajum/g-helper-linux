@@ -534,7 +534,7 @@ public static class Hindi
         ["dgpu_status_tray"] = "dGPU स्थिति दिखाएँ",
         ["dgpu_status_tray_hint"] = "हरा = सक्रिय, ग्रे = निलंबित, खोखला = बंद",
         ["dgpu_monitor"] = "dGPU तापमान निगरानी",
-        ["dgpu_monitor_hint"] = "dGPU को रनटाइम सस्पेंड (RTD3) में जाने देने के लिए अक्षम करें",
+        ["dgpu_monitor_hint"] = "dGPU को रनटाइम सस्पेंड (RTD3) में जल्दी जाने देने के लिए अक्षम करें",
         ["tray_bg_color"] = "पृष्ठभूमि रंग",
         ["tray_text_color"] = "पाठ रंग",
         ["tray_bg_transparent"] = "पारदर्शी",

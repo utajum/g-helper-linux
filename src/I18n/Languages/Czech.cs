@@ -363,7 +363,7 @@ public static class Czech
         ["dgpu_status_tray"] = "Zobrazit stav dGPU",
         ["dgpu_status_tray_hint"] = "Zelená = aktivní, šedá = pozastavena, obrys = vypnuto",
         ["dgpu_monitor"] = "Sledování teploty dGPU",
-        ["dgpu_monitor_hint"] = "Vypnout pro přechod dGPU do režimu spánku (RTD3)",
+        ["dgpu_monitor_hint"] = "Vypnout pro dřívější přechod dGPU do režimu spánku (RTD3)",
         ["tray_bg_color"] = "Barva pozadí",
         ["tray_text_color"] = "Barva textu",
         ["tray_bg_transparent"] = "Průhledné",

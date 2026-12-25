@@ -363,7 +363,7 @@ public static class Polish
         ["dgpu_status_tray"] = "Pokaż stan dGPU",
         ["dgpu_status_tray_hint"] = "Zielony = aktywny, szary = wstrzymany, pusty = wyłączony",
         ["dgpu_monitor"] = "Monitorowanie temperatury dGPU",
-        ["dgpu_monitor_hint"] = "Wyłącz, aby dGPU mogło przejść w stan uśpienia (RTD3)",
+        ["dgpu_monitor_hint"] = "Wyłącz, aby dGPU szybciej przechodziło w stan uśpienia (RTD3)",
         ["tray_bg_color"] = "Kolor tła",
         ["tray_text_color"] = "Kolor tekstu",
         ["tray_bg_transparent"] = "Przezroczysty",

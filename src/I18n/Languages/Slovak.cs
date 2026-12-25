@@ -534,7 +534,7 @@ public static class Slovak
         ["dgpu_status_tray"] = "Zobraziť stav dGPU",
         ["dgpu_status_tray_hint"] = "Zelená = aktívna, sivá = pozastavená, obrys = vypnuté",
         ["dgpu_monitor"] = "Monitorovanie teploty dGPU",
-        ["dgpu_monitor_hint"] = "Vypnúť, aby dGPU mohla prejsť do režimu spánku (RTD3)",
+        ["dgpu_monitor_hint"] = "Vypnúť, aby dGPU prešla do režimu spánku skôr (RTD3)",
         ["tray_bg_color"] = "Farba pozadia",
         ["tray_text_color"] = "Farba textu",
         ["tray_bg_transparent"] = "Priehľadné",

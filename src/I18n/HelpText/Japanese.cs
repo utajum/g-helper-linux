@@ -122,7 +122,7 @@ internal static class Japanese
 
         // Extra window: GPU
         ["ExtraWindow.checkEcoPersistent"] = "毎回の起動時にエコを再設定します。再起動後にエコの設定を忘れるファームウェアがあります。",
-        ["ExtraWindow.checkDgpuMonitor"] = "メインウィンドウとトレイ用に dGPU の温度を読み取ります。読み取ると dGPU が起きるので、dGPU をスリープ (RTD3) させたい場合はオフにします。",
+        ["ExtraWindow.checkDgpuMonitor"] = "メインウィンドウとトレイ用に dGPU の温度を読み取ります。dGPU をより早くスリープ (RTD3) させたい場合はオフにします。",
         ["ExtraWindow.checkPciGpuBackend"] = "カーネルの仕組みで dGPU をオフにします: ドライバーのブロックリストと、カードを取り外す udev ルールです。eBPF が動作しない環境で使用します。",
         ["ExtraWindow.checkBpfOptimized"] = "最適化モードのボタンを追加します: バッテリーではエコ、AC 電源では標準。",
         ["ExtraWindow.buttonGpuApps"] = "eBPF ブロックで dGPU が隠れている間も dGPU を使えるアプリの一覧を開きます。",

@@ -363,7 +363,7 @@ public static class Vietnamese
         ["dgpu_status_tray"] = "Hiển thị trạng thái dGPU",
         ["dgpu_status_tray_hint"] = "Xanh = hoạt động, xám = tạm dừng, rỗng = tắt",
         ["dgpu_monitor"] = "Giám sát nhiệt độ dGPU",
-        ["dgpu_monitor_hint"] = "Tắt để cho dGPU vào chế độ ngủ (RTD3)",
+        ["dgpu_monitor_hint"] = "Tắt để dGPU vào chế độ ngủ sớm hơn (RTD3)",
         ["tray_bg_color"] = "Màu nền",
         ["tray_text_color"] = "Màu chữ",
         ["tray_bg_transparent"] = "Trong suốt",

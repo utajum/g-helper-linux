@@ -534,7 +534,7 @@ public static class Filipino
         ["dgpu_status_tray"] = "Ipakita ang status ng dGPU",
         ["dgpu_status_tray_hint"] = "Berde = aktibo, gray = naka-suspend, hungkag = off",
         ["dgpu_monitor"] = "Pagsubaybay sa temperatura ng dGPU",
-        ["dgpu_monitor_hint"] = "I-disable para hayaan ang dGPU na mag-suspend (RTD3)",
+        ["dgpu_monitor_hint"] = "I-disable para mas maagang mag-suspend ang dGPU (RTD3)",
         ["tray_bg_color"] = "Kulay ng background",
         ["tray_text_color"] = "Kulay ng teksto",
         ["tray_bg_transparent"] = "Transparent",

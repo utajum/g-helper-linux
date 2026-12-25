@@ -122,7 +122,7 @@ internal static class ChineseSimplified
 
         // Extra window: GPU
         ["ExtraWindow.checkEcoPersistent"] = "每次启动时重新设置节能。部分固件在重启后会忘记节能设置。",
-        ["ExtraWindow.checkDgpuMonitor"] = "为主窗口和托盘读取 dGPU 温度。读取会唤醒 dGPU，因此要让 dGPU 睡眠（RTD3）请关闭此项。",
+        ["ExtraWindow.checkDgpuMonitor"] = "为主窗口和托盘读取 dGPU 温度。要让 dGPU 更快睡眠（RTD3）请关闭此项。",
         ["ExtraWindow.checkPciGpuBackend"] = "用内核工具关闭 dGPU：驱动黑名单加上一条移除显卡的 udev 规则。在无法运行 eBPF 的设备上使用。",
         ["ExtraWindow.checkBpfOptimized"] = "添加优化模式按钮：电池供电时为节能，接通电源时为标准。",
         ["ExtraWindow.buttonGpuApps"] = "打开在 eBPF 屏蔽隐藏 dGPU 期间仍可使用 dGPU 的应用列表。",

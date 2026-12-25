@@ -366,7 +366,7 @@ public static class Thai
         ["dgpu_status_tray"] = "แสดงสถานะ dGPU",
         ["dgpu_status_tray_hint"] = "เขียว = ทำงาน, เทา = พัก, กลวง = ปิด",
         ["dgpu_monitor"] = "การตรวจสอบอุณหภูมิ dGPU",
-        ["dgpu_monitor_hint"] = "ปิดเพื่อให้ dGPU เข้าสู่โหมดพักการทำงาน (RTD3)",
+        ["dgpu_monitor_hint"] = "ปิดเพื่อให้ dGPU เข้าสู่โหมดพักการทำงานเร็วขึ้น (RTD3)",
         ["tray_bg_color"] = "สีพื้นหลัง",
         ["tray_text_color"] = "สีข้อความ",
         ["tray_bg_transparent"] = "โปร่งใส",

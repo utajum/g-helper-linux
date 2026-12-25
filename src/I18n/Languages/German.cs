@@ -363,7 +363,7 @@ public static class German
         ["dgpu_status_tray"] = "dGPU-Status anzeigen",
         ["dgpu_status_tray_hint"] = "Grün = aktiv, grau = ausgesetzt, hohl = aus",
         ["dgpu_monitor"] = "dGPU-Temperaturüberwachung",
-        ["dgpu_monitor_hint"] = "Deaktivieren, damit die dGPU in den Ruhezustand (RTD3) wechseln kann",
+        ["dgpu_monitor_hint"] = "Deaktivieren, damit die dGPU früher in den Ruhezustand (RTD3) wechselt",
         ["tray_bg_color"] = "Hintergrundfarbe",
         ["tray_text_color"] = "Textfarbe",
         ["tray_bg_transparent"] = "Transparent",

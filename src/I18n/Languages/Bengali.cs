@@ -534,7 +534,7 @@ public static class Bengali
         ["dgpu_status_tray"] = "dGPU স্ট্যাটাস দেখান",
         ["dgpu_status_tray_hint"] = "সবুজ = সক্রিয়, ধূসর = স্থগিত, ফাঁপা = বন্ধ",
         ["dgpu_monitor"] = "dGPU তাপমাত্রা মনিটরিং",
-        ["dgpu_monitor_hint"] = "dGPU কে রানটাইম সাসপেন্ডে (RTD3) যেতে দিতে নিষ্ক্রিয় করুন",
+        ["dgpu_monitor_hint"] = "dGPU কে রানটাইম সাসপেন্ডে (RTD3) আরও তাড়াতাড়ি যেতে দিতে নিষ্ক্রিয় করুন",
         ["tray_bg_color"] = "পটভূমির রঙ",
         ["tray_text_color"] = "টেক্সটের রঙ",
         ["tray_bg_transparent"] = "স্বচ্ছ",

@@ -363,7 +363,7 @@ public static class Russian
         ["dgpu_status_tray"] = "Показывать состояние dGPU",
         ["dgpu_status_tray_hint"] = "Зелёный = активна, серый = приостановлена, контур = выкл",
         ["dgpu_monitor"] = "Мониторинг температуры dGPU",
-        ["dgpu_monitor_hint"] = "Отключите, чтобы dGPU могла уходить в сон (RTD3)",
+        ["dgpu_monitor_hint"] = "Отключите, чтобы dGPU быстрее уходила в сон (RTD3)",
         ["tray_bg_color"] = "Цвет фона",
         ["tray_text_color"] = "Цвет текста",
         ["tray_bg_transparent"] = "Прозрачный",

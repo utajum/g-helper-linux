@@ -122,7 +122,7 @@ internal static class Hindi
 
         // Extra window: GPU
         ["ExtraWindow.checkEcoPersistent"] = "हर शुरुआत पर Eco फिर से सेट करता है। कुछ फ़र्मवेयर रीबूट के बाद Eco सेटिंग भूल जाते हैं।",
-        ["ExtraWindow.checkDgpuMonitor"] = "मुख्य विंडो और ट्रे के लिए dGPU का तापमान पढ़ता है। dGPU को सोने (RTD3) देने के लिए बंद करें, क्योंकि पढ़ने से वह जाग जाता है।",
+        ["ExtraWindow.checkDgpuMonitor"] = "मुख्य विंडो और ट्रे के लिए dGPU का तापमान पढ़ता है। dGPU को जल्दी सोने (RTD3) देने के लिए बंद करें।",
         ["ExtraWindow.checkPciGpuBackend"] = "कर्नेल टूल से dGPU बंद करता है: ड्राइवर ब्लॉक सूची और एक udev नियम जो कार्ड हटाता है। जहाँ eBPF नहीं चल सकता वहाँ इसका उपयोग करें।",
         ["ExtraWindow.checkBpfOptimized"] = "अनुकूलित मोड बटन जोड़ता है: बैटरी पर Eco, AC पावर पर स्टैंडर्ड।",
         ["ExtraWindow.buttonGpuApps"] = "उन ऐप की सूची खोलता है जो eBPF ब्लॉक से dGPU छिपे होने पर भी उसका उपयोग कर सकते हैं।",

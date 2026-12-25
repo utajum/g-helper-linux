@@ -366,7 +366,7 @@ public static class Greek
         ["dgpu_status_tray"] = "Εμφάνιση κατάστασης dGPU",
         ["dgpu_status_tray_hint"] = "Πράσινο = ενεργή, γκρι = σε αναστολή, κενό = ανενεργή",
         ["dgpu_monitor"] = "Παρακολούθηση θερμοκρασίας dGPU",
-        ["dgpu_monitor_hint"] = "Απενεργοποιήστε για αναστολή λειτουργίας της dGPU (RTD3)",
+        ["dgpu_monitor_hint"] = "Απενεργοποιήστε για ταχύτερη αναστολή λειτουργίας της dGPU (RTD3)",
         ["tray_bg_color"] = "Χρώμα φόντου",
         ["tray_text_color"] = "Χρώμα κειμένου",
         ["tray_bg_transparent"] = "Διαφανές",

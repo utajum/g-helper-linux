@@ -122,7 +122,7 @@ internal static class Slovenian
 
         // Extra window: GPU
         ["ExtraWindow.checkEcoPersistent"] = "Ob vsakem zagonu znova nastavi Eco. Nekatera strojna programska oprema po ponovnem zagonu pozabi nastavitev Eco.",
-        ["ExtraWindow.checkDgpuMonitor"] = "Bere temperaturo dGPU za glavno okno in sistemsko vrstico. Izklopite, da dGPU lahko spi (RTD3), ker jo branje zbudi.",
+        ["ExtraWindow.checkDgpuMonitor"] = "Bere temperaturo dGPU za glavno okno in sistemsko vrstico. Izklopite, da dGPU prej zaspi (RTD3).",
         ["ExtraWindow.checkPciGpuBackend"] = "Izklopi dGPU z orodji jedra: s seznamom blokiranih gonilnikov in pravilom udev, ki kartico odstrani. Uporabite ga tam, kjer eBPF ne more delovati.",
         ["ExtraWindow.checkBpfOptimized"] = "Doda gumb načina Optimiziran: Eco na bateriji, Standardni na omrežju.",
         ["ExtraWindow.buttonGpuApps"] = "Odpre seznam aplikacij, ki lahko dGPU še uporabljajo, medtem ko jo blokada eBPF skriva.",

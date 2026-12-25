@@ -64,7 +64,7 @@ public class LinuxNvidiaGpuControl : IGpuControl
             return -1;
         if (!Directory.Exists("/sys/module/nvidia"))
             return -1;
-        if (ShouldSkipDgpuTelemetry())
+        if (ShouldSkipDgpuPoll())
             return -1;
         if (!Helpers.AppConfig.IsNotFalse("dgpu_monitor"))
             return -1;
@@ -88,12 +88,17 @@ public class LinuxNvidiaGpuControl : IGpuControl
                 SysfsHelper.GpuHelperPath, new[] { "nvml-temp" }, allowPkexec: false);
             if (string.IsNullOrWhiteSpace(output))
                 return -1;
+            int temp = -1;
             foreach (var token in output.Split(' ', StringSplitOptions.RemoveEmptyEntries))
             {
-                if (token.StartsWith("temp=", StringComparison.Ordinal) &&
-                    int.TryParse(token.AsSpan(5), out int t) && t > 0)
-                    return t;
+                if (!int.TryParse(token.AsSpan(token.IndexOf('=') + 1), out int value) || value <= 0)
+                    continue;
+                if (token.StartsWith("temp=", StringComparison.Ordinal))
+                    temp = value;
+                else if (token.StartsWith("util=", StringComparison.Ordinal))
+                    NoteDgpuLoad(Environment.TickCount64);
             }
+            return temp;
         }
         catch { }
         return -1;
@@ -844,6 +849,43 @@ public class LinuxNvidiaGpuControl : IGpuControl
         // usage_count=0: no client holds the GPU, suspend is pending.
         return SysfsHelper.ReadInt(Path.Combine(powerDir, "runtime_usage"), -1) == 0;
     }
+
+    // The driver suspends an idle dGPU about 20 s after the last query.
+    private const long PollPauseMs = 30_000;
+    private const long MinPollMs = 60_000;
+    private const long MaxPollMs = 600_000;
+    private static long _pollMs = MinPollMs;
+    private static long _pollUntil = Environment.TickCount64 + MinPollMs;
+    private static long _pauseUntil;
+
+    /// <summary>True when the temperature poll must skip the dGPU. Kernels without
+    /// CONFIG_PM_ADVANCED_DEBUG (Arch, Fedora) have no runtime_usage, so there the poll
+    /// pauses when the dGPU has no load, to let it suspend. A dGPU that stays awake is in
+    /// use, so the next pause comes later.</summary>
+    public static bool ShouldSkipDgpuPoll() => ShouldSkipDgpuPoll(Environment.TickCount64);
+
+    internal static bool ShouldSkipDgpuPoll(long now)
+    {
+        if (ShouldSkipDgpuTelemetry())
+        {
+            _pollMs = MinPollMs;
+            _pollUntil = 0;
+            return true;
+        }
+        string? powerDir = Path.GetDirectoryName(_rtStatusPath);
+        if (powerDir == null || File.Exists(Path.Combine(powerDir, "runtime_usage"))
+            || SysfsHelper.ReadAttribute(Path.Combine(powerDir, "control")) != "auto")
+            return false;
+        if (now >= _pollUntil)
+        {
+            _pauseUntil = now + PollPauseMs;
+            _pollUntil = _pauseUntil + _pollMs;
+            _pollMs = Math.Min(_pollMs * 2, MaxPollMs);
+        }
+        return now < _pauseUntil;
+    }
+
+    internal static void NoteDgpuLoad(long now) => _pollUntil = Math.Max(_pollUntil, now + _pollMs);
 
     /// <summary>
     /// Clear the nvidia-smi circuit breaker. Called when the dGPU comes back so

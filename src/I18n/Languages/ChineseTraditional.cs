@@ -366,7 +366,7 @@ public static class ChineseTraditional
         ["dgpu_status_tray"] = "顯示 dGPU 狀態",
         ["dgpu_status_tray_hint"] = "綠色 = 活動，灰色 = 暫停，空心 = 關閉",
         ["dgpu_monitor"] = "dGPU 溫度監控",
-        ["dgpu_monitor_hint"] = "停用以允許 dGPU 進入執行階段暫停 (RTD3)",
+        ["dgpu_monitor_hint"] = "停用可讓 dGPU 更快進入執行階段暫停 (RTD3)",
         ["tray_bg_color"] = "背景顏色",
         ["tray_text_color"] = "文字顏色",
         ["tray_bg_transparent"] = "透明",

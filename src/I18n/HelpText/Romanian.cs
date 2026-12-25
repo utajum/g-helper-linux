@@ -122,7 +122,7 @@ internal static class Romanian
 
         // Extra window: GPU
         ["ExtraWindow.checkEcoPersistent"] = "Setează Eco din nou la fiecare pornire. Unele firmware-uri uită setarea Eco după repornire.",
-        ["ExtraWindow.checkDgpuMonitor"] = "Citește temperatura dGPU pentru fereastra principală și zona de notificare. Oprește pentru a lăsa dGPU-ul să doarmă (RTD3), pentru că citirea îl trezește.",
+        ["ExtraWindow.checkDgpuMonitor"] = "Citește temperatura dGPU pentru fereastra principală și zona de notificare. Oprește pentru a lăsa dGPU-ul să adoarmă mai repede (RTD3).",
         ["ExtraWindow.checkPciGpuBackend"] = "Oprește dGPU-ul cu unelte ale nucleului: o listă de blocare a driverului plus o regulă udev care scoate placa. Folosiți-l acolo unde eBPF nu poate rula.",
         ["ExtraWindow.checkBpfOptimized"] = "Adaugă butonul modului Optimizat: Eco pe baterie, Standard la priză.",
         ["ExtraWindow.buttonGpuApps"] = "Deschide lista aplicațiilor care pot folosi în continuare dGPU-ul cât blocarea eBPF îl ascunde.",

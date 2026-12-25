@@ -534,7 +534,7 @@ public static class Latvian
         ["dgpu_status_tray"] = "Rādīt dGPU statusu",
         ["dgpu_status_tray_hint"] = "Zaļš = aktīvs, pelēks = apturēts, tukšs = izslēgts",
         ["dgpu_monitor"] = "dGPU temperatūras uzraudzība",
-        ["dgpu_monitor_hint"] = "Atspējot, lai dGPU varētu pāriet miega režīmā (RTD3)",
+        ["dgpu_monitor_hint"] = "Atspējot, lai dGPU ātrāk pārietu miega režīmā (RTD3)",
         ["tray_bg_color"] = "Fona krāsa",
         ["tray_text_color"] = "Teksta krāsa",
         ["tray_bg_transparent"] = "Caurspīdīgs",

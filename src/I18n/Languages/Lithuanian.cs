@@ -534,7 +534,7 @@ public static class Lithuanian
         ["dgpu_status_tray"] = "Rodyti dGPU būseną",
         ["dgpu_status_tray_hint"] = "Žalia = aktyvi, pilka = sustabdyta, tuščia = išjungta",
         ["dgpu_monitor"] = "dGPU temperatūros stebėjimas",
-        ["dgpu_monitor_hint"] = "Išjunkite, kad dGPU galėtų pereiti į miego režimą (RTD3)",
+        ["dgpu_monitor_hint"] = "Išjunkite, kad dGPU greičiau pereitų į miego režimą (RTD3)",
         ["tray_bg_color"] = "Fono spalva",
         ["tray_text_color"] = "Teksto spalva",
         ["tray_bg_transparent"] = "Skaidri",
