@@ -252,7 +252,6 @@ install nvidia_modeset /bin/false
 install nvidia_uvm /bin/false
 install nvidia_wmi_ec_backlight /bin/false
 install nouveau /bin/false
-install amdgpu /bin/false
 GHELPER_EOF
     chmod 644 "$MODPROBE_BLOCK" 2>/dev/null || true
     cat > "$UDEV_BLOCK" 2>/dev/null << 'GHELPER_EOF' || true
@@ -305,8 +304,18 @@ resolve_sysfs_path() {
     echo ""
 }
 
-# Check if amdgpu is bound to a dGPU (vendor 0x1002, boot_vga!=1).
-# Returns 1 if amdgpu only drives the iGPU (boot_vga=1) or is absent.
+# True when the internal panel (eDP) is connected to PCI device $1.
+drives_panel() {
+    local status
+    for status in "$1"/drm/card*/card*-eDP-*/status; do
+        [[ "$(cat "$status" 2>/dev/null)" == "connected" ]] && return 0
+    done
+    return 1
+}
+
+# Check if amdgpu is bound to a dGPU (vendor 0x1002, boot_vga!=1, no panel).
+# Returns 1 if amdgpu only drives the iGPU (boot_vga=1 or panel) or is absent.
+# Radeon 880M/890M iGPUs have PCI class 0x0380 and so no boot_vga file.
 amdgpu_drives_dgpu() {
     [[ -d "$PCI_DEVICES" ]] || return 1
     local dev vendor boot_vga drv_link drv_name
@@ -319,7 +328,7 @@ amdgpu_drives_dgpu() {
         vendor=$(cat "$dev/vendor" 2>/dev/null || echo "")
         [[ "$vendor" == "0x1002" ]] || continue
         boot_vga=$(cat "$dev/boot_vga" 2>/dev/null || echo "0")
-        if [[ "$boot_vga" != "1" ]]; then
+        if [[ "$boot_vga" != "1" ]] && ! drives_panel "$dev"; then
             return 0
         fi
     done

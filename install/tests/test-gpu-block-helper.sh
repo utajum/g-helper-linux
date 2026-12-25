@@ -43,6 +43,7 @@ redirect 'PATH=/usr/sbin:/usr/bin:/sbin:/bin' 'PATH="$GH_STUBS:/usr/sbin:/usr/bi
 redirect 'MODPROBE_DEST="/etc/modprobe.d/ghelper-gpu-block.conf"' 'MODPROBE_DEST="$GH_ROOT/etc/modprobe.d/ghelper-gpu-block.conf"'
 redirect 'UDEV_DEST="/etc/udev/rules.d/50-ghelper-remove-dgpu.rules"' 'UDEV_DEST="$GH_ROOT/etc/udev/rules.d/50-ghelper-remove-dgpu.rules"'
 redirect 'TRIGGER_DIR="/etc/ghelper"' 'TRIGGER_DIR="$GH_ROOT/etc/ghelper"'
+redirect 'PCI_DEVICES="/sys/bus/pci/devices"' 'PCI_DEVICES="$GH_ROOT/sys/bus/pci/devices"'
 redirect 'echo 1 > /sys/bus/pci/rescan' 'echo 1 > "$GH_ROOT/sys/bus/pci/rescan"'
 printf '%s\n' "$src" > "$COPY"
 
@@ -234,11 +235,26 @@ test_write_invalid_backend_rejected() {
 }
 
 test_write_eco_modprobe_blocks_all_dgpu_modules() {
+    pci_dev 0000:03:00.0 0x1002 0x038000
+    pci_dev 0000:65:00.0 0x1002 0x030000 1
     helper write eco asus-wmi
     local mods
     mods=$(grep -vE '^[[:space:]]*(#|$)' "$SB$MODPROBE" | sort | tr '\n' '|')
     local want="install amdgpu /bin/false|install nouveau /bin/false|install nvidia /bin/false|install nvidia_drm /bin/false|install nvidia_modeset /bin/false|install nvidia_uvm /bin/false|install nvidia_wmi_ec_backlight /bin/false|"
     [[ "$mods" == "$want" ]] || fail "modprobe block lines: $mods"
+}
+
+test_write_eco_nvidia_dgpu_keeps_amdgpu() {
+    # Issue #180: the block left the AMD iGPU next to an NVIDIA dGPU without a driver.
+    pci_dev 0000:01:00.0 0x10de 0x030000 0
+    pci_dev 0000:65:00.0 0x1002 0x030000 1
+    helper write eco pci
+    grep -q '^install nvidia /bin/false' "$SB$MODPROBE" || { fail "NVIDIA driver is not blocked"; return 1; }
+    ! grep amdgpu "$SB$MODPROBE" > "$SB/out" || { fail "iGPU driver is blocked"; return 1; }
+    # Eco again, with the dGPU already off the bus.
+    rm -r "$SB/sys/bus/pci/devices/0000:01:00.0"
+    helper write eco pci
+    ! grep amdgpu "$SB$MODPROBE" > "$SB/out" || fail "iGPU driver is blocked"
 }
 
 test_write_eco_udev_rules_shape() {
@@ -539,12 +555,15 @@ test_contract_marker_paths() {
 }
 
 test_contract_modprobe_modules_match() {
+    pci_dev 0000:03:00.0 0x1002 0x038000
+    pci_dev 0000:65:00.0 0x1002 0x030000 1
     helper write eco asus-wmi
     local h b c
     h=$(grep -oE '^install [a-z_]+ /bin/false' "$SB$MODPROBE" | sort | tr '\n' ' ')
     b=$(sed -n '/^install_block_artifacts()/,/^}/p' "$BOOT_SCRIPT" | grep -oE '^install [a-z_]+ /bin/false' | sort | tr '\n' ' ')
     c=$(grep -oE '"install [a-z_]+ /bin/false' "$GPU_MODE_CS" | tr -d '"' | sort | tr '\n' ' ')
-    [[ -n "$h" && "$h" == "$b" && "$h" == "$c" ]] || fail "blocked modules: helper=[$h] boot=[$b] app=[$c]"
+    # The boot script writes the block with the AMD dGPU off or an NVIDIA dGPU: amdgpu drives only the iGPU.
+    [[ -n "$h" && "${h/install amdgpu \/bin\/false /}" == "$b" && "$h" == "$c" ]] || fail "blocked modules: helper=[$h] boot=[$b] app=[$c]"
 }
 
 test_contract_boot_udev_display_rules_keep_boot_vga() {
@@ -697,6 +716,7 @@ for name in \
     write_invalid_mode_rejected \
     write_invalid_backend_rejected \
     write_eco_modprobe_blocks_all_dgpu_modules \
+    write_eco_nvidia_dgpu_keeps_amdgpu \
     write_eco_udev_rules_shape \
     write_eco_udev_display_rules_keep_boot_vga \
     write_eco_udev_class_set \
