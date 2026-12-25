@@ -24,7 +24,7 @@ public static class ThinkPadChargeTests
             foreach (var (startBefore, limit, startAfter) in new[]
             {
                 (75, 60, 55), (80, 80, 75), (40, 80, 40), (0, 80, 0),
-                (75, 100, 95), (0, 100, 0),
+                (75, 100, 95), (0, 100, 0), (80, 90, 85),
             })
             {
                 File.WriteAllText(start, $"{startBefore}\n");

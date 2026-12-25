@@ -280,11 +280,13 @@ public class LinuxLenovoWmi : IHardwareControl
                 // ThinkPad: charging begins below the start threshold, and the kernel refuses an end threshold below it.
                 string startPath = Path.Combine(_batteryDir, "charge_control_start_threshold");
                 int start = SysfsHelper.ReadInt(startPath, 0);
+                // A start 5 below the end stays 5 below the new end.
+                bool follow = start > 0 && (percent == 100 || start == SysfsHelper.ReadInt(path, 0) - 5);
                 if (start >= percent)
                     SysfsHelper.WriteInt(startPath, percent - 5);
                 bool ok = SysfsHelper.WriteInt(path, percent);
-                if (ok && percent == 100 && start > 0)
-                    SysfsHelper.WriteInt(startPath, 95);
+                if (ok && follow)
+                    SysfsHelper.WriteInt(startPath, percent - 5);
                 return ok;
             }
         }
