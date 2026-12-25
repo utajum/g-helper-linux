@@ -215,6 +215,124 @@ void run_cmd(char *const argv[])
 
 /* ---------- dispatch ---------- */
 
+#include <sys/file.h>
+#include <sys/stat.h>
+
+/* This debugfs ABI takes native u32 values, not strings. A zero acquires
+ * a blocker, a one releases it. Never release another client's reference. */
+static int gfx_number(const char *path, unsigned expected)
+{
+    unsigned value;
+    FILE *f = fopen(path, "r");
+    if (!f) return 0;
+    int ok = fscanf(f, "%x", &value) == 1 && value == expected;
+    fclose(f);
+    return ok;
+}
+
+static void gfx_field(int dir, const char *file, const char *key)
+{
+    uint32_t val;
+    int fd = openat(dir, file, O_RDONLY | O_NOFOLLOW);
+    if (fd >= 0 && read(fd, &val, sizeof(val)) == sizeof(val))
+        printf(" %s=%u", key, val);
+    else
+        printf(" %s=%s", key, errno == EINVAL || errno == EOPNOTSUPP || errno == ENOENT ?
+               "unsupported" : "unavailable");
+    if (fd >= 0) close(fd);
+}
+
+static int gfxoff(int argc, char **argv)
+{
+    if (argc != 3) return 64;
+    int block = !strcmp(argv[2], "disable"), release = !strcmp(argv[2], "allow");
+    if (!block && !release && strcmp(argv[2], "status")) return 64;
+
+    char path[160];
+    int card;
+    for (card = 0; card < 64; ++card) {
+        snprintf(path, sizeof(path), "/sys/class/drm/card%d/device/vendor", card);
+        if (!gfx_number(path, 0x1002)) continue;
+        snprintf(path, sizeof(path), "/sys/class/drm/card%d/device/device", card);
+        if (gfx_number(path, 0x1586)) break;
+    }
+    if (card == 64) return 3;
+    snprintf(path, sizeof(path), "/sys/kernel/debug/dri/%d", card);
+    int dir = open(path, O_RDONLY | O_DIRECTORY);
+    if (dir < 0) { perror("debugfs"); return 3; }
+    int lock = open("/run/ghelper-z13-gfxoff", O_RDWR | O_CREAT | O_NOFOLLOW, 0600);
+    if (lock < 0 || flock(lock, LOCK_EX)) { perror("GFXOFF lock"); return 1; }
+    int fd = openat(dir, "amdgpu_gfxoff", O_RDONLY | O_NOFOLLOW);
+    struct stat st;
+    uint32_t state;
+    if (fd < 0 || fstat(fd, &st) || read(fd, &state, 4) != 4 || state > 1) {
+        perror("GFXOFF read"); return 3;
+    }
+    close(fd);
+    uint64_t token = st.st_ino, owner = 0;
+    ssize_t count = pread(lock, &owner, sizeof(owner), 0);
+    if (count != 0 && count != sizeof(owner)) return 1;
+    int held = owner == token && token != 0;
+    const char *action = "unchanged";
+    if ((block && !held) || (release && held)) {
+        if (release && state) {
+            /* The driver has already lost the reference (e.g. reset). */
+            action = "cleared-stale";
+        } else {
+            uint32_t value = release;
+            fd = openat(dir, "amdgpu_gfxoff", O_WRONLY | O_NOFOLLOW);
+            if (fd < 0 || fstat(fd, &st) || st.st_ino != token || write(fd, &value, 4) != 4) {
+                perror("GFXOFF write"); return 1;
+            }
+            close(fd);
+            action = block ? "acquired" : "released";
+        }
+        owner = block ? token : 0;
+        if (pwrite(lock, &owner, sizeof(owner), 0) != sizeof(owner)) {
+            perror("GFXOFF ownership unknown"); return 1;
+        }
+        held = block;
+        usleep(250000);
+        fd = openat(dir, "amdgpu_gfxoff", O_RDONLY | O_NOFOLLOW);
+        if (fd < 0 || read(fd, &state, 4) != 4 || state > 1) {
+            perror("GFXOFF readback"); return 1;
+        }
+        close(fd);
+    }
+    printf("action=%s blocker=%d driver_allow=%u", action, held, state);
+    gfx_field(dir, "amdgpu_gfxoff_status", "hw_state");
+    gfx_field(dir, "amdgpu_gfxoff_count", "entries");
+    gfx_field(dir, "amdgpu_gfxoff_residency", "residency_x100");
+    puts("");
+    return (block && state) || (release && !state) ? 2 : 0;
+}
+
+
+/* Restrict the privileged operation to a single amd-pstate-epp governor. */
+static int z13_governor(const char *policy)
+{
+    if (strncmp(policy, "policy", 6) || !policy[6] || strlen(policy)>11 ||
+        strspn(policy+6, "0123456789") != strlen(policy+6)) return 64;
+    char path[128], buf[64];
+    snprintf(path, sizeof(path), "/sys/devices/system/cpu/cpufreq/%s", policy);
+    int dir = open(path, O_RDONLY | O_DIRECTORY | O_NOFOLLOW);
+    if (dir < 0) return 1;
+    int fd = openat(dir, "scaling_driver", O_RDONLY | O_NOFOLLOW);
+    if (fd < 0) return 1;
+    ssize_t n = read(fd, buf, sizeof(buf)-1);
+    close(fd);
+    if (n <= 0) return 1;
+    buf[n] = 0;
+    if (strcmp(buf, "amd-pstate-epp\n") != 0) return 3;
+    fd = openat(dir, "scaling_governor", O_WRONLY | O_NOFOLLOW);
+    if (fd < 0) { perror("governor"); return 1; }
+    int ok = write(fd, "powersave\n", 10) == 10;
+    if (!ok) perror("powersave");
+    close(fd);
+    close(dir);
+    return ok ? 0 : 1;
+}
+
 int main(int argc, char **argv)
 {
     /* Stable PATH for execvp regardless of caller environment. */
@@ -223,6 +341,10 @@ int main(int argc, char **argv)
 
     if (argc >= 2)
     {
+        if (strcmp(argv[1], "gfxoff") == 0)
+            return gfxoff(argc, argv);
+        if (argc == 3 && strcmp(argv[1], "z13-governor") == 0)
+            return z13_governor(argv[2]);
         if (strcmp(argv[1], "list") == 0)
             return do_list(argc >= 3 ? atoi(argv[2]) : 0);
         if (strcmp(argv[1], "kill") == 0)

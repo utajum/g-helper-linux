@@ -110,6 +110,13 @@ public static class AppConfig
         }
     }
 
+    internal static void ReloadControl()
+    {
+        lock (_lock)
+            _config = JsonSerializer.Deserialize(File.ReadAllText(ConfigFile),
+                ConfigJsonContext.Default.DictionaryStringJsonElement) ?? throw new InvalidDataException();
+    }
+
     static AppConfig()
     {
         Directory.CreateDirectory(ConfigDir);
@@ -475,7 +482,7 @@ public static class AppConfig
             return _model;
 
         _model = Platform.Linux.SysfsHelper.ReadAttribute(
-            Path.Combine(Platform.Linux.SysfsHelper.DmiId, "product_name")) ?? "";
+            Path.Combine(Platform.Linux.SysfsHelper.HostPath(Platform.Linux.SysfsHelper.DmiId), "product_name")) ?? "";
 
         return _model;
     }

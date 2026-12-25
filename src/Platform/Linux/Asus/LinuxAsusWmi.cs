@@ -267,6 +267,7 @@ public class LinuxAsusWmi : IHardwareControl
 
     public void SetThrottleThermalPolicy(int mode)
     {
+        if (Helpers.CommandIpc.ForwardThermal is {} send) { send(mode); return; }
         var path = SysfsHelper.ResolveAttrPath(AsusAttributes.ThrottleThermalPolicy, SysfsHelper.AsusWmiPlatform);
         if (path == null)
         {
@@ -390,6 +391,7 @@ public class LinuxAsusWmi : IHardwareControl
 
     public void SetFanCurve(int fanIndex, byte[] curve)
     {
+        if (Helpers.CommandIpc.ForwardCurve is {} send) { if(curve.Length==16) send(fanIndex,Convert.ToHexString(curve)); return; }
         if (_asusFanCurveHwmonDir == null || curve.Length != 16)
             return;
 
@@ -422,6 +424,7 @@ public class LinuxAsusWmi : IHardwareControl
 
     public void DisableFanCurve(int fanIndex)
     {
+        if (Helpers.CommandIpc.ForwardCurve is {} send) { send(fanIndex,"disable"); return; }
         if (_asusFanCurveHwmonDir == null)
             return;
         int pwmIndex = fanIndex + 1;
@@ -434,6 +437,7 @@ public class LinuxAsusWmi : IHardwareControl
 
     public byte[]? ResetFanCurveToDefaults(int fanIndex)
     {
+        if (Helpers.CommandIpc.ForwardCurve is {} send) { send(fanIndex,"reset"); return GetFanCurve(fanIndex); }
         if (_asusFanCurveHwmonDir == null)
             return null;
         int pwmIndex = fanIndex + 1;
@@ -1032,6 +1036,10 @@ public class LinuxAsusWmi : IHardwareControl
 
     public bool SetPptLimit(string attribute, int watts)
     {
+        if (RyzenPower.ManualZ13 && attribute is "ppt_pl1_spl" or "ppt_pl2_sppt"
+            or "ppt_fppt" or "ppt_pl3_fppt" or "ppt_apu_sppt" or "ppt_platform_sppt")
+            return false;
+
         // Lock: the FW-attr watcher thread reads this dictionary.
         lock (_lastWrittenInt)
         {
