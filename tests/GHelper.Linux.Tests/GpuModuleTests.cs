@@ -47,12 +47,27 @@ public static class GpuModuleTests
             Directory.CreateDirectory(gpu);
             File.WriteAllText(Path.Combine(gpu, "information"),
                 "Model: \t\t NVIDIA GeForce RTX 5090 Laptop GPU\nIRQ:   \t\t 86\n");
-            var nvidia = new Gpu.NVidia.LinuxNvidiaGpuControl();
-            Directory.Delete(Path.Combine(sb.TempRoot, "proc", "driver"), true);
+            // A distro can ship the driver without nvidia-smi (Fedora RPM Fusion).
+            string? path = Environment.GetEnvironmentVariable("PATH");
+            string bin = Path.Combine(sb.TempRoot, "smi-bin");
+            Directory.CreateDirectory(bin);
+            try
+            {
+                Environment.SetEnvironmentVariable("PATH", bin);
+                Harness.Assert(!new Gpu.NVidia.LinuxNvidiaGpuControl().IsAvailable(), "no nvidia-smi, no control");
+                File.WriteAllText(Path.Combine(bin, "nvidia-smi"), "");
+                var nvidia = new Gpu.NVidia.LinuxNvidiaGpuControl();
+                Directory.Delete(Path.Combine(sb.TempRoot, "proc", "driver"), true);
 
-            Harness.AssertEqual("NVIDIA GeForce RTX 5090 Laptop GPU", nvidia.GetGpuName(), "name");
-            Harness.Assert(nvidia.IsAvailable(), "available");
-            Harness.Assert(!new Gpu.NVidia.LinuxNvidiaGpuControl().IsAvailable(), "no driver, no control");
+                Harness.AssertEqual("NVIDIA GeForce RTX 5090 Laptop GPU", nvidia.GetGpuName(), "name");
+                Harness.Assert(nvidia.IsAvailable(), "available");
+                Harness.Assert(!new Gpu.NVidia.LinuxNvidiaGpuControl().IsAvailable(), "no driver, no control");
+            }
+            finally
+            {
+                Environment.SetEnvironmentVariable("PATH", path);
+                Directory.Delete(bin, true);
+            }
         });
 
         Harness.Scenario("Notice_EveryResultTheUserMustSee_HasText", sb =>
