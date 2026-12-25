@@ -113,6 +113,8 @@
     <Compile Include="../../src/Fan/ManualFanMath.cs" />
     <Compile Include="../../src/Fan/ManualFanPolicy.cs" />
     <Compile Include="../../src/Fan/EcFanChannel.cs" />
+    <Compile Include="../../src/UI/Controls/FanCurveChart.cs" />
+    <Compile Include="../../src/Helpers/TempHelper.cs" />
     <Compile Include="../../src/Mode/AppProfiles.Match.cs" />
     <Compile Include="../../src/Mode/ModeSlot.cs" />
     <!-- PeripheralsProvider and the mice it connects: the device list is read while a mouse connects. -->
