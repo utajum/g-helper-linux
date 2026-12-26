@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.Runtime.CompilerServices;
 using System.Text.RegularExpressions;
 using GHelper.Linux.I18n;
 
@@ -58,6 +59,7 @@ public class LinuxNvidiaGpuControl : IGpuControl
     /// Returns the temperature in Celsius or -1 on failure.
     /// Usable as a static fallback from both ASUS and Lenovo WMI backends.
     /// </summary>
+    [MethodImpl(MethodImplOptions.Synchronized)] // or a second poll gets the old value during a read
     public static int GetTempViaNvml()
     {
         if (GpuQueryGate.IsPaused)
@@ -68,13 +70,16 @@ public class LinuxNvidiaGpuControl : IGpuControl
             return -1;
         if (!Helpers.AppConfig.IsNotFalse("dgpu_monitor"))
             return -1;
+        // On a worker, EnsureHelper waits for the answer to the startup prompt: a poll must not.
+        if (!Install.Installer.StartupDecision.IsCompleted && !File.Exists(SysfsHelper.GpuHelperPath))
+            return -1;
         if (!NvidiaProcessScanner.EnsureHelper())
             return -1;
         long now = Environment.TickCount64;
         if (now - _nvmlTempAt >= NvmlTempCacheMs)
         {
-            _nvmlTempAt = now;
             _nvmlTemp = ReadNvmlTemp();
+            _nvmlTempAt = Environment.TickCount64;
         }
         return _nvmlTemp;
     }
@@ -130,14 +135,15 @@ public class LinuxNvidiaGpuControl : IGpuControl
     private string[] _smiStats = [];
 
     /// <summary>utilization.gpu, power.draw, memory.used, memory.total; empty when nvidia-smi fails.</summary>
+    [MethodImpl(MethodImplOptions.Synchronized)]
     private string[] SmiStats()
     {
         long now = Environment.TickCount64;
         if (now - _smiStatsAt >= SmiStatsCacheMs)
         {
-            _smiStatsAt = now;
             _smiStats = RunNvidiaSmi("--query-gpu=utilization.gpu,power.draw,memory.used,memory.total",
                 "--format=csv,noheader,nounits")?.Split(',', StringSplitOptions.TrimEntries) ?? [];
+            _smiStatsAt = Environment.TickCount64; // after a slow read, or a waiting poll reads again
         }
         return _smiStats;
     }
