@@ -739,8 +739,8 @@ internal static class DgpuDriver
 
     /// <summary>
     /// Start or stop nvidia-powerd to match the current power source, when the
-    /// user opted in. On AC it is always started, so turning the option off
-    /// while on battery does not leave the daemon down until the next unplug.
+    /// user opted in. On AC an enabled daemon is always started, so turning the
+    /// option off while on battery does not leave it down until the next unplug.
     /// </summary>
     internal static void ApplyNvidiaPowerdPolicy(bool onAc)
     {
@@ -752,7 +752,7 @@ internal static class DgpuDriver
             return;
 
         bool stopOnBattery = AppConfig.Is("nvidia_powerd_battery");
-        if (!stopOnBattery && !onAc)
+        if (!stopOnBattery && (!onAc || SysfsHelper.RunCommand("systemctl", "is-enabled nvidia-powerd") == null))
             return;
 
         string verb = onAc ? "start" : "stop";
