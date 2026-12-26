@@ -55,6 +55,7 @@ public static class Program
             ThinkPadChargeTests.RunAll();
             CliTests.RunAll();
             MatrixTextTests.RunAll();
+            LenovoFanNameTests.RunAll();
             KeyboardTests.RunAll();
             LaptopKeysTests.RunAll();
             RyzenPowerTests.RunAll();

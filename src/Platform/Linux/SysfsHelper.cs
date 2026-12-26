@@ -33,7 +33,7 @@ public static class SysfsHelper
     public const string Backlight = "/sys/class/backlight";
     public const string Leds = "/sys/class/leds";
     public const string Thermal = "/sys/class/thermal";
-    public const string Hwmon = "/sys/class/hwmon";
+    public static readonly string Hwmon = HostPath("/sys/class/hwmon");
     public const string CpuFreq = "/sys/devices/system/cpu/cpufreq";
     public const string IntelPstate = "/sys/devices/system/cpu/intel_pstate";
     public const string DmiId = "/sys/class/dmi/id";
