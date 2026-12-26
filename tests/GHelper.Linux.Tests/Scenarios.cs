@@ -27,6 +27,8 @@ public static class Scenarios
         Console.WriteLine("\n PCI backend ");
         Pci_FromStandard_ClickEco_WritesBlocks_AndAppliesLive();
         Pci_FromEco_ClickEco_AlreadySet_NoOp();
+        // Before the other scenarios that leave Eco: a late tuning write of theirs would count here.
+        Pci_LeaveEco_WritesGpuTuningAgain();
         Pci_FromEco_ClickStandard_AppliesLive();
         Pci_FromStandard_ClickStandard_AlreadySet();
         Pci_ClickUltimate_TreatedAsStandard();
@@ -738,6 +740,29 @@ public static class Scenarios
             Assert(!sb.UdevPresent(), "udev rule removed");
             Assert(!sb.TriggerPresent(), "no trigger file (no reboot needed)");
             AssertEqual("standard", AppConfig.GetString("gpu_mode") ?? "", "gpu_mode config");
+        });
+
+    static void Pci_LeaveEco_WritesGpuTuningAgain()
+        => Scenario(nameof(Pci_LeaveEco_WritesGpuTuningAgain), sb =>
+        {
+            // The driver starts with stock clocks and limits after Eco.
+            AppConfig.Set("gpu_backend", "pci");
+            using var written = new AutoResetEvent(false);
+            GPUModeControl.OnReapplyGpuTuning = () => written.Set();
+            try
+            {
+                sb.WriteBlockArtifacts();
+                sb.Controller.RequestModeSwitch(GpuMode.Standard);
+                Assert(written.WaitOne(5000), "after a click on Standard");
+
+                sb.WriteBlockArtifacts();
+                sb.Controller.OnBackendChanged(GpuBackendKind.Pci, GpuBackendKind.Ebpf);
+                Assert(written.WaitOne(5000), "after a change to the ebpf backend");
+            }
+            finally
+            {
+                GPUModeControl.OnReapplyGpuTuning = null;
+            }
         });
 
     static void Pci_FromStandard_ClickStandard_AlreadySet()
