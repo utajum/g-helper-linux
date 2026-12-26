@@ -52,6 +52,51 @@ internal static class DgpuPci
         return null;
     }
 
+    internal static (string? Slot, bool BlockDriver) AmdEcoTarget()
+    {
+        try
+        {
+            string devices = SysfsHelper.HostPath("/sys/bus/pci/devices");
+            if (!Directory.Exists(devices))
+                return default;
+
+            var displays = Directory.EnumerateDirectories(devices)
+                .Select(dev => (Dev: dev, Class: SysfsHelper.ReadAttribute(Path.Combine(dev, "class")) ?? ""))
+                .Where(d => d.Class.StartsWith("0x03", StringComparison.Ordinal))
+                .ToArray();
+            if (displays.Length is not (1 or 2))
+                return default;
+
+            string? slot = null, igpuVendor = null, igpuSlot = null;
+            foreach (var (dev, cls) in displays)
+            {
+                string? vendor = SysfsHelper.ReadAttribute(Path.Combine(dev, "vendor"));
+                if (vendor is not ("0x1002" or "0x8086"))
+                    continue;
+                if (displays.Length == 1 || DrivesPanel(dev))
+                {
+                    igpuVendor = vendor;
+                    igpuSlot = Path.GetFileNameWithoutExtension(dev);
+                }
+                else if (vendor == "0x1002" && cls is "0x030000" or "0x030200" or "0x038000")
+                    slot = Path.GetFileNameWithoutExtension(dev);
+            }
+            if (igpuVendor == null)
+                return default;
+            if (displays.Length == 1)
+                slot = GpuBootFiles.PreviousAmdSlot();
+            if (slot == null || slot == igpuSlot
+                || !System.Text.RegularExpressions.Regex.IsMatch(slot, @"^0000:[0-9a-f]{2}:[01][0-9a-f]$"))
+                return default;
+            return (slot, igpuVendor == "0x8086");
+        }
+        catch (Exception ex)
+        {
+            Logger.WriteLine($"GPUModeControl: AMD Eco detection failed: {ex.Message}");
+            return default;
+        }
+    }
+
     // VGA (0x0300xx) or 3D (0x0302xx) class: the graphics function, not audio or USB.
     private static bool IsGraphics(string dev)
     {

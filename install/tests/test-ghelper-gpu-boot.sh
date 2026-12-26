@@ -875,7 +875,12 @@ test_45_logger_missing() {
     add_module amdgpu
     add_pci_device 0000:65:00.0 0x1002 1 amdgpu
     # Override PATH so logger isn't reachable
-    GHELPER_TEST_ROOT="$SANDBOX" PATH="/tmp/nopath:/bin" bash "$BOOT_SCRIPT" > "$LOG_FILE" 2>&1 || return 1
+    mkdir "$SANDBOX/bin"
+    local tool
+    for tool in cat tr basename readlink rm sleep; do
+        ln -s "$(command -v "$tool")" "$SANDBOX/bin/$tool"
+    done
+    GHELPER_TEST_ROOT="$SANDBOX" PATH="$SANDBOX/bin" "$BASH" "$BOOT_SCRIPT" > "$LOG_FILE" 2>&1 || return 1
     expect_log_contains "dgpu_disable=1 confirmed" || return 1
 }
 
@@ -2105,6 +2110,98 @@ test_127_ebpf_nvidia_boot_vga_no_panel() {
     expect_log_contains "ebpf: no discrete GPU found, nothing to block"
 }
 
+test_128_persistent_eco_amd_nvidia() {
+    set_legacy_dgpu 1
+    set_legacy_mux 1
+    set_persistent eco
+    add_pci_device 0000:66:00.0 0x1002 1 amdgpu
+    add_pci_device 0000:66:00.1 0x1002 0 "" 0x040300
+    add_pci_device 0000:01:00.0 0x10de 0 "" 0x030200
+    run_boot_script || return 1
+    local rules="$SANDBOX/etc/udev/rules.d/50-ghelper-remove-dgpu.rules"
+    local block="$SANDBOX/etc/modprobe.d/ghelper-gpu-block.conf"
+    grep -q '^install nvidia /bin/false' "$block" || return 1
+    ! grep -q amdgpu "$block" || return 1
+    ! grep -q 0x1002 "$rules" || return 1
+    [[ $(grep -c '0x10de.*ATTR{boot_vga}!="1"' "$rules") == 2 ]]
+}
+
+check_persistent_amd_dgpu() {
+    set_legacy_dgpu 1
+    set_legacy_mux 1
+    set_persistent eco
+    add_pci_device 0000:03:00.0 0x1002 0 "" 0x038000
+    add_pci_device 0000:03:00.1 0x1002 0 "" 0x040300
+    local rules="$SANDBOX/etc/udev/rules.d/50-ghelper-remove-dgpu.rules"
+    local block="$SANDBOX/etc/modprobe.d/ghelper-gpu-block.conf"
+    local state
+    for state in visible hidden; do
+        if [[ "$state" == hidden ]]; then
+            rm -r "$SANDBOX/sys/bus/pci/devices/0000:03:00."*
+            rm "$block"
+        fi
+        run_boot_script || return 1
+        [[ $(grep -c '^install amdgpu /bin/false' "$block") == "$1" ]] || return 1
+        [[ $(grep -c 0x1002 "$rules") == 4 ]] || return 1
+        [[ $(grep -cF 'KERNEL=="0000:03:00.*"' "$rules") == 4 ]] || return 1
+        [[ $(grep -c '0x1002.*ATTR{boot_vga}!="1"' "$rules") == 3 ]] || return 1
+        grep -q '0x1002.*0x038000' "$rules" || return 1
+        grep -q '0x1002.*0x040300' "$rules" || return 1
+    done
+}
+
+test_129_persistent_eco_dual_amd() {
+    add_module amdgpu
+    add_amd_0380 0000:66:00.0 connected
+    add_pci_device 0000:66:00.1 0x1002 0 "" 0x040300
+    check_persistent_amd_dgpu 0
+}
+
+test_130_persistent_eco_intel_amd() {
+    add_pci_device 0000:00:02.0 0x8086 1 i915
+    check_persistent_amd_dgpu 1
+}
+
+test_131_persistent_eco_udev_unavailable() {
+    set_legacy_dgpu 1
+    set_legacy_mux 1
+    set_persistent eco
+    mkdir "$SANDBOX/etc/udev/rules.d/50-ghelper-remove-dgpu.rules"
+    run_boot_script || return 1
+    expect_log_contains "cannot install optional udev rule" || return 1
+    expect_file_exists /etc/modprobe.d/ghelper-gpu-block.conf || return 1
+    expect_file_exists /etc/ghelper/persistent-gpu-mode
+}
+
+test_132_read_only_udev_cleanup() {
+    local mode rc
+    for mode in standard mux0 eco; do
+        set_legacy_dgpu 0
+        set_legacy_mux 1
+        set_trigger eco
+        case "$mode" in
+            standard) set_legacy_dgpu 1; set_trigger standard ;;
+            mux0) set_legacy_mux 0; set_persistent eco ;;
+        esac
+        set_modprobe_block
+        set_udev_block
+        chmod 555 "$SANDBOX/etc/udev/rules.d"
+        run_boot_script
+        rc=$?
+        chmod 755 "$SANDBOX/etc/udev/rules.d"
+        [[ "$rc" == 0 ]] || return 1
+        expect_log_contains "cannot remove optional udev rule" || return 1
+        expect_file_content /etc/udev/rules.d/50-ghelper-remove-dgpu.rules rules || return 1
+        expect_file_missing /etc/modprobe.d/ghelper-gpu-block.conf || return 1
+        expect_file_missing /etc/ghelper/pending-gpu-mode || return 1
+        expect_file_missing /etc/ghelper/persistent-gpu-mode || return 1
+        expect_file_content /sys/bus/platform/devices/asus-nb-wmi/gpu_mux_mode 1 || return 1
+        local disabled=0
+        [[ "$mode" == eco ]] && disabled=1
+        expect_file_content /sys/bus/platform/devices/asus-nb-wmi/dgpu_disable "$disabled" || return 1
+    done
+}
+
 # -- Run ------------------------------------------------------------------------
 echo "═"
 echo " ghelper-gpu-boot.sh scenario tests"
@@ -2236,6 +2333,11 @@ for name in \
     122_ebpf_nvidia_boot_vga_hybrid \
     126_ebpf_nvidia_boot_vga_with_panel \
     127_ebpf_nvidia_boot_vga_no_panel \
+    128_persistent_eco_amd_nvidia \
+    129_persistent_eco_dual_amd \
+    130_persistent_eco_intel_amd \
+    131_persistent_eco_udev_unavailable \
+    132_read_only_udev_cleanup \
 ; do
     scenario "$name"
 done

@@ -32,6 +32,97 @@ TRIGGER_DEST="$TRIGGER_DIR/pending-gpu-mode"
 PERSISTENT_DEST="$TRIGGER_DIR/persistent-gpu-mode"
 BACKEND_DEST="$TRIGGER_DIR/backend"
 
+drives_panel() {
+    local status
+    for status in "$1"/drm/card*/card*-eDP-*/status; do
+        [[ -r "$status" && $(< "$status") == "connected" ]] && return 0
+    done
+    return 1
+}
+
+previous_amd_slot() {
+    local line pattern='^ACTION=="add", SUBSYSTEM=="pci", KERNEL=="([^"]+)\.\*", ATTR\{vendor\}=="0x1002",'
+    if [[ -f "$MODPROBE_DEST" ]] && line=$(grep -m1 '^# ghelper-amd-slot=' "$MODPROBE_DEST" 2>/dev/null); then
+        echo "${line#*=}"
+    elif [[ -f "$UDEV_DEST" && -r "$UDEV_DEST" ]]; then
+        while IFS= read -r line; do
+            if [[ "$line" =~ $pattern ]]; then
+                echo "${BASH_REMATCH[1]}"
+                break
+            fi
+        done < "$UDEV_DEST"
+    fi
+}
+
+detect_amd_dgpu() {
+    AMD_SLOT=""
+    IGPU_VENDOR=""
+    local dev class vendor slot="" igpu_slot="" displays=0
+    for dev in "$PCI_DEVICES"/*; do
+        [[ -r "$dev/class" ]] || continue
+        read -r class 2>/dev/null < "$dev/class" || continue
+        [[ "$class" == 0x03* ]] || continue
+        displays=$((displays + 1))
+        [[ -r "$dev/vendor" ]] || continue
+        read -r vendor 2>/dev/null < "$dev/vendor" || continue
+        if [[ "$vendor" != 0x1002 && "$vendor" != 0x8086 ]]; then
+            continue
+        fi
+        slot="${dev##*/}"
+        slot="${slot%.*}"
+        if [[ -r "$dev/boot_vga" && $(cat "$dev/boot_vga" 2>/dev/null) == 1 ]] || drives_panel "$dev"; then
+            IGPU_VENDOR="$vendor"
+            igpu_slot="$slot"
+        elif [[ "$vendor" == 0x1002 && ( "$class" == 0x030000 || "$class" == 0x030200 || "$class" == 0x038000 ) ]]; then
+            AMD_SLOT="$slot"
+        fi
+    done
+    if [[ "$displays" == 1 && -n "$slot" ]]; then
+        igpu_slot="$slot"
+        IGPU_VENDOR="$vendor"
+        AMD_SLOT=$(previous_amd_slot)
+    elif [[ "$displays" != 2 || -z "$IGPU_VENDOR" ]]; then
+        AMD_SLOT=""
+    fi
+    if [[ ! "$AMD_SLOT" =~ ^0000:[0-9a-f]{2}:[01][0-9a-f]$ || "$AMD_SLOT" == "$igpu_slot" ]]; then
+        AMD_SLOT=""
+    fi
+}
+
+udev_rules() {
+    cat << 'GHELPER_EOF' || return 1
+# ghelper: remove dGPU PCI devices so no driver can bind
+# boot_vga guard: skip removal when dGPU is the sole display (MUX=0/Ultimate)
+ACTION=="add", SUBSYSTEM=="pci", ATTR{vendor}=="0x10de", ATTR{class}=="0x030000", ATTR{boot_vga}!="1", ATTR{power/control}="auto", ATTR{remove}="1"
+ACTION=="add", SUBSYSTEM=="pci", ATTR{vendor}=="0x10de", ATTR{class}=="0x030200", ATTR{boot_vga}!="1", ATTR{power/control}="auto", ATTR{remove}="1"
+ACTION=="add", SUBSYSTEM=="pci", ATTR{vendor}=="0x10de", ATTR{class}=="0x040300", ATTR{power/control}="auto", ATTR{remove}="1"
+ACTION=="add", SUBSYSTEM=="pci", ATTR{vendor}=="0x10de", ATTR{class}=="0x0c0330", ATTR{power/control}="auto", ATTR{remove}="1"
+ACTION=="add", SUBSYSTEM=="pci", ATTR{vendor}=="0x10de", ATTR{class}=="0x0c8000", ATTR{power/control}="auto", ATTR{remove}="1"
+GHELPER_EOF
+    if [[ -n "$AMD_SLOT" ]]; then
+        cat << GHELPER_EOF
+ACTION=="add", SUBSYSTEM=="pci", KERNEL=="$AMD_SLOT.*", ATTR{vendor}=="0x1002", ATTR{class}=="0x030000", ATTR{boot_vga}!="1", ATTR{power/control}="auto", ATTR{remove}="1"
+ACTION=="add", SUBSYSTEM=="pci", KERNEL=="$AMD_SLOT.*", ATTR{vendor}=="0x1002", ATTR{class}=="0x030200", ATTR{boot_vga}!="1", ATTR{power/control}="auto", ATTR{remove}="1"
+ACTION=="add", SUBSYSTEM=="pci", KERNEL=="$AMD_SLOT.*", ATTR{vendor}=="0x1002", ATTR{class}=="0x038000", ATTR{boot_vga}!="1", ATTR{power/control}="auto", ATTR{remove}="1"
+ACTION=="add", SUBSYSTEM=="pci", KERNEL=="$AMD_SLOT.*", ATTR{vendor}=="0x1002", ATTR{class}=="0x040300", ATTR{power/control}="auto", ATTR{remove}="1"
+GHELPER_EOF
+    fi
+}
+
+install_udev() {
+    local rule
+    rule=$(mktemp "$UDEV_DEST.XXXXXX") || return 1
+    if udev_rules > "$rule" && chmod 644 "$rule" && mv -fT "$rule" "$UDEV_DEST"; then
+        return 0
+    fi
+    rm -f "$rule"
+    return 1
+}
+
+remove_udev() {
+    rm -f "$UDEV_DEST" || echo "Warning: cannot remove optional udev rule $UDEV_DEST" >&2
+}
+
 case "${1:-}" in
     write)
         MODE="${2:-eco}"
@@ -57,10 +148,19 @@ case "${1:-}" in
         echo "$BACKEND" > "$BACKEND_DEST"
         chmod 644 "$BACKEND_DEST"
 
+        trigger=$(mktemp "$TRIGGER_DEST.XXXXXX")
+        block=""
+        previous=""
+        trap 'rm -f "$trigger" "$block" "$previous"' EXIT
+        echo "$MODE" > "$trigger"
+        chmod 644 "$trigger"
+
         # ebpf needs the dGPU on the bus: no block files, stale ones are dropped.
         if [[ "$MODE" == "eco" && "$BACKEND" != "ebpf" ]]; then
             # Modprobe block: strongest form, prevents loading by any means.
-            cat > "$MODPROBE_DEST" << 'GHELPER_EOF'
+            detect_amd_dgpu
+            block=$(mktemp "$MODPROBE_DEST.XXXXXX")
+            cat > "$block" << 'GHELPER_EOF'
 # ghelper: block dGPU driver modules for Eco mode
 # NVIDIA modules
 install nvidia /bin/false
@@ -71,42 +171,34 @@ install nvidia_wmi_ec_backlight /bin/false
 # Open-source NVIDIA driver
 install nouveau /bin/false
 GHELPER_EOF
-            # amdgpu also drives AMD iGPUs: block it only for an AMD dGPU on the bus.
-            if [[ $(grep -ls ^0x03 "$PCI_DEVICES"/*/class | wc -l) -gt 1 ]] \
-                && ! grep -qs 0x10de "$PCI_DEVICES"/*/vendor; then
-                printf '# AMD dGPU driver\ninstall amdgpu /bin/false\n' >> "$MODPROBE_DEST"
+            echo "# ghelper-amd-slot=$AMD_SLOT" >> "$block"
+            if [[ -n "$AMD_SLOT" && "$IGPU_VENDOR" == 0x8086 ]]; then
+                echo 'install amdgpu /bin/false' >> "$block"
             fi
-            chmod 644 "$MODPROBE_DEST"
+            chmod 644 "$block"
+            if [[ -e "$MODPROBE_DEST" || -L "$MODPROBE_DEST" ]]; then
+                ln -T "$MODPROBE_DEST" "$block.previous"
+                previous="$block.previous"
+            fi
+            mv -fT "$block" "$MODPROBE_DEST"
+            if ! mv -fT "$trigger" "$TRIGGER_DEST"; then
+                if [[ -n "$previous" ]]; then
+                    previous=""
+                    mv -fT "$block.previous" "$MODPROBE_DEST"
+                else
+                    rm -f "$MODPROBE_DEST"
+                fi
+                exit 1
+            fi
 
-            # Udev rule: remove dGPU PCI devices from bus on add.
-            cat > "$UDEV_DEST" << 'GHELPER_EOF'
-# ghelper: remove dGPU PCI devices so no driver can bind
-# boot_vga guard: skip removal when dGPU is the sole display (MUX=0/Ultimate)
-# NVIDIA VGA controller
-ACTION=="add", SUBSYSTEM=="pci", ATTR{vendor}=="0x10de", ATTR{class}=="0x030000", ATTR{boot_vga}!="1", ATTR{power/control}="auto", ATTR{remove}="1"
-# NVIDIA 3D controller
-ACTION=="add", SUBSYSTEM=="pci", ATTR{vendor}=="0x10de", ATTR{class}=="0x030200", ATTR{boot_vga}!="1", ATTR{power/control}="auto", ATTR{remove}="1"
-# NVIDIA Audio (HDMI audio on dGPU)
-ACTION=="add", SUBSYSTEM=="pci", ATTR{vendor}=="0x10de", ATTR{class}=="0x040300", ATTR{power/control}="auto", ATTR{remove}="1"
-# NVIDIA USB xHCI Host Controller
-ACTION=="add", SUBSYSTEM=="pci", ATTR{vendor}=="0x10de", ATTR{class}=="0x0c0330", ATTR{power/control}="auto", ATTR{remove}="1"
-# NVIDIA USB Type-C UCSI
-ACTION=="add", SUBSYSTEM=="pci", ATTR{vendor}=="0x10de", ATTR{class}=="0x0c8000", ATTR{power/control}="auto", ATTR{remove}="1"
-# AMD dGPU VGA controller (boot_vga!=1 protects the iGPU)
-ACTION=="add", SUBSYSTEM=="pci", ATTR{vendor}=="0x1002", ATTR{class}=="0x030000", ATTR{boot_vga}!="1", ATTR{power/control}="auto", ATTR{remove}="1"
-# AMD dGPU 3D controller
-ACTION=="add", SUBSYSTEM=="pci", ATTR{vendor}=="0x1002", ATTR{class}=="0x030200", ATTR{boot_vga}!="1", ATTR{power/control}="auto", ATTR{remove}="1"
-# AMD dGPU Audio
-ACTION=="add", SUBSYSTEM=="pci", ATTR{vendor}=="0x1002", ATTR{class}=="0x040300", ATTR{power/control}="auto", ATTR{remove}="1"
-GHELPER_EOF
-            chmod 644 "$UDEV_DEST"
+            if ! install_udev; then
+                echo "Warning: cannot install optional udev rule $UDEV_DEST" >&2
+            fi
         else
-            # Non-eco or ebpf: remove any block files.
-            rm -f "$MODPROBE_DEST" "$UDEV_DEST"
+            mv -fT "$trigger" "$TRIGGER_DEST"
+            rm -f "$MODPROBE_DEST"
+            remove_udev
         fi
-
-        # Trigger file for the boot script.
-        echo "$MODE" > "$TRIGGER_DEST"
         ;;
     persist)
         # Write persistent Eco marker. Unlike the one-shot trigger, this
@@ -137,11 +229,13 @@ GHELPER_EOF
     clean)
         # Remove ephemeral artifacts. Backend marker and persistent marker
         # are preserved (removed only by unpersist or uninstall).
-        rm -f "$MODPROBE_DEST" "$UDEV_DEST" "$TRIGGER_DEST"
+        remove_udev
+        rm -f "$MODPROBE_DEST" "$TRIGGER_DEST"
         ;;
     uninstall)
         # Full reset: remove everything including backend and persistent markers.
-        rm -f "$MODPROBE_DEST" "$UDEV_DEST" "$TRIGGER_DEST" "$PERSISTENT_DEST" "$BACKEND_DEST" \
+        remove_udev
+        rm -f "$MODPROBE_DEST" "$TRIGGER_DEST" "$PERSISTENT_DEST" "$BACKEND_DEST" \
               "$TRIGGER_DIR/gpu-allowed-comms"
         ;;
     set-backend)
@@ -167,7 +261,8 @@ GHELPER_EOF
         # Live recovery from PCI Eco to Standard. Drops block files, reloads
         # udev, rescans PCI bus, and kicks modprobe so the dGPU driver binds.
         # No reboot required.
-        rm -f "$MODPROBE_DEST" "$UDEV_DEST" "$TRIGGER_DEST" "$PERSISTENT_DEST"
+        remove_udev
+        rm -f "$MODPROBE_DEST" "$TRIGGER_DEST" "$PERSISTENT_DEST"
         udevadm control --reload-rules 2>/dev/null || true
         echo 1 > /sys/bus/pci/rescan 2>/dev/null || true
         modprobe nvidia 2>/dev/null || true

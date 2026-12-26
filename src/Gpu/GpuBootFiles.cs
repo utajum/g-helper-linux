@@ -98,57 +98,27 @@ internal static class GpuBootFiles
             else
                 Logger.WriteLine($"GPUModeControl: writing trigger={modeStr} (no block artifacts, backend={backend})");
 
-            if (SysfsHelper.IsTestMode)
+            string? helper = SysfsHelper.IsTestMode ? null : FindHelperScript();
+            string? result;
+            if (helper != null)
             {
-                // Bypass privilege escalation entirely under the test harness.
-                RunHelperInTestMode("write", target, backend);
+                Logger.WriteLine($"GPUModeControl: using helper: {helper}");
+                result = SysfsHelper.RunSudoOrPkexec(helper, new[] { "write", modeStr, backend }, sudoTimeoutMs: 120000, pkexecTimeoutMs: 120000);
             }
             else
             {
-                string? helper = FindHelperScript();
-                if (helper != null)
-                {
-                    Logger.WriteLine($"GPUModeControl: using helper: {helper}");
-                    SysfsHelper.RunSudoOrPkexec(helper, new[] { "write", modeStr, backend }, sudoTimeoutMs: 120000, pkexecTimeoutMs: 120000);
-                }
-                else
-                {
-                    // Fallback: pkexec with inline content. Eco writes the full
-                    // block artifact set; non-eco (only reachable in PCI mode
-                    // here) writes just the trigger + backend marker and removes
-                    // any stale modprobe/udev artifacts.
-                    Logger.WriteLine($"GPUModeControl: using pkexec fallback (mode={modeStr}, backend={backend})");
-                    string script;
-                    if (writeBlocks)
-                    {
-                        script = $"mkdir -p /etc/ghelper\n" +
-                            $"cat > {ModprobeBlockPath} << 'GHELPER_BLOCK'\n{ModprobeBlockContent}GHELPER_BLOCK\n" +
-                            $"chmod 644 {ModprobeBlockPath}\n" +
-                            $"cat > {UdevRemovePath} << 'GHELPER_BLOCK'\n{UdevRemoveContent}GHELPER_BLOCK\n" +
-                            $"chmod 644 {UdevRemovePath}\n" +
-                            $"echo {modeStr} > {TriggerPath}\n" +
-                            $"echo {backend} > {BackendPath}\n" +
-                            $"chmod 644 {BackendPath}";
-                    }
-                    else
-                    {
-                        script = $"mkdir -p /etc/ghelper\n" +
-                            $"rm -f {ModprobeBlockPath} {UdevRemovePath}\n" +
-                            $"echo {modeStr} > {TriggerPath}\n" +
-                            $"echo {backend} > {BackendPath}\n" +
-                            $"chmod 644 {BackendPath}";
-                    }
-                    SysfsHelper.RunPkexecBash(script);
-                }
+                result = WriteFallback(modeStr, backend, writeBlocks);
             }
 
-            if (File.Exists(TriggerPath))
+            if (result != null && File.Exists(TriggerPath))
             {
                 Logger.WriteLine($"GPUModeControl: trigger written successfully (mode={modeStr})");
                 if (writeBlocks)
                 {
                     Logger.WriteLine($"  modprobe: {ModprobeBlockPath}");
-                    Logger.WriteLine($"  udev:     {UdevRemovePath}");
+                    Logger.WriteLine(File.Exists(UdevRemovePath)
+                        ? $"  udev:     {UdevRemovePath}"
+                        : $"  optional udev rule unavailable: {UdevRemovePath}");
                 }
                 Logger.WriteLine($"  trigger:  {TriggerPath} (content: {modeStr})");
                 Logger.WriteLine($"  backend:  {BackendPath} (content: {backend})");
@@ -162,6 +132,97 @@ internal static class GpuBootFiles
         {
             Logger.WriteLine($"GPUModeControl: WriteDriverBlock failed: {ex.Message}");
         }
+    }
+
+    private static string RemoveUdev =>
+        $"rm -f '{UdevRemovePath}' || echo 'Warning: cannot remove optional udev rule' >&2";
+
+    private const string AmdSlotPrefix = "# ghelper-amd-slot=";
+
+    internal static string? PreviousAmdSlot()
+    {
+        if (File.Exists(ModprobeBlockPath))
+        {
+            string? marker = File.ReadLines(ModprobeBlockPath).FirstOrDefault(line => line.StartsWith(AmdSlotPrefix, StringComparison.Ordinal));
+            if (marker != null)
+                return marker[AmdSlotPrefix.Length..];
+        }
+        if (File.Exists(UdevRemovePath))
+        {
+            foreach (string line in File.ReadLines(UdevRemovePath))
+            {
+                var match = System.Text.RegularExpressions.Regex.Match(line,
+                    """^ACTION=="add", SUBSYSTEM=="pci", KERNEL=="([^"]+)\.\*", ATTR\{vendor\}=="0x1002",""");
+                if (match.Success)
+                    return match.Groups[1].Value;
+            }
+        }
+        return null;
+    }
+
+    private static string? WriteFallback(string mode, string backend, bool writeBlocks)
+    {
+        string script = """
+            set -e
+            triggerPath=$1
+            backendPath=$2
+            modprobePath=$3
+            udevPath=$4
+            mkdir -p "${triggerPath%/*}"
+            echo "$5" > "$backendPath"
+            chmod 644 "$backendPath"
+            trigger=$(mktemp "$triggerPath.XXXXXX")
+            block=""
+            previous=""
+            rule=""
+            trap 'rm -f "$trigger" "$block" "$previous" "$rule"' EXIT
+            echo "$6" > "$trigger"
+            chmod 644 "$trigger"
+
+            """;
+        if (writeBlocks)
+        {
+            var (slot, blockDriver) = DgpuPci.AmdEcoTarget();
+            script += $"""
+                block=$(mktemp "$modprobePath.XXXXXX")
+                cat > "$block" << 'GHELPER_BLOCK'
+                {ModprobeBlockContent(slot, blockDriver)}GHELPER_BLOCK
+                chmod 644 "$block"
+                if [[ -e "$modprobePath" || -L "$modprobePath" ]]; then
+                    ln -T "$modprobePath" "$block.previous"
+                    previous="$block.previous"
+                fi
+                mv -fT "$block" "$modprobePath"
+                if ! mv -fT "$trigger" "$triggerPath"; then
+                    if [[ -n "$previous" ]]; then
+                        previous=""
+                        mv -fT "$block.previous" "$modprobePath"
+                    else
+                        rm -f "$modprobePath"
+                    fi
+                    exit 1
+                fi
+                if ! rule=$(mktemp "$udevPath.XXXXXX") ||
+                   ! cat > "$rule" << 'GHELPER_BLOCK' ||
+                {UdevRemoveContent(slot)}GHELPER_BLOCK
+                   ! chmod 644 "$rule" || ! mv -fT "$rule" "$udevPath"; then
+                    echo 'Warning: cannot install optional udev rule' >&2
+                fi
+                """;
+        }
+        else
+        {
+            script += """
+                mv -fT "$trigger" "$triggerPath"
+                rm -f "$modprobePath"
+                rm -f "$udevPath" || echo 'Warning: cannot remove optional udev rule' >&2
+                """;
+        }
+
+        string[] args = ["-c", script, "ghelper", TriggerPath, BackendPath, ModprobeBlockPath, UdevRemovePath, backend, mode];
+        return SysfsHelper.IsTestMode
+            ? SysfsHelper.RunCommandWithTimeout("bash", args, 120000)
+            : SysfsHelper.RunCommandWithTimeout(SysfsHelper.PkexecPath, ["bash", .. args], 120000);
     }
 
     /// <summary>Remove the modprobe block, udev rule and trigger; the markers stay. No-op when none exist.</summary>
@@ -191,8 +252,7 @@ internal static class GpuBootFiles
             }
             else
             {
-                SysfsHelper.RunCommandWithTimeout(SysfsHelper.PkexecPath,
-                    $"rm -f {ModprobeBlockPath} {UdevRemovePath} {TriggerPath}", 120000);
+                SysfsHelper.RunPkexecBash($"{RemoveUdev}\nrm -f {ModprobeBlockPath} {TriggerPath}");
             }
         }
         catch (Exception ex)
@@ -382,7 +442,7 @@ internal static class GpuBootFiles
                     // The paths themselves are private const strings -
                     // not user input.
                     string script =
-                        $"rm -f {ModprobeBlockPath} {UdevRemovePath} {TriggerPath}\n" +
+                        $"{RemoveUdev}\nrm -f {ModprobeBlockPath} {TriggerPath} {PersistentTriggerPath} || exit 1\n" +
                         "udevadm control --reload-rules 2>/dev/null || true\n" +
                         "echo 1 > /sys/bus/pci/rescan 2>/dev/null || true\n" +
                         "modprobe nvidia 2>/dev/null || true\n" +
@@ -412,7 +472,6 @@ internal static class GpuBootFiles
     /// In-process replacement for the sudo/pkexec helper calls when running
     /// under the C# test harness. Performs the exact same file-system effect
     /// the helper script would, but without any privilege escalation.
-    /// Mirrors gpu-block-helper.sh write/clean/set-backend semantics.
     /// </summary>
     private static void RunHelperInTestMode(string action, GpuMode? target = null, string? backend = null)
     {
@@ -422,43 +481,13 @@ internal static class GpuBootFiles
             { var d = Path.GetDirectoryName(p); if (!string.IsNullOrEmpty(d)) Directory.CreateDirectory(d); return d; }
             switch (action)
             {
-                case "write":
-                    string modeStr = (target ?? GpuMode.Eco) switch
-                    {
-                        GpuMode.Eco => "eco",
-                        GpuMode.Standard => "standard",
-                        GpuMode.Optimized => "optimized",
-                        GpuMode.Ultimate => "ultimate",
-                        _ => "eco",
-                    };
-                    string be = backend ?? "asus-wmi";
-                    mkdir(BackendPath);
-                    File.WriteAllText(BackendPath, be);
-                    // Mirrors the bash helper: no block files for ebpf.
-                    if (modeStr == "eco" && be != "ebpf")
-                    {
-                        mkdir(ModprobeBlockPath);
-                        File.WriteAllText(ModprobeBlockPath, ModprobeBlockContent);
-                        mkdir(UdevRemovePath);
-                        File.WriteAllText(UdevRemovePath, UdevRemoveContent);
-                    }
-                    else
-                    {
-                        if (File.Exists(ModprobeBlockPath))
-                            File.Delete(ModprobeBlockPath);
-                        if (File.Exists(UdevRemovePath))
-                            File.Delete(UdevRemovePath);
-                    }
-                    mkdir(TriggerPath);
-                    File.WriteAllText(TriggerPath, modeStr);
-                    break;
                 case "clean":
-                    if (File.Exists(ModprobeBlockPath))
-                        File.Delete(ModprobeBlockPath);
-                    if (File.Exists(UdevRemovePath))
-                        File.Delete(UdevRemovePath);
-                    if (File.Exists(TriggerPath))
-                        File.Delete(TriggerPath);
+                case "live-standard":
+                    File.Delete(ModprobeBlockPath);
+                    File.Delete(TriggerPath);
+                    if (action == "live-standard")
+                        File.Delete(PersistentTriggerPath);
+                    File.Delete(UdevRemovePath);
                     break;
                 case "set-backend":
                     mkdir(BackendPath);
@@ -477,19 +506,6 @@ internal static class GpuBootFiles
                     if (File.Exists(PersistentTriggerPath))
                         File.Delete(PersistentTriggerPath);
                     break;
-                case "live-standard":
-                    // Mirror the bash helper: remove blocks + trigger + persistent marker.
-                    // udevadm + PCI rescan + modprobe are out-of-scope
-                    // for a userland test sandbox (no real kernel).
-                    if (File.Exists(ModprobeBlockPath))
-                        File.Delete(ModprobeBlockPath);
-                    if (File.Exists(UdevRemovePath))
-                        File.Delete(UdevRemovePath);
-                    if (File.Exists(TriggerPath))
-                        File.Delete(TriggerPath);
-                    if (File.Exists(PersistentTriggerPath))
-                        File.Delete(PersistentTriggerPath);
-                    break;
             }
         }
         catch (Exception ex)
@@ -498,8 +514,7 @@ internal static class GpuBootFiles
         }
     }
 
-    /// <summary>Content for the modprobe.d block file. amdgpu also drives AMD iGPUs: blocked only for an AMD dGPU on the bus.</summary>
-    private static string ModprobeBlockContent =>
+    private static string ModprobeBlockContent(string? slot, bool blockDriver) =>
         "# ghelper: block dGPU driver modules so dGPU can be safely disabled on next boot\n" +
         "# Auto-generated - will be removed after Eco mode is applied\n" +
         "# Uses 'install /bin/false' (strongest block - prevents loading by ANY means)\n" +
@@ -511,31 +526,31 @@ internal static class GpuBootFiles
         "install nvidia_wmi_ec_backlight /bin/false\n" +
         "# Open-source NVIDIA driver\n" +
         "install nouveau /bin/false\n" +
-        (DgpuPci.CountDisplayFunctions() > 1 && DgpuPci.Find("0x10de") == null
+        AmdSlotPrefix + slot + "\n" +
+        (blockDriver
             ? "# AMD dGPU driver\n" +
               "install amdgpu /bin/false\n"
             : "");
 
     /// <summary>Content for the udev rule that PCI-removes dGPU devices (NVIDIA + AMD) on add.</summary>
-    private const string UdevRemoveContent =
+    private static string UdevRemoveContent(string? slot) =>
         "# ghelper: remove dGPU PCI devices so no driver can bind\n" +
         "# Auto-generated - will be removed after Eco mode is applied\n" +
         "# Remove NVIDIA VGA controller\n" +
-        "ACTION==\"add\", SUBSYSTEM==\"pci\", ATTR{vendor}==\"0x10de\", ATTR{class}==\"0x030000\", ATTR{power/control}=\"auto\", ATTR{remove}=\"1\"\n" +
+        "ACTION==\"add\", SUBSYSTEM==\"pci\", ATTR{vendor}==\"0x10de\", ATTR{class}==\"0x030000\", ATTR{boot_vga}!=\"1\", ATTR{power/control}=\"auto\", ATTR{remove}=\"1\"\n" +
         "# Remove NVIDIA 3D controller\n" +
-        "ACTION==\"add\", SUBSYSTEM==\"pci\", ATTR{vendor}==\"0x10de\", ATTR{class}==\"0x030200\", ATTR{power/control}=\"auto\", ATTR{remove}=\"1\"\n" +
+        "ACTION==\"add\", SUBSYSTEM==\"pci\", ATTR{vendor}==\"0x10de\", ATTR{class}==\"0x030200\", ATTR{boot_vga}!=\"1\", ATTR{power/control}=\"auto\", ATTR{remove}=\"1\"\n" +
         "# Remove NVIDIA Audio devices (HDMI audio on dGPU)\n" +
         "ACTION==\"add\", SUBSYSTEM==\"pci\", ATTR{vendor}==\"0x10de\", ATTR{class}==\"0x040300\", ATTR{power/control}=\"auto\", ATTR{remove}=\"1\"\n" +
         "# Remove NVIDIA USB xHCI Host Controller\n" +
         "ACTION==\"add\", SUBSYSTEM==\"pci\", ATTR{vendor}==\"0x10de\", ATTR{class}==\"0x0c0330\", ATTR{power/control}=\"auto\", ATTR{remove}=\"1\"\n" +
         "# Remove NVIDIA USB Type-C UCSI devices\n" +
         "ACTION==\"add\", SUBSYSTEM==\"pci\", ATTR{vendor}==\"0x10de\", ATTR{class}==\"0x0c8000\", ATTR{power/control}=\"auto\", ATTR{remove}=\"1\"\n" +
-        "# Remove AMD dGPU VGA controller (boot_vga!=1 protects the iGPU)\n" +
-        "ACTION==\"add\", SUBSYSTEM==\"pci\", ATTR{vendor}==\"0x1002\", ATTR{class}==\"0x030000\", ATTR{boot_vga}!=\"1\", ATTR{power/control}=\"auto\", ATTR{remove}=\"1\"\n" +
-        "# Remove AMD dGPU 3D controller\n" +
-        "ACTION==\"add\", SUBSYSTEM==\"pci\", ATTR{vendor}==\"0x1002\", ATTR{class}==\"0x030200\", ATTR{boot_vga}!=\"1\", ATTR{power/control}=\"auto\", ATTR{remove}=\"1\"\n" +
-        "# Remove AMD dGPU Audio devices\n" +
-        "ACTION==\"add\", SUBSYSTEM==\"pci\", ATTR{vendor}==\"0x1002\", ATTR{class}==\"0x040300\", ATTR{power/control}=\"auto\", ATTR{remove}=\"1\"\n";
+        (slot == null ? "" :
+            "ACTION==\"add\", SUBSYSTEM==\"pci\", KERNEL==\"" + slot + ".*\", ATTR{vendor}==\"0x1002\", ATTR{class}==\"0x030000\", ATTR{boot_vga}!=\"1\", ATTR{power/control}=\"auto\", ATTR{remove}=\"1\"\n" +
+            "ACTION==\"add\", SUBSYSTEM==\"pci\", KERNEL==\"" + slot + ".*\", ATTR{vendor}==\"0x1002\", ATTR{class}==\"0x030200\", ATTR{boot_vga}!=\"1\", ATTR{power/control}=\"auto\", ATTR{remove}=\"1\"\n" +
+            "ACTION==\"add\", SUBSYSTEM==\"pci\", KERNEL==\"" + slot + ".*\", ATTR{vendor}==\"0x1002\", ATTR{class}==\"0x038000\", ATTR{boot_vga}!=\"1\", ATTR{power/control}=\"auto\", ATTR{remove}=\"1\"\n" +
+            "ACTION==\"add\", SUBSYSTEM==\"pci\", KERNEL==\"" + slot + ".*\", ATTR{vendor}==\"0x1002\", ATTR{class}==\"0x040300\", ATTR{power/control}=\"auto\", ATTR{remove}=\"1\"\n");
 
     /// <summary>Known locations for the GPU block helper script.</summary>
     private static readonly string[] HelperSearchPaths = new[]
