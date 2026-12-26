@@ -14,8 +14,9 @@ public static class GpuQueryGate
 {
     private static DateTime _pausedUntilUtc = DateTime.MinValue;
     private static bool _held;
+    private static int _stuckPid;
 
-    public static bool IsPaused => _held || DateTime.UtcNow < _pausedUntilUtc;
+    public static bool IsPaused => _held || DateTime.UtcNow < _pausedUntilUtc || IsStuckAlive();
 
     public static void Pause(TimeSpan duration, string reason)
     {
@@ -49,9 +50,31 @@ public static class GpuQueryGate
         Logger.WriteLine($"GpuQueryGate: GPU queries held ({reason})");
     }
 
+    /// <summary>
+    /// Pause for as long as this nvidia-smi is still there. A wedged driver
+    /// keeps it in uninterruptible sleep, and every later one would block behind it.
+    /// </summary>
+    public static void PauseWhileAlive(int pid) => _stuckPid = pid;
+
+    private static bool IsStuckAlive()
+    {
+        int pid = _stuckPid;
+        if (pid == 0)
+            return false;
+        try
+        {
+            if (File.ReadAllText($"/proc/{pid}/comm").Trim() == "nvidia-smi")
+                return true;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { } // gone, or not ours
+        Interlocked.CompareExchange(ref _stuckPid, 0, pid); // another thread can have set a new one
+        return false;
+    }
+
     public static void Resume()
     {
         _held = false;
+        _stuckPid = 0;
         _pausedUntilUtc = DateTime.MinValue;
         Logger.WriteLine("GpuQueryGate: GPU queries resumed");
     }

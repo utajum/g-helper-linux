@@ -31,7 +31,7 @@ public class LinuxNvidiaGpuControl : IGpuControl
     {
         _hwmonDir = SysfsHelper.FindHwmonByName("nvidia");
         _gpuName = ReadGpuName();
-        // Without nvidia-smi the GPU load poll fails until GpuQueryGate holds every GPU query.
+        // Without nvidia-smi the GPU load poll fails until GpuQueryGate pauses every GPU query.
         _available = !string.IsNullOrEmpty(_gpuName) && HasNvidiaSmi();
 
         if (_available)
@@ -797,16 +797,20 @@ public class LinuxNvidiaGpuControl : IGpuControl
     // spawning hanging processes and the app crawls. After a couple of consecutive
     // failures we stop calling nvidia-smi for a cooldown window.
     private static int _smiFailStreak;
-    private static DateTime _smiCooldownUntilUtc;
+    internal static DateTime _smiCooldownUntilUtc;
     private const int SmiTimeoutMs = 1200;
     private const int SmiFailThreshold = 2;
     private static readonly TimeSpan SmiCooldown = TimeSpan.FromSeconds(15);
 
     // A wedged driver leaves each timed-out nvidia-smi stuck in uninterruptible
     // sleep holding the NVML rwlock, so it can never be reaped and every later
-    // one blocks behind it. Repeating a 15s cooldown forever just grows that
-    // pile, so give up entirely once this many cooldowns pass with no success.
-    private const int SmiCooldownsBeforeHold = 4;
+    // one blocks behind it. GpuQueryGate.PauseWhileAlive waits for that one. After
+    // this many cooldowns with no success, pause every GPU query, longer each time.
+    private const int SmiCooldownsBeforePause = 4;
+
+    /// <summary>30 s after the fifth failure in a row, then 60, 120 and at most 240 s.</summary>
+    internal static TimeSpan SmiPause(int cooldowns) =>
+        TimeSpan.FromSeconds(30 << Math.Min(cooldowns - SmiCooldownsBeforePause, 3));
 
     // dGPU runtime-PM guard. A runtime-suspended (D3cold) dGPU is healthy but
     // powered down. Reading power/runtime_status is passive, but any nvidia-smi
@@ -889,7 +893,7 @@ public class LinuxNvidiaGpuControl : IGpuControl
 
     /// <summary>
     /// Clear the nvidia-smi circuit breaker. Called when the dGPU comes back so
-    /// a stale streak from the previous session cannot trip the hold instantly.
+    /// a stale streak from the previous session cannot start a long pause.
     /// </summary>
     public static void ResetSmiBreaker()
     {
@@ -912,23 +916,23 @@ public class LinuxNvidiaGpuControl : IGpuControl
             return null;
 
         var args = string.IsNullOrEmpty(format) ? query : $"{query} {format}";
-        var result = SysfsHelper.RunCommandWithTimeout("nvidia-smi", args, SmiTimeoutMs);
+        var result = SysfsHelper.RunCommandWithTimeout("nvidia-smi", args, SmiTimeoutMs, GpuQueryGate.PauseWhileAlive);
 
         if (result == null)
         {
             if (++_smiFailStreak >= SmiFailThreshold)
             {
                 int cooldowns = _smiFailStreak - SmiFailThreshold + 1;
-                if (cooldowns >= SmiCooldownsBeforeHold)
+                if (cooldowns >= SmiCooldownsBeforePause)
                 {
-                    GpuQueryGate.Hold("nvidia-smi wedged - dGPU not responding");
+                    GpuQueryGate.Extend(SmiPause(cooldowns), "nvidia-smi does not answer");
                 }
                 else
                 {
                     _smiCooldownUntilUtc = DateTime.UtcNow + SmiCooldown;
                     Helpers.Logger.WriteLine(
                         $"NVIDIA: nvidia-smi unresponsive - pausing GPU queries for {SmiCooldown.TotalSeconds:0}s"
-                        + $" ({cooldowns}/{SmiCooldownsBeforeHold} before giving up)");
+                        + $" ({cooldowns}/{SmiCooldownsBeforePause} before a longer pause)");
                 }
             }
         }

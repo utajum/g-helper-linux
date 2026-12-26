@@ -1031,7 +1031,8 @@ public static class SysfsHelper
     }
 
     /// <summary>Run a shell command with specified timeout (milliseconds).</summary>
-    public static string? RunCommandWithTimeout(string command, string args, int timeoutMs)
+    /// <param name="onTimeout">Gets the pid of a process that is still there after the timeout and the kill.</param>
+    public static string? RunCommandWithTimeout(string command, string args, int timeoutMs, Action<int>? onTimeout = null)
     {
         var psi = new System.Diagnostics.ProcessStartInfo
         {
@@ -1042,10 +1043,10 @@ public static class SysfsHelper
             UseShellExecute = false,
             CreateNoWindow = true
         };
-        return RunProcess(psi, $"{command} {args}", timeoutMs);
+        return RunProcess(psi, $"{command} {args}", timeoutMs, onTimeout);
     }
 
-    private static string? RunProcess(System.Diagnostics.ProcessStartInfo psi, string fullCommand, int timeoutMs)
+    private static string? RunProcess(System.Diagnostics.ProcessStartInfo psi, string fullCommand, int timeoutMs, Action<int>? onTimeout = null)
     {
         if (BlockedInTests(psi.FileName))
             return null;
@@ -1063,7 +1064,12 @@ public static class SysfsHelper
                 var output = outputTask.Result.Trim();
                 var errorOutput = errorTask.IsCompleted ? errorTask.Result.Trim() : "";
 
-                proc.WaitForExit(100); // Give a moment for exit code
+                if (!proc.WaitForExit(100)) // Give a moment for exit code
+                {
+                    Helpers.Logger.WriteLine($"RunCommand did not exit: {fullCommand}");
+                    onTimeout?.Invoke(proc.Id);
+                    return null;
+                }
 
                 if (proc.ExitCode != 0 && !string.IsNullOrEmpty(errorOutput))
                 {
@@ -1080,6 +1086,8 @@ public static class SysfsHelper
                     Helpers.Logger.WriteLine($"RunCommand timeout: {fullCommand}");
                 }
                 catch { /* Ignore kill errors */ }
+                if (onTimeout != null && !proc.WaitForExit(100))
+                    onTimeout(proc.Id);
                 return null;
             }
         }

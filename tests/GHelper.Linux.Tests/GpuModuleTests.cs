@@ -86,6 +86,71 @@ public static class GpuModuleTests
             }
         });
 
+        Harness.Scenario("NvidiaSmi_Slow_PausesQueriesAndComesBack", sb =>
+        {
+            var pauses = Enumerable.Range(4, 5).Select(i => (int)LinuxNvidiaGpuControl.SmiPause(i).TotalSeconds);
+            Harness.AssertEqual("30 60 120 240 240", string.Join(" ", pauses), "pauses");
+
+            string? path = Environment.GetEnvironmentVariable("PATH");
+            string bin = Path.Combine(sb.TempRoot, "smi-bin"), smi = Path.Combine(bin, "nvidia-smi");
+            Directory.CreateDirectory(bin);
+            void Script(string body)
+            {
+                File.WriteAllText(smi, $"#!/bin/sh\n{body}\n");
+                File.SetUnixFileMode(smi, UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute);
+            }
+            try
+            {
+                Environment.SetEnvironmentVariable("PATH", bin + ":" + path);
+                GpuQueryGate.Resume();
+                LinuxNvidiaGpuControl.ResetSmiBreaker();
+                var nvidia = new LinuxNvidiaGpuControl();
+                void Fail(int times)
+                {
+                    for (int i = 0; i < times; i++)
+                    {
+                        LinuxNvidiaGpuControl._smiCooldownUntilUtc = DateTime.MinValue; // the cooldown is over
+                        nvidia.GetMaxClocks();
+                    }
+                }
+                Script("exit 9");
+                Fail(4);
+                Harness.Assert(!GpuQueryGate.IsPaused, "four failures: only nvidia-smi waits");
+                Fail(1);
+                Harness.Assert(GpuQueryGate.IsPaused, "five in a row: pause");
+                Script("echo 3105, 8001");
+                LinuxNvidiaGpuControl._smiCooldownUntilUtc = DateTime.MinValue;
+                Harness.Assert(nvidia.GetMaxClocks() == null, "not asked in the pause");
+                GpuQueryGate.Pause(TimeSpan.Zero, "the pause is over");
+                Harness.AssertEqual(3105, nvidia.GetMaxClocks()?.core, "answers again");
+                Script("exit 9");
+                Fail(4);
+                Harness.Assert(!GpuQueryGate.IsPaused, "the count starts again after an answer");
+
+                Script("while :; do sleep 0.05; done");
+                int stuck = 0;
+                GHelper.Linux.Platform.Linux.SysfsHelper.RunCommandWithTimeout("nvidia-smi", "", 200, pid => stuck = pid);
+                Harness.AssertEqual(0, stuck, "a slow one that could be killed is not stuck");
+
+                // An nvidia-smi that does not end: no other one until it is gone.
+                string busy = Path.Combine(bin, "busy");
+                File.WriteAllText(busy, "");
+                Script($"echo 3105, 8001; exec >&- 2>&-; while [ -e '{busy}' ]; do sleep 0.05; done");
+                LinuxNvidiaGpuControl.ResetSmiBreaker();
+                nvidia.GetMaxClocks();
+                Harness.Assert(GpuQueryGate.IsPaused, "paused while it is alive");
+                File.Delete(busy);
+                Harness.Assert(SpinWait.SpinUntil(() => !GpuQueryGate.IsPaused, 5000), "goes on when it is gone");
+            }
+            finally
+            {
+                Environment.SetEnvironmentVariable("PATH", path);
+                Directory.Delete(bin, true);
+                GpuQueryGate.Resume();
+                LinuxNvidiaGpuControl.ResetSmiBreaker();
+            }
+        });
+
         // Arch and Fedora kernels have no power/runtime_usage.
         Harness.Scenario("DgpuPoll_WithoutRuntimeUsage_PausesSoTheDgpuCanSleep", sb =>
         {
