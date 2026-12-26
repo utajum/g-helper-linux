@@ -505,6 +505,11 @@ public static class German
         ["undervolt_locked"] = "Undervolting ist auf diesem Laptop im BIOS gesperrt.",
         ["undervolt_cpu"] = "CPU",
         ["undervolt_auto_apply"] = "Bei Moduswechsel automatisch anwenden",
+        ["undervolt_per_core"] = "Pro Kern (erweitert)",
+        ["undervolt_per_core_unavailable"] = "Pro Kern ist nicht verfügbar: Die CPU-Kerne konnten nicht erkannt werden.",
+        ["undervolt_per_core_refused"] = "CPU {0} hat {1} nicht übernommen, deshalb wurden alle Kerne auf 0 gesetzt.",
+        ["undervolt_per_core_reset_failed"] = "CPU {0} hat {1} nicht übernommen, und das Zurücksetzen auf 0 ist fehlgeschlagen. Starte den Computer neu.",
+        ["undervolt_fastest_core"] = "Die CPU stuft diesen Kern als einen ihrer schnellsten ein.",
 
         // BATTERY INFO WINDOW
         ["battery_info_title"] = "Akku-Informationen",

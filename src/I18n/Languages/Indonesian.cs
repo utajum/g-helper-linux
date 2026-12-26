@@ -508,6 +508,11 @@ public static class Indonesian
         ["undervolt_locked"] = "Undervolting dikunci oleh BIOS di laptop ini.",
         ["undervolt_cpu"] = "CPU",
         ["undervolt_auto_apply"] = "Terapkan otomatis saat ganti mode",
+        ["undervolt_per_core"] = "Per core (lanjutan)",
+        ["undervolt_per_core_unavailable"] = "Per core tidak tersedia: core CPU tidak dapat dikenali.",
+        ["undervolt_per_core_refused"] = "CPU {0} tidak menerima {1}, jadi semua core disetel ke 0.",
+        ["undervolt_per_core_reset_failed"] = "CPU {0} tidak menerima {1}, dan reset ke 0 gagal. Mulai ulang komputer.",
+        ["undervolt_fastest_core"] = "CPU menilai core ini sebagai salah satu yang tercepat.",
 
         // BATTERY INFO WINDOW
         ["battery_info_title"] = "Informasi Baterai",

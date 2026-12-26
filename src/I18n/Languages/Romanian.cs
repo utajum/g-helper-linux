@@ -505,6 +505,11 @@ public static class Romanian
         ["undervolt_locked"] = "Undervolting-ul este blocat de BIOS pe acest laptop.",
         ["undervolt_cpu"] = "CPU",
         ["undervolt_auto_apply"] = "Aplică automat la schimbarea modului",
+        ["undervolt_per_core"] = "Pe nucleu (avansat)",
+        ["undervolt_per_core_unavailable"] = "Setarea pe nucleu nu este disponibilă: nucleele CPU nu au putut fi identificate.",
+        ["undervolt_per_core_refused"] = "CPU {0} nu a acceptat {1}, așa că toate nucleele au fost setate la 0.",
+        ["undervolt_per_core_reset_failed"] = "CPU {0} nu a acceptat {1}, iar resetarea la 0 a eșuat. Reporniți computerul.",
+        ["undervolt_fastest_core"] = "CPU clasifică acest nucleu printre cele mai rapide.",
 
         // BATTERY INFO WINDOW
         ["battery_info_title"] = "Informații baterie",

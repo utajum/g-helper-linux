@@ -249,6 +249,8 @@ internal static class Filipino
         ["FansWindow.sliderRyzenMinGfx"] = "Pinakamababang clock ng integrated GPU.",
         ["FansWindow.buttonRyzenApply"] = "Isinusulat ngayon sa CPU ang mga napiling AMD limit sa pamamagitan ng ryzenadj.",
         ["FansWindow.sliderCpuUV"] = "CPU undervolt. Mas negatibo ay mas mababang boltahe: mas malamig at tahimik. Kapag sobra, puwedeng mag-crash o mag-freeze ang system. Magsimula nang maliit; nare-reset sa reboot.",
+        ["FansWindow.checkPerCoreUV"] = "Isang offset para sa bawat core sa halip na isa para sa lahat. May mga core na kayang bumaba nang higit sa iba: baguhin nang isa-isa at subukan.",
+        ["coreUV"] = "Undervolt ng core na ito. Pareho ang panganib sa CPU undervolt.",
         ["FansWindow.sliderIgpuUV"] = "Undervolt ng integrated GPU. Pareho ang panganib sa CPU undervolt.",
         ["FansWindow.sliderCpuTemp"] = "Target na temperatura ng CPU. Bumabagal ang CPU para manatiling mas mababa rito. Inilalapat gamit ang Ilapat.",
         ["FansWindow.buttonApplyUV"] = "Isinusulat ngayon sa CPU ang undervolt at ang target na temperatura.",

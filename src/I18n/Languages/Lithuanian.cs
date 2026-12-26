@@ -676,6 +676,11 @@ public static class Lithuanian
         ["undervolt_locked"] = "Šiame nešiojamajame kompiuteryje BIOS užrakino įtampos mažinimą.",
         ["undervolt_cpu"] = "CPU",
         ["undervolt_auto_apply"] = "Automatiškai taikyti pakeitus režimą",
+        ["undervolt_per_core"] = "Kiekvienam branduoliui (išplėstinis)",
+        ["undervolt_per_core_unavailable"] = "Nustatymas kiekvienam branduoliui neprieinamas: nepavyko atpažinti CPU branduolių.",
+        ["undervolt_per_core_refused"] = "CPU {0} nepriėmė reikšmės {1}, todėl visi branduoliai nustatyti į 0.",
+        ["undervolt_per_core_reset_failed"] = "CPU {0} nepriėmė reikšmės {1}, o atstatyti į 0 nepavyko. Paleiskite kompiuterį iš naujo.",
+        ["undervolt_fastest_core"] = "CPU šį branduolį laiko vienu greičiausių.",
 
         // BATTERY INFO WINDOW
         ["battery_info_title"] = "Baterijos informacija",

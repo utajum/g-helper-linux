@@ -508,6 +508,11 @@ public static class Macedonian
         ["undervolt_locked"] = "BIOS го заклучил андерволтингот на овој лаптоп.",
         ["undervolt_cpu"] = "CPU",
         ["undervolt_auto_apply"] = "Автоматски примени при промена на режим",
+        ["undervolt_per_core"] = "По јадро (напредно)",
+        ["undervolt_per_core_unavailable"] = "Поставувањето по јадро не е достапно: јадрата на CPU не можеа да се препознаат.",
+        ["undervolt_per_core_refused"] = "CPU {0} не ја прифати вредноста {1}, па сите јадра беа поставени на 0.",
+        ["undervolt_per_core_reset_failed"] = "CPU {0} не ја прифати вредноста {1}, а ресетирањето на 0 не успеа. Рестартирајте го компјутерот.",
+        ["undervolt_fastest_core"] = "CPU го оценува ова јадро како едно од најбрзите.",
 
         // BATTERY INFO WINDOW
         ["battery_info_title"] = "Информации за батерија",

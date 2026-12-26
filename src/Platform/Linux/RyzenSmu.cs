@@ -1,3 +1,5 @@
+using System.Globalization;
+
 namespace GHelper.Linux.Platform.Linux;
 
 /// <summary>
@@ -34,6 +36,7 @@ namespace GHelper.Linux.Platform.Linux;
 ///   - Startup validation (RSMU only): sends a read-only GetDldoPsmMargin before allowing writes
 ///   - Range clamped to [MinCPUUV, MaxCPUUV] (matches Windows CpuInfo.MinCPUUV/MaxCPUUV)
 ///   - Read-back verification after every write (RSMU only)
+///   - Per core: a core that does not read back its offset sets all cores to 0
 ///   - All SMU interactions logged
 ///   - Application-level lock, shared with ryzenadj (RyzenPower.SmuLock)
 /// </summary>
@@ -56,8 +59,9 @@ public sealed class RyzenSmu
     // UV bounds matching Windows PawnIO.CpuInfo.MinCPUUV / MaxCPUUV (config min_uv / max_uv).
     // BIOS Curve Optimizer range is [-30, +30] but Windows uses [-40, 0]; SMU firmware
     // will reject or clamp values beyond what the silicon accepts.
-    public static int MinCPUUV => Helpers.AppConfig.Get("min_uv", -40);
-    public static int MaxCPUUV => Helpers.AppConfig.Get("max_uv", 0);
+    // 0 is always in the range: a reset goes there.
+    public static int MinCPUUV => Math.Min(0, Helpers.AppConfig.Get("min_uv", -40));
+    public static int MaxCPUUV => Math.Max(0, Helpers.AppConfig.Get("max_uv", 0));
 
     /// <summary>
     /// Curve Optimizer command IDs, per CPU generation. RSMU IDs from ZenStates-Core
@@ -105,6 +109,24 @@ public sealed class RyzenSmu
         [CODENAME_STRIX_HALO] = new(SetAllCoreCO: 0x4C, SetPerCoreCO: 0x4B, GetPerCoreCO: 0, Mp1: true),
     };
 
+    public const int SlotsPerCcd = 8;
+
+    /// <summary>A core as the OS and the SMU see it. The OS skips the slots AMD turned off, the SMU does not.</summary>
+    /// <param name="Cpu">OS number of the core's first thread.</param>
+    /// <param name="Slot">Physical slot: CCD * 8 + position in the CCD.</param>
+    public readonly record struct CpuCore(int Cpu, int Slot)
+    {
+        public int Ccd => Slot / SlotsPerCcd;
+    }
+
+    /// <summary>A core that did not take its offset.</summary>
+    /// <param name="ResetOk">All cores then went to 0. False: the offsets are not certain.</param>
+    public readonly record struct RefusedOffset(CpuCore Core, int Offset, bool ResetOk);
+
+    private readonly Func<uint, uint, (uint status, uint[]? results)>? _testMailbox;
+    private IReadOnlyList<CpuCore>? _cores;
+    private bool _canCheckSlot0; // see ReadSlot
+
     private SmuCommandSet? _commands;
     private string CmdPath => _commands?.Mp1 == true ? Mp1CmdPath : RsmuCmdPath;
     private int _codename = -1;
@@ -120,6 +142,18 @@ public sealed class RyzenSmu
 
     /// <summary>ryzen_smu codename ID.</summary>
     public int Codename => _codename;
+
+    /// <summary>Per-core offsets need the read command: it finds the active cores and checks each write.</summary>
+    public bool IsPerCoreSupported => IsAvailable && _commands is { Mp1: false };
+
+    /// <summary>Tests: a mailbox without the driver.</summary>
+    internal RyzenSmu(int codename, Func<uint, uint, (uint status, uint[]? results)> mailbox)
+    {
+        _codename = codename;
+        _commands = CommandSets[codename];
+        _testMailbox = mailbox;
+        IsAvailable = true;
+    }
 
     public RyzenSmu()
     {
@@ -239,14 +273,32 @@ public sealed class RyzenSmu
     /// Set Curve Optimizer offset for ALL cores. Mirrors Windows RyzenSmuService.SetCoAll.
     /// </summary>
     /// <param name="offset">CO offset, clamped to [MinCPUUV, MaxCPUUV]. Negative = undervolt.</param>
+    /// <param name="refused">A core that did not take the offset. Only known after <see cref="FindCores"/>.</param>
     /// <returns>True if the SMU accepted the command. Read-back (RSMU only) is logged; a mismatch
-    /// does NOT flip the return to false (the write itself still succeeded).</returns>
-    public bool SetCoAll(int offset)
+    /// does NOT flip the return to false (the write itself still succeeded), except after
+    /// <see cref="FindCores"/>: then every core must read back the offset, as in <see cref="SetCoPerCore"/>.</returns>
+    public bool SetCoAll(int offset, out RefusedOffset? refused)
+    {
+        refused = null;
+        lock (RyzenPower.Shared.SmuLock)
+        {
+            offset = Math.Clamp(offset, MinCPUUV, MaxCPUUV);
+            if (_cores != null && offset != 0)
+                return SetCoPerCore(_cores.ToDictionary(c => c.Slot, _ => offset), out refused);
+            if (WriteCoAll(offset))
+                return true;
+            foreach (var core in _cores ?? [])
+                if (refused == null && ReadSlot(core.Slot) != 0)
+                    refused = new RefusedOffset(core, 0, ResetOk: false);
+            return false;
+        }
+    }
+
+    private bool WriteCoAll(int offset)
     {
         if (!IsAvailable || _commands == null)
             return false;
 
-        offset = Math.Clamp(offset, MinCPUUV, MaxCPUUV);
         // MP1 all-core takes a 20-bit value (ryzenadj: 0x100000 - N)
         uint encoded = _commands.Mp1 ? (uint)offset & 0xFFFFF : EncodeCOMargin(offset);
 
@@ -254,16 +306,17 @@ public sealed class RyzenSmu
 
         bool ok = SendRsmuCommand(_commands.SetAllCoreCO, encoded);
         if (!ok)
-        {
             Helpers.Logger.WriteLine("RyzenSmu: SetCoAll FAILED");
-            return false;
-        }
 
-        if (_commands.Mp1)
-            return true;
+        // Per-core offsets may be set: none of them may stay behind, also if the command failed.
+        if (_cores != null)
+            return _cores.Count(c => ReadSlot(c.Slot) != offset && !WriteSlot(c.Slot, offset)) == 0;
+
+        if (!ok || _commands.Mp1)
+            return ok;
 
         // Read-back verification: check core 0 to confirm the value took effect
-        int? readback = GetPerCoreCO(0, 0);
+        int? readback = ReadSlot(0);
         if (readback != null)
         {
             Helpers.Logger.WriteLine($"RyzenSmu: SetCoAll readback CCD0/core0 = {readback}");
@@ -279,61 +332,203 @@ public sealed class RyzenSmu
     }
 
     /// <summary>
-    /// Set Curve Optimizer offset for a single core. Kept for future per-core UI
-    /// (no Windows public analogue; internal helper).
+    /// Set one Curve Optimizer offset per core. If a core does not take its offset, all cores
+    /// go to 0: a mix of old and new values must not stay.
     /// </summary>
-    /// <param name="ccd">CCD index (0-based)</param>
-    /// <param name="core">Core index within CCD (0-7)</param>
-    /// <param name="offset">CO offset, clamped to [MinCPUUV, MaxCPUUV]. Negative = undervolt.</param>
-    public bool SetPerCoreCO(int ccd, int core, int offset)
+    /// <param name="offsets">Offset by slot, for every core of <see cref="FindCores"/>. Clamped to [MinCPUUV, MaxCPUUV].</param>
+    /// <param name="refused">The core that stopped the apply, null if there was none.</param>
+    public bool SetCoPerCore(IReadOnlyDictionary<int, int> offsets, out RefusedOffset? refused)
     {
-        if (!IsAvailable || _commands == null)
-            return false;
-
-        offset = Math.Clamp(offset, MinCPUUV, MaxCPUUV);
-        uint encoded = EncodeCOMargin(offset);
-
-        // Bit layout (verified from ZenStates-Core Cpu.cs MakeCoreMask for Family > 17h):
-        //   [31:28] = CCD index
-        //   [23:20] = core index within CCD (mod 8)
-        //   [15:0]  = CO margin (16-bit two's complement)
-        uint coreMask = ((uint)ccd << 28) | ((uint)(core % 8) << 20);
-        uint arg = (coreMask & 0xFFF00000) | encoded;
-
-        Helpers.Logger.WriteLine($"RyzenSmu: SetPerCoreCO ccd={ccd} core={core} offset={offset} arg=0x{arg:X8}");
-
-        bool ok = SendRsmuCommand(_commands.SetPerCoreCO, arg);
-        if (!ok)
+        refused = null;
+        lock (RyzenPower.Shared.SmuLock)
         {
-            Helpers.Logger.WriteLine($"RyzenSmu: SetPerCoreCO ccd={ccd} core={core} FAILED");
-            return false;
-        }
+            if (FindCores() is not { } cores || !cores.Select(c => c.Slot).ToHashSet().SetEquals(offsets.Keys))
+                return false;
 
-        // Read-back verification
-        int? readback = GetPerCoreCO(ccd, core);
-        if (readback != null)
-        {
-            Helpers.Logger.WriteLine($"RyzenSmu: SetPerCoreCO readback CCD{ccd}/core{core} = {readback}");
-            if (readback != offset)
-                Helpers.Logger.WriteLine($"RyzenSmu: WARNING - readback ({readback}) differs from requested ({offset})");
+            var clamped = offsets.ToDictionary(o => o.Key, o => Math.Clamp(o.Value, MinCPUUV, MaxCPUUV));
+            Helpers.Logger.WriteLine($"RyzenSmu: SetCoPerCore {FormatOffsets(clamped)}");
+            foreach (var core in cores)
+            {
+                if (WriteSlot(core.Slot, clamped[core.Slot]))
+                    continue;
+                bool resetOk = WriteCoAll(0);
+                Helpers.Logger.WriteLine(resetOk
+                    ? "RyzenSmu: SetCoPerCore FAILED, all cores set to 0"
+                    : "RyzenSmu: SetCoPerCore FAILED and the reset to 0 too. Offsets are unknown until a reboot");
+                refused = new RefusedOffset(core, clamped[core.Slot], resetOk);
+                return false;
+            }
+            return true;
         }
+    }
 
-        return true;
+    /// <summary>Write one core and read it back. Only the value read back counts, see <see cref="Answers"/>.</summary>
+    private bool WriteSlot(int slot, int offset)
+    {
+        SendRsmuCommand(_commands!.SetPerCoreCO, CoreMask(slot) | EncodeCOMargin(offset));
+        int? readback = ReadSlot(slot);
+        if (readback == offset)
+            return true;
+        Helpers.Logger.WriteLine($"RyzenSmu: slot {slot} reads {readback?.ToString() ?? "nothing"}, not {offset}");
+        return false;
     }
 
     /// <summary>
-    /// Read the current CO offset for a single core (non-destructive).
+    /// The active cores with their physical slot, in OS order. Null if the SMU and the OS do not
+    /// agree on them. The first call asks the SMU; the result is kept.
     /// </summary>
-    /// <returns>The CO offset value, or null on failure.</returns>
-    public int? GetPerCoreCO(int ccd, int core)
+    public IReadOnlyList<CpuCore>? FindCores()
     {
-        if (!IsAvailable || _commands == null || _commands.Mp1)
+        if (!IsPerCoreSupported)
             return null;
+        lock (RyzenPower.Shared.SmuLock)
+        {
+            if (_cores != null)
+                return _cores;
+            // A core that is offline still has a slot, and Linux does not show which one.
+            if (ReadCpuList("online") != ReadCpuList("present"))
+            {
+                Helpers.Logger.WriteLine("RyzenSmu: no per-core offsets while a CPU is offline");
+                return null;
+            }
+            var os = ReadOsCores();
+            // Two passes in a row must agree: a lost reply looks like a slot that is off.
+            List<int>? active = null;
+            for (int attempt = 0; attempt < 4 && _cores == null; attempt++)
+            {
+                var pass = ProbeSlots(os.Count);
+                if (pass != null && active != null && pass.SequenceEqual(active))
+                    _cores = MatchCores(os, pass);
+                active = pass;
+            }
+            if (_cores?.FirstOrDefault(c => c.Slot != 0) is { Slot: > 0 } other)
+                _canCheckSlot0 = Answers(other.Slot, 1) == true || Answers(other.Slot, 1) == true;
+            Helpers.Logger.WriteLine(_cores != null
+                ? "RyzenSmu: cores (CPU=slot) " + string.Join(' ', _cores.Select(c => $"{c.Cpu}={c.Slot}"))
+                : $"RyzenSmu: no per-core offsets, SMU slots [{string.Join(',', active ?? [])}], OS cores [{string.Join(" | ", os.Select(c => string.Join(',', c)))}]");
+            return _cores;
+        }
+    }
 
-        uint coreMask = ((uint)ccd << 28) | ((uint)(core % 8) << 20);
+    /// <summary>
+    /// The slots that answer a read, in the CCDs that Linux shows. A slot that is turned off does not.
+    /// Null if the mailbox did not work.
+    /// </summary>
+    private List<int>? ProbeSlots(int ccds)
+    {
+        var active = new List<int>();
+        for (int slot = 0; slot < ccds * SlotsPerCcd; slot++)
+        {
+            if (Answers(slot, 0) is not { } answers)
+                return null;
+            if (answers)
+                active.Add(slot);
+        }
 
-        var (status, results) = SendRsmuCommandRaw(_commands.GetPerCoreCO, coreMask);
-        if (status != SMU_RETURN_OK || results == null)
+        // The argument of slot 0 is 0, so no answer looks like an offset of 0. Ask again with 1 in the
+        // offset field: an active slot ignores it, a slot that is off returns it (seen on a 7845HX at -27).
+        // If an active slot returns it too, this CPU does not ignore it, and slot 0 counts as active.
+        if (active.Count > 0 && active[0] != 0)
+        {
+            if (Answers(0, 1) is not { } slot0 || Answers(active[0], 1) is not { } other)
+                return null;
+            if (slot0 || !other)
+                active.Insert(0, 0);
+        }
+        return active;
+    }
+
+    /// <summary>
+    /// Whether the SMU answers a read of this slot. Null if the mailbox did not work. The driver reports OK for
+    /// a rejected command too (ryzen_smu smu.c checks the response only when its retry counter is exactly 0).
+    /// Nothing wrote the argument register then, so the argument comes back unchanged (seen on Phoenix, issue #200).
+    /// </summary>
+    private bool? Answers(int slot, uint offsetField)
+    {
+        uint arg = CoreMask(slot) | offsetField;
+        var (status, results) = SendRsmuCommandRaw(_commands!.GetPerCoreCO, arg);
+        return status == 0 ? null : status == SMU_RETURN_OK && results != null && results[0] != arg;
+    }
+
+    /// <summary>Pair OS cores with active slots, both in ascending order. Each CCD must have the same
+    /// number of cores on both sides.</summary>
+    private static IReadOnlyList<CpuCore>? MatchCores(List<List<int>> osCcds, List<int> slots)
+    {
+        var smuCcds = slots.GroupBy(s => s / SlotsPerCcd).Select(g => g.ToList()).ToList();
+        if (osCcds.Count == 0 || !osCcds.Select(c => c.Count).SequenceEqual(smuCcds.Select(c => c.Count)))
+            return null;
+        return osCcds.SelectMany(c => c).Zip(slots, (cpu, slot) => new CpuCore(cpu, slot)).ToList();
+    }
+
+    private static string? ReadCpuList(string name) =>
+        SysfsHelper.ReadAttribute(SysfsHelper.HostPath("/sys/devices/system/cpu/" + name));
+
+    /// <summary>First thread of each core, one list per CCD (= per L3 cache), in ascending order.</summary>
+    private static List<List<int>> ReadOsCores()
+    {
+        var cores = new Dictionary<(int L3, int Core), int>();
+        try
+        {
+            foreach (var dir in Directory.GetDirectories(SysfsHelper.HostPath("/sys/devices/system/cpu"), "cpu*"))
+            {
+                if (!int.TryParse(Path.GetFileName(dir)[3..], out int cpu))
+                    continue;
+                int l3 = SysfsHelper.ReadInt(Path.Combine(dir, "cache/index3/id"), -1);
+                int core = SysfsHelper.ReadInt(Path.Combine(dir, "topology/core_id"), -1);
+                if (l3 < 0 || core < 0)
+                    return [];
+                cores[(l3, core)] = Math.Min(cpu, cores.GetValueOrDefault((l3, core), int.MaxValue));
+            }
+        }
+        catch (Exception ex)
+        {
+            Helpers.Logger.WriteLine("RyzenSmu: could not read the CPU topology", ex);
+        }
+        return cores.OrderBy(c => c.Key).GroupBy(c => c.Key.L3, c => c.Value).Select(g => g.ToList()).ToList();
+    }
+
+    /// <summary>Offsets as saved in the config: "slot:offset,...", for example "0:-27,1:-30".</summary>
+    public static string FormatOffsets(IReadOnlyDictionary<int, int> offsets) =>
+        string.Join(',', offsets.OrderBy(o => o.Key).Select(o => string.Create(CultureInfo.InvariantCulture, $"{o.Key}:{o.Value}")));
+
+    /// <summary>The offset of each core by slot, in the range [MinCPUUV, MaxCPUUV]. Without a saved list, all
+    /// cores are at the all-core offset. Null if the list is not for exactly these cores.</summary>
+    public static Dictionary<int, int>? ParseOffsets(string? saved, IReadOnlyList<CpuCore> cores, int allCore)
+    {
+        if (string.IsNullOrEmpty(saved))
+            return cores.ToDictionary(c => c.Slot, _ => Math.Clamp(allCore, MinCPUUV, MaxCPUUV));
+        var offsets = new Dictionary<int, int>();
+        foreach (var part in saved.Split(','))
+        {
+            var pair = part.Split(':');
+            if (pair.Length != 2
+                || !int.TryParse(pair[0], NumberStyles.None, CultureInfo.InvariantCulture, out int slot)
+                || !int.TryParse(pair[1], NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out int offset)
+                || !offsets.TryAdd(slot, Math.Clamp(offset, MinCPUUV, MaxCPUUV)))
+                return null;
+        }
+        return cores.Select(c => c.Slot).ToHashSet().SetEquals(offsets.Keys) ? offsets : null;
+    }
+
+    /// <summary>
+    /// SMU argument for one core (verified from ZenStates-Core Cpu.cs MakeCoreMask for Family > 17h):
+    ///   [31:28] = CCD index
+    ///   [23:20] = core index within CCD
+    ///   [15:0]  = CO margin (16-bit two's complement), for a write
+    /// </summary>
+    private static uint CoreMask(int slot) => ((uint)(slot / SlotsPerCcd) << 28) | ((uint)(slot % SlotsPerCcd) << 20);
+
+    /// <summary>Read the current CO offset of one core (non-destructive). Null without an answer.</summary>
+    private int? ReadSlot(int slot)
+    {
+        uint arg = CoreMask(slot);
+        var (status, results) = SendRsmuCommandRaw(_commands!.GetPerCoreCO, arg);
+        // The argument of slot 0 is 0, so there no answer looks like an offset of 0. Ask again with 1 in
+        // the offset field, if this CPU ignores it.
+        if (slot == 0 && _canCheckSlot0 && status == SMU_RETURN_OK && results is [0, ..])
+            (status, results) = SendRsmuCommandRaw(_commands!.GetPerCoreCO, arg = 1);
+        // No answer: see Answers.
+        if (status != SMU_RETURN_OK || results == null || (results[0] == arg && (slot != 0 || _canCheckSlot0)))
             return null;
 
         // Decode args[0] as a 16-bit two's complement value (matches write encoding).
@@ -351,7 +546,7 @@ public sealed class RyzenSmu
     public bool ResetCoAll()
     {
         Helpers.Logger.WriteLine("RyzenSmu: resetting all-core CO to 0");
-        return SetCoAll(0);
+        return SetCoAll(0, out _);
     }
 
     public bool IsIGpuSupported => false;
@@ -401,6 +596,8 @@ public sealed class RyzenSmu
         {
             if (RyzenPower.Shared.TimedOut)
                 return (0, null);
+            if (_testMailbox != null)
+                return _testMailbox(command, arg0);
             try
             {
                 // Step 1: Write arguments (6x uint32 = 24 bytes, little-endian)

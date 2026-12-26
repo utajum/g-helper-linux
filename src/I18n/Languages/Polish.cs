@@ -505,6 +505,11 @@ public static class Polish
         ["undervolt_locked"] = "Undervolting jest zablokowany przez BIOS w tym laptopie.",
         ["undervolt_cpu"] = "CPU",
         ["undervolt_auto_apply"] = "Automatycznie stosuj przy zmianie trybu",
+        ["undervolt_per_core"] = "Dla każdego rdzenia (zaawansowane)",
+        ["undervolt_per_core_unavailable"] = "Ustawienie dla każdego rdzenia jest niedostępne: nie udało się rozpoznać rdzeni CPU.",
+        ["undervolt_per_core_refused"] = "CPU {0} nie przyjął wartości {1}, dlatego wszystkie rdzenie ustawiono na 0.",
+        ["undervolt_per_core_reset_failed"] = "CPU {0} nie przyjął wartości {1}, a reset do 0 się nie powiódł. Uruchom komputer ponownie.",
+        ["undervolt_fastest_core"] = "CPU zalicza ten rdzeń do swoich najszybszych.",
 
         // BATTERY INFO WINDOW
         ["battery_info_title"] = "Informacje o baterii",
