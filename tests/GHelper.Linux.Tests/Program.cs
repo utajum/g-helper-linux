@@ -58,6 +58,7 @@ public static class Program
             KeyboardTests.RunAll();
             LaptopKeysTests.RunAll();
             RyzenPowerTests.RunAll();
+            ModesTests.RunAll();
         }
         finally
         {
