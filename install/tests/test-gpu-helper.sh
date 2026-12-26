@@ -507,6 +507,37 @@ test_kill_signal_whitelist() {
     done
 }
 
+test_kill_protects_niri() {
+    cc -I"$SRC_DIR" -Dfopen=test_fopen -Dkill=test_kill "$SRC_DIR/process_ops.c" \
+        -x c - -o "$WORK/kill-test" <<'EOF' || return 1
+#include "gpu-helper.h"
+
+FILE *test_fopen(const char *path, const char *mode)
+{
+    char *data;
+    if (strstr(path, "/comm"))
+        data = strstr(path, "/999999998/") ? "niri\n" : "blender\n";
+    else if (strstr(path, "/cgroup"))
+        data = "0::/system.slice/niri.service\n";
+    else if (strstr(path, "/maps"))
+        data = "/dev/nvidia0\n";
+    else
+        return NULL;
+    return fmemopen(data, strlen(data), mode);
+}
+
+int test_kill(pid_t pid, int sig) { printf("%d %d\n", pid, sig); return 0; }
+void run_cmd(char *const argv[]) { exit(1); }
+void glog(int prio, const char *fmt, ...) {}
+int main(int argc, char **argv) { return do_kill(argc, argv); }
+EOF
+    local sig
+    for sig in 15 9; do
+        OUT="$("$WORK/kill-test" kill "-$sig" 999999998 999999999)" || return 1
+        [[ "$OUT" == "999999999 $sig" ]] || { fail "only the app in niri.service should receive $sig"; return 1; }
+    done
+}
+
 test_kill_skips_pid_0() {
     # kill(0) would signal the caller's whole process group; run in a new one.
     OUT="$(setsid -w "$BIN" kill -15 0 2>&1)"
@@ -884,6 +915,7 @@ for name in \
     nvml_clocks_range \
     kill_usage \
     kill_signal_whitelist \
+    kill_protects_niri \
     kill_skips_pid_0 \
     wmi_dsts_usage \
     wmi_dsts_devid_whitelist \

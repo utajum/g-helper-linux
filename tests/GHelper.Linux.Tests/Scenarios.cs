@@ -79,6 +79,7 @@ public static class Scenarios
         GpuBlock_Backend_UnknownValueFallsBackToWmi();
         GpuBlock_AllowedTree_MatchesSelfAndAncestors();
         HolderScan_SystemdIsNeverKilled();
+        HolderScan_NiriIsOnlyInDiagnostics();
         GpuBlock_RuntimeD3Off_ReadsNvidiaStatus();
         GpuBlock_AllowedTree_MatchesEnvironment();
         GpuBlock_Validate_EnvEntries();
@@ -2675,6 +2676,18 @@ public static class Scenarios
             Assert(Gpu.NVidia.NvidiaProcessScanner.IsSystemProcess("systemd"), "PID 1 and the user manager are system");
             Assert(Gpu.NVidia.NvidiaProcessScanner.IsSystemProcess("systemd-logind"), "logind is system");
             Assert(!Gpu.NVidia.NvidiaProcessScanner.IsSystemProcess("slack"), "apps are not system");
+        });
+
+    static void HolderScan_NiriIsOnlyInDiagnostics()
+        => Scenario(nameof(HolderScan_NiriIsOnlyInDiagnostics), sb =>
+        {
+            var holders = Gpu.NVidia.NvidiaProcessScanner.CachePrivilegedScan(
+                "123\t0\t1000\tniri\t0\tniri.service\t1\t0\n" +
+                "456\t1\t1000\tblender\t0\tniri.service\t0\t0\n");
+            var filtered = Gpu.NVidia.NvidiaProcessScanner.GetFilteredSystemProcesses();
+            Gpu.NVidia.NvidiaProcessScanner.InvalidateScanCache();
+            Assert(holders.Count == 1 && holders[0].Pid == 456, "only the app can be closed");
+            Assert(filtered.Count == 1 && filtered[0].StartsWith("123:niri("), "niri stays in system diagnostics");
         });
 
     static void GpuBlock_RuntimeD3Off_ReadsNvidiaStatus()
