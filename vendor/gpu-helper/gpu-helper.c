@@ -171,6 +171,10 @@
 
 #include "gpu-helper.h"
 
+#ifndef GH_HELPER_PATH
+#define GH_HELPER_PATH "/usr/sbin:/usr/bin:/sbin:/bin"
+#endif
+
 /* ---------- shared utilities ---------- */
 
 /* Log to both syslog (journal, tag "gpu-helper") and stderr (captured by the
@@ -218,7 +222,7 @@ void run_cmd(char *const argv[])
 int main(int argc, char **argv)
 {
     /* Stable PATH for execvp regardless of caller environment. */
-    setenv("PATH", "/usr/sbin:/usr/bin:/sbin:/bin", 1);
+    setenv("PATH", GH_HELPER_PATH, 1);
     openlog("gpu-helper", LOG_PID, LOG_DAEMON);
 
     if (argc >= 2)
