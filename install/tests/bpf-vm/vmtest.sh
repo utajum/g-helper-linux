@@ -48,6 +48,7 @@ ok "beta app name passes" "ghelper-beta open $V"
 case "$RP" in pci*) ;; *) no "lone parent bridge denied" "probe open /sys/bus/pci/devices/$RP/vendor" ;; esac
 if [ -n "$IC" ] && [ -n "$DC" ]; then
     no "dgpu card denied" "probe open /dev/dri/$DC"
+    no "dgpu card absent for access()" "probe access /dev/dri/$DC"
     ok "igpu card open" "probe open /dev/dri/$IC"
     [ -n "$DCONN" ] && no "connector denied" "probe open /sys/class/drm/$DCONN/status"
 fi
@@ -136,4 +137,27 @@ if [ -n "$DG2" ]; then
     ok "shared bridge stays visible" "probe open /sys/bus/pci/devices/$BR/vendor"
     $H bpf-block off >/dev/null
 fi
+# NVIDIA nodes. Flatpak binds each node that access() finds, then bwrap exits when stat() fails.
+I=/usr/share/vulkan/icd.d
+busybox mkdir -p $I /mnt
+mount -t tmpfs icd $I
+echo 0x10de >/tmp/vendor
+mount -o bind /tmp/vendor $V
+for n in "ctl 255" "0 0" "-modeset 254"; do busybox mknod /dev/nvidia${n% *} c 195 ${n#* }; done
+echo '{}' >$I/nvidia_icd.json
+echo '{}' >$I/other_icd.json
+$H bpf-block on $DG >/dev/null
+for n in nvidiactl nvidia0; do
+    no "$n absent for access()" "probe access /dev/$n"
+    no "$n absent for stat()" "test -e /dev/$n"
+    [ $PROC = 1 ] && ok "env proc: $n there" "GHELPER_DGPU=1 probe access /dev/$n"
+done
+ok "nvidia-modeset stays" "probe access /dev/nvidia-modeset"
+no "vulkan manifest denied" "probe access $I/nvidia_icd.json"
+if probe idmap $I /mnt; then
+    ok "idmapped mount: other file open" "probe open /mnt/other_icd.json"
+    no "idmapped mount: manifest denied" "probe access /mnt/nvidia_icd.json"
+fi
+$H bpf-block off >/dev/null
+ok "off: nvidiactl visible" "probe access /dev/nvidiactl"
 echo "RESULT pass=$P fail=$F"

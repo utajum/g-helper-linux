@@ -122,6 +122,21 @@ jobs:
       - name: Load and exercise the filter in a VM
         run: bash install/tests/test-bpf-vm.sh
 
+      # Kernel 7.4 moved the inode argument of the inode_permission hook.
+      - name: Repeat on kernel 7.4
+        run: |
+          cd "$RUNNER_TEMP"
+          ver=7.4.0-070400
+          curl -fsSL --retry 5 --remote-name-all \
+            https://kernel.ubuntu.com/mainline/v7.4/amd64/linux-{image-unsigned,modules}-$ver-generic_$ver.202612202132_amd64.deb
+          sha256sum -c <<'EOF'
+          a1a2830f406fec766c0bd1dc5c90926b35a8b2cd4b3b695df97513d6b8313c0e  linux-image-unsigned-7.4.0-070400-generic_7.4.0-070400.202612202132_amd64.deb
+          1812f0cf1f50c5dc07be712b5910b21df1011cf3661de03302be5b91e85d68ab  linux-modules-7.4.0-070400-generic_7.4.0-070400.202612202132_amd64.deb
+          EOF
+          for deb in linux-*.deb; do dpkg-deb -x "$deb" k74; done
+          bash "$GITHUB_WORKSPACE/install/tests/test-bpf-vm.sh" \
+            "$PWD/k74/boot/vmlinuz-$ver-generic" "$PWD/k74/usr/lib/modules/$ver-generic"
+
   build:
     if: github.event.pull_request.user.login == github.repository_owner || inputs.run == 'build'
     runs-on: ubuntu-24.04

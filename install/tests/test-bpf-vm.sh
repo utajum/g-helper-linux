@@ -30,6 +30,7 @@ else
     fi
     KERNEL="$CACHE/$ver/boot/vmlinuz-$ver"
     MODDIR="$CACHE/$ver/lib/modules/$ver"
+    [[ -d "$MODDIR" ]] || MODDIR="$CACHE/$ver/usr/lib/modules/$ver"
 fi
 
 W=$(mktemp -d)
