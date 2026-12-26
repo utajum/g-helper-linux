@@ -232,16 +232,51 @@ public static class TraySystemMonitor
     private static void Tick()
     {
         App.RefreshTrayDgpuStatus();
+        Render();
+        RefreshDgpuTemp();
+    }
 
-        int cpuTemp = -1;
-        int gpuTemp = -1;
+    private static bool _dgpuTempBusy;
+    private static int _dgpuTemp = -1;
+
+    // The dGPU temperature can come from nvidia-smi, which can take seconds: never on the UI thread.
+    private static async void RefreshDgpuTemp()
+    {
+        if (_dgpuTempBusy)
+            return;
+        _dgpuTempBusy = true;
+        int temp = await Task.Run(ReadDgpuTemp);
+        _dgpuTempBusy = false;
+        if (temp == _dgpuTemp)
+            return;
+        _dgpuTemp = temp;
+        if (_timer != null)
+            Render();
+    }
+
+    private static int ReadDgpuTemp()
+    {
         try
         {
-            cpuTemp = App.Wmi?.DeviceGet(0x00120094) ?? -1; // Temp_CPU
             // Skip dGPU temp when idle (resets autosuspend timer, blocks RTD3).
             if (!Gpu.NVidia.LinuxNvidiaGpuControl.ShouldSkipDgpuTelemetry()
                 && AppConfig.IsNotFalse("dgpu_monitor"))
-                gpuTemp = App.Wmi?.DeviceGet(0x00120097) ?? -1; // Temp_GPU
+                return App.Wmi?.DeviceGet(0x00120097) ?? -1; // Temp_GPU
+        }
+        catch
+        {
+            // Swallow - no value is better than a crash.
+        }
+        return -1;
+    }
+
+    private static void Render()
+    {
+        int cpuTemp = -1;
+        int gpuTemp = _dgpuTemp;
+        try
+        {
+            cpuTemp = App.Wmi?.DeviceGet(0x00120094) ?? -1; // Temp_CPU
         }
         catch
         {

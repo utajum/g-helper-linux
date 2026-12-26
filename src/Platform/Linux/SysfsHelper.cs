@@ -448,7 +448,7 @@ public static class SysfsHelper
     /// Tries exact match first, then normalized match (underscores ↔ dashes).
     /// Results are cached to avoid repeated filesystem scans during sensor polling.
     /// </summary>
-    private static readonly Dictionary<string, string?> _hwmonCache = new();
+    private static readonly System.Collections.Concurrent.ConcurrentDictionary<string, string?> _hwmonCache = new();
 
     public static string? FindHwmonByName(string driverName)
     {

@@ -1520,19 +1520,23 @@ public partial class FansWindow : Window
 
     // Sensor refresh
 
-    private void RefreshSensors()
+    private bool _sensorsBusy;
+
+    private async void RefreshSensors()
     {
+        var wmi = App.Wmi;
+        if (wmi == null || _sensorsBusy)
+            return;
+        _sensorsBusy = true;
         try
         {
-            var wmi = App.Wmi;
-            if (wmi == null)
-                return;
-
-            int cpuTemp = wmi.DeviceGet(0x00120094);
-            int gpuTemp = wmi.DeviceGet(0x00120097);
-            int cpuFan = wmi.GetFanRpm(0);
-            int gpuFan = wmi.GetFanRpm(1);
-            int midFan = wmi.GetFanRpm(2);
+            // The GPU values can come from nvidia-smi, which can take seconds: never on the UI thread.
+            var (cpuTemp, gpuTemp, cpuFan, gpuFan, midFan) = await Task.Run(() => (
+                wmi.DeviceGet(0x00120094),
+                wmi.DeviceGet(0x00120097),
+                wmi.GetFanRpm(0),
+                wmi.GetFanRpm(1),
+                wmi.GetFanRpm(2)));
 
             // GPU load comes from the background GPU poll (nvidia-smi), never read
             // it on the UI thread - it can block when the dGPU is wedged.
@@ -1552,6 +1556,10 @@ public partial class FansWindow : Window
         catch (Exception ex)
         {
             Helpers.Logger.WriteLine("FansWindow sensor refresh error", ex);
+        }
+        finally
+        {
+            _sensorsBusy = false;
         }
     }
 
