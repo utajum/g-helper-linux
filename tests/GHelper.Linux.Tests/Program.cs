@@ -24,6 +24,7 @@ public static class Program
 
         try
         {
+            ThinkPadKeyboardTests.RunAll();
             Scenarios.RunAll();
             GpuSwitchTests.RunAll();
             GpuTopologyTable.RunAll();

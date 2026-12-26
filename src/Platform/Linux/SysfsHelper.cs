@@ -31,7 +31,7 @@ public static class SysfsHelper
     public const string FirmwareAttributes = "/sys/class/firmware-attributes/asus-armoury/attributes";
     public static readonly string PowerSupply = HostPath("/sys/class/power_supply");
     public const string Backlight = "/sys/class/backlight";
-    public const string Leds = "/sys/class/leds";
+    public static readonly string Leds = HostPath("/sys/class/leds");
     public const string Thermal = "/sys/class/thermal";
     public const string Hwmon = "/sys/class/hwmon";
     public const string CpuFreq = "/sys/devices/system/cpu/cpufreq";

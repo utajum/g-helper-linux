@@ -20,7 +20,7 @@ public static class LenovoSysfs
     private static readonly string[] FanHwmonNames = { "lenovo_wmi_other", "yogafan", "acpi_fan" };
 
     private static readonly string[] KbdBacklightLedNames =
-        { "platform::kbd_backlight", "platform::kbd_backlight_1" };
+        { "platform::kbd_backlight", "platform::kbd_backlight_1", "tpacpi::kbd_backlight" };
 
     private static string? _ideapadDevice;
     private static bool _ideapadResolved;
@@ -128,7 +128,7 @@ public static class LenovoSysfs
     }
 
     /// <summary>Keyboard backlight LED dir (platform::kbd_backlight), or null.
-    /// The "_1" variant exists when another driver claimed the base name.</summary>
+    /// The "_1" variant exists when another driver claimed the base name. A ThinkPad has "tpacpi".</summary>
     public static string? KbdBacklightLed()
     {
         if (_kbdLedResolved)
