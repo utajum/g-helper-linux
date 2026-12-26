@@ -1273,8 +1273,9 @@ public class LinuxAsusWmi : IHardwareControl
             try
             {
                 var output = SysfsHelper.RunCommand("nvidia-smi", "--query-gpu=temperature.gpu --format=csv,noheader,nounits");
-                if (!string.IsNullOrWhiteSpace(output) && int.TryParse(output.Trim(), out int smiTemp) && smiTemp > 0 && smiTemp < MaxValidTemp)
-                    return smiTemp;
+                // Can have a fraction (49.54, seen on driver 620).
+                if (double.TryParse(output, System.Globalization.CultureInfo.InvariantCulture, out double smiTemp) && smiTemp > 0 && smiTemp < MaxValidTemp)
+                    return (int)Math.Round(smiTemp);
             }
             catch { }
         }

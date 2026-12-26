@@ -120,5 +120,21 @@ public static class GpuModuleTests
                 path.SetValue(null, before);
             }
         });
+
+        Harness.Scenario("LiveStatus_Driver620_HasAPowerLimit", sb =>
+        {
+            const string driver620 = "49.54, 14, 210, 405, 210, 4.14, [N/A], 298, 8188, P8, 0x0000000000000001, 1, 8";
+            var s = LinuxNvidiaGpuControl.ParseLiveStatus(driver620 + ", 100.00")!.Value;
+            Harness.AssertEqual(100.0, s.PowerLimit, "enforced limit");
+            Harness.AssertEqual(50, s.Temp, "temperature");
+            Harness.AssertEqual(4.14, s.PowerDraw, "power");
+            Harness.AssertEqual(8188, s.VramTotalMb, "VRAM");
+            Harness.AssertEqual("P8", s.Pstate, "P-state");
+            Harness.AssertEqual(8, s.PcieWidth, "PCIe width");
+            s = LinuxNvidiaGpuControl.ParseLiveStatus(driver620.Replace("[N/A]", "80.00") + ", 100.00")!.Value;
+            Harness.AssertEqual(80.0, s.PowerLimit, "power.limit first");
+            s = LinuxNvidiaGpuControl.ParseLiveStatus(driver620 + ", [N/A]")!.Value;
+            Harness.Assert(s.PowerLimit == null && s.CoreClock == 210, "no limit at all: the rest stays");
+        });
     }
 }
