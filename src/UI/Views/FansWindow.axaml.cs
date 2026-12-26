@@ -428,10 +428,16 @@ public partial class FansWindow : Window
     private async void ButtonTabGpu_Click(object? sender, RoutedEventArgs e)
     {
         ToggleNavigation(1);
-        // A dGPU that sleeps since the app start has not told yet which rows it supports
-        if (App.GpuControl is Gpu.NVidia.LinuxNvidiaGpuControl nv && await Task.Run(nv.WakeForInfo))
+        if (App.GpuModeCtrl?.IsSwitchInProgress == true || App.Wmi?.GetGpuEco() == true)
+            return;
+        // A dGPU that sleeps has not told yet which rows it supports, or the limits of these rows
+        if (App.GpuControl is Gpu.NVidia.LinuxNvidiaGpuControl nv
+            && await Task.Run(() => _gpuLimitsMissing ? nv.Wake() : nv.WakeForInfo()))
             LoadGpuTuning();
     }
+
+    // nvidia-smi does not run while the dGPU sleeps: the clock lock and power limit rows are hidden then.
+    private bool _gpuLimitsMissing;
     private void ButtonTabAdvanced_Click(object? sender, RoutedEventArgs e) => ToggleNavigation(2);
 
     /// <summary>Prefetch the nvidia-smi/NVML-backed values on a worker (each
@@ -506,12 +512,10 @@ public partial class FansWindow : Window
             var caps = pre?.caps ?? new Gpu.NVidia.LinuxNvidiaGpuControl.GpuCapabilities(false, false, false, false);
             // Firmware TGP (ASUS dynamic boost or Lenovo cTGP/PPAB) arbitrates GPU
             // power, so nvidia-smi -pl is overridden - hide the (ineffective) row.
-            bool dynamicBoost = wmi != null && (
-                wmi.IsFeatureSupported(Platform.Linux.AsusAttributes.NvDynamicBoost)
-                || wmi.IsFeatureSupported(Platform.Linux.LenovoAttributes.GpuNvPpab)
-                || wmi.IsFeatureSupported(Platform.Linux.LenovoAttributes.GpuNvCtgp));
+            bool dynamicBoost = FirmwareSetsGpuPower(wmi);
 
             var maxClocks = pre?.maxClocks;
+            _gpuLimitsMissing = maxClocks == null && (pre?.limits == null || caps.GpuClockLock || caps.MemClockLock);
             if (maxClocks != null)
             {
                 sliderGpuClockLock.Maximum = maxClocks.Value.core;
@@ -577,6 +581,11 @@ public partial class FansWindow : Window
         }
         finally { _updatingGpu = false; }
     }
+
+    private static bool FirmwareSetsGpuPower(Platform.IHardwareControl? wmi) => wmi != null && (
+        wmi.IsFeatureSupported(Platform.Linux.AsusAttributes.NvDynamicBoost)
+        || wmi.IsFeatureSupported(Platform.Linux.LenovoAttributes.GpuNvPpab)
+        || wmi.IsFeatureSupported(Platform.Linux.LenovoAttributes.GpuNvCtgp));
 
     // Resolved GPU TGP attributes (ASUS nv_* or Lenovo gpu_nv_*), picked per hardware.
     private Platform.Linux.AttrDef? _attrNvTgp;
@@ -2052,11 +2061,11 @@ public partial class FansWindow : Window
         int? boost = rowGpuBoost.IsVisible ? (int)sliderGpuBoost.Value : null;
         int? temp = rowGpuTemp.IsVisible ? (int)sliderGpuTemp.Value : null;
         int? smiPower = rowGpuPowerLim.IsVisible ? (int)sliderGpuPowerLim.Value : null;
-        bool clockLock = rowGpuClockLock.IsVisible && checkGpuClockLock.IsChecked == true;
-        int clockMhz = (int)sliderGpuClockLock.Value;
-        bool memClockLock = checkGpuMemClockLock.IsChecked == true;
-        int memClockMhz = (int)sliderGpuMemClockLock.Value;
-        bool memLockRowVisible = rowGpuMemClockLock.IsVisible;
+        // 0 = unlocked
+        int? clockLock = !rowGpuClockLock.IsVisible ? null
+            : checkGpuClockLock.IsChecked == true ? (int)sliderGpuClockLock.Value : 0;
+        int? memClockLock = !rowGpuMemClockLock.IsVisible ? null
+            : checkGpuMemClockLock.IsChecked == true ? (int)sliderGpuMemClockLock.Value : 0;
         int? coreOff = rowGpuClockCore.IsVisible ? (int)sliderGpuClockCore.Value : null;
         int? memOff = rowGpuClockMem.IsVisible ? (int)sliderGpuClockMem.Value : null;
 
@@ -2067,11 +2076,17 @@ public partial class FansWindow : Window
             SaveLimit("gpu_boost", sliderGpuBoost);
         if (temp != null)
             SaveLimit("gpu_temp", sliderGpuTemp);
-        Helpers.AppConfig.SetMode("gpu_power_lim", smiPower ?? -1);
-        Helpers.AppConfig.SetMode("gpu_clock_lock", clockLock ? clockMhz : 0);
-        Helpers.AppConfig.SetMode("gpu_mem_clock_lock", memClockLock ? memClockMhz : 0);
-        Helpers.AppConfig.SetMode("gpu_clock_core", coreOff ?? 0);
-        Helpers.AppConfig.SetMode("gpu_clock_mem", memOff ?? 0);
+        // These rows are also hidden when the dGPU sleeps: keep the saved value then.
+        if (smiPower != null || FirmwareSetsGpuPower(wmi))
+            Helpers.AppConfig.SetMode("gpu_power_lim", smiPower ?? -1);
+        if (clockLock != null)
+            Helpers.AppConfig.SetMode("gpu_clock_lock", clockLock.Value);
+        if (memClockLock != null)
+            Helpers.AppConfig.SetMode("gpu_mem_clock_lock", memClockLock.Value);
+        if (coreOff != null)
+            Helpers.AppConfig.SetMode("gpu_clock_core", coreOff.Value);
+        if (memOff != null)
+            Helpers.AppConfig.SetMode("gpu_clock_mem", memOff.Value);
 
         buttonGpuApply.IsEnabled = false;
         Task.Run(() =>
@@ -2112,11 +2127,11 @@ public partial class FansWindow : Window
                     bool nvmlOk = nv.IsClockOffsetSupported();
                     nv.ApplyAll(
                         smiPower,
-                        clockLock ? clockMhz : 0,
+                        clockLock ?? -1,
                         nvmlOk ? coreOff : null,
                         nvmlOk ? memOff : null);
-                    if (memLockRowVisible)
-                        nv.ApplyMemClockLock(memClockLock ? memClockMhz : 0);
+                    if (memClockLock != null)
+                        nv.ApplyMemClockLock(memClockLock.Value);
                 }
             }
             catch (Exception ex)
