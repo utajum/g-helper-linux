@@ -31,7 +31,7 @@ public static class DgpuPowerMonitor
     /// <summary>Bus address of the discrete GPU, or null; cached for the boot.</summary>
     public static string? DiscreteBdf(bool rescan = false)
     {
-        if (_bdf != null || (!rescan && DateTime.UtcNow < _rescanUtc))
+        if (!rescan && (_bdf != null || DateTime.UtcNow < _rescanUtc))
             return _bdf;
 
         // Re-scan slowly: a dGPU removed in Eco appears after Standard.

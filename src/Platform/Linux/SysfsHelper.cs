@@ -255,14 +255,14 @@ public static class SysfsHelper
         foreach (var basePath in legacyBases)
         {
             var legacyPath = Path.Combine(basePath, attr.LegacyName);
-            var val = ReadInt(legacyPath, int.MinValue);
+            var val = ReadInt(HostPath(legacyPath), int.MinValue);
             if (val != int.MinValue)
                 return val;
         }
 
         // Try firmware-attributes
         var fwPath = Path.Combine(FirmwareAttributes, attr.FwAttrName, "current_value");
-        var fwVal = ReadInt(fwPath, int.MinValue);
+        var fwVal = ReadInt(HostPath(fwPath), int.MinValue);
         if (fwVal != int.MinValue)
             return fwVal;
 
@@ -272,7 +272,7 @@ public static class SysfsHelper
             var fwPathLegacy = Path.Combine(FirmwareAttributes, attr.LegacyName, "current_value");
             if (fwPathLegacy != fwPath)
             {
-                var aliasVal = ReadInt(fwPathLegacy, int.MinValue);
+                var aliasVal = ReadInt(HostPath(fwPathLegacy), int.MinValue);
                 if (aliasVal != int.MinValue)
                     return aliasVal;
             }

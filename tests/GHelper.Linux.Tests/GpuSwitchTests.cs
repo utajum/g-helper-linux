@@ -315,7 +315,7 @@ public static class GpuSwitchTests
             return count == 0 ? Array.Empty<string>() : Logger.GetRecentLines().TakeLast(count).ToArray();
         }
 
-        // Ultimate mode: clicking Eco or Switch Now must not target the panel-driving AMD dGPU.
+        // Ultimate mode: clicking Eco or Switch Now must not unbind or remove the panel-driving AMD dGPU.
         foreach (string igpu in new[] { "0x8086", "0x1002" })
             Harness.Scenario($"Ultimate_ClickEco_DoesNotTargetPanelAmdDgpu_{igpu}", sb =>
             {
@@ -324,14 +324,15 @@ public static class GpuSwitchTests
                 Device(sb, "0000:03:00.0", "0x1002", "0x030000", bootVga: "1", runtime: "active", drm: true, panel: true);
                 BindFakeDriver(sb, "0000:03:00.0", "amdgpu");
                 Device(sb, "0000:66:00.0", igpu, "0x030000", bootVga: "0", runtime: "suspended", drm: false);
-                Harness.Assert(DgpuPci.Find("0x1002")?.bdf != "0000:03:00.0", "panel GPU excluded from Find");
-                Harness.Assert(DgpuPci.FindAmd() != "0000:03:00.0", "panel GPU excluded from FindAmd");
-                // MockWmi updates MuxMode to 1 right after _mux.Write(1); click Eco must not return DriverBlocking.
+                Harness.AssertEqual("0000:03:00.0", DgpuPci.Find("0x1002")?.bdf, "AMD dGPU discovered in Ultimate");
+                Harness.AssertEqual<string?>(null, DgpuPci.FindAmd(hideable: true), "panel GPU excluded from hideable AMD");
+                // MockWmi updates MuxMode to 1 right after _mux.Write(1); click Eco shows DriverBlocking,
+                // and Switch Now refuses to release the panel GPU and defers Eco to reboot.
                 long before = Logger.TotalLines;
-                Harness.AssertEqual(GpuSwitchResult.RebootRequired, sb.Controller.RequestModeSwitch(GpuMode.Eco), "ASUS backend defers via RebootRequired");
+                Harness.AssertEqual(GpuSwitchResult.DriverBlocking, sb.Controller.RequestModeSwitch(GpuMode.Eco), "ASUS backend shows driver dialog");
                 Harness.AssertEqual(1, sb.Wmi.MuxMode, "MUX latched to hybrid");
-                // Even if Switch Now is invoked after gpu_mux_mode already reads 1, never unbind/remove 0000:03:00.0.
-                sb.Controller.TryReleaseAndSwitch(GpuMode.Eco);
+                Harness.AssertEqual(GpuSwitchResult.Deferred, sb.Controller.TryReleaseAndSwitch(GpuMode.Eco), "Switch Now defers instead of releasing panel GPU");
+                Harness.Assert(!sb.Wmi.EcoEnabled, "dgpu_disable stays off");
                 string[] logs = RecentLogsSince(before);
                 Harness.Assert(!logs.Any(l => l.Contains("attempting AMD dGPU PCI unbind+remove for 0000:03:00.0")), "panel GPU not unbound");
                 Harness.Assert(!logs.Any(l => l.Contains("PCI-removing 0000:03:00.0")), "panel GPU not removed");
@@ -344,13 +345,61 @@ public static class GpuSwitchTests
             Device(sb, "0000:03:00.0", "0x1002", "0x030000", bootVga: "1", runtime: "active", drm: true, panel: true);
             BindFakeDriver(sb, "0000:03:00.0", "amdgpu");
             Device(sb, "0000:00:02.0", "0x8086", "0x030000", bootVga: "0", runtime: "suspended");
-            Harness.AssertEqual<string?>(null, DgpuPci.FindAmd(), "panel AMD GPU never selected for PCI unbind+remove");
-            Harness.Assert(!DgpuDriver.IsActive(), "panel AMD GPU does not trigger DriverBlocking");
+            Harness.AssertEqual("0000:03:00.0", DgpuPci.FindAmd(), "AMD dGPU discovered in Ultimate");
+            Harness.AssertEqual<string?>(null, DgpuPci.FindAmd(hideable: true), "panel AMD GPU never hideable");
+            Harness.Assert(DgpuDriver.IsActive(), "active panel AMD GPU triggers DriverBlocking");
             long before = Logger.TotalLines;
-            sb.Controller.TryReleaseAndSwitch(GpuMode.Eco);
+            Harness.AssertEqual(GpuSwitchResult.DriverBlocking, sb.Controller.RequestModeSwitch(GpuMode.Eco), "PCI backend shows driver dialog");
+            Harness.AssertEqual(GpuSwitchResult.Deferred, sb.Controller.TryReleaseAndSwitch(GpuMode.Eco), "Switch Now defers instead of releasing panel GPU");
+            Harness.Assert(!sb.Wmi.EcoEnabled, "dgpu_disable stays off");
             string[] logs = RecentLogsSince(before);
             Harness.Assert(!logs.Any(l => l.Contains("attempting AMD dGPU PCI unbind+remove for 0000:03:00.0")), "panel GPU not unbound");
             Harness.Assert(!logs.Any(l => l.Contains("PCI-removing 0000:03:00.0")), "panel GPU not removed");
+        });
+
+        // ROG Strix G513QY (RX 6800M) and TUF FX505DY (RX 560X): AMD dGPU uses PCI class 0x038000 in hybrid mode.
+        foreach (bool hasSwitch in new[] { true, false })
+            Harness.Scenario($"Hybrid_AmdDgpu_Class0380_Switch{hasSwitch}_ClickEco_DriverBlocking", sb =>
+            {
+                Wmi(sb, 1, false);
+                Device(sb, "0000:66:00.0", "0x1002", "0x030000", bootVga: "1", runtime: "suspended", drm: true, panel: true);
+                if (hasSwitch)
+                    sb.LinkAmdDgpu();
+                Device(sb, "0000:03:00.0", "0x1002", "0x038000", bootVga: null, runtime: "active", drm: true);
+                Harness.AssertEqual("0000:03:00.0", DgpuPci.Find("0x1002")?.bdf, "0x0380 AMD dGPU discovered");
+                Harness.AssertEqual("0000:03:00.0", DgpuPci.FindAmd(hideable: true), "0x0380 AMD dGPU hideable");
+                Harness.AssertEqual("active", DgpuPci.RuntimeStatus(), "0x0380 AMD dGPU runtime status");
+                Harness.AssertEqual(GpuSwitchResult.DriverBlocking, sb.Controller.RequestModeSwitch(GpuMode.Eco), "active 0x0380 AMD dGPU blocks live Eco");
+                Harness.Assert(!sb.Wmi.EcoEnabled, "dgpu_disable not written while active");
+
+                long before = Logger.TotalLines;
+                DgpuPci.EnsureBound("0000:03:00.0", isAmd: true);
+                string[] logs = RecentLogsSince(before);
+                Harness.Assert(logs.Any(l => l.Contains("0000:03:00.0 driverless (class 0x038000) - binding to amdgpu")), "EnsureBound binds amdgpu to 0x038000");
+            });
+
+        Harness.Scenario("AmdIgpu_Class0380_NotTargeted", sb =>
+        {
+            // Panel-owning 0x0380 AMD iGPU (e.g. Radeon 880M/890M) alone on the bus.
+            Device(sb, "0000:66:00.0", "0x1002", "0x038000", bootVga: "1", runtime: "active", drm: true, panel: true);
+            Harness.Assert(DgpuPci.Find() == null, "panel 0x0380 AMD iGPU not classified as dGPU");
+            Harness.Assert(DgpuPci.FindAmd() == null, "panel 0x0380 AMD iGPU not in FindAmd");
+            Harness.Assert(DgpuPci.FindHideable() == null, "panel 0x0380 AMD iGPU never hideable");
+            DgpuPci.RemoveFunctions();
+            Harness.AssertEqual<string?>(null, AppConfig.GetString("dgpu_pci_bdf"), "panel 0x0380 AMD iGPU never cached or removed");
+
+            // Dark 0x0380 AMD iGPU beside Ultimate NVIDIA driving eDP-1.
+            Directory.Delete(Path.Combine(sb.TempRoot, "sys/bus/pci/devices/0000:66:00.0"), recursive: true);
+            Device(sb, "0000:66:00.0", "0x1002", "0x038000", bootVga: "0", runtime: "suspended", drm: true);
+            Device(sb, "0000:01:00.0", "0x10de", "0x030000", bootVga: "1", runtime: "active", panel: true);
+            Harness.AssertEqual(("0000:01:00.0", "0x10de"), DgpuPci.Find(), "NVIDIA wins over dark 0x0380 AMD iGPU");
+            Harness.Assert(DgpuPci.Find("0x1002") == null, "dark 0x0380 AMD iGPU excluded from AMD discovery");
+            Harness.Assert(DgpuPci.FindAmd() == null, "dark 0x0380 AMD iGPU excluded from FindAmd");
+            Harness.Assert(DgpuPci.FindHideable() == null, "neither panel NVIDIA nor dark 0x0380 iGPU hideable");
+            DgpuPci.RemoveFunctions();
+            Harness.AssertEqual<string?>(null, AppConfig.GetString("dgpu_pci_bdf"), "RemoveFunctions skips panel NVIDIA and dark 0x0380 iGPU");
+            sb.Controller.CacheDgpuSlotIfPresent();
+            Harness.AssertEqual("0000:01:00.0", AppConfig.GetString("dgpu_pci_bdf"), "cache records NVIDIA dGPU");
         });
 
         Harness.Scenario("AfterReboot_Eco_UdevUnavailable", sb =>
@@ -949,12 +998,192 @@ public static class GpuSwitchTests
             Harness.AssertEqual<string?>("suspended", GPUModeControl.DgpuRuntimeStatus(), "status of the non-boot GPU");
         });
 
+        foreach (bool amdFirst in new[] { true, false })
+            Harness.Scenario($"Ultimate_AmdIgpu_Nvidia_AmdFirst{amdFirst}", sb =>
+            {
+                Wmi(sb, 0, false);
+                string devices = Path.Combine(sb.TempRoot, "sys/bus/pci/devices");
+                Directory.CreateDirectory(Path.Combine(devices, "0000:66:00.0"));
+                Directory.CreateDirectory(Path.Combine(devices, "0000:01:00.0"));
+                var order = Directory.GetDirectories(devices).Select(d => Path.GetFileName(d)).ToArray();
+                string igpu = Device(sb, order[amdFirst ? 0 : 1], "0x1002", "0x030000", "0", "suspended", drm: true);
+                string dgpu = Device(sb, order[amdFirst ? 1 : 0], "0x10de", "0x030000", "1", "active", driver: true, panel: true);
+                string edp = Path.Combine(devices, igpu, "drm/card0/card0-eDP-2");
+                Directory.CreateDirectory(edp);
+                File.WriteAllText(Path.Combine(edp, "status"), "disconnected\n");
+
+                Harness.AssertEqual(dgpu, DgpuPci.Find()?.bdf, "NVIDIA owns the panel");
+                Harness.AssertEqual(dgpu, DgpuPci.Find("0x10de")?.bdf, "NVIDIA scan");
+                Harness.Assert(DgpuPci.Find("0x1002") == null && DgpuPci.FindAmd() == null, "no AMD dGPU");
+                Harness.Assert(!DgpuPci.PresentButDriverless(), "no recovery for the iGPU");
+                Harness.Assert(!DgpuPci.IsOnlyGpu(), "iGPU still on bus");
+                Harness.AssertEqual("active", GPUModeControl.DgpuRuntimeStatus(), "NVIDIA status");
+                Harness.Assert(DgpuPci.FindHideable() == null, "neither GPU may be hidden");
+            });
+
+        Harness.Scenario("Ultimate_AmdIgpu_Nvidia_RepairsSlotAndBridge", sb =>
+        {
+            Wmi(sb, 0, false);
+            string devices = Path.Combine(sb.TempRoot, "sys/bus/pci/devices");
+            void Link(string bdf, string bridge)
+            {
+                string parent = Path.Combine(sb.ConfigDir, bridge);
+                Directory.CreateDirectory(Path.Combine(parent, bdf));
+                File.WriteAllText(Path.Combine(parent, "vendor"), "0x1022\n");
+                Directory.CreateSymbolicLink(Path.Combine(devices, bdf), Path.Combine(parent, bdf));
+            }
+
+            const string igpu = "0000:66:00.0", dgpu = "0000:01:00.0";
+            Link(igpu, "0000:00:08.1");
+            Link(dgpu, "0000:00:01.1");
+            Device(sb, igpu, "0x1002", "0x030000", "0", "active", drm: true);
+            Device(sb, dgpu, "0x10de", "0x030000", "1", "active", panel: true);
+            AppConfig.Set("dgpu_pci_bdf", igpu);
+            AppConfig.Set("dgpu_pci_bridge", "0000:00:08.1");
+            AppConfig.Set("dgpu_pci_slot", "9");
+            sb.WriteFakeSlot("9", "0000:66:00");
+            sb.Controller.CacheDgpuSlotIfPresent();
+            Harness.AssertEqual(dgpu, AppConfig.GetString("dgpu_pci_bdf"), "dGPU BDF");
+            Harness.AssertEqual("0000:00:01.1", AppConfig.GetString("dgpu_pci_bridge"), "dGPU bridge");
+            Harness.Assert(DgpuPci.ResolveSlot() == null, "discard stale iGPU slot even without a dGPU slot");
+
+            // Legacy cache (slot + bridge without dgpu_pci_bdf) must also clear when a different GPU is discovered.
+            AppConfig.Remove("dgpu_pci_bdf");
+            AppConfig.Set("dgpu_pci_bridge", "0000:00:08.1");
+            AppConfig.Set("dgpu_pci_slot", "9");
+            sb.Controller.CacheDgpuSlotIfPresent();
+            Harness.AssertEqual(dgpu, AppConfig.GetString("dgpu_pci_bdf"), "legacy cache repaired with dGPU BDF");
+            Harness.AssertEqual("0000:00:01.1", AppConfig.GetString("dgpu_pci_bridge"), "legacy bridge replaced");
+            Harness.Assert(DgpuPci.ResolveSlot() == null, "legacy slot discarded when live slot missing");
+
+            Directory.Delete(Path.Combine(devices, dgpu));
+            Harness.Assert(DgpuPci.Find() == null && DgpuPci.FindHideable() == null, "CPU-attached APU alone");
+            Harness.AssertEqual("0000:00:01.1", DgpuPci.ResolveBridge(), "retain dGPU bridge for recovery");
+            AppConfig.Set("dgpu_pci_bdf", igpu);
+            AppConfig.Set("dgpu_pci_bridge", "0000:00:08.1");
+            sb.Controller.CacheDgpuSlotIfPresent();
+            Harness.Assert(DgpuPci.ResolveBridge() == null, "never reset the iGPU bridge in Eco");
+        });
+
+        foreach (bool amdIgpu in new[] { true, false })
+            Harness.Scenario($"Ultimate_Radeon_AmdIgpu{amdIgpu}", sb =>
+            {
+                Wmi(sb, 0, false);
+                if (amdIgpu)
+                {
+                    Device(sb, "0000:66:00.0", "0x1002", "0x030000", "0", "suspended", drm: true);
+                    sb.WriteFakeAmdOnlyGpu();
+                }
+                else
+                    Device(sb, "0000:00:02.0", "0x8086", "0x030000", "0", "suspended", drm: true);
+                string dgpu = Device(sb, "0000:03:00.0", "0x1002", "0x030000", "1", "active", panel: true);
+                Harness.AssertEqual(dgpu, DgpuPci.Find()?.bdf, "Radeon dGPU");
+                Harness.AssertEqual(dgpu, DgpuPci.FindAmd(), "AMD DRM card");
+                Harness.AssertEqual("active", GPUModeControl.DgpuRuntimeStatus(), "Radeon status");
+                Harness.Assert(DgpuPci.FindHideable() == null, "neither GPU may be hidden");
+            });
+
+        Harness.Scenario("Ultimate_DualAmd_NoSwitchMetadata", sb =>
+        {
+            Wmi(sb, 0, false);
+            sb.WriteFakeAsusAttr("gpu_mux_mode");
+            string muxPath = Path.Combine(sb.TempRoot, "sys/class/firmware-attributes/asus-armoury/attributes/gpu_mux_mode/current_value");
+            File.WriteAllText(muxPath, "0\n");
+            Device(sb, "0000:66:00.0", "0x1002", "0x030000", "0", "suspended", drm: true);
+            string dgpu = Device(sb, "0000:03:00.0", "0x1002", "0x030000", "1", "active", panel: true);
+            Harness.AssertEqual(dgpu, DgpuPci.FindAmd(), "Radeon on the Ultimate MUX");
+            Harness.Assert(DgpuPci.FindHideable() == null, "iGPU stays visible");
+            Harness.Assert(!DgpuDriver.TryRelease(), "never unbind the panel");
+
+            // Post-latch: gpu_mux_mode reports 1 before reboot while the panel has not moved.
+            File.WriteAllText(muxPath, "1\n");
+            Harness.AssertEqual(dgpu, DgpuPci.FindAmd(), "post-latch preserves panel Radeon identity");
+            Harness.Assert(DgpuPci.FindAmd(hideable: true) == null, "post-latch dark iGPU never hideable");
+            Harness.Assert(DgpuPci.FindHideable() == null, "post-latch neither GPU hideable");
+            long before = Logger.TotalLines;
+            Harness.Assert(!DgpuDriver.TryRelease(), "post-latch refuses release");
+            string[] logs = RecentLogsSince(before);
+            Harness.Assert(!logs.Any(l => l.Contains("attempting AMD dGPU PCI unbind+remove")), "post-latch never unbinds either GPU");
+        });
+
+        Harness.Scenario("Ultimate_DualAmd_NoSwitchMetadata_ClickEco_PostLatch", sb =>
+        {
+            Wmi(sb, 0, false);
+            sb.WriteFakeAsusAttr("gpu_mux_mode");
+            string muxPath = Path.Combine(sb.TempRoot, "sys/class/firmware-attributes/asus-armoury/attributes/gpu_mux_mode/current_value");
+            File.WriteAllText(muxPath, "0\n");
+            Device(sb, "0000:66:00.0", "0x1002", "0x030000", "0", "suspended", drm: true);
+            BindFakeDriver(sb, "0000:66:00.0", "amdgpu");
+            Device(sb, "0000:03:00.0", "0x1002", "0x030000", "1", "active", drm: true, panel: true);
+            BindFakeDriver(sb, "0000:03:00.0", "amdgpu");
+
+            // Click Eco BEFORE any DgpuPci.Find() call: MuxLatch.Write(1) snapshots boot identity first.
+            long before = Logger.TotalLines;
+            Harness.AssertEqual(GpuSwitchResult.DriverBlocking, sb.Controller.RequestModeSwitch(GpuMode.Eco), "Eco shows driver dialog");
+            Harness.AssertEqual(1, sb.Wmi.MuxMode, "MUX latched to hybrid");
+            File.WriteAllText(muxPath, "1\n");
+            Harness.AssertEqual("0000:03:00.0", DgpuPci.FindAmd(), "post-latch dGPU stays 0000:03:00.0");
+            Harness.AssertEqual<string?>(null, DgpuPci.FindAmd(hideable: true), "post-latch iGPU not hideable");
+            Harness.AssertEqual(GpuSwitchResult.Deferred, sb.Controller.TryReleaseAndSwitch(GpuMode.Eco), "Switch Now defers instead of unbinding iGPU");
+            Harness.Assert(!sb.Wmi.EcoEnabled, "dgpu_disable stays off");
+            string[] logs = RecentLogsSince(before);
+            Harness.Assert(!logs.Any(l => l.Contains("attempting AMD dGPU PCI unbind+remove")), "neither GPU unbound");
+            Harness.Assert(!logs.Any(l => l.Contains("PCI-removing")), "neither GPU removed");
+        });
+
+        Harness.Scenario("IntelIgpu_AmdDgpu_BootVgaNoPanel", sb =>
+        {
+            // Ultimate before amdgpu binds (or closed lid): MUX=0 identifies the Radeon dGPU.
+            sb.WriteFakeAsusAttr("gpu_mux_mode");
+            File.WriteAllText(Path.Combine(sb.TempRoot, "sys/class/firmware-attributes/asus-armoury/attributes/gpu_mux_mode/current_value"), "0\n");
+            Device(sb, "0000:00:02.0", "0x8086", "0x030000", "0", "suspended", drm: true);
+            string dgpu = Device(sb, "0000:03:00.0", "0x1002", "0x030000", "1", "active", drm: true);
+            Harness.AssertEqual(dgpu, DgpuPci.Find()?.bdf, "Radeon dGPU in driverless Ultimate");
+            Harness.AssertEqual(dgpu, DgpuPci.FindAmd(), "AMD scan in driverless Ultimate");
+            Harness.Assert(DgpuPci.FindHideable() == null, "boot_vga Radeon must not be hidden");
+
+            // Hybrid BIOS quirk: Intel owns eDP-1 while Radeon reports boot_vga=1.
+            File.WriteAllText(Path.Combine(sb.TempRoot, "sys/class/firmware-attributes/asus-armoury/attributes/gpu_mux_mode/current_value"), "1\n");
+            Device(sb, "0000:00:02.0", "0x8086", "0x030000", "0", "active", panel: true);
+            Harness.AssertEqual(dgpu, DgpuPci.Find()?.bdf, "Radeon dGPU beside Intel panel");
+            Harness.AssertEqual(dgpu, DgpuPci.FindAmd(), "AMD scan beside Intel panel");
+        });
+
+        Harness.Scenario("RemoveFunctions_GuardsPanelDrivingNvidia", sb =>
+        {
+            // Non-ASUS or post-latch Ultimate: NVIDIA drives eDP-1, AMD iGPU is dark.
+            Device(sb, "0000:66:00.0", "0x1002", "0x030000", "0", "suspended", drm: true);
+            Device(sb, "0000:01:00.0", "0x10de", "0x030000", "1", "active", panel: true);
+            DgpuPci.RemoveFunctions();
+            Harness.AssertEqual<string?>(null, AppConfig.GetString("dgpu_pci_bdf"), "panel-driving NVIDIA skipped before slot/bridge resolve");
+
+            // Hybrid contrast: NVIDIA no longer owns boot_vga or eDP-1, so removal proceeds to slot/bridge resolution.
+            Directory.Delete(Path.Combine(sb.TempRoot, "sys/bus/pci/devices/0000:01:00.0"), recursive: true);
+            Device(sb, "0000:66:00.0", "0x1002", "0x030000", "1", "active", panel: true);
+            Device(sb, "0000:01:00.0", "0x10de", "0x030000", "0", "active");
+            DgpuPci.RemoveFunctions();
+            Harness.AssertEqual("0000:01:00.0", AppConfig.GetString("dgpu_pci_bdf"), "non-panel NVIDIA proceeds normally");
+        });
+
+        Harness.Scenario("Discovery_NvidiaAndAmdDock_WithIntelIgpu", sb =>
+        {
+            sb.WriteFakeIntelIgpuDevice();
+            sb.WriteFakeNvidiaPciDevice();
+            Harness.Assert(DgpuPci.FindAmd() == null, "dock detached");
+            Harness.AssertEqual("0000:01:00.0", Gpu.Block.DgpuPowerMonitor.DiscreteBdf(), "internal dGPU");
+            sb.WriteFakeAmdDgpuDevice();
+            Harness.AssertEqual("0000:03:00.0", DgpuPci.FindAmd(), "Radeon remains discoverable next to NVIDIA");
+            sb.RemoveFakeNvidiaPciDevice();
+            Harness.AssertEqual("0000:03:00.0", Gpu.Block.DgpuPowerMonitor.DiscreteBdf(rescan: true), "dock replaced internal dGPU");
+        });
+
         Harness.Scenario("Runtime_UltimateNvidiaDrivesPanel_Active", sb =>
         {
             // Ultimate: the NVIDIA card drives the panel, the Intel iGPU sleeps.
             Device(sb, "0000:00:02.0", "0x8086", "0x030000", bootVga: "0", runtime: "suspended");
             Device(sb, "0000:01:00.0", "0x10de", "0x030000", bootVga: "1", runtime: "active", panel: true);
             Harness.AssertEqual<string?>("active", GPUModeControl.DgpuRuntimeStatus(), "status");
+            Harness.Assert(DgpuPci.FindHideable() == null, "Intel iGPU must stay visible");
         });
 
         Harness.Scenario("Runtime_OnlyBootGpuAudioAndIntel_Null", sb =>
