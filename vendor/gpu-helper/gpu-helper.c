@@ -32,6 +32,8 @@
  *   pci-unbind <driver> <bdf> | pci-bind <driver> <bdf>
  *       Write <bdf> to /sys/bus/pci/drivers/<driver>/{unbind,bind}.
  *       driver is restricted to nvidia | snd_hda_intel | amdgpu; bdf is validated.
+ *       pci-unbind nvidia waits 5 s for processes with a /dev/nvidia* file open,
+ *       then refuses with exit code 4: the driver would never return.
  *
  *   pci-remove <bdf>
  *       Write 1 to /sys/bus/pci/devices/<bdf>/remove to drop the device node
