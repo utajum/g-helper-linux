@@ -116,10 +116,12 @@ public class LinuxPowerManager : IPowerManager
         }
 
         // Generic cpufreq boost
-        var boostPath = "/sys/devices/system/cpu/cpufreq/boost";
+        var boostPath = SysfsHelper.HostPath("/sys/devices/system/cpu/cpufreq/boost");
         if (SysfsHelper.Exists(boostPath))
         {
             SysfsHelper.WriteInt(boostPath, enabled ? 1 : 0);
+            if (enabled)
+                LiftBaseClockLimit();
             return;
         }
 
@@ -130,6 +132,28 @@ public class LinuxPowerManager : IPowerManager
             // AMD pstate boost is per-CPU via cpufreq/boost
             SysfsHelper.WriteInt("/sys/devices/system/cpu/cpufreq/boost", enabled ? 1 : 0);
         }
+    }
+
+    /// <summary>
+    /// nvidia-powerd that started with boost off limits each CPU to its base clock,
+    /// and the kernel keeps that limit when boost goes on. Lift it while the daemon
+    /// is stopped: the daemon keeps the limit that it finds at its start.
+    /// </summary>
+    private static void LiftBaseClockLimit()
+    {
+        var limits = new List<(string Path, int Max)>();
+        foreach (var cpu in Directory.EnumerateDirectories(SysfsHelper.HostPath("/sys/devices/system/cpu"), "cpu*"))
+        {
+            string limit = Path.Combine(cpu, "cpufreq", "scaling_max_freq");
+            int baseKhz = SysfsHelper.ReadInt(Path.Combine(cpu, "acpi_cppc", "nominal_freq"), 0) * 1000;
+            int max = SysfsHelper.ReadInt(Path.Combine(cpu, "cpufreq", "cpuinfo_max_freq"), 0);
+            if (baseKhz > 0 && baseKhz < max && SysfsHelper.ReadInt(limit) == baseKhz)
+                limits.Add((limit, max));
+        }
+        // The first write shows if the udev rule gives access: without it, leave the daemon alone.
+        if (limits.Count == 0 || !SysfsHelper.WriteInt(limits[0].Path, limits[0].Max))
+            return;
+        Gpu.DgpuDriver.WithoutNvidiaPowerd(() => limits.ForEach(l => SysfsHelper.WriteInt(l.Path, l.Max)));
     }
 
     public bool GetCpuBoost()

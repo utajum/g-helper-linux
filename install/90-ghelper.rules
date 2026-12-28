@@ -69,11 +69,11 @@ SUBSYSTEM=="cpu", KERNEL=="cpu0", ACTION=="add|change", \
 SUBSYSTEM=="cpu", ACTION=="add", \
   RUN+="/bin/sh -c 'for f in /sys/devices/system/cpu/cpu*/online; do [ ! -f \"$$f\" ] || chmod 0666 \"$$f\"; done'"
 
-# ── CPU energy_performance_preference (per-mode EPP) ──
+# ── CPU energy_performance_preference (per-mode EPP), scaling_max_freq (CPU boost on) ──
 # cpufreq policy dirs appear after the cpu add event on some kernels, so also
 # trigger on cpu0 change (fired by `udevadm trigger` during install).
 SUBSYSTEM=="cpu", KERNEL=="cpu0", ACTION=="add|change", \
-  RUN+="/bin/sh -c 'for f in /sys/devices/system/cpu/cpu*/cpufreq/energy_performance_preference; do [ ! -f \"$$f\" ] || chmod 0666 \"$$f\"; done'"
+  RUN+="/bin/sh -c 'for f in /sys/devices/system/cpu/cpu*/cpufreq/energy_performance_preference /sys/devices/system/cpu/cpu*/cpufreq/scaling_max_freq; do [ ! -f \"$$f\" ] || chmod 0666 \"$$f\"; done'"
 
 #@section uinput
 
