@@ -78,8 +78,8 @@ GHELPER_EOF
             fi
             chmod 644 "$MODPROBE_DEST"
 
-            # Udev rule: remove dGPU PCI devices from bus on add.
-            cat > "$UDEV_DEST" << 'GHELPER_EOF'
+            # Udev rule: remove dGPU PCI devices from bus on add. NixOS has a read-only rules.d.
+            cat > "$UDEV_DEST" << 'GHELPER_EOF' || true
 # ghelper: remove dGPU PCI devices so no driver can bind
 # boot_vga guard: skip removal when dGPU is the sole display (MUX=0/Ultimate)
 # NVIDIA VGA controller
@@ -99,7 +99,7 @@ ACTION=="add", SUBSYSTEM=="pci", ATTR{vendor}=="0x1002", ATTR{class}=="0x030200"
 # AMD dGPU Audio
 ACTION=="add", SUBSYSTEM=="pci", ATTR{vendor}=="0x1002", ATTR{class}=="0x040300", ATTR{power/control}="auto", ATTR{remove}="1"
 GHELPER_EOF
-            chmod 644 "$UDEV_DEST"
+            chmod 644 "$UDEV_DEST" 2>/dev/null || true
         else
             # Non-eco or ebpf: remove any block files.
             rm -f "$MODPROBE_DEST" "$UDEV_DEST"
