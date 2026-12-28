@@ -56,6 +56,7 @@
 - Lenovo: dust cleaning ends on IdeaPads that report fan mode 133 (#427).
 - ThinkPad: the battery limit works when a start threshold is set (#432).
 - NixOS: builds show the real app version and include the eBPF GPU block (#401, #406, thanks @yeetologist).
+- NixOS: GPU mode switches work and Eco after a restart is applied at boot (#450, #460, thanks @yeetologist).
 
 ### Changed
 
