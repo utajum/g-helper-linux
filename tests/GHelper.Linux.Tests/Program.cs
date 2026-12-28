@@ -56,6 +56,7 @@ public static class Program
             CliTests.RunAll();
             MatrixTextTests.RunAll();
             KeyboardTests.RunAll();
+            BatteryNameTests.RunAll();
             LaptopKeysTests.RunAll();
             RyzenPowerTests.RunAll();
         }

@@ -42,8 +42,8 @@ public partial class BatteryInfoWindow : Window
         }
 
         // Manufacturer / model / technology
-        labelManufacturer.Text = ReadAttr("manufacturer") ?? Labels.Get("unknown");
-        labelModel.Text = ReadAttr("model_name") ?? Labels.Get("unknown");
+        labelManufacturer.Text = SysfsHelper.DecodeHexBytes(ReadAttr("manufacturer")) ?? Labels.Get("unknown");
+        labelModel.Text = SysfsHelper.DecodeHexBytes(ReadAttr("model_name")) ?? Labels.Get("unknown");
         labelTechnology.Text = ReadAttr("technology") ?? Labels.Get("unknown");
 
         // Design voltage
