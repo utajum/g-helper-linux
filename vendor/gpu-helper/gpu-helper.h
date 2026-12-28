@@ -40,6 +40,7 @@ int valid_bdf(const char *s);
 /* process_ops.c */
 int do_list(int skip_pid);
 int do_kill(int argc, char **argv);
+int nvidia_user(char *comm, size_t commsz);
 
 /* nvidia_ops.c */
 int do_daemon(int argc, char **argv);

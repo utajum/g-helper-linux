@@ -453,6 +453,31 @@ int do_kill(int argc, char **argv)
     return 0;
 }
 
+/* Pid of a process with a /dev/nvidia* file open or mapped, 0 when there is none. */
+int nvidia_user(char *comm, size_t commsz)
+{
+    DIR *proc = opendir("/proc");
+    if (!proc)
+        return 0;
+    struct dirent *e;
+    int found = 0;
+    while (!found && (e = readdir(proc)) != NULL)
+    {
+        int pid = atoi(e->d_name);
+        if (pid <= 0)
+            continue;
+        int libs, mapped;
+        scan_maps(pid, &libs, &mapped);
+        if (mapped || count_all_gpu_fds(pid).nvidia > 0)
+        {
+            read_comm(pid, comm, commsz);
+            found = pid;
+        }
+    }
+    closedir(proc);
+    return found;
+}
+
 /* ---------- list ---------- */
 
 int do_list(int skip_pid)

@@ -160,4 +160,22 @@ if probe idmap $I /mnt; then
 fi
 $H bpf-block off >/dev/null
 ok "off: nvidiactl visible" "probe access /dev/nvidiactl"
+
+# The nvidia driver never returns from an unbind while a process has a /dev/nvidia* file open.
+D=/sys/bus/pci/drivers
+mount -t tmpfs drv $D
+busybox mkdir $D/nvidia
+: >$D/nvidia/unbind
+: >/dev/nvidia9
+sleep 60 </dev/nvidia9 &
+SP=$!
+SEQ=$(cat /sys/kernel/uevent_seqnum)
+$H pci-unbind nvidia $DG 2>/tmp/busy
+rc "unbind refused while a process uses the GPU" $? 4
+[ -n "$DC" ] && no "refused unbind announces the card" "grep -qx $SEQ /sys/kernel/uevent_seqnum"
+ok "refusal names the process" "grep -q \"(pid $SP)\" /tmp/busy"
+no "refused unbind not written" "grep -q . $D/nvidia/unbind"
+busybox kill $SP
+sleep 1 </dev/nvidia9 &
+ok "unbind waits for the process to end" "$H pci-unbind nvidia $DG && grep -q $DG $D/nvidia/unbind"
 echo "RESULT pass=$P fail=$F"
