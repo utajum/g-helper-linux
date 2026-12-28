@@ -97,8 +97,10 @@ public static class LenovoDetection
     /// <summary>Extreme mode: gamezone max-power profile (SmartFan >= 6).</summary>
     public static bool HasExtremeProfile() => HasProfileChoice("max-power");
 
-    /// <summary>Custom (God-mode) profile - required for PPT writes.</summary>
-    public static bool HasCustomProfile() => HasProfileChoice("custom");
+    /// <summary>Custom (God-mode) profile - required for PPT writes. Gamezone always has it, but the
+    /// aggregated choices drop it when a second provider (amd-pmf) lacks it.</summary>
+    public static bool HasCustomProfile() =>
+        LenovoSysfs.GamezoneProfilePath() != null || HasProfileChoice("custom");
 
     /// <summary>Flip to Start UEFI variable present (writable via efivarfs as root).</summary>
     public static bool HasFlipToStart() => File.Exists(LenovoSysfs.FlipToStartEfivar);
