@@ -69,6 +69,18 @@ public static class LenovoDetection
 
     public static bool HasCameraPower() => LenovoSysfs.IdeapadAttr("camera_power") != null;
 
+    /// <summary>Some Legion and Yoga models ignore camera_power: it reads 0 with the built-in camera on the
+    /// USB bus, or with the camera port off by G-Helper. Null while the camera is off in another way.</summary>
+    internal static bool? CameraPowerWorks(bool on, bool portOff, string usbDevices)
+    {
+        if (on)
+            return true;
+        bool ignored = portOff || Directory.GetDirectories(usbDevices, "*:*").Any(dir =>
+            SysfsHelper.ReadAttributeSilent(Path.Combine(dir, "bInterfaceClass")) == "0e"
+            && SysfsHelper.ReadAttributeSilent(Path.Combine(dir[..dir.LastIndexOf(':')], "removable")) == "fixed");
+        return ignored ? false : null;
+    }
+
     /// <summary>ideapad touchpad attr - only registered with touchpad_ctrl_via_ec=1.</summary>
     public static bool HasTouchpadCtl() => LenovoSysfs.IdeapadAttr("touchpad") != null;
 
