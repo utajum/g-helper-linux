@@ -1479,8 +1479,9 @@ public partial class ExtraWindow : Window
         if (_suppressEvents)
             return;
         bool on = checkLenovoRapidCharge.IsChecked ?? false;
-        Platform.Linux.Lenovo.LenovoFeatures.SetRapidCharge(on);
-        // Firmware turns conservation off when rapid charge goes on.
+        // The kernel turns conservation off when rapid charge goes on, so the saved limit is 100% too.
+        if (Platform.Linux.Lenovo.LenovoFeatures.SetRapidCharge(on) && on)
+            Battery.BatteryControl.SetBatteryChargeLimit(100);
         _suppressEvents = true;
         RefreshLenovo();
         _suppressEvents = false;
