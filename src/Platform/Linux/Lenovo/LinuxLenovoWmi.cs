@@ -177,7 +177,7 @@ public class LinuxLenovoWmi : IHardwareControl
         _lastFanMode = raw;
     }
 
-    private static int MapProfileToMode(string profile) => profile switch
+    internal static int MapProfileToMode(string profile) => profile switch
     {
         "performance" or "balanced-performance" or "max-power" => 1,
         "low-power" or "quiet" => 2,

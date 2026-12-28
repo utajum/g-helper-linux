@@ -294,6 +294,10 @@ SUBSYSTEM=="platform", DRIVER=="ideapad_acpi", \
 ACTION=="add|change", SUBSYSTEM=="module", KERNEL=="lenovo_wmi_gamezone", \
   RUN+="/bin/sh -c 'sleep 1; [ ! -f /sys/firmware/acpi/platform_profile ] || chmod 0666 /sys/firmware/acpi/platform_profile'"
 
+# Class node of the same provider: the only file that takes "custom", which PPT writes need
+ACTION=="add|change", SUBSYSTEM=="platform-profile", ATTR{name}=="lenovo-wmi-gamezone", \
+  RUN+="/bin/sh -c '[ ! -f $sys$devpath/profile ] || chmod 0666 $sys$devpath/profile'"
+
 # Lenovo keyboard backlight LED (platform::kbd_backlight)
 SUBSYSTEM=="leds", KERNEL=="platform::kbd_backlight*", \
   RUN+="/bin/sh -c 'chmod 0666 /sys/class/leds/%k/brightness /sys/class/leds/%k/trigger 2>/dev/null || true'"

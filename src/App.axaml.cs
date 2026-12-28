@@ -692,12 +692,7 @@ public class App : Application
 
     private static void OnPlatformProfileChanged(string profile)
     {
-        int mode = profile switch
-        {
-            "performance" or "balanced-performance" or "max-power" => 1,
-            "low-power" or "quiet" => 2,
-            _ => 0
-        };
+        int mode = Platform.Linux.Lenovo.LinuxLenovoWmi.MapProfileToMode(profile);
 
         if (GHelper.Linux.Mode.Modes.GetBase(GHelper.Linux.Mode.Modes.GetCurrent()) == mode)
             return;

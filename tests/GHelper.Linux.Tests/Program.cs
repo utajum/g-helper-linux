@@ -49,6 +49,7 @@ public static class Program
             LenovoRgbTests.RunAll();
             LenovoConservationTests.RunAll();
             LenovoKeyTests.RunAll();
+            LenovoCustomProfileTests.RunAll();
             HotkeyMapTests.RunAll();
             Cs35l56SoftVolumeTests.RunAll();
             HeadsetModelTests.RunAll();
