@@ -234,6 +234,15 @@ test_write_invalid_backend_rejected() {
     done
 }
 
+test_write_eco_read_only_udev_dir() {
+    # NixOS: without the trigger, the boot service does not apply Eco.
+    chmod 555 "$SB/etc/udev/rules.d"
+    helper write eco asus-wmi
+    expect_rc 0 || return 1
+    expect_exists $MODPROBE || return 1
+    expect_content $TRIGGER eco || return 1
+}
+
 test_write_eco_modprobe_blocks_all_dgpu_modules() {
     pci_dev 0000:03:00.0 0x1002 0x038000
     pci_dev 0000:65:00.0 0x1002 0x030000 1
@@ -715,6 +724,7 @@ for name in \
     write_keeps_persistent_marker \
     write_invalid_mode_rejected \
     write_invalid_backend_rejected \
+    write_eco_read_only_udev_dir \
     write_eco_modprobe_blocks_all_dgpu_modules \
     write_eco_nvidia_dgpu_keeps_amdgpu \
     write_eco_udev_rules_shape \
