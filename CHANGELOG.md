@@ -52,9 +52,11 @@
 - FN-Lock: Q, D and left Alt work on laptops with a PS/2 keyboard (#431).
 - GNOME Wayland: a refresh rate change keeps the other monitors on. GNOME before 48 works too (#405).
 - Battery health shows for batteries that report mAh. System Info skips the battery of a mouse (#412).
+- Battery Details show the maker and model as text when the firmware gives bytes (#430).
 - Lenovo from 2022: the 80% battery limit works. Conservation mode stops at 80% there, not at 60% (#423).
 - Lenovo: dust cleaning ends on IdeaPads that report fan mode 133 (#427).
 - ThinkPad: the battery limit works when a start threshold is set (#432).
+- Lenovo optimizations: power, fans, charging, camera, lights (#413, #414, #415, #417, #420, #425, #434, #435).
 - NixOS: builds show the real app version and include the eBPF GPU block (#401, #406, thanks @yeetologist).
 - NixOS: GPU mode switches work and Eco after a restart is applied at boot (#450, #460, thanks @yeetologist).
 
