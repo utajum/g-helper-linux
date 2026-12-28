@@ -29,6 +29,7 @@ public static class Program
             GpuTopologyTable.RunAll();
             GpuModuleTests.RunAll();
             ManualFanTests.RunAll();
+            LenovoFanTests.RunAll();
             XrandrPanelTests.RunAll();
             HidPPDecodeTests.RunAll();
             AppProfilesTests.RunAll();

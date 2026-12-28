@@ -127,6 +127,11 @@ public static class LenovoSysfs
         return null;
     }
 
+    /// <summary>fanN_input files of a hwmon dir in fan order. The numbers have gaps: the third
+    /// fan of a Legion is fan4, without a fan3.</summary>
+    public static string[] FanInputs(string hwmonDir) =>
+        Enumerable.Range(1, 4).Select(i => Path.Combine(hwmonDir, $"fan{i}_input")).Where(File.Exists).ToArray();
+
     /// <summary>Keyboard backlight LED dir (platform::kbd_backlight), or null.
     /// The "_1" variant exists when another driver claimed the base name.</summary>
     public static string? KbdBacklightLed()
