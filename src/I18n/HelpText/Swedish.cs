@@ -129,7 +129,7 @@ internal static class Swedish
         ["ExtraWindow.buttonAppProfileAdd"] = "Lägger till det valda programmet i appprofilerna. Medan det körs använder G-Helper läget du väljer för det.",
         ["ExtraWindow.buttonAppProfileBrowse"] = "Välj en programfil på disken att lägga till som appprofil.",
         ["ExtraWindow.buttonBatteryInfo"] = "Öppnar batteridetaljer: hälsa, design- och full kapacitet, laddcykler och förbrukning.",
-        ["ExtraWindow.checkLenovoConservation"] = "Stoppar laddningen vid cirka 60% för att skydda batteriet när den bärbara nästan alltid är ansluten.",
+        ["ExtraWindow.checkLenovoConservation"] = "Stoppar laddningen vid cirka 60-80% för att skydda batteriet när den bärbara nästan alltid är ansluten.",
         ["ExtraWindow.checkLenovoRapidCharge"] = "Laddar batteriet snabbare. Firmwaren stänger av skonläget när detta är på.",
         ["ExtraWindow.checkLenovoUsbCharging"] = "Håller USB-portarna strömförsörjda medan den bärbara sover eller är avstängd, så att du kan ladda en telefon.",
         ["ExtraWindow.checkNvidiaPowerdBattery"] = "Stoppar tjänsten nvidia-powerd (NVIDIA Dynamic Boost) på batteri för att spara ström. Den startar igen på nätström.",
@@ -140,7 +140,7 @@ internal static class Swedish
 
         // Extra window: GPU
         ["ExtraWindow.checkEcoPersistent"] = "Ställer in Eko igen vid varje start. Viss firmware glömmer Eko-inställningen efter omstart.",
-        ["ExtraWindow.checkDgpuMonitor"] = "Läser dGPU-temperaturen för huvudfönstret och systemfältet. Stäng av för att låta dGPU:n sova (RTD3), eftersom läsningen väcker den.",
+        ["ExtraWindow.checkDgpuMonitor"] = "Läser dGPU-temperaturen för huvudfönstret och systemfältet. Stäng av för att låta dGPU:n somna tidigare (RTD3).",
         ["ExtraWindow.checkPciGpuBackend"] = "Stänger av dGPU:n med kärnverktyg: en spärrlista för drivrutinen plus en udev-regel som tar bort kortet. Använd den där eBPF inte kan köras.",
         ["ExtraWindow.checkBpfOptimized"] = "Lägger till knappen för läget Optimerad: Eko på batteri, Standard på nätström.",
         ["ExtraWindow.buttonGpuApps"] = "Öppnar listan över appar som fortfarande får använda dGPU:n medan eBPF-spärren döljer den.",

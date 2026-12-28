@@ -111,6 +111,14 @@ run_gpu_helper() {
     timeout "$secs" "$GPU_HELPER" "$@" 2>/dev/null
 }
 
+# PCI functions of the NVIDIA GPU: graphics, audio and USB, on any bus.
+nvidia_functions() {
+    local dev
+    for dev in "$PCI_DEVICES"/*; do
+        [[ "$(cat "$dev/vendor" 2>/dev/null)" == "0x10de" ]] && echo "$dev"
+    done
+}
+
 # Try to release nvidia so dgpu_disable can be written safely.
 # Mirrors the app's "Switch Now" flow (GpuModeController.TryReleaseNvidiaDriver):
 #   1. Reset GPU clocks (prevents D3cold stall on ACPI power-off)
@@ -130,8 +138,7 @@ try_release_nvidia() {
         log "test: try_release_nvidia - simulated success"
         # Remove driver symlinks from dGPU PCI devices.
         local d
-        for d in "$PCI_DEVICES"/0000:01:00.*; do
-            [[ -e "$d" ]] || continue
+        for d in $(nvidia_functions); do
             rm -f "$d/driver" 2>/dev/null
         done
         # Remove nvidia module dirs.
@@ -157,11 +164,8 @@ try_release_nvidia() {
     # Step 3: PCI unbind dGPU functions in reverse order (audio before
     # graphics). This drops the kernel-internal refcounts that prevent
     # rmmod from succeeding.
-    local dev bdf drv fns=()
-    for dev in "$PCI_DEVICES"/0000:01:00.*; do
-        [[ -e "$dev" ]] || continue
-        fns+=("$dev")
-    done
+    local dev bdf drv fns
+    fns=($(nvidia_functions))
 
     local i
     for (( i=${#fns[@]}-1; i>=0; i-- )); do
@@ -248,7 +252,6 @@ install nvidia_modeset /bin/false
 install nvidia_uvm /bin/false
 install nvidia_wmi_ec_backlight /bin/false
 install nouveau /bin/false
-install amdgpu /bin/false
 GHELPER_EOF
     chmod 644 "$MODPROBE_BLOCK" 2>/dev/null || true
     cat > "$UDEV_BLOCK" 2>/dev/null << 'GHELPER_EOF' || true
@@ -301,8 +304,18 @@ resolve_sysfs_path() {
     echo ""
 }
 
-# Check if amdgpu is bound to a dGPU (vendor 0x1002, boot_vga!=1).
-# Returns 1 if amdgpu only drives the iGPU (boot_vga=1) or is absent.
+# True when the internal panel (eDP) is connected to PCI device $1.
+drives_panel() {
+    local status
+    for status in "$1"/drm/card*/card*-eDP-*/status; do
+        [[ "$(cat "$status" 2>/dev/null)" == "connected" ]] && return 0
+    done
+    return 1
+}
+
+# Check if amdgpu is bound to a dGPU (vendor 0x1002, boot_vga!=1, no panel).
+# Returns 1 if amdgpu only drives the iGPU (boot_vga=1 or panel) or is absent.
+# Radeon 880M/890M iGPUs have PCI class 0x0380 and so no boot_vga file.
 amdgpu_drives_dgpu() {
     [[ -d "$PCI_DEVICES" ]] || return 1
     local dev vendor boot_vga drv_link drv_name
@@ -315,7 +328,7 @@ amdgpu_drives_dgpu() {
         vendor=$(cat "$dev/vendor" 2>/dev/null || echo "")
         [[ "$vendor" == "0x1002" ]] || continue
         boot_vga=$(cat "$dev/boot_vga" 2>/dev/null || echo "0")
-        if [[ "$boot_vga" != "1" ]]; then
+        if [[ "$boot_vga" != "1" ]] && ! drives_panel "$dev"; then
             return 0
         fi
     done
@@ -355,6 +368,17 @@ dgpu_foreign_driver() {
     return 1
 }
 
+# True if the internal panel (eDP) is on another PCI device and not on $1.
+panel_is_elsewhere() {
+    local status elsewhere=1
+    for status in "$PCI_DEVICES"/*/drm/card*/card*-eDP-*/status; do
+        [[ "$(cat "$status" 2>/dev/null)" == "connected" ]] || continue
+        [[ "$status" != "$1"/* ]] || return 1
+        elsewhere=0
+    done
+    return $elsewhere
+}
+
 # Bus address of the discrete GPU, for the ebpf backend.
 dgpu_pci_address() {
     [[ -d "$PCI_DEVICES" ]] || return 1
@@ -366,9 +390,12 @@ dgpu_pci_address() {
             0x0300*|0x0302*) ;;
             *) continue ;;
         esac
-        boot_vga=$(cat "$dev/boot_vga" 2>/dev/null || echo "0")
-        [[ "$boot_vga" != "1" ]] || continue
         vendor=$(cat "$dev/vendor" 2>/dev/null || echo "")
+        boot_vga=$(cat "$dev/boot_vga" 2>/dev/null || echo "0")
+        # Some hybrid laptops report boot_vga=1 on the NVIDIA dGPU.
+        if [[ "$boot_vga" == "1" ]]; then
+            [[ "$vendor" == "0x10de" ]] && panel_is_elsewhere "$dev" || continue
+        fi
         case "$vendor" in
             0x10de|0x1002|0x8086) ;;
             *) continue ;;

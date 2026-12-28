@@ -111,7 +111,7 @@ internal static class ChineseTraditional
         ["ExtraWindow.buttonAppProfileAdd"] = "將所選程式新增到應用程式設定檔。程式執行時，G-Helper 使用你為它選擇的模式。",
         ["ExtraWindow.buttonAppProfileBrowse"] = "從磁碟選擇一個程式檔案，新增為應用程式設定檔。",
         ["ExtraWindow.buttonBatteryInfo"] = "開啟電池詳細資訊：健康度、設計容量和完全充電容量、充電循環次數和耗電量。",
-        ["ExtraWindow.checkLenovoConservation"] = "在約 60% 時停止充電，以便在筆電大部分時間接上電源時保護電池。",
+        ["ExtraWindow.checkLenovoConservation"] = "在約 60-80% 時停止充電，以便在筆電大部分時間接上電源時保護電池。",
         ["ExtraWindow.checkLenovoRapidCharge"] = "更快地為電池充電。開啟此項時，韌體會關閉保護模式。",
         ["ExtraWindow.checkLenovoUsbCharging"] = "筆電睡眠或關機時仍為 USB 連接埠供電，方便為手機充電。",
         ["ExtraWindow.checkNvidiaPowerdBattery"] = "使用電池時停止 nvidia-powerd 服務（NVIDIA Dynamic Boost）以節省電力。接上電源時會重新啟動。",
@@ -122,7 +122,7 @@ internal static class ChineseTraditional
 
         // Extra window: GPU
         ["ExtraWindow.checkEcoPersistent"] = "每次啟動時重新設定節能。部分韌體在重新開機後會忘記節能設定。",
-        ["ExtraWindow.checkDgpuMonitor"] = "為主視窗和系統匣讀取 dGPU 溫度。讀取會喚醒 dGPU，因此要讓 dGPU 睡眠（RTD3）請關閉此項。",
+        ["ExtraWindow.checkDgpuMonitor"] = "為主視窗和系統匣讀取 dGPU 溫度。要讓 dGPU 更快睡眠（RTD3）請關閉此項。",
         ["ExtraWindow.checkPciGpuBackend"] = "以核心工具關閉 dGPU：驅動程式封鎖清單加上一條移除顯示卡的 udev 規則。在無法執行 eBPF 的裝置上使用。",
         ["ExtraWindow.checkBpfOptimized"] = "新增最佳化模式按鈕：使用電池時為節能，接上電源時為標準。",
         ["ExtraWindow.buttonGpuApps"] = "開啟在 eBPF 封鎖隱藏 dGPU 期間仍可使用 dGPU 的應用程式清單。",

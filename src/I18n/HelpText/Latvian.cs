@@ -129,7 +129,7 @@ internal static class Latvian
         ["ExtraWindow.buttonAppProfileAdd"] = "Pievieno izvēlēto programmu lietotņu profiliem. Kamēr tā darbojas, G-Helper izmanto režīmu, ko tai izvēlējāties.",
         ["ExtraWindow.buttonAppProfileBrowse"] = "Izvēlieties programmas failu no diska, lai pievienotu to kā lietotnes profilu.",
         ["ExtraWindow.buttonBatteryInfo"] = "Atver akumulatora informāciju: stāvoklis, projektētā un pilnās uzlādes ietilpība, uzlādes cikli un patēriņš.",
-        ["ExtraWindow.checkLenovoConservation"] = "Aptur uzlādi aptuveni pie 60%, lai aizsargātu akumulatoru, ja klēpjdators lielāko daļu laika ir pieslēgts tīklam.",
+        ["ExtraWindow.checkLenovoConservation"] = "Aptur uzlādi aptuveni pie 60-80%, lai aizsargātu akumulatoru, ja klēpjdators lielāko daļu laika ir pieslēgts tīklam.",
         ["ExtraWindow.checkLenovoRapidCharge"] = "Uzlādē akumulatoru ātrāk. Aparātprogrammatūra izslēdz saudzēšanas režīmu, kad šis ir ieslēgts.",
         ["ExtraWindow.checkLenovoUsbCharging"] = "Uztur USB portu barošanu, kamēr klēpjdators guļ vai ir izslēgts, lai varētu uzlādēt tālruni.",
         ["ExtraWindow.checkNvidiaPowerdBattery"] = "Aptur nvidia-powerd pakalpojumu (NVIDIA Dynamic Boost), darbojoties no akumulatora, lai taupītu enerģiju. Tas atkal startē, kad pieslēgts tīklam.",
@@ -140,7 +140,7 @@ internal static class Latvian
 
         // Extra window: GPU
         ["ExtraWindow.checkEcoPersistent"] = "Katrā palaišanā atkal iestata Eco. Dažas aparātprogrammatūras pēc restarta aizmirst Eco iestatījumu.",
-        ["ExtraWindow.checkDgpuMonitor"] = "Nolasa dGPU temperatūru galvenajam logam un teknei. Izslēdziet, lai dGPU varētu aizmigt (RTD3), jo nolasīšana to pamodina.",
+        ["ExtraWindow.checkDgpuMonitor"] = "Nolasa dGPU temperatūru galvenajam logam un teknei. Izslēdziet, lai dGPU ātrāk aizmigtu (RTD3).",
         ["ExtraWindow.checkPciGpuBackend"] = "Izslēdz dGPU ar kodola rīkiem: draivera bloķēšanas saraksts un udev noteikums, kas noņem karti. Izmantojiet to tur, kur eBPF nevar darboties.",
         ["ExtraWindow.checkBpfOptimized"] = "Pievieno režīma Optimizēts pogu: Eco no akumulatora, Standarta no tīkla.",
         ["ExtraWindow.buttonGpuApps"] = "Atver to lietotņu sarakstu, kas joprojām var izmantot dGPU, kamēr eBPF bloķēšana to slēpj.",

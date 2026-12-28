@@ -129,7 +129,7 @@ internal static class Serbian
         ["ExtraWindow.buttonAppProfileAdd"] = "Додаје изабрани програм у профиле апликација. Док ради, G-Helper користи режим који за њега изаберете.",
         ["ExtraWindow.buttonAppProfileBrowse"] = "Изаберите датотеку програма са диска да је додате као профил апликације.",
         ["ExtraWindow.buttonBatteryInfo"] = "Отвара детаље батерије: стање, пројектовани и пуни капацитет, циклусе пуњења и потрошњу.",
-        ["ExtraWindow.checkLenovoConservation"] = "Зауставља пуњење око 60% да заштити батерију када је лаптоп скоро стално на мрежи.",
+        ["ExtraWindow.checkLenovoConservation"] = "Зауставља пуњење око 60-80% да заштити батерију када је лаптоп скоро стално на мрежи.",
         ["ExtraWindow.checkLenovoRapidCharge"] = "Пуни батерију брже. Фирмвер искључује режим чувања батерије када је ово укључено.",
         ["ExtraWindow.checkLenovoUsbCharging"] = "Држи напајање USB портова док лаптоп спава или је искључен, да бисте могли да напуните телефон.",
         ["ExtraWindow.checkNvidiaPowerdBattery"] = "Зауставља сервис nvidia-powerd (NVIDIA Dynamic Boost) на батерији да штеди енергију. На мрежи се поново покреће.",
@@ -140,7 +140,7 @@ internal static class Serbian
 
         // Extra window: GPU
         ["ExtraWindow.checkEcoPersistent"] = "Поново поставља Еко при сваком покретању. Неки фирмвер заборави подешавање Еко после поновног покретања.",
-        ["ExtraWindow.checkDgpuMonitor"] = "Чита температуру dGPU за главни прозор и системску траку. Искључите да dGPU може да спава (RTD3), јер га читање буди.",
+        ["ExtraWindow.checkDgpuMonitor"] = "Чита температуру dGPU за главни прозор и системску траку. Искључите да dGPU брже заспи (RTD3).",
         ["ExtraWindow.checkPciGpuBackend"] = "Искључује dGPU алатима језгра: листом блокираних драјвера и udev правилом које уклања картицу. Користите га тамо где eBPF не може да ради.",
         ["ExtraWindow.checkBpfOptimized"] = "Додаје тастер режима Оптимизован: Еко на батерији, Стандард на мрежи.",
         ["ExtraWindow.buttonGpuApps"] = "Отвара листу апликација које и даље могу да користе dGPU док га eBPF блокада крије.",

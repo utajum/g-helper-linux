@@ -222,7 +222,7 @@ public class ModeControl
         string profile = Helpers.AppConfig.GetString($"platform_profile_{baseMode}") ?? baseMode switch
         {
             0 => "balanced",
-            1 => "performance",
+            1 => Platform.Linux.Lenovo.LenovoDetection.PerformanceProfile(),
             2 => "low-power",
             _ => "balanced"
         };
@@ -298,6 +298,11 @@ public class ModeControl
             await Task.Delay(100);
 
             // Phase 2: power limits, undervolt, boost, ASPM
+            // nvidia-powerd keeps the CPU frequency limit of its start, so boost goes on before AutoGpuPower restarts it.
+            int autoBoost = Helpers.AppConfig.GetMode("auto_boost");
+            if (autoBoost == 1)
+                App.Power?.SetCpuBoost(true);
+
             AutoCpuPower(mode);
             AutoGpuPower(mode);
 
@@ -324,7 +329,6 @@ public class ModeControl
             }
 
             // CPU Boost override
-            int autoBoost = Helpers.AppConfig.GetMode("auto_boost");
             if (autoBoost >= 0)
             {
                 App.Power?.SetCpuBoost(autoBoost == 1);
@@ -498,13 +502,7 @@ public class ModeControl
         // XG Mobile dock GPU fan (fan index 3) lives on the dock's HID bus,
         // not the laptop's WMI. Push our per-mode curve when the dock is
         // present. Dock firmware caps PWM at 72%, so clamp before sending.
-        //
-        // Mirrors Windows g-helper AutoFans (post-ef4385a3): SetFan is
-        // pushed directly without an intervening Reset. The earlier
-        // Reset-before-SetFan pattern was a bug - it briefly reverted the
-        // dock to firmware-default in the same tick the new curve was
-        // applied, causing a transient fan glitch. Reset is now reserved
-        // for "stop managing" (dock disable), not "before each apply".
+        // SetFan resets the dock first when the curve differs from the active one.
         try
         {
             if (USB.XGM.IsConnected())
@@ -718,16 +716,20 @@ public class ModeControl
         if (nvAttrWritten)
             Gpu.DgpuDriver.RefreshNvidiaPowerd();
 
-        if (nvCtl != null && nvCtl.IsAvailable())
+        // eBPF Eco: the dGPU stays asleep, the switch back applies the tuning.
+        if (nvCtl != null && nvCtl.IsAvailable() && !Gpu.Block.GpuBlockControl.IsActiveFast())
         {
             int gpuPowerLim = Helpers.AppConfig.GetMode("gpu_power_lim");
             int gpuClockLock = Helpers.AppConfig.GetMode("gpu_clock_lock");
             int gpuMemLock = Helpers.AppConfig.GetMode("gpu_mem_clock_lock");
-            int gpuClockCore = Helpers.AppConfig.GetMode("gpu_clock_core");
-            int gpuClockMem = Helpers.AppConfig.GetMode("gpu_clock_mem");
+            int gpuClockCore = Helpers.AppConfig.GetMode("gpu_clock_core", 0);
+            int gpuClockMem = Helpers.AppConfig.GetMode("gpu_clock_mem", 0);
+            if (gpuPowerLim > 0 || gpuClockCore != 0 || gpuClockMem != 0)
+                nvCtl.WakeForInfo();
             bool nvmlOk = nvCtl.IsClockOffsetSupported();
-            bool haveOffsets = nvmlOk && (gpuClockCore != 0 || gpuClockMem != 0);
-            if (gpuPowerLim > 0 || haveOffsets || gpuClockLock > 0)
+            // A mode with stock clocks resets the clocks of the mode before it.
+            bool haveOffsets = nvmlOk && (gpuClockCore != 0 || gpuClockMem != 0 || nvCtl.HasClockOffsets);
+            if (gpuPowerLim > 0 || haveOffsets || gpuClockLock > 0 || nvCtl.HasClockLock)
             {
                 nvCtl.ApplyAll(
                     gpuPowerLim > 0 ? gpuPowerLim : null,

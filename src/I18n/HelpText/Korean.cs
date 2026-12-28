@@ -129,7 +129,7 @@ internal static class Korean
         ["ExtraWindow.buttonAppProfileAdd"] = "선택한 프로그램을 앱 프로필에 추가합니다. 프로그램이 실행되는 동안 G-Helper는 선택한 모드를 사용합니다.",
         ["ExtraWindow.buttonAppProfileBrowse"] = "앱 프로필로 추가할 프로그램 파일을 디스크에서 고릅니다.",
         ["ExtraWindow.buttonBatteryInfo"] = "배터리 세부 정보를 엽니다: 상태, 설계 용량과 완전 충전 용량, 충전 횟수, 소비 전력.",
-        ["ExtraWindow.checkLenovoConservation"] = "노트북을 대부분 전원에 연결해 쓸 때 배터리를 보호하기 위해 약 60%에서 충전을 멈춥니다.",
+        ["ExtraWindow.checkLenovoConservation"] = "노트북을 대부분 전원에 연결해 쓸 때 배터리를 보호하기 위해 약 60-80%에서 충전을 멈춥니다.",
         ["ExtraWindow.checkLenovoRapidCharge"] = "배터리를 더 빨리 충전합니다. 이 옵션이 켜져 있으면 펌웨어가 보호 모드를 끕니다.",
         ["ExtraWindow.checkLenovoUsbCharging"] = "노트북이 절전 중이거나 꺼져 있어도 USB 포트에 전원을 공급해 휴대폰을 충전할 수 있게 합니다.",
         ["ExtraWindow.checkNvidiaPowerdBattery"] = "전력을 아끼기 위해 배터리에서는 nvidia-powerd 서비스(NVIDIA Dynamic Boost)를 멈춥니다. AC 전원에서 다시 시작합니다.",
@@ -140,7 +140,7 @@ internal static class Korean
 
         // Extra window: GPU
         ["ExtraWindow.checkEcoPersistent"] = "시작할 때마다 에코를 다시 설정합니다. 일부 펌웨어는 재부팅 후 에코 설정을 잊습니다.",
-        ["ExtraWindow.checkDgpuMonitor"] = "메인 창과 트레이에 표시할 dGPU 온도를 읽습니다. 읽으면 dGPU가 깨어나므로, dGPU를 절전(RTD3)시키려면 끄세요.",
+        ["ExtraWindow.checkDgpuMonitor"] = "메인 창과 트레이에 표시할 dGPU 온도를 읽습니다. dGPU를 더 빨리 절전(RTD3)시키려면 끄세요.",
         ["ExtraWindow.checkPciGpuBackend"] = "커널 도구로 dGPU를 끕니다: 드라이버 차단 목록과 카드를 제거하는 udev 규칙. eBPF를 실행할 수 없는 경우에 사용합니다.",
         ["ExtraWindow.checkBpfOptimized"] = "최적화 모드 버튼을 추가합니다: 배터리에서는 에코, AC 전원에서는 표준.",
         ["ExtraWindow.buttonGpuApps"] = "eBPF 차단으로 dGPU가 숨겨져 있는 동안에도 dGPU를 사용할 수 있는 앱 목록을 엽니다.",

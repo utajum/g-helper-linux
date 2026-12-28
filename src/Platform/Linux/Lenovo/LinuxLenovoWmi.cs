@@ -6,7 +6,8 @@ namespace GHelper.Linux.Platform.Linux.Lenovo;
 ///
 ///   Performance modes:
 ///     /sys/firmware/acpi/platform_profile (lenovo-wmi-gamezone on Legion/LOQ,
-///       DYTC via ideapad-laptop on IdeaPads)
+///       DYTC via ideapad-laptop on IdeaPads); the class node of gamezone tells
+///       the current mode
 ///     Fallback for pre-SmartFan models (Legion Y530/Y540, Y7000 2018-2019):
 ///       ideapad fan_mode (0=Super Silent, 1=Standard, 4=Efficient Thermal)
 ///
@@ -14,7 +15,7 @@ namespace GHelper.Linux.Platform.Linux.Lenovo;
 ///   Fan curves: no mainline interface - reported unsupported.
 ///
 ///   Battery: charge_control_end_threshold when present, else the battery
-///     extension charge_types (Long_Life = ~60% cap from ideapad, 80% from
+///     extension charge_types (Long_Life = 60% or 80% cap from ideapad, 80% from
 ///     lenovo-wmi-other on kernel 7.2+), else the deprecated conservation_mode.
 ///
 ///   PPT power limits: /sys/class/firmware-attributes/lenovo-wmi-other-0/
@@ -28,7 +29,7 @@ namespace GHelper.Linux.Platform.Linux.Lenovo;
 /// </summary>
 public class LinuxLenovoWmi : IHardwareControl
 {
-    private readonly string? _fanHwmonDir;
+    private readonly string[] _fanInputs = [];
     private readonly string? _cpuTempHwmonDir;
     private readonly string? _batteryDir;
     private readonly string? _kbdLedDir;
@@ -58,7 +59,6 @@ public class LinuxLenovoWmi : IHardwareControl
 
     public LinuxLenovoWmi()
     {
-        _fanHwmonDir = LenovoSysfs.FanHwmon();
         _cpuTempHwmonDir = SysfsHelper.FindHwmonByName("coretemp")
                         ?? SysfsHelper.FindHwmonByName("k10temp");
         _batteryDir = SysfsHelper.FindBattery();
@@ -71,13 +71,10 @@ public class LinuxLenovoWmi : IHardwareControl
             _kbdHasAuto = KbdAutoTrigger().Listed;
         }
 
-        if (_fanHwmonDir != null)
+        if (LenovoSysfs.FanHwmon() is { } fanHwmonDir)
         {
-            int fans = 0;
-            for (int i = 1; i <= 4; i++)
-                if (File.Exists(Path.Combine(_fanHwmonDir, $"fan{i}_input")))
-                    fans = i;
-            FanCount = Math.Clamp(fans, 1, 3);
+            _fanInputs = LenovoSysfs.FanInputs(fanHwmonDir);
+            FanCount = Math.Clamp(_fanInputs.Length, 1, 3);
         }
 
         SysfsHelper.LogAllHwmon();
@@ -128,7 +125,7 @@ public class LinuxLenovoWmi : IHardwareControl
     public int GetThrottleThermalPolicy()
     {
         // Primary: platform_profile (gamezone or DYTC)
-        var profile = SysfsHelper.ReadAttribute(SysfsHelper.PlatformProfile);
+        var profile = SysfsHelper.ReadAttribute(LenovoSysfs.ProfilePath());
         if (profile != null)
             return MapProfileToMode(profile);
 
@@ -177,7 +174,7 @@ public class LinuxLenovoWmi : IHardwareControl
         _lastFanMode = raw;
     }
 
-    private static int MapProfileToMode(string profile) => profile switch
+    internal static int MapProfileToMode(string profile) => profile switch
     {
         "performance" or "balanced-performance" or "max-power" => 1,
         "low-power" or "quiet" => 2,
@@ -198,10 +195,9 @@ public class LinuxLenovoWmi : IHardwareControl
 
     public int GetFanRpm(int fanIndex)
     {
-        if (_fanHwmonDir == null)
+        if (fanIndex >= _fanInputs.Length)
             return -1;
-        return SysfsHelper.ReadInt(
-            Path.Combine(_fanHwmonDir, $"fan{fanIndex + 1}_input"), -1);
+        return SysfsHelper.ReadInt(_fanInputs[fanIndex], -1);
     }
 
     public byte[]? GetFanCurve(int fanIndex) => null;
@@ -251,12 +247,13 @@ public class LinuxLenovoWmi : IHardwareControl
         return -1;
     }
 
-    /// <summary>Long_Life cap. ideapad (~60%) always exposes conservation_mode
-    /// next to charge_types; lenovo-wmi-other (80%, kernel 7.2+) only
-    /// registers charge_types when ideapad lacks the feature.</summary>
+    /// <summary>Long_Life cap. ideapad (60% or 80% by model) always exposes
+    /// conservation_mode next to charge_types; lenovo-wmi-other (80%, kernel 7.2+)
+    /// only registers charge_types when ideapad lacks the feature.</summary>
     public static int ConservationCap =>
-        LenovoSysfs.IdeapadAttr("conservation_mode") == null
-        && LenovoSysfs.BatteryChargeTypes() != null ? 80 : 60;
+        (LenovoSysfs.IdeapadAttr("conservation_mode") == null && LenovoSysfs.BatteryChargeTypes() != null)
+        || LenovoDetection.ConservesAt80(SysfsHelper.ReadAttribute(Path.Combine(SysfsHelper.DmiId, "product_version")))
+            ? 80 : 60;
 
     /// <summary>True when only the conservation toggle (fixed cap) backs the
     /// charge limit: no native percent threshold file. The charge-limit
@@ -275,7 +272,19 @@ public class LinuxLenovoWmi : IHardwareControl
         {
             string path = Path.Combine(_batteryDir, "charge_control_end_threshold");
             if (File.Exists(path))
-                return SysfsHelper.WriteInt(path, percent);
+            {
+                // ThinkPad: charging begins below the start threshold, and the kernel refuses an end threshold below it.
+                string startPath = Path.Combine(_batteryDir, "charge_control_start_threshold");
+                int start = SysfsHelper.ReadInt(startPath, 0);
+                // A start 5 below the end stays 5 below the new end.
+                bool follow = start > 0 && (percent == 100 || start == SysfsHelper.ReadInt(path, 0) - 5);
+                if (start >= percent)
+                    SysfsHelper.WriteInt(startPath, percent - 5);
+                bool ok = SysfsHelper.WriteInt(path, percent);
+                if (ok && follow)
+                    SysfsHelper.WriteInt(startPath, percent - 5);
+                return ok;
+            }
         }
 
         // Conservation mode is a fixed cap: enable it for any requested limit
@@ -284,7 +293,12 @@ public class LinuxLenovoWmi : IHardwareControl
 
         var chargeTypes = LenovoSysfs.BatteryChargeTypes();
         if (chargeTypes != null)
+        {
+            // Rapid charge has no cap: "Standard" would only switch it off.
+            if (!conserve && SysfsHelper.ReadAttribute(chargeTypes)?.Contains("[Fast]") == true)
+                return true;
             return SysfsHelper.WriteAttribute(chargeTypes, conserve ? "Long_Life" : "Standard");
+        }
 
         var conservation = LenovoSysfs.IdeapadAttr("conservation_mode");
         if (conservation != null)
@@ -404,7 +418,7 @@ public class LinuxLenovoWmi : IHardwareControl
             return false;
 
         // Firmware rejects writes (-EBUSY) unless platform_profile is "custom"
-        var profile = SysfsHelper.ReadAttribute(SysfsHelper.PlatformProfile);
+        var profile = SysfsHelper.ReadAttribute(LenovoSysfs.ProfilePath());
         if (profile != null && profile != "custom")
         {
             if (!SwitchToCustomProfile(profile))
@@ -647,7 +661,7 @@ public class LinuxLenovoWmi : IHardwareControl
 
     private void ProfileWatchLoop()
     {
-        string? last = SysfsHelper.ReadAttribute(SysfsHelper.PlatformProfile);
+        string? last = SysfsHelper.ReadAttribute(LenovoSysfs.ProfilePath());
 
         while (_watching)
         {
@@ -656,7 +670,7 @@ public class LinuxLenovoWmi : IHardwareControl
             string? current;
             try
             {
-                current = SysfsHelper.ReadAttribute(SysfsHelper.PlatformProfile);
+                current = SysfsHelper.ReadAttribute(LenovoSysfs.ProfilePath());
             }
             catch
             {
@@ -717,7 +731,7 @@ public class LinuxLenovoWmi : IHardwareControl
         // runtime PM on: probing it (hwmon/NVML/nvidia-smi) wakes it or keeps
         // resetting its autosuspend timer. Fall through to the APU/amdgpu
         // sensor instead.
-        bool nvSkip = Gpu.NVidia.LinuxNvidiaGpuControl.ShouldSkipDgpuTelemetry();
+        bool nvSkip = Gpu.NVidia.LinuxNvidiaGpuControl.ShouldSkipDgpuPoll();
 
         var nvidiaHwmon = nvSkip ? null : SysfsHelper.FindHwmonByName("nvidia");
         if (nvidiaHwmon != null)

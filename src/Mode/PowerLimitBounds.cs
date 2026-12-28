@@ -45,4 +45,15 @@ public sealed record PowerLimitBounds(int Min, int Max, bool FromFirmware)
             return -1;
         return Math.Clamp(watts, Min, Max);
     }
+
+    /// <summary>
+    /// Save the limit a slider shows, unless it shows the saved limit clamped into the
+    /// slider range: on battery that range is smaller, and the saved limit is for AC too.
+    /// </summary>
+    public static void Save(string key, int shown, int min, int max)
+    {
+        int saved = Helpers.AppConfig.GetMode(key);
+        if (saved <= 0 || Math.Clamp(saved, min, max) != shown)
+            Helpers.AppConfig.SetMode(key, shown);
+    }
 }

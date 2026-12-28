@@ -129,7 +129,7 @@ internal static class Turkish
         ["ExtraWindow.buttonAppProfileAdd"] = "Seçilen programı uygulama profillerine ekler. Program çalışırken G-Helper onun için seçtiğin modu kullanır.",
         ["ExtraWindow.buttonAppProfileBrowse"] = "Uygulama profili olarak eklemek için diskten bir program dosyası seç.",
         ["ExtraWindow.buttonBatteryInfo"] = "Pil ayrıntılarını açar: sağlık, tasarım ve tam şarj kapasitesi, şarj döngüleri ve güç tüketimi.",
-        ["ExtraWindow.checkLenovoConservation"] = "Dizüstü çoğu zaman prize takılıyken pili korumak için şarjı yaklaşık %60'ta durdurur.",
+        ["ExtraWindow.checkLenovoConservation"] = "Dizüstü çoğu zaman prize takılıyken pili korumak için şarjı yaklaşık %60-80'de durdurur.",
         ["ExtraWindow.checkLenovoRapidCharge"] = "Pili daha hızlı şarj eder. Bu açıkken donanım yazılımı koruma modunu kapatır.",
         ["ExtraWindow.checkLenovoUsbCharging"] = "Dizüstü uykudayken veya kapalıyken USB bağlantı noktalarına güç verir, böylece telefon şarj edebilirsin.",
         ["ExtraWindow.checkNvidiaPowerdBattery"] = "Güç tasarrufu için pilde nvidia-powerd hizmetini (NVIDIA Dynamic Boost) durdurur. Prizde yeniden başlar.",
@@ -140,7 +140,7 @@ internal static class Turkish
 
         // Extra window: GPU
         ["ExtraWindow.checkEcoPersistent"] = "Her başlangıçta Eko'yu yeniden ayarlar. Bazı donanım yazılımları yeniden başlatmadan sonra Eko ayarını unutur.",
-        ["ExtraWindow.checkDgpuMonitor"] = "Ana pencere ve tepsi için dGPU sıcaklığını okur. dGPU'nun uyuyabilmesi (RTD3) için kapat, çünkü okuma onu uyandırır.",
+        ["ExtraWindow.checkDgpuMonitor"] = "Ana pencere ve tepsi için dGPU sıcaklığını okur. dGPU'nun daha erken uyuması (RTD3) için kapat.",
         ["ExtraWindow.checkPciGpuBackend"] = "dGPU'yu çekirdek araçlarıyla kapatır: bir sürücü engel listesi ve kartı kaldıran bir udev kuralı. eBPF'nin çalışamadığı yerlerde kullanın.",
         ["ExtraWindow.checkBpfOptimized"] = "Optimize mod düğmesini ekler: pilde Eko, prizde Standart.",
         ["ExtraWindow.buttonGpuApps"] = "eBPF engeli dGPU'yu gizlerken onu hâlâ kullanabilen uygulamaların listesini açar.",

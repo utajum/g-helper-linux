@@ -295,7 +295,9 @@ int gh_file_open(unsigned long long *ctx)
 SEC("lsm/inode_permission")
 int gh_inode_permission(unsigned long long *ctx)
 {
-    return gh_check((struct inode *)ctx[0]);
+    /* The inode is argument 0, or 1 on kernel 7.4+; the other value matches no key. */
+    int ret = gh_check((struct inode *)ctx[0]);
+    return ret ? ret : gh_check((struct inode *)ctx[1]);
 }
 
 /* stat() and friends, so a probe cannot even see the node. */

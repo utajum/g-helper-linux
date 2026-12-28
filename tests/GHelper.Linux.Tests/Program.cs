@@ -24,6 +24,7 @@ public static class Program
 
         try
         {
+            ThinkPadKeyboardTests.RunAll();
             Scenarios.RunAll();
             GpuSwitchTests.RunAll();
             GpuTopologyTable.RunAll();
@@ -55,22 +56,28 @@ public static class Program
                 Harness.AssertEqual(20,Fan.RpmControl.Next(20,2000,4500),"floor");
                 Harness.AssertEqual(100,Fan.RpmControl.Next(99,8700,7000),"ceiling");
             });
+            LenovoFanTests.RunAll();
             XrandrPanelTests.RunAll();
             HidPPDecodeTests.RunAll();
             AppProfilesTests.RunAll();
             NumberPadLayoutTests.RunAll();
             BugReportTests.RunAll();
             AppUpdateTests.RunAll();
+            LenovoCameraTests.RunAll();
             LenovoCatalogTests.RunAll();
+            LenovoProviderTests.RunAll();
             HoverHelpTests.RunAll();
             MouseModelTests.RunAll();
+            LenovoDustCleanTests.RunAll();
             ComboItemsTests.RunAll();
             Z13KeyboardTests.RunAll();
             ModeSlotTests.RunAll();
             HidIdleCloseTests.RunAll();
             PlasmaPanelLayoutTests.RunAll();
+            MutterBackendTests.RunAll();
             SpeechTests.RunAll();
             LenovoRgbTests.RunAll();
+            LenovoConservationTests.RunAll();
             LenovoKeyTests.RunAll();
             RyzenIGpuCurveOptimizerTests.RunAll();
             Z13ClockTests.RunAll();
@@ -88,14 +95,19 @@ public static class Program
                     "--igpu-status --igpu-margin -10", "--igpu-clock high --force" })
                     Harness.Assert(Cli.IgpuRequest.Parse(line.Split(' ')) == null,line);
             });
+            LenovoCustomProfileTests.RunAll();
             HotkeyMapTests.RunAll();
             Cs35l56SoftVolumeTests.RunAll();
+            LenovoRapidChargeTests.RunAll();
             HeadsetModelTests.RunAll();
+            ThinkPadChargeTests.RunAll();
             CliTests.RunAll();
             MatrixTextTests.RunAll();
             KeyboardTests.RunAll();
+            BatteryNameTests.RunAll();
             LaptopKeysTests.RunAll();
             RyzenPowerTests.RunAll();
+            LenovoTurboTests.RunAll();
         }
         finally
         {

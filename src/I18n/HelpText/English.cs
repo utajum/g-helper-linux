@@ -112,7 +112,7 @@ internal static class English
         ["ExtraWindow.buttonAppProfileAdd"] = "Adds the selected program to the app profiles. While it runs, G-Helper uses the mode you choose for it.",
         ["ExtraWindow.buttonAppProfileBrowse"] = "Pick a program file from disk to add as an app profile.",
         ["ExtraWindow.buttonBatteryInfo"] = "Opens battery details: health, design and full charge capacity, charge cycles and power draw.",
-        ["ExtraWindow.checkLenovoConservation"] = "Stops charging at about 60% to protect the battery when the laptop is plugged in most of the time.",
+        ["ExtraWindow.checkLenovoConservation"] = "Stops charging at about 60-80% to protect the battery when the laptop is plugged in most of the time.",
         ["ExtraWindow.checkLenovoRapidCharge"] = "Charges the battery faster. The firmware turns off conservation mode when this is on.",
         ["ExtraWindow.checkLenovoUsbCharging"] = "Keeps USB ports powered while the laptop sleeps or is off, so you can charge a phone.",
         ["ExtraWindow.checkNvidiaPowerdBattery"] = "Stops the nvidia-powerd service (NVIDIA Dynamic Boost) on battery to save power. It starts again on AC power.",
@@ -123,7 +123,7 @@ internal static class English
 
         // Extra window: GPU
         ["ExtraWindow.checkEcoPersistent"] = "Sets Eco again at every start. Some firmware forgets the Eco setting after a reboot.",
-        ["ExtraWindow.checkDgpuMonitor"] = "Reads the dGPU temperature for the main window and tray. Turn off to let the dGPU sleep (RTD3), because reading wakes it up.",
+        ["ExtraWindow.checkDgpuMonitor"] = "Reads the dGPU temperature for the main window and tray. Turn off to let the dGPU sleep (RTD3) sooner.",
         ["ExtraWindow.checkPciGpuBackend"] = "Turns the dGPU off with kernel tools: a driver block list plus a udev rule that removes the card. Use it where eBPF cannot run.",
         ["ExtraWindow.checkBpfOptimized"] = "Adds the Optimized mode button: Eco on battery, Standard on AC power.",
         ["ExtraWindow.buttonGpuApps"] = "Opens the list of apps that can still use the dGPU while it is hidden by the eBPF block.",

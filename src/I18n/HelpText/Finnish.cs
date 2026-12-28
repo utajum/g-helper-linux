@@ -129,7 +129,7 @@ internal static class Finnish
         ["ExtraWindow.buttonAppProfileAdd"] = "Lisää valitun ohjelman sovellusprofiileihin. Kun se on käynnissä, G-Helper käyttää sille valitsemaasi tilaa.",
         ["ExtraWindow.buttonAppProfileBrowse"] = "Valitse levyltä ohjelmatiedosto, joka lisätään sovellusprofiiliksi.",
         ["ExtraWindow.buttonBatteryInfo"] = "Avaa akun tiedot: kunto, suunniteltu ja täysi kapasiteetti, latauskerrat ja kulutus.",
-        ["ExtraWindow.checkLenovoConservation"] = "Pysäyttää latauksen noin 60 %:iin akun suojaamiseksi, kun kannettava on lähes aina kytkettynä.",
+        ["ExtraWindow.checkLenovoConservation"] = "Pysäyttää latauksen noin 60-80 %:iin akun suojaamiseksi, kun kannettava on lähes aina kytkettynä.",
         ["ExtraWindow.checkLenovoRapidCharge"] = "Lataa akkua nopeammin. Laiteohjelmisto poistaa säästötilan käytöstä, kun tämä on päällä.",
         ["ExtraWindow.checkLenovoUsbCharging"] = "Pitää USB-portit virrallisina kannettavan ollessa lepotilassa tai sammutettuna, jotta voit ladata puhelimen.",
         ["ExtraWindow.checkNvidiaPowerdBattery"] = "Pysäyttää nvidia-powerd-palvelun (NVIDIA Dynamic Boost) akulla virran säästämiseksi. Se käynnistyy uudelleen verkkovirralla.",
@@ -140,7 +140,7 @@ internal static class Finnish
 
         // Extra window: GPU
         ["ExtraWindow.checkEcoPersistent"] = "Asettaa Ekon uudelleen jokaisessa käynnistyksessä. Jotkin laiteohjelmistot unohtavat Eko-asetuksen uudelleenkäynnistyksen jälkeen.",
-        ["ExtraWindow.checkDgpuMonitor"] = "Lukee dGPU:n lämpötilan pääikkunaan ja ilmoitusalueelle. Poista käytöstä, jotta dGPU voi nukkua (RTD3), koska lukeminen herättää sen.",
+        ["ExtraWindow.checkDgpuMonitor"] = "Lukee dGPU:n lämpötilan pääikkunaan ja ilmoitusalueelle. Poista käytöstä, jotta dGPU nukahtaa nopeammin (RTD3).",
         ["ExtraWindow.checkPciGpuBackend"] = "Sammuttaa dGPU:n ytimen työkaluilla: ajurin estoluettelo ja udev-sääntö, joka poistaa kortin. Käytä tätä, kun eBPF ei voi toimia.",
         ["ExtraWindow.checkBpfOptimized"] = "Lisää Optimoitu-tilan painikkeen: Eko akulla, Standardi verkkovirralla.",
         ["ExtraWindow.buttonGpuApps"] = "Avaa luettelon sovelluksista, jotka voivat yhä käyttää dGPU:ta, kun eBPF-esto piilottaa sen.",

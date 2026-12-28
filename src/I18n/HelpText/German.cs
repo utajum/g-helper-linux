@@ -129,7 +129,7 @@ internal static class German
         ["ExtraWindow.buttonAppProfileAdd"] = "Fügt das gewählte Programm zu den App-Profilen hinzu. Solange es läuft, nutzt G-Helper den Modus, den du dafür wählst.",
         ["ExtraWindow.buttonAppProfileBrowse"] = "Wähle eine Programmdatei auf der Festplatte als App-Profil.",
         ["ExtraWindow.buttonBatteryInfo"] = "Öffnet die Akkudetails: Zustand, Nenn- und Vollladekapazität, Ladezyklen und Leistungsaufnahme.",
-        ["ExtraWindow.checkLenovoConservation"] = "Stoppt das Laden bei etwa 60%, um den Akku zu schonen, wenn der Laptop meist am Netz hängt.",
+        ["ExtraWindow.checkLenovoConservation"] = "Stoppt das Laden bei etwa 60-80%, um den Akku zu schonen, wenn der Laptop meist am Netz hängt.",
         ["ExtraWindow.checkLenovoRapidCharge"] = "Lädt den Akku schneller. Die Firmware schaltet den Schonmodus aus, wenn dies an ist.",
         ["ExtraWindow.checkLenovoUsbCharging"] = "Hält die USB-Anschlüsse unter Strom, während der Laptop schläft oder aus ist, damit du ein Handy laden kannst.",
         ["ExtraWindow.checkNvidiaPowerdBattery"] = "Stoppt den Dienst nvidia-powerd (NVIDIA Dynamic Boost) im Akkubetrieb, um Strom zu sparen. Am Netzteil startet er wieder.",
@@ -140,7 +140,7 @@ internal static class German
 
         // Extra window: GPU
         ["ExtraWindow.checkEcoPersistent"] = "Setzt Öko bei jedem Start erneut. Manche Firmware vergisst die Öko-Einstellung nach einem Neustart.",
-        ["ExtraWindow.checkDgpuMonitor"] = "Liest die dGPU-Temperatur für Hauptfenster und Tray. Ausschalten lässt die dGPU schlafen (RTD3), weil das Lesen sie aufweckt.",
+        ["ExtraWindow.checkDgpuMonitor"] = "Liest die dGPU-Temperatur für Hauptfenster und Tray. Ausschalten lässt die dGPU früher schlafen (RTD3).",
         ["ExtraWindow.checkPciGpuBackend"] = "Schaltet die dGPU mit Kernel-Werkzeugen aus: eine Treiber-Sperrliste plus eine udev-Regel, die die Karte entfernt. Nötig, wo eBPF nicht laufen kann.",
         ["ExtraWindow.checkBpfOptimized"] = "Fügt die Taste für den Modus Optimiert hinzu: Öko im Akkubetrieb, Standard am Netzteil.",
         ["ExtraWindow.buttonGpuApps"] = "Öffnet die Liste der Apps, die die dGPU weiter nutzen dürfen, während die eBPF-Sperre sie versteckt.",

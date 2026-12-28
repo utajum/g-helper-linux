@@ -172,7 +172,7 @@ public class LinuxPowerManager : IPowerManager
 
             // Legion 5 Pro 16IAH7H (J2CN BIOS): switching low-power directly to
             // performance is unreliable in firmware - bounce through balanced.
-            if (profile == "performance"
+            if (profile is "performance" or "balanced-performance"
                 && Helpers.AppConfig.IsLenovoDevice()
                 && Lenovo.LenovoDetection.HasQuietToPerformanceBug())
             {
@@ -201,7 +201,9 @@ public class LinuxPowerManager : IPowerManager
                 }
             }
 
-            SysfsHelper.WriteAttribute(SysfsHelper.PlatformProfile, profile);
+            // The kernel refuses "custom" in the aggregated file (EINVAL): the gamezone class node takes it.
+            SysfsHelper.WriteAttribute(
+                profile == "custom" ? Lenovo.LenovoSysfs.ProfilePath() : SysfsHelper.PlatformProfile, profile);
             return;
         }
 
@@ -234,6 +236,8 @@ public class LinuxPowerManager : IPowerManager
             "low-power" when available.Contains("balanced") => "balanced",
             "quiet" when available.Contains("low-power") => "low-power",
             "balanced" when available.Contains("balanced-performance") => "balanced-performance",
+            // Lenovo: Linux 6.19 renamed this profile to "performance" and Extreme to "max-power".
+            "balanced-performance" when available.Contains("max-power") => "performance",
             "balanced-performance" when available.Contains("balanced") => "balanced",
             "performance" when available.Contains("balanced") => "balanced",
             _ => null,
@@ -416,8 +420,7 @@ public class LinuxPowerManager : IPowerManager
         if (_batteryDir == null)
             return -1;
 
-        int fullCharge = SysfsHelper.ReadInt(Path.Combine(_batteryDir, "energy_full"), -1);
-        int designCapacity = SysfsHelper.ReadInt(Path.Combine(_batteryDir, "energy_full_design"), -1);
+        var (fullCharge, designCapacity, _) = SysfsHelper.ReadBatteryCapacity(_batteryDir);
 
         if (fullCharge < 0 || designCapacity <= 0)
             return -1;

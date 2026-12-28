@@ -614,6 +614,22 @@ test_30_multiple_nv_dgpus() {
     expect_log_contains "dgpu_disable=1 confirmed" || return 1
 }
 
+# 125: NVIDIA GPU on bus 64 (GA403W) -> all its functions are released, no other device.
+test_125_release_nvidia_on_any_bus() {
+    set_legacy_dgpu 0
+    set_legacy_mux  1
+    add_module nvidia
+    add_pci_device 0000:00:02.0 0x8086 1 i915
+    add_pci_device 0000:64:00.0 0x10de 0 nvidia
+    add_pci_device 0000:64:00.1 0x10de 0 snd_hda_intel 0x040300
+    set_trigger eco
+    run_boot_script || return 1
+    expect_log_contains "dgpu_disable=1 confirmed" || return 1
+    local bound
+    bound=$(cd "$SANDBOX/sys/bus/pci/devices" && echo */driver)
+    [[ "$bound" == "0000:00:02.0/driver" ]] || { echo "  ASSERT FAIL: still bound: $bound"; return 1; }
+}
+
 # 31: dGPU has driver bound but boot_vga file is missing (broken / old kernel).
 # `cat boot_vga 2>/dev/null || echo "0"` should default to "0" → treated as dGPU.
 test_31_dgpu_missing_boot_vga() {
@@ -628,6 +644,40 @@ test_31_dgpu_missing_boot_vga() {
     run_boot_script || return 1
     # Default to "0" → amdgpu_drives_dgpu returns true → defer
     expect_log_contains "amdgpu drives dGPU" || return 1
+}
+
+# AMD GPU of class 0x0380: no boot_vga file. Args: <bdf> <eDP status>
+add_amd_0380() {
+    add_pci_device "$1" 0x1002 0 amdgpu 0x038000
+    local dev="$SANDBOX/sys/bus/pci/devices/$1"
+    rm -f "$dev/boot_vga"
+    mkdir -p "$dev/drm/card1/card1-eDP-1"
+    echo "$2" > "$dev/drm/card1/card1-eDP-1/status"
+}
+
+# 123: Radeon 890M iGPU (class 0x0380) drives the panel -> not a dGPU, Eco applies.
+test_123_igpu_0380_with_panel() {
+    set_legacy_dgpu 0
+    set_legacy_mux  1
+    add_module amdgpu
+    add_amd_0380 0000:65:00.0 connected
+    set_trigger eco
+    run_boot_script || return 1
+    expect_log_NOT_contains "amdgpu drives dGPU" || return 1
+    expect_log_contains "dgpu_disable=1 confirmed" || return 1
+}
+
+# 124: AMD dGPU of class 0x0380, its MUX panel link is off -> still refused.
+test_124_amd_dgpu_0380_without_panel() {
+    set_legacy_dgpu 0
+    set_legacy_mux  1
+    add_module amdgpu
+    add_pci_device 0000:65:00.0 0x1002 1 amdgpu
+    add_amd_0380 0000:03:00.0 disconnected
+    set_trigger eco
+    run_boot_script || return 1
+    expect_log_contains "amdgpu drives dGPU" || return 1
+    expect_log_NOT_contains "dgpu_disable=1 confirmed" || return 1
 }
 
 # 32: dGPU has driver bound but vendor file is missing. Probe skips silently.
@@ -2023,6 +2073,38 @@ test_121_ebpf_eco_attach_fails() {
     expect_file_content /sys/bus/platform/devices/asus-nb-wmi/dgpu_disable 0 || return 1
 }
 
+# Eco on a laptop with boot_vga=1 on NVIDIA and a 0x038000 iGPU. Args: eDP status on NVIDIA, on the iGPU.
+run_boot_vga_hybrid() {
+    set_backend ebpf
+    set_legacy_mux 1
+    set_trigger eco
+    add_pci_device 0000:64:00.0 0x10de 1 nvidia
+    add_pci_device 0000:65:00.0 0x1002 0 amdgpu 0x038000
+    local devs="$SANDBOX/sys/bus/pci/devices"
+    mkdir -p "$devs/0000:64:00.0/drm/card1/card1-eDP-2" "$devs/0000:65:00.0/drm/card0/card0-eDP-1"
+    echo "$1" > "$devs/0000:64:00.0/drm/card1/card1-eDP-2/status"
+    echo "$2" > "$devs/0000:65:00.0/drm/card0/card0-eDP-1/status"
+    run_boot_script
+}
+
+# 122: the panel is on the iGPU -> block NVIDIA
+test_122_ebpf_nvidia_boot_vga_hybrid() {
+    run_boot_vga_hybrid disconnected connected || return 1
+    expect_log_contains "would gpu-helper bpf-block on 0000:64:00.0"
+}
+
+# 126: NVIDIA has the panel too -> never hide it
+test_126_ebpf_nvidia_boot_vga_with_panel() {
+    run_boot_vga_hybrid connected connected || return 1
+    expect_log_contains "ebpf: no discrete GPU found, nothing to block"
+}
+
+# 127: no panel found -> boot_vga=1 still protects NVIDIA
+test_127_ebpf_nvidia_boot_vga_no_panel() {
+    run_boot_vga_hybrid disconnected disconnected || return 1
+    expect_log_contains "ebpf: no discrete GPU found, nothing to block"
+}
+
 # -- Run ------------------------------------------------------------------------
 echo "═"
 echo " ghelper-gpu-boot.sh scenario tests"
@@ -2059,7 +2141,10 @@ for name in \
     28_no_mux_hardware \
     29_vfio_pci_passthrough \
     30_multiple_nv_dgpus \
+    125_release_nvidia_on_any_bus \
     31_dgpu_missing_boot_vga \
+    123_igpu_0380_with_panel \
+    124_amd_dgpu_0380_without_panel \
     32_dgpu_missing_vendor \
     33_trigger_with_whitespace \
     34_trigger_newline_only \
@@ -2148,6 +2233,9 @@ for name in \
     119_ebpf_persistent_optimized_ac \
     120_ebpf_optimized_no_mains_treated_as_ac \
     121_ebpf_eco_attach_fails \
+    122_ebpf_nvidia_boot_vga_hybrid \
+    126_ebpf_nvidia_boot_vga_with_panel \
+    127_ebpf_nvidia_boot_vga_no_panel \
 ; do
     scenario "$name"
 done

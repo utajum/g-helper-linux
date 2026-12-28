@@ -1,6 +1,8 @@
 // Regressions found while splitting GPUModeControl into modules.
 
+using System.Reflection;
 using GHelper.Linux.Gpu;
+using GHelper.Linux.Gpu.NVidia;
 
 namespace GHelper.Linux.Tests;
 
@@ -40,6 +42,36 @@ public static class GpuModuleTests
             }
         });
 
+        Harness.Scenario("NvidiaControl_DgpuAsleepAtStart_IsFound", sb =>
+        {
+            // nvidia-smi is not asked while the dGPU sleeps, so the name must come from the driver.
+            string gpu = Path.Combine(sb.TempRoot, "proc", "driver", "nvidia", "gpus", "0000:01:00.0");
+            Directory.CreateDirectory(gpu);
+            File.WriteAllText(Path.Combine(gpu, "information"),
+                "Model: \t\t NVIDIA GeForce RTX 5090 Laptop GPU\nIRQ:   \t\t 86\n");
+            // A distro can ship the driver without nvidia-smi (Fedora RPM Fusion).
+            string? path = Environment.GetEnvironmentVariable("PATH");
+            string bin = Path.Combine(sb.TempRoot, "smi-bin");
+            Directory.CreateDirectory(bin);
+            try
+            {
+                Environment.SetEnvironmentVariable("PATH", bin);
+                Harness.Assert(!new Gpu.NVidia.LinuxNvidiaGpuControl().IsAvailable(), "no nvidia-smi, no control");
+                File.WriteAllText(Path.Combine(bin, "nvidia-smi"), "");
+                var nvidia = new Gpu.NVidia.LinuxNvidiaGpuControl();
+                Directory.Delete(Path.Combine(sb.TempRoot, "proc", "driver"), true);
+
+                Harness.AssertEqual("NVIDIA GeForce RTX 5090 Laptop GPU", nvidia.GetGpuName(), "name");
+                Harness.Assert(nvidia.IsAvailable(), "available");
+                Harness.Assert(!new Gpu.NVidia.LinuxNvidiaGpuControl().IsAvailable(), "no driver, no control");
+            }
+            finally
+            {
+                Environment.SetEnvironmentVariable("PATH", path);
+                Directory.Delete(bin, true);
+            }
+        });
+
         Harness.Scenario("Notice_EveryResultTheUserMustSee_HasText", sb =>
         {
             // Tray and main window share this map; a failed re-enable gets a dialog, not a notice.
@@ -51,6 +83,41 @@ public static class GpuModuleTests
                 Harness.Assert(silent == (notice == null), $"{r}: notice {(notice == null ? "missing" : "unexpected")}");
                 if (notice is { } n)
                     Harness.Assert(n.Text.Length > 0 && n.Icon.Length > 0, $"{r}: empty notice");
+            }
+        });
+
+        // Arch and Fedora kernels have no power/runtime_usage.
+        Harness.Scenario("DgpuPoll_WithoutRuntimeUsage_PausesSoTheDgpuCanSleep", sb =>
+        {
+            string power = Path.Combine(sb.ConfigDir, "power");
+            Directory.CreateDirectory(power);
+            void Set(string attr, string value) => File.WriteAllText(Path.Combine(power, attr), value + "\n");
+            var path = typeof(LinuxNvidiaGpuControl).GetField("_rtStatusPath", BindingFlags.NonPublic | BindingFlags.Static)!;
+            object? before = path.GetValue(null);
+            path.SetValue(null, Path.Combine(power, "runtime_status"));
+            try
+            {
+                long now = 1_000_000;
+                bool Skip(int seconds) => LinuxNvidiaGpuControl.ShouldSkipDgpuPoll(now + seconds * 1000L);
+                Set("control", "auto");
+                Set("runtime_status", "suspended");
+                Harness.Assert(Skip(0), "asleep");
+                Set("runtime_status", "active");
+                Harness.Assert(Skip(1) && Skip(30), "paused for 30 s after it wakes");
+                Harness.Assert(!Skip(31) && !Skip(90), "still awake: poll for 60 s");
+                Harness.Assert(Skip(91) && Skip(120), "no load: pause");
+                Harness.Assert(!Skip(121) && !Skip(240), "still awake: poll for 120 s");
+                LinuxNvidiaGpuControl.NoteDgpuLoad(now + 240_000);
+                Harness.Assert(!Skip(241) && !Skip(479), "load: no pause");
+                Harness.Assert(Skip(480), "pause after the load");
+                Set("runtime_usage", "1");
+                Harness.Assert(!Skip(481), "in use");
+                Set("runtime_usage", "0");
+                Harness.Assert(Skip(520), "idle");
+            }
+            finally
+            {
+                path.SetValue(null, before);
             }
         });
     }

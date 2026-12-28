@@ -129,7 +129,7 @@ internal static class Vietnamese
         ["ExtraWindow.buttonAppProfileAdd"] = "Thêm chương trình đã chọn vào hồ sơ ứng dụng. Khi chương trình chạy, G-Helper dùng chế độ bạn chọn cho nó.",
         ["ExtraWindow.buttonAppProfileBrowse"] = "Chọn một tệp chương trình trên ổ đĩa để thêm làm hồ sơ ứng dụng.",
         ["ExtraWindow.buttonBatteryInfo"] = "Mở chi tiết pin: tình trạng, dung lượng thiết kế và dung lượng sạc đầy, số chu kỳ sạc và mức tiêu thụ.",
-        ["ExtraWindow.checkLenovoConservation"] = "Dừng sạc ở khoảng 60% để bảo vệ pin khi laptop cắm điện gần như mọi lúc.",
+        ["ExtraWindow.checkLenovoConservation"] = "Dừng sạc ở khoảng 60-80% để bảo vệ pin khi laptop cắm điện gần như mọi lúc.",
         ["ExtraWindow.checkLenovoRapidCharge"] = "Sạc pin nhanh hơn. Firmware tắt chế độ bảo vệ pin khi tùy chọn này bật.",
         ["ExtraWindow.checkLenovoUsbCharging"] = "Giữ nguồn cho cổng USB khi laptop ngủ hoặc tắt, để bạn có thể sạc điện thoại.",
         ["ExtraWindow.checkNvidiaPowerdBattery"] = "Dừng dịch vụ nvidia-powerd (NVIDIA Dynamic Boost) khi dùng pin để tiết kiệm điện. Dịch vụ chạy lại khi cắm điện.",
@@ -140,7 +140,7 @@ internal static class Vietnamese
 
         // Extra window: GPU
         ["ExtraWindow.checkEcoPersistent"] = "Đặt lại Tiết kiệm mỗi lần khởi động. Một số firmware quên cài đặt Tiết kiệm sau khi khởi động lại.",
-        ["ExtraWindow.checkDgpuMonitor"] = "Đọc nhiệt độ dGPU cho cửa sổ chính và khay. Tắt để dGPU có thể ngủ (RTD3), vì việc đọc sẽ đánh thức nó.",
+        ["ExtraWindow.checkDgpuMonitor"] = "Đọc nhiệt độ dGPU cho cửa sổ chính và khay. Tắt để dGPU ngủ sớm hơn (RTD3).",
         ["ExtraWindow.checkPciGpuBackend"] = "Tắt dGPU bằng công cụ của kernel: danh sách chặn trình điều khiển cùng một quy tắc udev gỡ card ra. Dùng ở nơi eBPF không thể chạy.",
         ["ExtraWindow.checkBpfOptimized"] = "Thêm nút chế độ Tối ưu: Tiết kiệm khi dùng pin, Tiêu chuẩn khi cắm điện.",
         ["ExtraWindow.buttonGpuApps"] = "Mở danh sách ứng dụng vẫn có thể dùng dGPU khi nó bị ẩn bởi chặn eBPF.",

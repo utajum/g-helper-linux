@@ -129,7 +129,7 @@ internal static class Ukrainian
         ["ExtraWindow.buttonAppProfileAdd"] = "Додає вибрану програму до профілів програм. Поки вона працює, G-Helper використовує режим, який ви для неї вибрали.",
         ["ExtraWindow.buttonAppProfileBrowse"] = "Виберіть файл програми на диску, щоб додати його як профіль програми.",
         ["ExtraWindow.buttonBatteryInfo"] = "Відкриває відомості про батарею: стан, проєктну й повну ємність, цикли заряду та споживання.",
-        ["ExtraWindow.checkLenovoConservation"] = "Зупиняє заряджання близько 60%, щоб берегти батарею, якщо ноутбук майже завжди під'єднаний до мережі.",
+        ["ExtraWindow.checkLenovoConservation"] = "Зупиняє заряджання близько 60-80%, щоб берегти батарею, якщо ноутбук майже завжди під'єднаний до мережі.",
         ["ExtraWindow.checkLenovoRapidCharge"] = "Заряджає батарею швидше. Прошивка вимикає режим збереження, коли це увімкнено.",
         ["ExtraWindow.checkLenovoUsbCharging"] = "Тримає живлення на портах USB, поки ноутбук спить або вимкнений, щоб можна було зарядити телефон.",
         ["ExtraWindow.checkNvidiaPowerdBattery"] = "Зупиняє службу nvidia-powerd (NVIDIA Dynamic Boost) від батареї, щоб економити енергію. Від мережі вона знову запускається.",
@@ -140,7 +140,7 @@ internal static class Ukrainian
 
         // Extra window: GPU
         ["ExtraWindow.checkEcoPersistent"] = "Знову вмикає Еко під час кожного запуску. Деякі прошивки забувають налаштування Еко після перезавантаження.",
-        ["ExtraWindow.checkDgpuMonitor"] = "Читає температуру dGPU для головного вікна та трея. Вимкніть, щоб dGPU могла спати (RTD3), бо читання будить її.",
+        ["ExtraWindow.checkDgpuMonitor"] = "Читає температуру dGPU для головного вікна та трея. Вимкніть, щоб dGPU швидше засинала (RTD3).",
         ["ExtraWindow.checkPciGpuBackend"] = "Вимикає dGPU засобами ядра: чорний список драйвера та правило udev, що видаляє карту. Використовуйте там, де eBPF не може працювати.",
         ["ExtraWindow.checkBpfOptimized"] = "Додає кнопку режиму Оптимізований: Еко від батареї, Стандарт від мережі.",
         ["ExtraWindow.buttonGpuApps"] = "Відкриває список програм, що досі можуть використовувати dGPU, поки блокування eBPF її ховає.",

@@ -498,8 +498,8 @@ internal static class GpuBootFiles
         }
     }
 
-    /// <summary>Content for the modprobe.d block file (vendor-aware: NVIDIA + AMD).</summary>
-    private const string ModprobeBlockContent =
+    /// <summary>Content for the modprobe.d block file. amdgpu also drives AMD iGPUs: blocked only for an AMD dGPU on the bus.</summary>
+    private static string ModprobeBlockContent =>
         "# ghelper: block dGPU driver modules so dGPU can be safely disabled on next boot\n" +
         "# Auto-generated - will be removed after Eco mode is applied\n" +
         "# Uses 'install /bin/false' (strongest block - prevents loading by ANY means)\n" +
@@ -511,8 +511,10 @@ internal static class GpuBootFiles
         "install nvidia_wmi_ec_backlight /bin/false\n" +
         "# Open-source NVIDIA driver\n" +
         "install nouveau /bin/false\n" +
-        "# AMD dGPU driver\n" +
-        "install amdgpu /bin/false\n";
+        (DgpuPci.CountDisplayFunctions() > 1 && DgpuPci.Find("0x10de") == null
+            ? "# AMD dGPU driver\n" +
+              "install amdgpu /bin/false\n"
+            : "");
 
     /// <summary>Content for the udev rule that PCI-removes dGPU devices (NVIDIA + AMD) on add.</summary>
     private const string UdevRemoveContent =

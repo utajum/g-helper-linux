@@ -20,7 +20,7 @@ public static class LenovoSysfs
     private static readonly string[] FanHwmonNames = { "lenovo_wmi_other", "yogafan", "acpi_fan" };
 
     private static readonly string[] KbdBacklightLedNames =
-        { "platform::kbd_backlight", "platform::kbd_backlight_1" };
+        { "platform::kbd_backlight", "platform::kbd_backlight_1", "tpacpi::kbd_backlight" };
 
     private static string? _ideapadDevice;
     private static bool _ideapadResolved;
@@ -127,8 +127,13 @@ public static class LenovoSysfs
         return null;
     }
 
+    /// <summary>fanN_input files of a hwmon dir in fan order. The numbers have gaps: the third
+    /// fan of a Legion is fan4, without a fan3.</summary>
+    public static string[] FanInputs(string hwmonDir) =>
+        Enumerable.Range(1, 4).Select(i => Path.Combine(hwmonDir, $"fan{i}_input")).Where(File.Exists).ToArray();
+
     /// <summary>Keyboard backlight LED dir (platform::kbd_backlight), or null.
-    /// The "_1" variant exists when another driver claimed the base name.</summary>
+    /// The "_1" variant exists when another driver claimed the base name. A ThinkPad has "tpacpi".</summary>
     public static string? KbdBacklightLed()
     {
         if (_kbdLedResolved)
@@ -234,18 +239,16 @@ public static class LenovoSysfs
     // and unconditionally rejects writes of "custom" (EINVAL). The per-device
     // class node bypasses that restriction.
 
-    private const string PlatformProfileClass = "/sys/class/platform-profile";
+    private static readonly string PlatformProfileClass = SysfsHelper.HostPath("/sys/class/platform-profile");
 
     private static string? _gamezoneProfilePath;
-    private static bool _gamezoneProfileResolved;
 
     /// <summary>Per-device profile sysfs path for the gamezone provider, or null.
     /// Writing "custom" here succeeds even though the legacy aggregated path rejects it.</summary>
     public static string? GamezoneProfilePath()
     {
-        if (_gamezoneProfileResolved)
+        if (_gamezoneProfilePath != null)
             return _gamezoneProfilePath;
-        _gamezoneProfileResolved = true;
 
         try
         {
@@ -269,6 +272,10 @@ public static class LenovoSysfs
         catch { }
         return null;
     }
+
+    /// <summary>File with the firmware profile: the gamezone class node, else the aggregated file,
+    /// which reads "custom" while a second provider (amd-pmf) has another profile.</summary>
+    public static string ProfilePath() => GamezoneProfilePath() ?? SysfsHelper.PlatformProfile;
 
     //  Flip to Start UEFI variable (FBSWIF) 
     // 4-byte payload: byte0 = enabled, rest reserved. efivarfs prepends a

@@ -129,7 +129,7 @@ internal static class Slovak
         ["ExtraWindow.buttonAppProfileAdd"] = "Pridá vybraný program do profilov aplikácií. Kým beží, G-Helper používa režim, ktorý preň zvolíte.",
         ["ExtraWindow.buttonAppProfileBrowse"] = "Vyberte súbor programu na disku a pridajte ho ako profil aplikácie.",
         ["ExtraWindow.buttonBatteryInfo"] = "Otvorí podrobnosti o batérii: stav, návrhovú a plnú kapacitu, cykly nabitia a odber.",
-        ["ExtraWindow.checkLenovoConservation"] = "Zastaví nabíjanie okolo 60%, aby chránil batériu, keď je notebook skoro stále v sieti.",
+        ["ExtraWindow.checkLenovoConservation"] = "Zastaví nabíjanie okolo 60-80%, aby chránil batériu, keď je notebook skoro stále v sieti.",
         ["ExtraWindow.checkLenovoRapidCharge"] = "Nabíja batériu rýchlejšie. Firmvér vypne režim šetrenia batérie, keď je toto zapnuté.",
         ["ExtraWindow.checkLenovoUsbCharging"] = "Udržiava napájanie portov USB, keď notebook spí alebo je vypnutý, aby ste mohli nabiť telefón.",
         ["ExtraWindow.checkNvidiaPowerdBattery"] = "Zastaví službu nvidia-powerd (NVIDIA Dynamic Boost) na batérii, aby šetril energiu. Na sieti sa znova spustí.",
@@ -140,7 +140,7 @@ internal static class Slovak
 
         // Extra window: GPU
         ["ExtraWindow.checkEcoPersistent"] = "Nastaví Eco znova pri každom spustení. Niektorý firmvér po reštarte nastavenie Eco zabudne.",
-        ["ExtraWindow.checkDgpuMonitor"] = "Číta teplotu dGPU pre hlavné okno a oblasť oznámení. Vypnutím necháte dGPU spať (RTD3), pretože čítanie ju budí.",
+        ["ExtraWindow.checkDgpuMonitor"] = "Číta teplotu dGPU pre hlavné okno a oblasť oznámení. Vypnutím necháte dGPU zaspať skôr (RTD3).",
         ["ExtraWindow.checkPciGpuBackend"] = "Vypne dGPU nástrojmi jadra: zoznamom blokovaných ovládačov a pravidlom udev, ktoré kartu odoberie. Použite ho tam, kde eBPF nemôže bežať.",
         ["ExtraWindow.checkBpfOptimized"] = "Pridá tlačidlo režimu Optimalizovaný: Eco na batérii, Štandardný na sieti.",
         ["ExtraWindow.buttonGpuApps"] = "Otvorí zoznam aplikácií, ktoré môžu dGPU ďalej používať, kým ju blokovanie eBPF skrýva.",

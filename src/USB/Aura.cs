@@ -1280,9 +1280,9 @@ public static class Aura
         if (init || _initDirect)
         {
             _initDirect = false;
-            // SetFeature handshake instead of output write; ancient Strix
-            // firmware and S17 want trailing 0
-            AsusHid.SetFeatureAura(new byte[] { AsusHid.AURA_ID, 0xBC, (byte)(IsOldStrix || AppConfig.IsS17() ? 0 : 1) });
+            // SetFeature handshake instead of output write. Trailing 1 is for 4-zone, not ancient
+            // Strix: with it, the logo and light bar of a per-key keyboard copy nearby keys
+            AsusHid.SetFeatureAura(new byte[] { AsusHid.AURA_ID, 0xBC, (byte)(_isStrix4Zone && !IsOldStrix ? 1 : 0) });
             Thread.Sleep(50);
         }
 

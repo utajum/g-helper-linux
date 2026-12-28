@@ -129,7 +129,7 @@ internal static class Arabic
         ["ExtraWindow.buttonAppProfileAdd"] = "يضيف البرنامج المختار إلى ملفات تعريف التطبيقات. أثناء تشغيله يستخدم G-Helper الوضع الذي اخترته له.",
         ["ExtraWindow.buttonAppProfileBrowse"] = "اختر ملف برنامج من القرص لإضافته كملف تعريف تطبيق.",
         ["ExtraWindow.buttonBatteryInfo"] = "يفتح تفاصيل البطارية: الصحة، والسعة التصميمية والكاملة، ودورات الشحن، واستهلاك الطاقة.",
-        ["ExtraWindow.checkLenovoConservation"] = "يوقف الشحن عند نحو 60% لحماية البطارية عندما يكون الحاسوب المحمول موصولًا بالكهرباء معظم الوقت.",
+        ["ExtraWindow.checkLenovoConservation"] = "يوقف الشحن عند نحو 60-80% لحماية البطارية عندما يكون الحاسوب المحمول موصولًا بالكهرباء معظم الوقت.",
         ["ExtraWindow.checkLenovoRapidCharge"] = "يشحن البطارية أسرع. يطفئ البرنامج الثابت وضع الحفاظ عند تشغيل هذا الخيار.",
         ["ExtraWindow.checkLenovoUsbCharging"] = "يُبقي منافذ USB مزودة بالطاقة أثناء سكون الحاسوب المحمول أو إطفائه، لتتمكن من شحن الهاتف.",
         ["ExtraWindow.checkNvidiaPowerdBattery"] = "يوقف خدمة nvidia-powerd (NVIDIA Dynamic Boost) على البطارية لتوفير الطاقة. تعمل مجددًا عند التوصيل بالكهرباء.",
@@ -140,7 +140,7 @@ internal static class Arabic
 
         // Extra window: GPU
         ["ExtraWindow.checkEcoPersistent"] = "يضبط بيئي مجددًا عند كل تشغيل. بعض البرامج الثابتة تنسى إعداد بيئي بعد إعادة التشغيل.",
-        ["ExtraWindow.checkDgpuMonitor"] = "يقرأ حرارة dGPU للنافذة الرئيسية وشريط النظام. أطفئه لتسمح لوحدة dGPU بالسكون (RTD3)، لأن القراءة توقظها.",
+        ["ExtraWindow.checkDgpuMonitor"] = "يقرأ حرارة dGPU للنافذة الرئيسية وشريط النظام. أطفئه لتسكن وحدة dGPU أسرع (RTD3).",
         ["ExtraWindow.checkPciGpuBackend"] = "يطفئ dGPU بأدوات النواة: قائمة حظر لبرنامج التشغيل وقاعدة udev تزيل البطاقة. استخدمه حيث لا يمكن تشغيل eBPF.",
         ["ExtraWindow.checkBpfOptimized"] = "يضيف زر الوضع المُحسَّن: بيئي على البطارية، وقياسي عند التوصيل بالكهرباء.",
         ["ExtraWindow.buttonGpuApps"] = "يفتح قائمة التطبيقات التي ما زال بإمكانها استخدام dGPU أثناء إخفائها بحظر eBPF.",

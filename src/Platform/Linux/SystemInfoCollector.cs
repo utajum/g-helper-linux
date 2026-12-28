@@ -16,7 +16,6 @@ public static class SystemInfoCollector
     private const string CpuSysfsPath = "/sys/devices/system/cpu";
     private const string NetSysfsPath = "/sys/class/net";
     private const string BlockSysfsPath = "/sys/block";
-    private const string PowerSupplyPath = "/sys/class/power_supply";
     private const string UsbDevicesPath = "/sys/bus/usb/devices";
 
     // Cached lspci output (parsed once per collection)
@@ -426,22 +425,12 @@ public static class SystemInfoCollector
         var entries = new List<InfoEntry>();
         try
         {
-            if (!Directory.Exists(PowerSupplyPath))
-                return new("sysinfo_battery_header", entries);
-
-            foreach (string dir in Directory.GetDirectories(PowerSupplyPath))
+            if (SysfsHelper.FindBattery() is { } dir)
             {
-                string type = ReadFileOneLine(Path.Combine(dir, "type")) ?? "";
-                if (type != "Battery")
-                    continue;
-
-                string name = Path.GetFileName(dir);
-
                 string status = ReadFileOneLine(Path.Combine(dir, "status")) ?? "---";
                 int capacity = ReadIntFromFile(Path.Combine(dir, "capacity"));
-                int energyFull = ReadIntFromFile(Path.Combine(dir, "energy_full"));
-                int energyDesign = ReadIntFromFile(Path.Combine(dir, "energy_full_design"));
-                int powerNow = ReadIntFromFile(Path.Combine(dir, "power_now"));
+                var (energyFull, energyDesign, unit) = SysfsHelper.ReadBatteryCapacity(dir);
+                int powerNow = Math.Abs(App.Power?.GetBatteryDrainRate() ?? 0);
                 int cycles = ReadIntFromFile(Path.Combine(dir, "cycle_count"));
 
                 // Status + capacity
@@ -455,20 +444,18 @@ public static class SystemInfoCollector
                 {
                     double health = energyFull * 100.0 / energyDesign;
                     entries.Add(new("sysinfo_health",
-                        $"{health:F1}% ({energyFull / 1_000_000.0:F1} / {energyDesign / 1_000_000.0:F1} Wh)"));
+                        $"{health:F1}% ({energyFull / 1_000_000.0:F1} / {energyDesign / 1_000_000.0:F1} {unit})"));
                 }
 
                 // Power draw
                 if (powerNow > 0)
                 {
-                    entries.Add(new("sysinfo_power", $"{powerNow / 1_000_000.0:F1} W"));
+                    entries.Add(new("sysinfo_power", $"{powerNow / 1000.0:F1} W"));
                 }
 
                 // Cycle count
                 if (cycles >= 0)
                     entries.Add(new("sysinfo_cycles", cycles.ToString()));
-
-                break; // first battery only
             }
         }
         catch { }

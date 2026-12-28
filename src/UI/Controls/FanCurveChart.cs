@@ -14,7 +14,7 @@ namespace GHelper.Linux.UI.Controls;
 ///   - 8 draggable points (temperature → fan speed %)
 ///   - X axis: temperature 20-100°C
 ///   - Y axis: fan speed 0-100%
-///   - Interactive mouse drag to adjust points
+///   - Drag a point or click to pick it up and click again to place it
 ///   - Grid lines matching G-Helper's chartMain/chartGrid colors
 ///   - Color-coded per fan (CPU=blue, GPU=red, Mid=green)
 /// </summary>
@@ -77,7 +77,10 @@ public class FanCurveChart : Control
 
     // State
 
-    private int _dragIndex = -1;
+    private int _activeIndex = -1;
+    private Point? _dragStart;
+    private byte[]? _preview;
+    private readonly Cursor _moveCursor = new(StandardCursorType.SizeAll);
 
     // Colors matching G-Helper
     private static readonly IBrush BackgroundBrush = new SolidColorBrush(Color.Parse("#232323"));
@@ -86,6 +89,8 @@ public class FanCurveChart : Control
     private static readonly IBrush LabelBrush = new SolidColorBrush(Color.Parse("#A0A0A0"));
     private static readonly Pen GridPen = new(GridBrush, 1);
     private static readonly Pen AxisPen = new(AxisBrush, 1);
+    private static readonly Pen PointPen = new(BackgroundBrush, 1);
+    private static readonly Pen ActivePen = new(Brushes.White, 2);
 
     public event EventHandler<byte[]>? CurveChanged;
 
@@ -98,7 +103,7 @@ public class FanCurveChart : Control
     {
         base.OnPropertyChanged(change);
         if (change.Property == CurveDataProperty || change.Property == DisabledProperty)
-            InvalidateVisual();
+            ResetEdit();
     }
 
     // Rendering
@@ -117,13 +122,6 @@ public class FanCurveChart : Control
         // Axis labels
         DrawAxisLabels(context, chartArea);
 
-        // Fan curve
-        if (CurveData is { Length: 16 })
-        {
-            DrawCurve(context, chartArea);
-            DrawPoints(context, chartArea);
-        }
-
         // Fan label
         var labelText = new FormattedText(FanLabel,
             System.Globalization.CultureInfo.InvariantCulture,
@@ -131,6 +129,13 @@ public class FanCurveChart : Control
             new Typeface("Segoe UI, Ubuntu, sans-serif", FontStyle.Normal, FontWeight.SemiBold),
             13, LabelBrush);
         context.DrawText(labelText, new Point(chartArea.Left + 5, 12));
+
+        // Fan curve
+        if ((_preview ?? CurveData) is { Length: 16 } data)
+        {
+            DrawCurve(context, chartArea, data);
+            DrawPoints(context, chartArea, data);
+        }
 
         // Disabled overlay - drawn when firmware is controlling fans (pwm_enable != 1)
         if (Disabled)
@@ -195,9 +200,8 @@ public class FanCurveChart : Control
         }
     }
 
-    private void DrawCurve(DrawingContext context, Rect area)
+    private void DrawCurve(DrawingContext context, Rect area, byte[] data)
     {
-        var data = CurveData!;
         var pen = new Pen(LineColor, 2);
 
         for (int i = 0; i < PointCount - 1; i++)
@@ -210,32 +214,31 @@ public class FanCurveChart : Control
         }
     }
 
-    private void DrawPoints(DrawingContext context, Rect area)
+    private void DrawPoints(DrawingContext context, Rect area, byte[] data)
     {
-        var data = CurveData!;
-        var pointBrush = LineColor;
-        var highlightBrush = new SolidColorBrush(Color.Parse("#FFFFFF"));
-
         for (int i = 0; i < PointCount; i++)
         {
-            double x = MapTempToX(data[i], area);
-            double y = MapFanToY(data[8 + i], area);
-
-            var brush = (i == _dragIndex) ? highlightBrush : pointBrush;
-            context.DrawEllipse(brush, null, new Point(x, y), PointRadius, PointRadius);
-
-            // Draw value tooltip for hovered/dragged point
-            if (i == _dragIndex)
-            {
-                var tipText = new FormattedText(
-                    $"{Helpers.TempHelper.FormatTemp(data[i])} → {data[8 + i]}%",
-                    System.Globalization.CultureInfo.InvariantCulture,
-                    FlowDirection.LeftToRight,
-                    new Typeface("Segoe UI, Ubuntu, sans-serif"),
-                    11, highlightBrush);
-                context.DrawText(tipText, new Point(x - tipText.Width / 2, y - PointRadius - tipText.Height - 2));
-            }
+            context.DrawEllipse(LineColor, PointPen, MapPoint(data, i, area), PointRadius, PointRadius);
         }
+
+        int index = _activeIndex;
+        if (index < 0)
+            return;
+
+        var point = MapPoint(data, index, area);
+        context.DrawEllipse(_preview == null ? LineColor : Brushes.White, ActivePen,
+            point, PointRadius + 2, PointRadius + 2);
+
+        var tip = new FormattedText(
+            $"{Helpers.TempHelper.FormatTemp(data[index])}, {data[8 + index]}%",
+            System.Globalization.CultureInfo.InvariantCulture, FlowDirection.LeftToRight,
+            new Typeface("Segoe UI, Ubuntu, sans-serif"), 12, Brushes.White);
+        double left = Math.Max(4, Math.Min(point.X - tip.Width / 2, Bounds.Width - tip.Width - 4));
+        double top = point.Y - tip.Height - 14;
+        if (top < area.Top + 20)
+            top = point.Y + 18;
+        context.FillRectangle(BackgroundBrush, new Rect(left - 4, top - 2, tip.Width + 8, tip.Height + 4));
+        context.DrawText(tip, new Point(left, top));
     }
 
     // Mouse interaction
@@ -246,46 +249,137 @@ public class FanCurveChart : Control
         if (CurveData is not { Length: 16 } || Disabled)
             return;
 
-        var pos = e.GetPosition(this);
-        var area = GetChartArea();
-
-        // Find closest point
-        _dragIndex = FindClosestPoint(pos, area);
-        if (_dragIndex >= 0)
+        if (e.GetCurrentPoint(this).Properties.PointerUpdateKind != PointerUpdateKind.LeftButtonPressed)
         {
-            e.Pointer.Capture(this);
-            InvalidateVisual();
+            ResetEdit();
+            return;
         }
+
+        if (_preview != null)
+        {
+            CommitEdit();
+            e.Handled = true;
+            return;
+        }
+
+        var pos = e.GetPosition(this);
+        _activeIndex = FindClosestPoint(pos, GetChartArea());
+        if (_activeIndex < 0)
+            return;
+
+        _dragStart = pos;
+        _preview = CurveData;
+        e.Pointer.Capture(this);
+        e.Handled = true;
+        InvalidateVisual();
     }
 
     protected override void OnPointerMoved(PointerEventArgs e)
     {
         base.OnPointerMoved(e);
-        if (_dragIndex < 0 || CurveData is not { Length: 16 })
+        if (Disabled || CurveData is not { Length: 16 })
             return;
 
+        if (_preview != null)
+        {
+            UpdatePreview(e);
+            return;
+        }
+
+        int index = FindClosestPoint(e.GetPosition(this), GetChartArea());
+        if (index != _activeIndex)
+        {
+            _activeIndex = index;
+            Cursor = index < 0 ? null : _moveCursor;
+            InvalidateVisual();
+        }
+    }
+
+    protected override void OnPointerReleased(PointerReleasedEventArgs e)
+    {
+        base.OnPointerReleased(e);
+        if (_dragStart == null || e.InitialPressMouseButton != MouseButton.Left)
+            return;
+
+        UpdatePreview(e);
+        _dragStart = null;
+        // A click leaves the point attached to the mouse until the next click.
+        if (_preview != CurveData || e.Pointer.Type != PointerType.Mouse)
+            CommitEdit();
+        e.Pointer.Capture(null);
+        e.Handled = true;
+    }
+
+    protected override void OnPointerExited(PointerEventArgs e)
+    {
+        base.OnPointerExited(e);
+        if (_dragStart == null)
+            ResetEdit();
+    }
+
+    protected override void OnPointerCaptureLost(PointerCaptureLostEventArgs e)
+    {
+        base.OnPointerCaptureLost(e);
+        if (_dragStart != null)
+            ResetEdit();
+    }
+
+    private void ResetEdit()
+    {
+        _activeIndex = -1;
+        _dragStart = null;
+        _preview = null;
+        Cursor = null;
+        InvalidateVisual();
+    }
+
+    private void CommitEdit()
+    {
+        if (_preview is { } data && !data.AsSpan().SequenceEqual(CurveData))
+        {
+            CurveData = data;
+            CurveChanged?.Invoke(this, data);
+        }
+        else
+            ResetEdit();
+    }
+
+    private void UpdatePreview(PointerEventArgs e)
+    {
         var pos = e.GetPosition(this);
         var area = GetChartArea();
-        var data = (byte[])CurveData!.Clone();
+        var curve = CurveData!;
+        if (_dragStart is { } start)
+        {
+            Vector delta = pos - start;
+            if (_preview == curve && delta.Length < 3)
+                return;
 
-        // Convert mouse position to temperature/fan values
-        int temp = XToTemp(pos.X, area);
-        int fan = YToFan(pos.Y, area);
+            // Keep the grab offset so a drag near a point does not make it jump.
+            pos = MapPoint(curve, _activeIndex, area) + delta;
+        }
 
-        // Clamp temperature: must be between neighbors
-        if (_dragIndex > 0)
-            temp = Math.Max(temp, data[_dragIndex - 1] + 1);
-        if (_dragIndex < PointCount - 1)
-            temp = Math.Min(temp, data[_dragIndex + 1] - 1);
+        _preview = MovePoint(curve, _activeIndex, XToTemp(pos.X, area), YToFan(pos.Y, area),
+            (e.KeyModifiers & KeyModifiers.Shift) != 0);
+        InvalidateVisual();
+    }
 
-        temp = Math.Clamp(temp, TempMin, TempMax);
+    internal static byte[] MovePoint(byte[] curve, int index, int temp, int fan, bool shiftHeld)
+    {
+        var data = (byte[])curve.Clone();
+        // A speed-only move keeps the temperatures, also equal ones from the firmware.
+        if (temp != data[index])
+        {
+            // Leave one degree for each point on either side.
+            temp = Math.Clamp(temp, TempMin + index, TempMax - (PointCount - 1 - index));
+            MoveLevel(data.AsSpan(0, PointCount), index, temp, 1);
+        }
         fan = Math.Clamp(fan, FanMin, FanMax);
 
         // SHIFT-drag: move all fan points by the same delta (upstream 667a3ea5)
-        bool shiftHeld = (e.KeyModifiers & Avalonia.Input.KeyModifiers.Shift) != 0;
         if (shiftHeld)
         {
-            int delta = fan - data[8 + _dragIndex];
+            int delta = fan - data[8 + index];
             for (int i = 0; i < PointCount; i++)
             {
                 int newFan = Math.Clamp(data[8 + i] + delta, FanMin, FanMax);
@@ -293,35 +387,18 @@ public class FanCurveChart : Control
             }
         }
         else
-        {
-            // Keep the curve monotonic non-decreasing.
-            int lo = FanMin, hi = FanMax;
-            if (_dragIndex > 0)
-                lo = data[8 + _dragIndex - 1];
-            if (_dragIndex < PointCount - 1)
-                hi = data[8 + _dragIndex + 1];
-            fan = Math.Clamp(fan, Math.Min(lo, hi), Math.Max(lo, hi));
-            data[8 + _dragIndex] = (byte)fan;
-        }
+            MoveLevel(data.AsSpan(PointCount), index, fan, 0);
 
-        data[_dragIndex] = (byte)temp;
-
-        CurveData = data;
-        InvalidateVisual();
+        return data;
     }
 
-    protected override void OnPointerReleased(PointerReleasedEventArgs e)
+    private static void MoveLevel(Span<byte> levels, int index, int value, int gap)
     {
-        base.OnPointerReleased(e);
-        if (_dragIndex >= 0)
-        {
-            e.Pointer.Capture(null);
-            _dragIndex = -1;
-            InvalidateVisual();
-
-            if (CurveData is { Length: 16 })
-                CurveChanged?.Invoke(this, CurveData);
-        }
+        levels[index] = (byte)value;
+        for (int i = index - 1; i >= 0 && levels[i] > levels[i + 1] - gap; i--)
+            levels[i] = (byte)(levels[i + 1] - gap);
+        for (int i = index + 1; i < levels.Length && levels[i] < levels[i - 1] + gap; i++)
+            levels[i] = (byte)(levels[i - 1] + gap);
     }
 
     // Coordinate mapping
@@ -330,6 +407,9 @@ public class FanCurveChart : Control
     {
         return new Rect(ChartMargin, 10, Bounds.Width - ChartMargin - 10, Bounds.Height - ChartMargin - 10);
     }
+
+    private static Point MapPoint(byte[] data, int index, Rect area) =>
+        new(MapTempToX(data[index], area), MapFanToY(data[8 + index], area));
 
     private static double MapTempToX(int temp, Rect area)
     {
@@ -360,7 +440,7 @@ public class FanCurveChart : Control
         if (CurveData is not { Length: 16 })
             return -1;
 
-        double minDist = PointRadius * 3; // Max grab distance
+        double minDist = PointRadius * 4; // Max grab distance
         int closest = -1;
 
         for (int i = 0; i < PointCount; i++)

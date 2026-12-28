@@ -122,6 +122,23 @@ public static class GpuSwitchTests
             Harness.AssertEqual("eco", Saved(), "Eco kept for next boot");
         });
 
+        Harness.Scenario("SwitchNow_UnbindStillRuns_IsNotReleased", sb =>
+        {
+            // The driver link is gone, but the kernel waits for a process that uses the GPU.
+            var gpu = new UnbindRecord("0000:01:00.0", "nvidia");
+            string proc = Path.Combine(sb.TempRoot, "proc", "4242");
+            Directory.CreateDirectory(proc);
+            File.WriteAllText(Path.Combine(proc, "cmdline"), "/usr/local/lib/ghelper/gpu-helper\0pci-unbind\0nvidia\00000:01:00.0\0");
+            try
+            { Harness.Assert(!DgpuDriver.TryUnbindFunction(gpu, 1000), "unbind still runs"); }
+            finally
+            { Directory.Delete(proc, true); }
+            Harness.Assert(DgpuDriver.TryUnbindFunction(gpu, 1000), "unbind ended");
+
+            Directory.CreateDirectory(Path.Combine(sb.TempRoot, "sys", "bus", "pci", "devices", gpu.Bdf, "driver"));
+            Harness.Assert(!DgpuDriver.TryUnbindFunction(gpu, 1000), "unbind refused, the driver is still bound");
+        });
+
         Harness.Scenario("SwitchNow_Pci_DriverReleased_BlocksWritten", sb =>
         {
             Pci(sb);
@@ -150,6 +167,18 @@ public static class GpuSwitchTests
             Harness.Assert(sb.ModprobePresent() && sb.UdevPresent(), "driver block written");
             Harness.Assert(!sb.Wmi.Calls.Any(c => c.Method == "SetGpuEco"), "no live dgpu_disable write");
         });
+
+        // amdgpu also drives the AMD iGPU: only an AMD dGPU on the bus may block it.
+        foreach (var (dgpu, blocked) in new[] { ("0x10de", false), ("0x1002", true), ("", false) })
+            Harness.Scenario($"AfterReboot_Wmi_Eco_Dgpu{dgpu}_AmdgpuBlocked{blocked}", sb =>
+            {
+                Wmi(sb, 1, false);
+                if (dgpu != "")
+                    Device(sb, "0000:03:00.0", dgpu, "0x030000", bootVga: "0");
+                Device(sb, "0000:65:00.0", "0x1002", "0x030000", bootVga: "1");
+                sb.Controller.ScheduleModeForReboot(GpuMode.Eco);
+                Harness.AssertEqual(blocked, File.ReadAllText(sb.ModprobePath).Contains("install amdgpu"), "amdgpu blocked");
+            });
 
         Harness.Scenario("AfterReboot_Wmi_Ultimate_LatchesMuxAndFlag", sb =>
         {

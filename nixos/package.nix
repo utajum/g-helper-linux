@@ -15,6 +15,11 @@
   addDriverRunpath,
   # gpu-helper dlopen()s libbpf for the eBPF GPU block
   libbpf,
+  coreutils,
+  gnugrep,
+  kmod,
+  systemd,
+  util-linux,
   # ghelper-audio build deps
   pkg-config,
   # wlr-randr build deps
@@ -79,6 +84,7 @@ rec {
     runtimeId = "linux-x64";
     selfContainedBuild = true;
     executables = [ "ghelper" ];
+    dotnetFlags = [ "-p:Version=${version}" ];
 
     runtimeDeps = [
       fontconfig
@@ -256,7 +262,7 @@ rec {
     # Mirrors build.sh, with its od/awk fallback instead of xxd.
     buildPhase = ''
       bpfDefine=""
-      if clang -O2 -g -Wall -target bpf -D__TARGET_ARCH_x86 \
+      if ${lib.getExe' clang.cc "clang"} -O2 -g -Wall -target bpf -D__TARGET_ARCH_x86 \
                -c bpf/ghelper_gpublock.bpf.c -o bpf/ghelper_gpublock.bpf.o; then
         {
           printf 'unsigned char gh_bpf_obj[] = {\n'
@@ -271,6 +277,7 @@ rec {
       fi
 
       cc -O2 -Wall -Wno-unused-result -DNDEBUG $bpfDefine \
+         '-DGH_HELPER_PATH="${lib.makeBinPath [ coreutils kmod systemd util-linux ]}:/run/current-system/sw/bin"' \
          -o gpu-helper gpu-helper.c \
          process_ops.c nvidia_ops.c pci_ops.c wmi_ops.c ec_ops.c msr_ops.c \
          lenovo_ops.c bpf_ops.c lsm_ops.c \
@@ -299,6 +306,9 @@ rec {
 
     installPhase = ''
       install -Dm755 $src $out/bin/gpu-block-helper.sh
+      substituteInPlace $out/bin/gpu-block-helper.sh \
+        --replace-fail 'PATH=/usr/sbin:/usr/bin:/sbin:/bin' 'PATH=${lib.makeBinPath [ coreutils gnugrep kmod systemd ]}' \
+        --replace-fail /bin/false ${coreutils}/bin/false
     '';
 
     meta = {
@@ -320,6 +330,9 @@ rec {
 
     installPhase = ''
       install -Dm755 $src $out/bin/ghelper-gpu-boot.sh
+      substituteInPlace $out/bin/ghelper-gpu-boot.sh \
+        --replace-fail /usr/local/lib/ghelper/gpu-helper ${gpu-helper}/bin/gpu-helper \
+        --replace-fail /bin/false ${coreutils}/bin/false
     '';
 
     meta = {

@@ -290,6 +290,14 @@ public class AzothOmni : Azoth
     }
 }
 
+public class AzothXOmni : AzothOmni
+{
+    public override string GetDisplayName()
+    {
+        return "ROG Azoth X (OMNI)";
+    }
+}
+
 public class AzothExtremeOmni : AzothOmni
 {
     public override string GetDisplayName()

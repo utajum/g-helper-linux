@@ -65,6 +65,7 @@ public static class KeyboardList
     public static AsusKeyboard? FromOmniPid(int pid) => pid switch
     {
         0x1A85 => new AzothOmni(),
+        0x1C25 => new AzothXOmni(),
         0x1B42 => new AzothExtremeOmni(),
         0x1CF1 => new AzothExtremeSEOmni(),
         0x1AB0 => new StrixScopeII96WirelessOmni(),

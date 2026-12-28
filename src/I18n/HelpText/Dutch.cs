@@ -129,7 +129,7 @@ internal static class Dutch
         ["ExtraWindow.buttonAppProfileAdd"] = "Voegt het gekozen programma toe aan de app-profielen. Zolang het draait, gebruikt G-Helper de modus die je ervoor kiest.",
         ["ExtraWindow.buttonAppProfileBrowse"] = "Kies een programmabestand op de schijf om als app-profiel toe te voegen.",
         ["ExtraWindow.buttonBatteryInfo"] = "Opent accudetails: gezondheid, ontwerp- en volle capaciteit, laadcycli en verbruik.",
-        ["ExtraWindow.checkLenovoConservation"] = "Stopt het laden rond 60% om de accu te beschermen als de laptop meestal aan het net hangt.",
+        ["ExtraWindow.checkLenovoConservation"] = "Stopt het laden rond 60-80% om de accu te beschermen als de laptop meestal aan het net hangt.",
         ["ExtraWindow.checkLenovoRapidCharge"] = "Laadt de accu sneller. De firmware zet de spaarstand uit als dit aan staat.",
         ["ExtraWindow.checkLenovoUsbCharging"] = "Houdt de USB-poorten onder stroom terwijl de laptop slaapt of uit is, zodat je een telefoon kunt laden.",
         ["ExtraWindow.checkNvidiaPowerdBattery"] = "Stopt de dienst nvidia-powerd (NVIDIA Dynamic Boost) op de accu om stroom te sparen. Op netstroom start hij weer.",
@@ -140,7 +140,7 @@ internal static class Dutch
 
         // Extra window: GPU
         ["ExtraWindow.checkEcoPersistent"] = "Zet Eco bij elke start opnieuw. Sommige firmware vergeet de Eco-instelling na een herstart.",
-        ["ExtraWindow.checkDgpuMonitor"] = "Leest de dGPU-temperatuur voor het hoofdvenster en het systeemvak. Zet uit om de dGPU te laten slapen (RTD3), want uitlezen maakt hem wakker.",
+        ["ExtraWindow.checkDgpuMonitor"] = "Leest de dGPU-temperatuur voor het hoofdvenster en het systeemvak. Zet uit om de dGPU eerder te laten slapen (RTD3).",
         ["ExtraWindow.checkPciGpuBackend"] = "Zet de dGPU uit met kerneltools: een blokkadelijst voor het stuurprogramma plus een udev-regel die de kaart verwijdert. Gebruik dit waar eBPF niet kan draaien.",
         ["ExtraWindow.checkBpfOptimized"] = "Voegt de knop voor de modus Geoptimaliseerd toe: Eco op de accu, Standaard op netstroom.",
         ["ExtraWindow.buttonGpuApps"] = "Opent de lijst met apps die de dGPU nog mogen gebruiken terwijl de eBPF-blokkade hem verbergt.",

@@ -129,7 +129,7 @@ internal static class Hindi
         ["ExtraWindow.buttonAppProfileAdd"] = "चुने गए प्रोग्राम को ऐप प्रोफ़ाइल में जोड़ता है। उसके चलते समय G-Helper आपका चुना मोड उपयोग करता है।",
         ["ExtraWindow.buttonAppProfileBrowse"] = "ऐप प्रोफ़ाइल के रूप में जोड़ने के लिए डिस्क से एक प्रोग्राम फ़ाइल चुनें।",
         ["ExtraWindow.buttonBatteryInfo"] = "बैटरी विवरण खोलता है: स्वास्थ्य, डिज़ाइन और पूरी चार्ज क्षमता, चार्ज चक्र और बिजली खपत।",
-        ["ExtraWindow.checkLenovoConservation"] = "जब लैपटॉप ज़्यादातर समय प्लग में रहता है, तब बैटरी बचाने के लिए लगभग 60% पर चार्जिंग रोकता है।",
+        ["ExtraWindow.checkLenovoConservation"] = "जब लैपटॉप ज़्यादातर समय प्लग में रहता है, तब बैटरी बचाने के लिए लगभग 60-80% पर चार्जिंग रोकता है।",
         ["ExtraWindow.checkLenovoRapidCharge"] = "बैटरी तेज़ी से चार्ज करता है। यह चालू होने पर फ़र्मवेयर संरक्षण मोड बंद कर देता है।",
         ["ExtraWindow.checkLenovoUsbCharging"] = "लैपटॉप के सोते या बंद रहते USB पोर्ट को बिजली देता रहता है, ताकि आप फ़ोन चार्ज कर सकें।",
         ["ExtraWindow.checkNvidiaPowerdBattery"] = "बिजली बचाने के लिए बैटरी पर nvidia-powerd सेवा (NVIDIA Dynamic Boost) रोकता है। AC पावर पर यह फिर शुरू होती है।",
@@ -140,7 +140,7 @@ internal static class Hindi
 
         // Extra window: GPU
         ["ExtraWindow.checkEcoPersistent"] = "हर शुरुआत पर Eco फिर से सेट करता है। कुछ फ़र्मवेयर रीबूट के बाद Eco सेटिंग भूल जाते हैं।",
-        ["ExtraWindow.checkDgpuMonitor"] = "मुख्य विंडो और ट्रे के लिए dGPU का तापमान पढ़ता है। dGPU को सोने (RTD3) देने के लिए बंद करें, क्योंकि पढ़ने से वह जाग जाता है।",
+        ["ExtraWindow.checkDgpuMonitor"] = "मुख्य विंडो और ट्रे के लिए dGPU का तापमान पढ़ता है। dGPU को जल्दी सोने (RTD3) देने के लिए बंद करें।",
         ["ExtraWindow.checkPciGpuBackend"] = "कर्नेल टूल से dGPU बंद करता है: ड्राइवर ब्लॉक सूची और एक udev नियम जो कार्ड हटाता है। जहाँ eBPF नहीं चल सकता वहाँ इसका उपयोग करें।",
         ["ExtraWindow.checkBpfOptimized"] = "अनुकूलित मोड बटन जोड़ता है: बैटरी पर Eco, AC पावर पर स्टैंडर्ड।",
         ["ExtraWindow.buttonGpuApps"] = "उन ऐप की सूची खोलता है जो eBPF ब्लॉक से dGPU छिपे होने पर भी उसका उपयोग कर सकते हैं।",

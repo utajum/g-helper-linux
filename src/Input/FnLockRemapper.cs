@@ -810,7 +810,9 @@ public sealed class FnLockRemapper : IDisposable
         // a stray MSC without a matching KEY is harmless to consumers.
         if (ev.type == EvdevInterop.EV_MSC)
         {
-            if (ev.code == EvdevInterop.MSC_SCAN)
+            // PS/2 scan codes overlap the ASUS event codes (Q = 16, D = 32, left Alt = 56).
+            if (ev.code == EvdevInterop.MSC_SCAN
+                && !_devices.Exists(d => d.Fd == fd && d.BusType == EvdevInterop.BUS_I8042))
                 _lastScanByFd[fd] = ev.value;
             EmitEvent(ev);
             return;

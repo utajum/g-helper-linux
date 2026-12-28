@@ -48,3 +48,15 @@ namespace GHelper.Linux
         public static ModeControlStub? Mode => null;
     }
 }
+
+namespace GHelper.Linux.Input
+{
+    // FnLockRemapper sends the laptop hotkeys it catches to these.
+    internal static class InputDispatcher
+    {
+        public static void RaiseHotkeyFromFnLock(int eventCode) { }
+        public static void RaiseKeyBindingFromFnLock(string bindingName) { }
+        public static void RaiseKeyBindingReleaseFromFnLock(string bindingName) { }
+        public static void RaiseActionFromFnLock(string action) { }
+    }
+}

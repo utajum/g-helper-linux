@@ -129,7 +129,7 @@ internal static class Malay
         ["ExtraWindow.buttonAppProfileAdd"] = "Menambah program terpilih ke profil aplikasi. Semasa ia berjalan, G-Helper menggunakan mod yang anda pilih untuknya.",
         ["ExtraWindow.buttonAppProfileBrowse"] = "Pilih fail program dari cakera untuk ditambah sebagai profil aplikasi.",
         ["ExtraWindow.buttonBatteryInfo"] = "Membuka butiran bateri: kesihatan, kapasiti reka bentuk dan kapasiti cas penuh, kitaran cas dan penggunaan kuasa.",
-        ["ExtraWindow.checkLenovoConservation"] = "Menghentikan pengecasan pada kira-kira 60% untuk melindungi bateri jika komputer riba hampir selalu disambung ke kuasa.",
+        ["ExtraWindow.checkLenovoConservation"] = "Menghentikan pengecasan pada kira-kira 60-80% untuk melindungi bateri jika komputer riba hampir selalu disambung ke kuasa.",
         ["ExtraWindow.checkLenovoRapidCharge"] = "Mengecas bateri lebih pantas. Perisian tegar mematikan mod pemuliharaan apabila pilihan ini hidup.",
         ["ExtraWindow.checkLenovoUsbCharging"] = "Mengekalkan kuasa port USB semasa komputer riba tidur atau mati, supaya anda boleh mengecas telefon.",
         ["ExtraWindow.checkNvidiaPowerdBattery"] = "Menghentikan perkhidmatan nvidia-powerd (NVIDIA Dynamic Boost) semasa bateri untuk menjimatkan kuasa. Ia bermula semula semasa kuasa AC.",
@@ -140,7 +140,7 @@ internal static class Malay
 
         // Extra window: GPU
         ["ExtraWindow.checkEcoPersistent"] = "Menetapkan Eco semula pada setiap permulaan. Sesetengah perisian tegar melupakan tetapan Eco selepas but semula.",
-        ["ExtraWindow.checkDgpuMonitor"] = "Membaca suhu dGPU untuk tetingkap utama dan dulang. Matikan supaya dGPU boleh tidur (RTD3), kerana bacaan membangunkannya.",
+        ["ExtraWindow.checkDgpuMonitor"] = "Membaca suhu dGPU untuk tetingkap utama dan dulang. Matikan supaya dGPU tidur lebih awal (RTD3).",
         ["ExtraWindow.checkPciGpuBackend"] = "Mematikan dGPU dengan alat kernel: senarai sekatan pemacu serta peraturan udev yang mengeluarkan kad. Gunakannya di mana eBPF tidak dapat berjalan.",
         ["ExtraWindow.checkBpfOptimized"] = "Menambah butang mod Dioptimumkan: Eco semasa bateri, Standard semasa kuasa AC.",
         ["ExtraWindow.buttonGpuApps"] = "Membuka senarai aplikasi yang masih boleh menggunakan dGPU semasa ia disembunyikan oleh sekatan eBPF.",

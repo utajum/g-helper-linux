@@ -30,8 +30,9 @@ public class LinuxNvidiaGpuControl : IGpuControl
     public LinuxNvidiaGpuControl()
     {
         _hwmonDir = SysfsHelper.FindHwmonByName("nvidia");
-        _gpuName = QueryGpuName();
-        _available = !string.IsNullOrEmpty(_gpuName);
+        _gpuName = ReadGpuName();
+        // Without nvidia-smi the GPU load poll fails until GpuQueryGate holds every GPU query.
+        _available = !string.IsNullOrEmpty(_gpuName) && HasNvidiaSmi();
 
         if (_available)
         {
@@ -39,7 +40,7 @@ public class LinuxNvidiaGpuControl : IGpuControl
         }
         else
         {
-            Helpers.Logger.WriteLine("NVIDIA GPU not available (nvidia-smi not found or no GPU)");
+            Helpers.Logger.WriteLine("NVIDIA GPU not available (driver not loaded, nvidia-smi not found or no GPU)");
         }
     }
 
@@ -63,7 +64,7 @@ public class LinuxNvidiaGpuControl : IGpuControl
             return -1;
         if (!Directory.Exists("/sys/module/nvidia"))
             return -1;
-        if (ShouldSkipDgpuTelemetry())
+        if (ShouldSkipDgpuPoll())
             return -1;
         if (!Helpers.AppConfig.IsNotFalse("dgpu_monitor"))
             return -1;
@@ -87,12 +88,17 @@ public class LinuxNvidiaGpuControl : IGpuControl
                 SysfsHelper.GpuHelperPath, new[] { "nvml-temp" }, allowPkexec: false);
             if (string.IsNullOrWhiteSpace(output))
                 return -1;
+            int temp = -1;
             foreach (var token in output.Split(' ', StringSplitOptions.RemoveEmptyEntries))
             {
-                if (token.StartsWith("temp=", StringComparison.Ordinal) &&
-                    int.TryParse(token.AsSpan(5), out int t) && t > 0)
-                    return t;
+                if (!int.TryParse(token.AsSpan(token.IndexOf('=') + 1), out int value) || value <= 0)
+                    continue;
+                if (token.StartsWith("temp=", StringComparison.Ordinal))
+                    temp = value;
+                else if (token.StartsWith("util=", StringComparison.Ordinal))
+                    NoteDgpuLoad(Environment.TickCount64);
             }
+            return temp;
         }
         catch { }
         return -1;
@@ -272,6 +278,12 @@ public class LinuxNvidiaGpuControl : IGpuControl
     /// </summary>
     public void ApplyGpuSettings(int powerW, int clockLockMhz) => ApplyAll(powerW, clockLockMhz, null, null);
 
+    /// <summary>True after this session set a GPU clock lock, until a reset.</summary>
+    public bool HasClockLock { get; private set; }
+
+    /// <summary>True after this session set clock offsets, until a reset to 0.</summary>
+    public bool HasClockOffsets { get; private set; }
+
     // interactive: false for auto-apply paths (startup, mode change) so a
     // broken sudoers degrades to a logged skip instead of an auth dialog.
     public void ApplyAll(int? powerW, int clockLockMhz, int? coreOffsetMhz, int? memOffsetMhz, bool interactive = true)
@@ -301,6 +313,7 @@ public class LinuxNvidiaGpuControl : IGpuControl
             cmdCount++;
             int lock_ = Math.Clamp(clockLockMhz, 200, 3000);
             var r = SysfsHelper.RunSudoOrPkexec(SysfsHelper.GpuHelperPath, new[] { "smi", "-lgc", $"0,{lock_}" }, allowPkexec: interactive);
+            HasClockLock |= r != null;
             if (r != null)
                 okCount++;
             else
@@ -310,6 +323,7 @@ public class LinuxNvidiaGpuControl : IGpuControl
         {
             cmdCount++;
             var r = SysfsHelper.RunSudoOrPkexec(SysfsHelper.GpuHelperPath, new[] { "smi", "-rgc" }, allowPkexec: interactive);
+            HasClockLock &= r == null;
             if (r != null)
                 okCount++;
             else
@@ -336,6 +350,7 @@ public class LinuxNvidiaGpuControl : IGpuControl
                     okCount++;
                     nvmlResult = stdout;
                     LastApplyResetRequired = false;
+                    HasClockOffsets = reqCore != 0 || reqMem != 0;
                     Helpers.Logger.WriteLine($"NVIDIA: nvml-clocks => {nvmlResult}");
                 }
                 else
@@ -387,6 +402,7 @@ public class LinuxNvidiaGpuControl : IGpuControl
     private void HandleResetRequired(int reqCore, int reqMem)
     {
         LastApplyResetRequired = true;
+        HasClockOffsets = false;
 
         if (reqCore != 0 || reqMem != 0)
         {
@@ -437,7 +453,10 @@ public class LinuxNvidiaGpuControl : IGpuControl
 
     public void InvalidateNvmlCache() => _nvmlCacheAt = DateTime.MinValue;
 
-    private NvmlInfo? QueryNvmlInfo()
+    /// <summary>Wakes a sleeping dGPU once to read what it supports. False when that is known already, or the dGPU is hidden.</summary>
+    public bool WakeForInfo() => _nvmlCache == null && !GpuQueryGate.IsPaused && QueryNvmlInfo(wake: true) != null;
+
+    private NvmlInfo? QueryNvmlInfo(bool wake = false)
     {
         if (!_available)
             return null;
@@ -445,7 +464,7 @@ public class LinuxNvidiaGpuControl : IGpuControl
             return _nvmlCache;
         // Don't wake a suspended or idle dGPU to refresh NVML info; serve the
         // last cache (applied offsets/ranges stay valid across suspend) or null.
-        if (ShouldSkipDgpuTelemetry())
+        if (!wake && ShouldSkipDgpuTelemetry())
             return _nvmlCache;
         if (!NvidiaProcessScanner.EnsureHelper())
             return null;
@@ -717,11 +736,17 @@ public class LinuxNvidiaGpuControl : IGpuControl
         return list.Count > 0 ? string.Join(", ", list) : null;
     }
 
+    private bool _memClockLocked;
+
     /// <summary>Lock or reset VRAM (memory) clocks. mhz &lt;= 0 resets (-rmc).</summary>
     public void ApplyMemClockLock(int mhz, bool interactive = true)
     {
         if (!_available || !NvidiaProcessScanner.EnsureHelper())
             return;
+        // On a mode change, a reset with no lock from this session would only wake a sleeping dGPU.
+        if (mhz <= 0 && !interactive && !_memClockLocked && IsDgpuSuspended())
+            return;
+        _memClockLocked = mhz > 0;
         if (mhz > 0)
             SysfsHelper.RunSudoOrPkexec(SysfsHelper.GpuHelperPath, new[] { "smi", "-lmc", $"0,{mhz}" }, allowPkexec: interactive);
         else
@@ -743,11 +768,29 @@ public class LinuxNvidiaGpuControl : IGpuControl
 
     // Private helpers
 
-    private string? QueryGpuName()
+    /// <summary>GPU name from the driver's /proc entry: it is there while the dGPU sleeps, and reading it does not wake the dGPU.</summary>
+    private static string? ReadGpuName()
     {
-        var output = RunNvidiaSmi("--query-gpu=name", "--format=csv,noheader");
-        return output?.Trim();
+        try
+        {
+            string root = SysfsHelper.HostPath("/proc/driver/nvidia/gpus");
+            if (!Directory.Exists(root))
+                return null;
+            foreach (string gpu in Directory.GetDirectories(root).Order())
+                foreach (string line in File.ReadLines(Path.Combine(gpu, "information")))
+                    if (line.StartsWith("Model:", StringComparison.Ordinal))
+                        return line["Model:".Length..].Trim();
+        }
+        catch (Exception ex)
+        {
+            Helpers.Logger.WriteLine($"NVIDIA: GPU name not readable: {ex.Message}");
+        }
+        return null;
     }
+
+    private static bool HasNvidiaSmi() =>
+        (Environment.GetEnvironmentVariable("PATH") ?? "").Split(':')
+            .Any(dir => dir.Length > 0 && File.Exists(Path.Combine(dir, "nvidia-smi")));
 
     // Circuit breaker: when the dGPU is wedged/absent, nvidia-smi hangs until its
     // timeout on every call. Without this, pollers (tray, Fans live readout) keep
@@ -806,6 +849,43 @@ public class LinuxNvidiaGpuControl : IGpuControl
         // usage_count=0: no client holds the GPU, suspend is pending.
         return SysfsHelper.ReadInt(Path.Combine(powerDir, "runtime_usage"), -1) == 0;
     }
+
+    // The driver suspends an idle dGPU about 20 s after the last query.
+    private const long PollPauseMs = 30_000;
+    private const long MinPollMs = 60_000;
+    private const long MaxPollMs = 600_000;
+    private static long _pollMs = MinPollMs;
+    private static long _pollUntil = Environment.TickCount64 + MinPollMs;
+    private static long _pauseUntil;
+
+    /// <summary>True when the temperature poll must skip the dGPU. Kernels without
+    /// CONFIG_PM_ADVANCED_DEBUG (Arch, Fedora) have no runtime_usage, so there the poll
+    /// pauses when the dGPU has no load, to let it suspend. A dGPU that stays awake is in
+    /// use, so the next pause comes later.</summary>
+    public static bool ShouldSkipDgpuPoll() => ShouldSkipDgpuPoll(Environment.TickCount64);
+
+    internal static bool ShouldSkipDgpuPoll(long now)
+    {
+        if (ShouldSkipDgpuTelemetry())
+        {
+            _pollMs = MinPollMs;
+            _pollUntil = 0;
+            return true;
+        }
+        string? powerDir = Path.GetDirectoryName(_rtStatusPath);
+        if (powerDir == null || File.Exists(Path.Combine(powerDir, "runtime_usage"))
+            || SysfsHelper.ReadAttribute(Path.Combine(powerDir, "control")) != "auto")
+            return false;
+        if (now >= _pollUntil)
+        {
+            _pauseUntil = now + PollPauseMs;
+            _pollUntil = _pauseUntil + _pollMs;
+            _pollMs = Math.Min(_pollMs * 2, MaxPollMs);
+        }
+        return now < _pauseUntil;
+    }
+
+    internal static void NoteDgpuLoad(long now) => _pollUntil = Math.Max(_pollUntil, now + _pollMs);
 
     /// <summary>
     /// Clear the nvidia-smi circuit breaker. Called when the dGPU comes back so

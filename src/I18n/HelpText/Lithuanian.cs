@@ -129,7 +129,7 @@ internal static class Lithuanian
         ["ExtraWindow.buttonAppProfileAdd"] = "Prideda pasirinktą programą prie programų profilių. Kol ji veikia, G-Helper naudoja jai pasirinktą režimą.",
         ["ExtraWindow.buttonAppProfileBrowse"] = "Pasirinkite programos failą diske, kad pridėtumėte jį kaip programos profilį.",
         ["ExtraWindow.buttonBatteryInfo"] = "Atidaro baterijos informaciją: būklė, projektinė ir pilno įkrovimo talpa, įkrovimo ciklai ir sąnaudos.",
-        ["ExtraWindow.checkLenovoConservation"] = "Sustabdo įkrovimą ties maždaug 60%, kad apsaugotų bateriją, kai nešiojamasis kompiuteris beveik visada prijungtas prie tinklo.",
+        ["ExtraWindow.checkLenovoConservation"] = "Sustabdo įkrovimą ties maždaug 60-80%, kad apsaugotų bateriją, kai nešiojamasis kompiuteris beveik visada prijungtas prie tinklo.",
         ["ExtraWindow.checkLenovoRapidCharge"] = "Įkrauna bateriją greičiau. Programinė aparatinė įranga išjungia tausojimo režimą, kai tai įjungta.",
         ["ExtraWindow.checkLenovoUsbCharging"] = "Palaiko USB prievadų maitinimą, kol nešiojamasis kompiuteris miega arba išjungtas, kad galėtumėte įkrauti telefoną.",
         ["ExtraWindow.checkNvidiaPowerdBattery"] = "Sustabdo nvidia-powerd paslaugą (NVIDIA Dynamic Boost) veikiant iš baterijos, kad taupytų energiją. Ji vėl paleidžiama su tinklo maitinimu.",
@@ -140,7 +140,7 @@ internal static class Lithuanian
 
         // Extra window: GPU
         ["ExtraWindow.checkEcoPersistent"] = "Kiekvieno paleidimo metu vėl nustato Eco. Kai kuri programinė aparatinė įranga po paleidimo iš naujo pamiršta Eco nustatymą.",
-        ["ExtraWindow.checkDgpuMonitor"] = "Nuskaito dGPU temperatūrą pagrindiniam langui ir dėklui. Išjunkite, kad dGPU galėtų užmigti (RTD3), nes nuskaitymas jį pažadina.",
+        ["ExtraWindow.checkDgpuMonitor"] = "Nuskaito dGPU temperatūrą pagrindiniam langui ir dėklui. Išjunkite, kad dGPU greičiau užmigtų (RTD3).",
         ["ExtraWindow.checkPciGpuBackend"] = "Išjungia dGPU branduolio įrankiais: tvarkyklės blokavimo sąrašas ir udev taisyklė, kuri pašalina plokštę. Naudokite ten, kur eBPF negali veikti.",
         ["ExtraWindow.checkBpfOptimized"] = "Prideda režimo Optimizuotas mygtuką: Eco su baterija, Standartinis su tinklo maitinimu.",
         ["ExtraWindow.buttonGpuApps"] = "Atidaro sąrašą programų, kurios vis dar gali naudoti dGPU, kol eBPF blokavimas jį slepia.",

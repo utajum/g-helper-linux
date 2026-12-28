@@ -177,8 +177,8 @@ public static class LenovoFeatures
             {
                 if (LenovoSysfs.FanTargetHwmon() != null)
                     ResetFanTargets();
-                else if (fanModePath != null && savedFanMode >= 0)
-                    SysfsHelper.WriteInt(fanModePath, savedFanMode);
+                else if (fanModePath != null)
+                    SysfsHelper.WriteInt(fanModePath, LenovoDetection.FanModeAfterCleaning(savedFanMode));
                 _dustCleanRunning = false;
                 Helpers.Logger.WriteLine("LenovoFeatures: dust cleaning done, fans back to auto");
                 onDone?.Invoke();

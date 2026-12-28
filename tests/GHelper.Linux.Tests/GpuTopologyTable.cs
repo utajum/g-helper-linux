@@ -53,6 +53,29 @@ public static class GpuTopologyTable
             Suspended(sb, Nvidia);
         }, true, false, Nvidia, Nvidia, "suspended", GpuBackendKind.Ebpf),
 
+        new("AMD iGPU + NVIDIA with boot_vga=1, ASUS G14 hybrid", sb =>
+        {
+            sb.WriteFakeAsusPlatform();
+            sb.WriteFakeHybridBootVgaNvidia();
+            Suspended(sb, Nvidia);
+        }, true, false, Nvidia, Nvidia, "suspended", GpuBackendKind.Ebpf),
+
+        new("AMD iGPU and NVIDIA both with boot_vga=1, panel on NVIDIA", sb =>
+        {
+            sb.WriteFakeAsusPlatform();
+            sb.WriteFakeAmdIgpuDevice();
+            sb.WriteFakeNvidiaOnlyGpu();
+        }, true, false, Nvidia, null, "active", GpuBackendKind.Ebpf),
+
+        new("NVIDIA boot_vga=1 without DRM, no panel detected", sb =>
+        {
+            sb.WriteFakeAsusPlatform();
+            sb.WriteFakeNvidiaPciDevice();
+            File.WriteAllText(Path.Combine(sb.TempRoot, "sys", "bus", "pci", "devices", Nvidia, "boot_vga"), "1\n");
+            sb.WriteFakeAmdIgpuDevice();
+            Suspended(sb, Nvidia);
+        }, true, false, Nvidia, null, "suspended", GpuBackendKind.Ebpf),
+
         new("Intel iGPU + NVIDIA, generic", sb =>
         {
             sb.WriteFakeIntelIgpuDevice();

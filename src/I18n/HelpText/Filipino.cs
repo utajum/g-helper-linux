@@ -129,7 +129,7 @@ internal static class Filipino
         ["ExtraWindow.buttonAppProfileAdd"] = "Idinadagdag ang napiling program sa mga app profile. Habang tumatakbo ito, ginagamit ng G-Helper ang mode na pinili mo para dito.",
         ["ExtraWindow.buttonAppProfileBrowse"] = "Pumili ng program file mula sa disk para idagdag bilang app profile.",
         ["ExtraWindow.buttonBatteryInfo"] = "Binubuksan ang detalye ng baterya: kalusugan, design at full charge capacity, charge cycle at power draw.",
-        ["ExtraWindow.checkLenovoConservation"] = "Humihinto sa pag-charge sa mga 60% para protektahan ang baterya kapag halos laging naka-saksak ang laptop.",
+        ["ExtraWindow.checkLenovoConservation"] = "Humihinto sa pag-charge sa mga 60-80% para protektahan ang baterya kapag halos laging naka-saksak ang laptop.",
         ["ExtraWindow.checkLenovoRapidCharge"] = "Mas mabilis na nagcha-charge ng baterya. Pinapatay ng firmware ang conservation mode kapag naka-on ito.",
         ["ExtraWindow.checkLenovoUsbCharging"] = "Pinapanatiling may kuryente ang mga USB port habang naka-sleep o naka-off ang laptop, para makapag-charge ka ng telepono.",
         ["ExtraWindow.checkNvidiaPowerdBattery"] = "Pinapahinto ang nvidia-powerd service (NVIDIA Dynamic Boost) kapag naka-baterya para makatipid ng kuryente. Magsisimula ulit ito kapag naka-saksak.",
@@ -140,7 +140,7 @@ internal static class Filipino
 
         // Extra window: GPU
         ["ExtraWindow.checkEcoPersistent"] = "Itinatakda ulit ang Eco sa bawat pagbukas. May firmware na nakakalimot sa Eco setting pagkatapos ng reboot.",
-        ["ExtraWindow.checkDgpuMonitor"] = "Binabasa ang temperatura ng dGPU para sa main window at tray. I-off para makatulog ang dGPU (RTD3), dahil ginigising ito ng pagbasa.",
+        ["ExtraWindow.checkDgpuMonitor"] = "Binabasa ang temperatura ng dGPU para sa main window at tray. I-off para mas maagang makatulog ang dGPU (RTD3).",
         ["ExtraWindow.checkPciGpuBackend"] = "Pinapatay ang dGPU gamit ang kernel tools: driver block list at udev rule na nag-aalis ng card. Gamitin ito kung saan hindi gumagana ang eBPF.",
         ["ExtraWindow.checkBpfOptimized"] = "Idinadagdag ang button ng Optimized na mode: Eco sa baterya, Standard kapag naka-saksak.",
         ["ExtraWindow.buttonGpuApps"] = "Binubuksan ang listahan ng mga app na puwede pang gumamit ng dGPU habang nakatago ito dahil sa eBPF block.",

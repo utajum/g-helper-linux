@@ -129,7 +129,7 @@ internal static class Slovenian
         ["ExtraWindow.buttonAppProfileAdd"] = "Doda izbrani program v profile aplikacij. Ko teče, G-Helper uporablja način, ki ga izberete zanj.",
         ["ExtraWindow.buttonAppProfileBrowse"] = "Izberite datoteko programa na disku in jo dodajte kot profil aplikacije.",
         ["ExtraWindow.buttonBatteryInfo"] = "Odpre podrobnosti o bateriji: stanje, načrtovano in polno zmogljivost, cikle polnjenja in porabo.",
-        ["ExtraWindow.checkLenovoConservation"] = "Ustavi polnjenje pri približno 60%, da zaščiti baterijo, ko je prenosnik skoraj vedno priklopljen.",
+        ["ExtraWindow.checkLenovoConservation"] = "Ustavi polnjenje pri približno 60-80%, da zaščiti baterijo, ko je prenosnik skoraj vedno priklopljen.",
         ["ExtraWindow.checkLenovoRapidCharge"] = "Polni baterijo hitreje. Strojna programska oprema izklopi varčevalni način, ko je to vklopljeno.",
         ["ExtraWindow.checkLenovoUsbCharging"] = "Ohranja napajanje vrat USB, ko prenosnik spi ali je izklopljen, da lahko napolnite telefon.",
         ["ExtraWindow.checkNvidiaPowerdBattery"] = "Ustavi storitev nvidia-powerd (NVIDIA Dynamic Boost) na bateriji, da varčuje z energijo. Na omrežju se znova zažene.",
@@ -140,7 +140,7 @@ internal static class Slovenian
 
         // Extra window: GPU
         ["ExtraWindow.checkEcoPersistent"] = "Ob vsakem zagonu znova nastavi Eco. Nekatera strojna programska oprema po ponovnem zagonu pozabi nastavitev Eco.",
-        ["ExtraWindow.checkDgpuMonitor"] = "Bere temperaturo dGPU za glavno okno in sistemsko vrstico. Izklopite, da dGPU lahko spi (RTD3), ker jo branje zbudi.",
+        ["ExtraWindow.checkDgpuMonitor"] = "Bere temperaturo dGPU za glavno okno in sistemsko vrstico. Izklopite, da dGPU prej zaspi (RTD3).",
         ["ExtraWindow.checkPciGpuBackend"] = "Izklopi dGPU z orodji jedra: s seznamom blokiranih gonilnikov in pravilom udev, ki kartico odstrani. Uporabite ga tam, kjer eBPF ne more delovati.",
         ["ExtraWindow.checkBpfOptimized"] = "Doda gumb načina Optimiziran: Eco na bateriji, Standardni na omrežju.",
         ["ExtraWindow.buttonGpuApps"] = "Odpre seznam aplikacij, ki lahko dGPU še uporabljajo, medtem ko jo blokada eBPF skriva.",

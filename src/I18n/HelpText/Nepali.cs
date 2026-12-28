@@ -129,7 +129,7 @@ internal static class Nepali
         ["ExtraWindow.buttonAppProfileAdd"] = "छानिएको प्रोग्राम एप प्रोफाइलमा थप्छ। यो चलिरहँदा G-Helper ले तपाईंले छानेको मोड प्रयोग गर्छ।",
         ["ExtraWindow.buttonAppProfileBrowse"] = "एप प्रोफाइलका रूपमा थप्न डिस्कबाट प्रोग्राम फाइल छान्नुहोस्।",
         ["ExtraWindow.buttonBatteryInfo"] = "ब्याट्री विवरण खोल्छ: स्वास्थ्य, डिजाइन र पूरा चार्ज क्षमता, चार्ज चक्र र बिजुली खपत।",
-        ["ExtraWindow.checkLenovoConservation"] = "ल्यापटप प्रायः सधैं प्लगमा हुँदा ब्याट्री जोगाउन करिब 60% मा चार्ज रोक्छ।",
+        ["ExtraWindow.checkLenovoConservation"] = "ल्यापटप प्रायः सधैं प्लगमा हुँदा ब्याट्री जोगाउन करिब 60-80% मा चार्ज रोक्छ।",
         ["ExtraWindow.checkLenovoRapidCharge"] = "ब्याट्री छिटो चार्ज गर्छ। यो सक्रिय हुँदा फर्मवेयरले संरक्षण मोड बन्द गर्छ।",
         ["ExtraWindow.checkLenovoUsbCharging"] = "ल्यापटप सुतेको वा बन्द हुँदा पनि USB पोर्टमा बिजुली राख्छ, ताकि तपाईं फोन चार्ज गर्न सक्नुहुन्छ।",
         ["ExtraWindow.checkNvidiaPowerdBattery"] = "बिजुली बचाउन ब्याट्रीमा nvidia-powerd सेवा (NVIDIA Dynamic Boost) रोक्छ। AC पावरमा यो फेरि सुरु हुन्छ।",
@@ -140,7 +140,7 @@ internal static class Nepali
 
         // Extra window: GPU
         ["ExtraWindow.checkEcoPersistent"] = "हरेक सुरुवातमा फेरि Eco सेट गर्छ। केही फर्मवेयरले रिबुटपछि Eco सेटिङ बिर्सन्छन्।",
-        ["ExtraWindow.checkDgpuMonitor"] = "मुख्य विन्डो र ट्रेका लागि dGPU को तापक्रम पढ्छ। dGPU लाई सुत्न (RTD3) दिन बन्द गर्नुहोस्, किनकि पढ्दा यो ब्युँझन्छ।",
+        ["ExtraWindow.checkDgpuMonitor"] = "मुख्य विन्डो र ट्रेका लागि dGPU को तापक्रम पढ्छ। dGPU लाई छिटो सुत्न (RTD3) दिन बन्द गर्नुहोस्।",
         ["ExtraWindow.checkPciGpuBackend"] = "कर्नेल उपकरणले dGPU बन्द गर्छ: ड्राइभर ब्लक सूची र कार्ड हटाउने एउटा udev नियम। जहाँ eBPF चल्न सक्दैन त्यहाँ यसको प्रयोग गर्नुहोस्।",
         ["ExtraWindow.checkBpfOptimized"] = "अनुकूलित मोडको बटन थप्छ: ब्याट्रीमा Eco, AC पावरमा स्ट्यान्डर्ड।",
         ["ExtraWindow.buttonGpuApps"] = "eBPF ब्लकले dGPU लुकाएको बेला पनि यसलाई प्रयोग गर्न सक्ने एपहरूको सूची खोल्छ।",

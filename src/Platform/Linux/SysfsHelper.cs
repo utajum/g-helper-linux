@@ -1,3 +1,5 @@
+using System.Text.RegularExpressions;
+
 namespace GHelper.Linux.Platform.Linux;
 
 /// <summary>
@@ -29,16 +31,16 @@ public static class SysfsHelper
     public const string AsusWmiPlatform = "/sys/devices/platform/asus-nb-wmi";
     public const string AsusBusPlatform = "/sys/bus/platform/devices/asus-nb-wmi";
     public const string FirmwareAttributes = "/sys/class/firmware-attributes/asus-armoury/attributes";
-    public const string PowerSupply = "/sys/class/power_supply";
+    public static readonly string PowerSupply = HostPath("/sys/class/power_supply");
     public const string Backlight = "/sys/class/backlight";
-    public const string Leds = "/sys/class/leds";
+    public static readonly string Leds = HostPath("/sys/class/leds");
     public const string Thermal = "/sys/class/thermal";
     public const string Hwmon = "/sys/class/hwmon";
     public const string CpuFreq = "/sys/devices/system/cpu/cpufreq";
     public const string IntelPstate = "/sys/devices/system/cpu/intel_pstate";
     public const string DmiId = "/sys/class/dmi/id";
-    public const string PlatformProfile = "/sys/firmware/acpi/platform_profile";
-    public const string PlatformProfileChoices = "/sys/firmware/acpi/platform_profile_choices";
+    public static readonly string PlatformProfile = HostPath("/sys/firmware/acpi/platform_profile");
+    public static readonly string PlatformProfileChoices = HostPath("/sys/firmware/acpi/platform_profile_choices");
     public const string PcieAspm = "/sys/module/pcie_aspm/parameters/policy";
 
     // Firmware-attributes path resolution cache
@@ -344,6 +346,16 @@ public static class SysfsHelper
         catch { return null; }
     }
 
+    /// <summary>Text that a firmware gives as a byte buffer: the kernel shows "SMP" as "0x53 0x4D 0x50 0x00",
+    /// cut at 63 characters. Other text stays as it is.</summary>
+    internal static string? DecodeHexBytes(string? text)
+    {
+        if (text == null || !Regex.IsMatch(text, "^0x[0-9A-F]{2}( 0x[0-9A-F]{2})*( 0?x?[0-9A-F]?)?$"))
+            return text;
+        var bytes = Regex.Matches(text, "0x([0-9A-F]{2})").Select(m => (char)Convert.ToByte(m.Groups[1].Value, 16));
+        return new string(bytes.TakeWhile(c => c != 0).ToArray()).Trim();
+    }
+
     /// <summary>
     /// Read the asus-armoury <c>possible_values</c> companion file for a
     /// given attribute. Returns null when the attr isn't present, returns
@@ -628,6 +640,15 @@ public static class SysfsHelper
             Helpers.Logger.WriteLine("SysfsHelper.FindBattery() failed", ex);
         }
         return null;
+    }
+
+    /// <summary>Full and design capacity of a battery. A battery reports energy
+    /// (uWh) or charge (uAh), never both. -1 when missing.</summary>
+    public static (int Full, int Design, string Unit) ReadBatteryCapacity(string batteryDir)
+    {
+        bool energy = File.Exists(Path.Combine(batteryDir, "energy_full"));
+        string name = Path.Combine(batteryDir, energy ? "energy_full" : "charge_full");
+        return (ReadInt(name), ReadInt(name + "_design"), energy ? "Wh" : "Ah");
     }
 
     /// <summary>

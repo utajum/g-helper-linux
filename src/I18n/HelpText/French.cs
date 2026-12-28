@@ -129,7 +129,7 @@ internal static class French
         ["ExtraWindow.buttonAppProfileAdd"] = "Ajoute le programme choisi aux profils d'applications. Tant qu'il tourne, G-Helper utilise le mode que vous lui donnez.",
         ["ExtraWindow.buttonAppProfileBrowse"] = "Choisissez un fichier programme sur le disque à ajouter comme profil d'application.",
         ["ExtraWindow.buttonBatteryInfo"] = "Ouvre les détails de la batterie : santé, capacité nominale et de pleine charge, cycles de charge et consommation.",
-        ["ExtraWindow.checkLenovoConservation"] = "Arrête la charge vers 60% pour protéger la batterie quand le portable est presque toujours branché.",
+        ["ExtraWindow.checkLenovoConservation"] = "Arrête la charge vers 60-80% pour protéger la batterie quand le portable est presque toujours branché.",
         ["ExtraWindow.checkLenovoRapidCharge"] = "Charge la batterie plus vite. Le firmware désactive le mode conservation quand ceci est activé.",
         ["ExtraWindow.checkLenovoUsbCharging"] = "Garde les ports USB alimentés quand le portable est en veille ou éteint, pour charger un téléphone.",
         ["ExtraWindow.checkNvidiaPowerdBattery"] = "Arrête le service nvidia-powerd (NVIDIA Dynamic Boost) sur batterie pour économiser l'énergie. Il redémarre sur secteur.",
@@ -140,7 +140,7 @@ internal static class French
 
         // Extra window: GPU
         ["ExtraWindow.checkEcoPersistent"] = "Remet Éco à chaque démarrage. Certains firmwares oublient le réglage Éco après un redémarrage.",
-        ["ExtraWindow.checkDgpuMonitor"] = "Lit la température du dGPU pour la fenêtre principale et la barre système. Désactivez pour laisser le dGPU dormir (RTD3), car la lecture le réveille.",
+        ["ExtraWindow.checkDgpuMonitor"] = "Lit la température du dGPU pour la fenêtre principale et la barre système. Désactivez pour laisser le dGPU s'endormir plus tôt (RTD3).",
         ["ExtraWindow.checkPciGpuBackend"] = "Éteint le dGPU avec les outils du noyau : une liste de blocage du pilote plus une règle udev qui retire la carte. À utiliser là où eBPF ne peut pas fonctionner.",
         ["ExtraWindow.checkBpfOptimized"] = "Ajoute le bouton du mode Optimisé : Éco sur batterie, Standard sur secteur.",
         ["ExtraWindow.buttonGpuApps"] = "Ouvre la liste des applications qui peuvent encore utiliser le dGPU quand le blocage eBPF le cache.",

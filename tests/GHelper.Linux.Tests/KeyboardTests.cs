@@ -191,6 +191,11 @@ public static class KeyboardTests
             Harness.Assert(missing.Count == 0, "no layout: " + string.Join(", ", missing));
         });
 
+        Harness.Scenario("Keyboard_AzothXOnOmniReceiver", _ =>
+        {
+            Harness.AssertEqual("ROG Azoth X (OMNI)", KeyboardList.FromOmniPid(0x1C25)?.GetDisplayName(), "pair list id 0x1C25");
+        });
+
         // The Azoth has a right shift over 2 LEDs and a space over 4.
         Harness.Scenario("KeyGrid_JoinsSplitKeys", _ =>
         {

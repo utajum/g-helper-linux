@@ -237,9 +237,15 @@ public class LinuxAsusWmi : IHardwareControl
 
     // Performance mode
 
+    // 2018 models (GM501, GX501) have fan_boost_mode (0 normal, 1 overboost, 2 silent) and no thermal policy, so no platform_profile.
+    private static string? FanBoostModePath() =>
+        SysfsHelper.Exists(SysfsHelper.PlatformProfile) ? null
+            : SysfsHelper.ResolveAttrPath("fan_boost_mode", SysfsHelper.AsusWmiPlatform);
+
     public int GetThrottleThermalPolicy()
     {
-        var path = SysfsHelper.ResolveAttrPath(AsusAttributes.ThrottleThermalPolicy, SysfsHelper.AsusWmiPlatform);
+        var path = SysfsHelper.ResolveAttrPath(AsusAttributes.ThrottleThermalPolicy, SysfsHelper.AsusWmiPlatform)
+            ?? FanBoostModePath();
         if (path != null)
             return SysfsHelper.ReadInt(path, -1);
 
@@ -264,7 +270,12 @@ public class LinuxAsusWmi : IHardwareControl
         if (Helpers.CommandIpc.ForwardThermal is {} send) { send(mode); return; }
         var path = SysfsHelper.ResolveAttrPath(AsusAttributes.ThrottleThermalPolicy, SysfsHelper.AsusWmiPlatform);
         if (path == null)
+        {
+            // Always written: the kernel cycles fan_boost_mode on Fn+F5 by itself.
+            if (FanBoostModePath() is string fanBoost)
+                SysfsHelper.WriteInt(fanBoost, mode);
             return; // ModeControl still sets platform_profile directly when this attr is absent
+        }
 
         if (_lastThrottlePolicy == mode)
             return;
@@ -344,7 +355,7 @@ public class LinuxAsusWmi : IHardwareControl
                 Path.Combine(_asusFanCurveHwmonDir, $"pwm{pwmIndex}_auto_point{i + 1}_pwm"), -1);
             if (pwm < 0)
                 return null;
-            curve[8 + i] = (byte)(pwm * 100 / 255);
+            curve[8 + i] = (byte)PwmToPercent(pwm);
         }
 
         // The kernel's default fan curves for CPU/GPU often have all-zero temperatures
@@ -374,6 +385,10 @@ public class LinuxAsusWmi : IHardwareControl
         return curve;
     }
 
+    // The kernel rounds down in both directions, so round up here and round to nearest on read.
+    internal static int PercentToPwm(int percent) => (percent * 255 + 99) / 100;
+    internal static int PwmToPercent(int pwm) => (pwm * 100 + 127) / 255;
+
     public void SetFanCurve(int fanIndex, byte[] curve)
     {
         if (Helpers.CommandIpc.ForwardCurve is {} send) { if(curve.Length==16) send(fanIndex,Convert.ToHexString(curve)); return; }
@@ -399,7 +414,7 @@ public class LinuxAsusWmi : IHardwareControl
             // Percentage 0-100 → PWM 0-255
             SysfsHelper.WriteInt(
                 Path.Combine(_asusFanCurveHwmonDir, $"pwm{pwmIndex}_auto_point{i + 1}_pwm"),
-                fan * 255 / 100);
+                PercentToPwm(fan));
         }
 
         // Enable custom curve: pwm_enable=1 sets data->enabled=true and calls
@@ -1232,7 +1247,7 @@ public class LinuxAsusWmi : IHardwareControl
         // runtime PM on: probing it (hwmon/NVML/nvidia-smi) wakes it or keeps
         // resetting its autosuspend timer. Fall through to the APU/amdgpu
         // sensor instead.
-        bool nvSkip = Gpu.NVidia.LinuxNvidiaGpuControl.ShouldSkipDgpuTelemetry();
+        bool nvSkip = Gpu.NVidia.LinuxNvidiaGpuControl.ShouldSkipDgpuPoll();
 
         // Readings at or above 125 C are sensor glitches, drop them.
         const int MaxValidTemp = 125;
@@ -1534,6 +1549,7 @@ public class LinuxAsusWmi : IHardwareControl
             197 => 197, // Fn+F2 keyboard brightness down
             107 => 107, // Fn+F10 touchpad toggle
             108 => 108, // Fn+F11 sleep
+            109 => 109, // firmware asks for hibernate; GZ302EA sends it at the thermal limit
             133 => 133, // Camera toggle
             136 => 136, // Fn+F12 airplane
             16 => 16,   // Fn+F7 brightness down

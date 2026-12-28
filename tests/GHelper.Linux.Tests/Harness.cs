@@ -237,6 +237,21 @@ public static class Harness
             LinuxAsusWmi.InvalidateGpuPresenceCache();
         }
 
+        /// <summary>Hybrid G14: the NVIDIA card reports boot_vga=1, the panel is on an AMD iGPU of class 0x0380.</summary>
+        public void WriteFakeHybridBootVgaNvidia()
+        {
+            WriteFakeNvidiaPciDevice();
+            string devices = Path.Combine(TempRoot, "sys", "bus", "pci", "devices");
+            File.WriteAllText(Path.Combine(devices, "0000:01:00.0", "boot_vga"), "1\n");
+            string dev = Path.Combine(devices, "0000:65:00.0");
+            string conn = Path.Combine(dev, "drm", "card0", "card0-eDP-1");
+            Directory.CreateDirectory(conn);
+            File.WriteAllText(Path.Combine(dev, "vendor"), "0x1002\n");
+            File.WriteAllText(Path.Combine(dev, "class"), "0x038000\n");
+            File.WriteAllText(Path.Combine(conn, "status"), "connected\n");
+            LinuxAsusWmi.InvalidateGpuPresenceCache();
+        }
+
         /// <summary>asus-nb-wmi platform device: the laptop counts as ASUS.</summary>
         public void WriteFakeAsusPlatform()
             => Directory.CreateDirectory(Path.Combine(TempRoot, "sys", "devices", "platform", "asus-nb-wmi"));

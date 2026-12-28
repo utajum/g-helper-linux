@@ -710,7 +710,7 @@ _step 4 "ESTABLISHING SYSFS ACCESS LAYER"
 echo "  ${DIM}(permissions reset on reboot — always re-applied)${RESET}"
 
 for f in \
-    /sys/devices/platform/asus-nb-wmi/{throttle_thermal_policy,panel_od,ppt_pl1_spl,ppt_pl2_sppt,ppt_fppt,nv_dynamic_boost,nv_temp_target} \
+    /sys/devices/platform/asus-nb-wmi/{throttle_thermal_policy,fan_boost_mode,panel_od,ppt_pl1_spl,ppt_pl2_sppt,ppt_fppt,nv_dynamic_boost,nv_temp_target} \
     /sys/bus/platform/devices/asus-nb-wmi/{dgpu_disable,gpu_mux_mode,mini_led_mode} \
     /sys/module/pcie_aspm/parameters/policy \
     /sys/firmware/acpi/platform_profile \

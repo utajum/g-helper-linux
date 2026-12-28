@@ -451,7 +451,13 @@ public partial class FansWindow : Window
     }
 
     private void ButtonTabCpu_Click(object? sender, RoutedEventArgs e) => ToggleNavigation(0);
-    private void ButtonTabGpu_Click(object? sender, RoutedEventArgs e) => ToggleNavigation(1);
+    private async void ButtonTabGpu_Click(object? sender, RoutedEventArgs e)
+    {
+        ToggleNavigation(1);
+        // A dGPU that sleeps since the app start has not told yet which rows it supports
+        if (App.GpuControl is Gpu.NVidia.LinuxNvidiaGpuControl nv && await Task.Run(nv.WakeForInfo))
+            LoadGpuTuning();
+    }
     private void ButtonTabAdvanced_Click(object? sender, RoutedEventArgs e) => ToggleNavigation(2);
 
     /// <summary>Prefetch the nvidia-smi/NVML-backed values on a worker (each
@@ -1007,7 +1013,8 @@ public partial class FansWindow : Window
             chartGrid.RowDefinitions[2].Height = new Avalonia.Controls.GridLength(1, Avalonia.Controls.GridUnitType.Star);
             // Keep in sync with the XAML Height so the GPU tab isn't truncated
             // when a third fan is present.
-            this.Height = 800;
+            if (chartGrid.IsVisible)
+                this.Height = 800;
 
             Helpers.AppConfig.Set("mid_fan", 1);
         }
@@ -1372,8 +1379,8 @@ public partial class FansWindow : Window
     // below the legacy floor come from bogus firmware readbacks, not the
     // user; drop them from config so auto-apply stops re-sending them
     // (issue #151: persisted 5W capped the CPU at 2000 MHz). Values the
-    // user chose outside the firmware range are clamped and persisted so
-    // auto-apply sends something the kernel accepts.
+    // user chose outside the firmware range are clamped only for display:
+    // the range on battery is smaller, and auto-apply clamps on its own.
     private static int SanitizedLimit(string key, Mode.PowerLimitBounds bounds)
     {
         int v = Helpers.AppConfig.GetMode(key);
@@ -1386,13 +1393,11 @@ public partial class FansWindow : Window
             Helpers.AppConfig.SetMode(key, 0);
             return 0;
         }
-        if (safe != v)
-        {
-            Helpers.Logger.WriteLine($"FansWindow: {key}={v}W outside {bounds.Min}-{bounds.Max}W, clamped to {safe}W");
-            Helpers.AppConfig.SetMode(key, safe);
-        }
         return safe;
     }
+
+    private static void SaveLimit(string key, Slider slider) =>
+        Mode.PowerLimitBounds.Save(key, (int)slider.Value, (int)slider.Minimum, (int)slider.Maximum);
 
     /// <summary>
     /// hhd-style one-tap TDP presets for handhelds (Ally, Legion Go): each
@@ -1551,19 +1556,19 @@ public partial class FansWindow : Window
             if (gridPL1.IsVisible)
             {
                 wmi.SetPptLimit(Platform.Linux.AsusAttributes.PptPl1Spl, pl1);
-                Helpers.AppConfig.SetMode("limit_slow", pl1);
+                SaveLimit("limit_slow", sliderPL1);
             }
 
             if (gridPL2.IsVisible)
             {
                 wmi.SetPptLimit(Platform.Linux.AsusAttributes.PptPl2Sppt, pl2);
-                Helpers.AppConfig.SetMode("limit_fast", pl2);
+                SaveLimit("limit_fast", sliderPL2);
             }
 
             if (gridFppt.IsVisible)
             {
                 wmi.SetPptLimit(Platform.Linux.AsusAttributes.PptFppt, fppt);
-                Helpers.AppConfig.SetMode("limit_fppt", fppt);
+                SaveLimit("limit_fppt", sliderFppt);
             }
 
             // Mirror to secondary PPT - prevents stale APU/Platform SPPT
@@ -2169,9 +2174,12 @@ public partial class FansWindow : Window
         int? memOff = rowGpuClockMem.IsVisible ? (int)sliderGpuClockMem.Value : null;
 
         Helpers.AppConfig.SetMode("gpu_base_tgp", baseTgp ?? -1);
-        Helpers.AppConfig.SetMode("gpu_tgp", maxTgp ?? -1);
-        Helpers.AppConfig.SetMode("gpu_boost", boost ?? -1);
-        Helpers.AppConfig.SetMode("gpu_temp", temp ?? -1);
+        if (maxTgp != null)
+            SaveLimit("gpu_tgp", sliderNvTgp);
+        if (boost != null)
+            SaveLimit("gpu_boost", sliderGpuBoost);
+        if (temp != null)
+            SaveLimit("gpu_temp", sliderGpuTemp);
         Helpers.AppConfig.SetMode("gpu_power_lim", smiPower ?? -1);
         Helpers.AppConfig.SetMode("gpu_clock_lock", clockLock ? clockMhz : 0);
         Helpers.AppConfig.SetMode("gpu_mem_clock_lock", memClockLock ? memClockMhz : 0);
@@ -2342,6 +2350,12 @@ public partial class FansWindow : Window
                     WriteFwAttrDefault(wmi, Platform.Linux.AsusAttributes.PptFppt);
                     WriteFwAttrDefault(wmi, Platform.Linux.AsusAttributes.PptApuSppt);
                     WriteFwAttrDefault(wmi, Platform.Linux.AsusAttributes.PptPlatformSppt);
+                    // The writes above select the Lenovo "custom" profile: go back to the one of the mode.
+                    if (Platform.Linux.Lenovo.LenovoDetection.HasPptAttributes())
+                    {
+                        App.Mode?.SetPerformanceMode(persist: false);
+                        App.Mode?.WaitForApply();
+                    }
                 }
                 App.Power?.SetCpuBoost(true);
                 // AMD SMU panel: forget saved values, restore boot limits

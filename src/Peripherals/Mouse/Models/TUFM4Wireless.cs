@@ -188,3 +188,16 @@ public class TUFGamingMiniMikuWired : TUFGamingMiniMiku
     }
 
 }
+
+public class TXGamingMiniMiku : TUFGamingMiniMiku
+{
+    public TXGamingMiniMiku() : base(0x1C5A, true)
+    {
+    }
+
+    public override string GetDisplayName()
+    {
+        return "TX GAMING MOUSE Mini Miku Edition";
+    }
+
+}

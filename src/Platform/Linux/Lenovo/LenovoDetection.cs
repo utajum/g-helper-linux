@@ -1,3 +1,5 @@
+using System.Text.RegularExpressions;
+
 namespace GHelper.Linux.Platform.Linux.Lenovo;
 
 /// <summary>
@@ -29,6 +31,13 @@ public static class LenovoDetection
     /// performance is unreliable; the setter must bounce through balanced.</summary>
     public static bool HasQuietToPerformanceBug() => BiosPrefix() == "J2CN";
 
+    /// <summary>Conservation mode stops at 80% on models from 2022, at 60% on older ones. Generation 7 is
+    /// 2022: the number after the platform letters in the DMI name ("LOQ 15AHP9" is 9). The Legion Go
+    /// ("Legion Go 8APU1") is from 2023.</summary>
+    internal static bool ConservesAt80(string? model) =>
+        model?.Contains("Legion Go") == true
+        || Regex.Match(model ?? "", @"[A-Z]{3}(\d{1,2})") is { Success: true } m && int.Parse(m.Groups[1].Value) >= 7;
+
     // Capability probes (presence of a sysfs node == capability)
 
     public static bool HasPlatformProfile() => SysfsHelper.Exists(SysfsHelper.PlatformProfile);
@@ -36,6 +45,10 @@ public static class LenovoDetection
     public static bool HasIdeapad() => LenovoSysfs.IdeapadDevice() != null;
 
     public static bool HasFanMode() => LenovoSysfs.IdeapadAttr("fan_mode") != null;
+
+    /// <summary>fan_mode that ends dust cleaning. The firmware can read back codes the kernel refuses to
+    /// write (133 for 0, 3 for 1), so only 1 and 4 are put back.</summary>
+    internal static int FanModeAfterCleaning(int before) => before is 1 or 4 ? before : 0;
 
     public static bool HasConservationMode() => LenovoSysfs.IdeapadAttr("conservation_mode") != null;
 
@@ -55,6 +68,18 @@ public static class LenovoDetection
     public static bool HasUsbCharging() => LenovoSysfs.IdeapadAttr("usb_charging") != null;
 
     public static bool HasCameraPower() => LenovoSysfs.IdeapadAttr("camera_power") != null;
+
+    /// <summary>Some Legion and Yoga models ignore camera_power: it reads 0 with the built-in camera on the
+    /// USB bus, or with the camera port off by G-Helper. Null while the camera is off in another way.</summary>
+    internal static bool? CameraPowerWorks(bool on, bool portOff, string usbDevices)
+    {
+        if (on)
+            return true;
+        bool ignored = portOff || Directory.GetDirectories(usbDevices, "*:*").Any(dir =>
+            SysfsHelper.ReadAttributeSilent(Path.Combine(dir, "bInterfaceClass")) == "0e"
+            && SysfsHelper.ReadAttributeSilent(Path.Combine(dir[..dir.LastIndexOf(':')], "removable")) == "fixed");
+        return ignored ? false : null;
+    }
 
     /// <summary>ideapad touchpad attr - only registered with touchpad_ctrl_via_ec=1.</summary>
     public static bool HasTouchpadCtl() => LenovoSysfs.IdeapadAttr("touchpad") != null;
@@ -81,11 +106,23 @@ public static class LenovoDetection
         return false;
     }
 
-    /// <summary>Extreme mode: gamezone max-power profile (SmartFan >= 6).</summary>
-    public static bool HasExtremeProfile() => HasProfileChoice("max-power");
+    /// <summary>Profile of the Performance mode. With Extreme, gamezone of Linux 6.17 and 6.18 calls it
+    /// "balanced-performance"; LenovoLegionLinux 0.0.20 (has no low-power) uses that name for custom.</summary>
+    public static string PerformanceProfile() =>
+        LenovoSysfs.GamezoneProfilePath() != null && HasProfileChoice("low-power") && HasProfileChoice("balanced-performance")
+            ? "balanced-performance" : "performance";
 
-    /// <summary>Custom (God-mode) profile - required for PPT writes.</summary>
-    public static bool HasCustomProfile() => HasProfileChoice("custom");
+    /// <summary>Profile of the Extreme mode (SmartFan >= 6): max-power, "performance" on Linux 6.17
+    /// and 6.18, or null.</summary>
+    public static string? ExtremeProfile() =>
+        HasProfileChoice("max-power") ? "max-power" : PerformanceProfile() != "performance" ? "performance" : null;
+
+    public static bool HasExtremeProfile() => ExtremeProfile() != null;
+
+    /// <summary>Custom (God-mode) profile - required for PPT writes. Gamezone always has it, but the
+    /// aggregated choices drop it when a second provider (amd-pmf) lacks it.</summary>
+    public static bool HasCustomProfile() =>
+        LenovoSysfs.GamezoneProfilePath() != null || HasProfileChoice("custom");
 
     /// <summary>Flip to Start UEFI variable present (writable via efivarfs as root).</summary>
     public static bool HasFlipToStart() => File.Exists(LenovoSysfs.FlipToStartEfivar);
