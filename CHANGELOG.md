@@ -41,6 +41,7 @@
 - Ultimate: a dGPU that drives the screen shows as active, not off (#377).
 - NVIDIA: nvidia-powerd keeps running after more than 5 GPU power limit changes in one boot (#392).
 - NVIDIA: modes with CPU boost on set it before nvidia-powerd restarts, so the full CPU clock stays (#393).
+- CPU boost reaches full speed again when nvidia-powerd runs (#458).
 - NVIDIA: a mode change no longer wakes a sleeping dGPU when no memory clock lock is set (#394).
 - NVIDIA: a switch to Eco no longer hangs while a program uses the dGPU. Eco applies at the next restart (#457).
 - NVIDIA: the dGPU can sleep in Standard on Arch, CachyOS and Fedora kernels (#438).
