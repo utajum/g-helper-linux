@@ -1507,7 +1507,8 @@ public partial class FansWindow : Window
 
     private void ButtonBoostOn_Click(object? sender, RoutedEventArgs e)
     {
-        App.Power?.SetCpuBoost(true);
+        // Not on the UI thread: it can restart nvidia-powerd.
+        Task.Run(() => App.Power?.SetCpuBoost(true));
         Helpers.AppConfig.SetMode("auto_boost", 1);
         SetBoostButtonState(true);
     }

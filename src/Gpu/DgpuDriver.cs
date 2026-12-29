@@ -758,6 +758,25 @@ internal static class DgpuDriver
             : "GPUModeControl: nvidia-powerd try-restart skipped (not running or not permitted)");
     }
 
+    /// <summary>Run <paramref name="work"/> while nvidia-powerd is stopped. A daemon that did not run stays off.</summary>
+    internal static void WithoutNvidiaPowerd(Action work)
+    {
+        bool active = HasNvidiaDaemonsInstalled()
+            && SysfsHelper.RunCommand("systemctl", "is-active nvidia-powerd") == "active";
+        if (active)
+            Powerd("stop");
+        work();
+        if (active)
+        {
+            Powerd("reset-failed");
+            Powerd("start");
+            Logger.WriteLine("GPUModeControl: nvidia-powerd stopped and started again");
+        }
+
+        static void Powerd(string verb) => SysfsHelper.RunSudoOrPkexec(SysfsHelper.GpuHelperPath,
+            new[] { "daemon", verb, "nvidia-powerd" }, sudoTimeoutMs: 5000, allowPkexec: false);
+    }
+
     /// <summary>
     /// Start or stop nvidia-powerd to match the current power source, when the
     /// user opted in. On AC it is always started, so turning the option off

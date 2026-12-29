@@ -37,7 +37,7 @@ public static class SysfsHelper
     public const string Thermal = "/sys/class/thermal";
     public static readonly string Hwmon = HostPath("/sys/class/hwmon");
     public const string CpuFreq = "/sys/devices/system/cpu/cpufreq";
-    public const string IntelPstate = "/sys/devices/system/cpu/intel_pstate";
+    public static readonly string IntelPstate = HostPath("/sys/devices/system/cpu/intel_pstate");
     public const string DmiId = "/sys/class/dmi/id";
     public static readonly string PlatformProfile = HostPath("/sys/firmware/acpi/platform_profile");
     public static readonly string PlatformProfileChoices = HostPath("/sys/firmware/acpi/platform_profile_choices");
