@@ -205,16 +205,13 @@ try_release_nvidia() {
 # so we must never initiate teardown when this returns true.
 dgpu_driver_bound() {
     [[ -d "$PCI_DEVICES" ]] || return 1
-    local dev vendor boot_vga class drv
+    local dev vendor class drv
     for dev in "$PCI_DEVICES"/*; do
         [[ -e "$dev" ]] || continue
         vendor=$(cat "$dev/vendor" 2>/dev/null || echo "")
         case "$vendor" in
             0x10de) ;;
-            0x1002)
-                boot_vga=$(cat "$dev/boot_vga" 2>/dev/null || echo "0")
-                [[ "$boot_vga" != "1" ]] || continue
-                ;;
+            0x1002) behind_amd_switch "$dev" || continue ;;
             *) continue ;;
         esac
         class=$(cat "$dev/class" 2>/dev/null || echo "")
@@ -231,6 +228,12 @@ dgpu_driver_bound() {
         esac
     done
     return 1
+}
+
+# The bus entry is a symlink. The kernel follows it before resolving "..",
+# so this reads the PCIe switch port even while the MUX routes eDP to the dGPU.
+behind_amd_switch() {
+    [[ -r "$1/../vendor" && $(< "$1/../vendor") == 0x1002 ]]
 }
 
 previous_amd_slot() {
@@ -263,16 +266,17 @@ detect_amd_dgpu() {
         fi
         slot="${dev##*/}"
         slot="${slot%.*}"
-        if [[ -r "$dev/boot_vga" && $(cat "$dev/boot_vga" 2>/dev/null) == 1 ]] || drives_panel "$dev"; then
+        if [[ "$vendor" == 0x1002 ]] && behind_amd_switch "$dev"; then
+            case "$class" in
+                0x030000|0x030200|0x038000) AMD_SLOT="$slot" ;;
+            esac
+        else
             IGPU_VENDOR="$vendor"
             igpu_slot="$slot"
-        elif [[ "$vendor" == 0x1002 && ( "$class" == 0x030000 || "$class" == 0x030200 || "$class" == 0x038000 ) ]]; then
-            AMD_SLOT="$slot"
         fi
     done
-    if [[ "$displays" == 1 && -n "$slot" ]]; then
-        igpu_slot="$slot"
-        IGPU_VENDOR="$vendor"
+    # Reuse a saved slot only when the iGPU is the sole remaining display.
+    if [[ "$displays" == 1 && -n "$IGPU_VENDOR" ]]; then
         AMD_SLOT=$(previous_amd_slot)
     elif [[ "$displays" != 2 || -z "$IGPU_VENDOR" ]]; then
         AMD_SLOT=""
@@ -285,9 +289,9 @@ detect_amd_dgpu() {
 udev_rules() {
     cat << 'GHELPER_EOF' || return 1
 # ghelper: remove dGPU PCI devices so no driver can bind
-# boot_vga guard: skip removal when dGPU is the sole display (MUX=0/Ultimate)
+# Only VGA devices expose boot_vga. A missing attribute also fails a != match.
 ACTION=="add", SUBSYSTEM=="pci", ATTR{vendor}=="0x10de", ATTR{class}=="0x030000", ATTR{boot_vga}!="1", ATTR{power/control}="auto", ATTR{remove}="1"
-ACTION=="add", SUBSYSTEM=="pci", ATTR{vendor}=="0x10de", ATTR{class}=="0x030200", ATTR{boot_vga}!="1", ATTR{power/control}="auto", ATTR{remove}="1"
+ACTION=="add", SUBSYSTEM=="pci", ATTR{vendor}=="0x10de", ATTR{class}=="0x030200", ATTR{power/control}="auto", ATTR{remove}="1"
 ACTION=="add", SUBSYSTEM=="pci", ATTR{vendor}=="0x10de", ATTR{class}=="0x040300", ATTR{power/control}="auto", ATTR{remove}="1"
 ACTION=="add", SUBSYSTEM=="pci", ATTR{vendor}=="0x10de", ATTR{class}=="0x0c0330", ATTR{power/control}="auto", ATTR{remove}="1"
 ACTION=="add", SUBSYSTEM=="pci", ATTR{vendor}=="0x10de", ATTR{class}=="0x0c8000", ATTR{power/control}="auto", ATTR{remove}="1"
@@ -295,8 +299,8 @@ GHELPER_EOF
     if [[ -n "$AMD_SLOT" ]]; then
         cat << GHELPER_EOF
 ACTION=="add", SUBSYSTEM=="pci", KERNEL=="$AMD_SLOT.*", ATTR{vendor}=="0x1002", ATTR{class}=="0x030000", ATTR{boot_vga}!="1", ATTR{power/control}="auto", ATTR{remove}="1"
-ACTION=="add", SUBSYSTEM=="pci", KERNEL=="$AMD_SLOT.*", ATTR{vendor}=="0x1002", ATTR{class}=="0x030200", ATTR{boot_vga}!="1", ATTR{power/control}="auto", ATTR{remove}="1"
-ACTION=="add", SUBSYSTEM=="pci", KERNEL=="$AMD_SLOT.*", ATTR{vendor}=="0x1002", ATTR{class}=="0x038000", ATTR{boot_vga}!="1", ATTR{power/control}="auto", ATTR{remove}="1"
+ACTION=="add", SUBSYSTEM=="pci", KERNEL=="$AMD_SLOT.*", ATTR{vendor}=="0x1002", ATTR{class}=="0x030200", ATTR{power/control}="auto", ATTR{remove}="1"
+ACTION=="add", SUBSYSTEM=="pci", KERNEL=="$AMD_SLOT.*", ATTR{vendor}=="0x1002", ATTR{class}=="0x038000", ATTR{power/control}="auto", ATTR{remove}="1"
 ACTION=="add", SUBSYSTEM=="pci", KERNEL=="$AMD_SLOT.*", ATTR{vendor}=="0x1002", ATTR{class}=="0x040300", ATTR{power/control}="auto", ATTR{remove}="1"
 GHELPER_EOF
     fi
@@ -384,21 +388,10 @@ resolve_sysfs_path() {
     echo ""
 }
 
-# True when the internal panel (eDP) is connected to PCI device $1.
-drives_panel() {
-    local status
-    for status in "$1"/drm/card*/card*-eDP-*/status; do
-        [[ -r "$status" && $(< "$status") == "connected" ]] && return 0
-    done
-    return 1
-}
-
-# Check if amdgpu is bound to a dGPU (vendor 0x1002, boot_vga!=1, no panel).
-# Returns 1 if amdgpu only drives the iGPU (boot_vga=1 or panel) or is absent.
-# Radeon 880M/890M iGPUs have PCI class 0x0380 and so no boot_vga file.
+# A bound Radeon dGPU prevents teardown, whichever GPU currently owns eDP.
 amdgpu_drives_dgpu() {
     [[ -d "$PCI_DEVICES" ]] || return 1
-    local dev vendor boot_vga drv_link drv_name
+    local dev vendor drv_link drv_name
     for dev in "$PCI_DEVICES"/*; do
         [[ -e "$dev" ]] || continue
         drv_link="$dev/driver"
@@ -407,10 +400,7 @@ amdgpu_drives_dgpu() {
         [[ "$drv_name" == "amdgpu" ]] || continue
         vendor=$(cat "$dev/vendor" 2>/dev/null || echo "")
         [[ "$vendor" == "0x1002" ]] || continue
-        boot_vga=$(cat "$dev/boot_vga" 2>/dev/null || echo "0")
-        if [[ "$boot_vga" != "1" ]] && ! drives_panel "$dev"; then
-            return 0
-        fi
+        behind_amd_switch "$dev" && return 0
     done
     return 1
 }
@@ -419,16 +409,13 @@ amdgpu_drives_dgpu() {
 # Returns 0 and echoes the driver name if found.
 dgpu_foreign_driver() {
     [[ -d "$PCI_DEVICES" ]] || return 1
-    local dev vendor boot_vga class drv_link drv_name
+    local dev vendor class drv_link drv_name
     for dev in "$PCI_DEVICES"/*; do
         [[ -e "$dev" ]] || continue
         vendor=$(cat "$dev/vendor" 2>/dev/null || echo "")
         case "$vendor" in
             0x10de) ;;
-            0x1002)
-                boot_vga=$(cat "$dev/boot_vga" 2>/dev/null || echo "0")
-                [[ "$boot_vga" != "1" ]] || continue
-                ;;
+            0x1002) behind_amd_switch "$dev" || continue ;;
             *) continue ;;
         esac
         class=$(cat "$dev/class" 2>/dev/null || echo "")
@@ -477,7 +464,8 @@ dgpu_pci_address() {
             [[ "$vendor" == "0x10de" ]] && panel_is_elsewhere "$dev" || continue
         fi
         case "$vendor" in
-            0x10de|0x1002|0x8086) ;;
+            0x1002) behind_amd_switch "$dev" || continue ;;
+            0x10de|0x8086) ;;
             *) continue ;;
         esac
         basename "$dev"

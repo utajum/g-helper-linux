@@ -65,8 +65,11 @@ public static class GpuSwitchTests
         return bdf;
     }
 
-    private static void AmdDgpu(Harness.Sandbox sb, string? runtime, bool drm = true) =>
+    private static void AmdDgpu(Harness.Sandbox sb, string? runtime, bool drm = true)
+    {
+        sb.LinkAmdDgpu();
         Device(sb, "0000:03:00.0", "0x1002", "0x030000", bootVga: "0", runtime: runtime, drm: drm);
+    }
 
     private static void Module(Harness.Sandbox sb, string name, int? refcnt)
     {
@@ -163,6 +166,8 @@ public static class GpuSwitchTests
             Harness.Scenario($"AfterReboot_Eco_{igpu}_{dgpu}_OtherDisplay{otherDisplay}", sb =>
             {
                 Wmi(sb, 1, false);
+                if (dgpu == "0x1002")
+                    sb.LinkAmdDgpu();
                 if (dgpu != "")
                     Device(sb, "0000:03:00.0", dgpu, "0x030000", bootVga: "0");
                 Device(sb, "0000:66:00.0", igpu, otherDisplay ? "0x038000" : "0x030000",
@@ -174,8 +179,41 @@ public static class GpuSwitchTests
                 var amd = rules.Where(r => r.Contains("0x1002")).ToArray();
                 Harness.AssertEqual(dgpu == "0x1002" ? 4 : 0, amd.Length, "AMD display and audio rules");
                 Harness.Assert(amd.All(r => r.Contains("KERNEL==\"0000:03:00.*\"")), "only the dGPU slot");
-                var displays = rules.Where(r => r.Contains("0x030000") || r.Contains("0x030200") || r.Contains("0x038000")).ToArray();
-                Harness.Assert(displays.Length >= 2 && displays.All(r => r.Contains("ATTR{boot_vga}!=\"1\"")), "boot display protected");
+                Harness.AssertEqual(amd.Length == 0 ? 1 : 2, rules.Count(r => r.Contains("0x030000") && r.Contains("ATTR{boot_vga}!=\"1\"")), "VGA guards");
+                Harness.AssertEqual(amd.Length == 0 ? 1 : 2, rules.Count(r => r.Contains("0x030200")), "3D controller rules");
+                Harness.Assert(!rules.Any(r => !r.Contains("0x030000") && r.Contains("boot_vga")), "only VGA exposes boot_vga");
+            });
+
+        foreach (var (igpu, dgpu, blockDriver) in new[]
+        {
+            ("0x1002", "0x1002", false),
+            ("0x8086", "0x1002", true),
+            ("0x1002", "0x10de", false),
+        })
+            Harness.Scenario($"UltimateToEco_{igpu}_{dgpu}", sb =>
+            {
+                Wmi(sb, 0, false);
+                if (dgpu == "0x1002")
+                    sb.LinkAmdDgpu();
+                Device(sb, "0000:03:00.0", dgpu, "0x030000", bootVga: "1", runtime: "active", panel: true);
+                Device(sb, "0000:66:00.0", igpu, "0x030000", bootVga: "0", runtime: "suspended");
+                Device(sb, "0000:66:00.1", igpu, "0x040300");
+                File.WriteAllText(sb.ModprobePath, "# ghelper-amd-slot=0000:66:00\n");
+
+                string? slot = dgpu == "0x1002" ? "0000:03:00" : null;
+                Harness.AssertEqual((slot, blockDriver), DgpuPci.AmdEcoTarget(), "AMD Eco target");
+                Harness.AssertEqual(slot == null ? null : "0000:03:00.0", DgpuPci.Find("0x1002")?.bdf, "AMD discovery");
+                Harness.AssertEqual("active", DgpuPci.RuntimeStatus(), "dGPU status");
+                if (igpu == "0x1002")
+                    Harness.AssertEqual<string?>(null, DgpuPci.FindHideable(), "dark AMD iGPU stays visible");
+                Harness.AssertEqual(GpuSwitchResult.Deferred, sb.Controller.TryReleaseAndSwitch(), "defer Eco until reboot");
+                Harness.AssertEqual(1, sb.Wmi.MuxMode, "MUX latched to hybrid");
+                string block = File.ReadAllText(sb.ModprobePath);
+                Harness.Assert(block.Contains($"# ghelper-amd-slot={slot}\n"), "slot marker");
+                Harness.AssertEqual(blockDriver, block.Contains("install amdgpu /bin/false"), "amdgpu blocked");
+                var amd = File.ReadLines(sb.UdevPath).Where(r => r.Contains("0x1002")).ToArray();
+                Harness.AssertEqual(slot == null ? 0 : 4, amd.Length, "AMD display and audio rules");
+                Harness.Assert(amd.All(r => r.Contains("KERNEL==\"0000:03:00.*\"")), "only the dGPU slot");
             });
 
         foreach (string igpu in new[] { "0x8086", "0x1002" })
@@ -184,6 +222,7 @@ public static class GpuSwitchTests
                 Wmi(sb, 1, false);
                 GpuBootFiles.SyncPersistent(true);
                 Device(sb, "0000:66:00.0", igpu, "0x030000", bootVga: "1");
+                sb.LinkAmdDgpu();
                 string dgpu = Device(sb, "0000:03:00.0", "0x1002", "0x038000");
 
                 void WriteEco()
@@ -194,7 +233,7 @@ public static class GpuSwitchTests
                     var amd = File.ReadLines(sb.UdevPath).Where(r => r.Contains("0x1002")).ToArray();
                     Harness.AssertEqual(4, amd.Length, "AMD rules");
                     Harness.Assert(amd.All(r => r.Contains("KERNEL==\"0000:03:00.*\"")), "only the dGPU slot");
-                    Harness.Assert(amd.Any(r => r.Contains("0x038000") && r.Contains("ATTR{boot_vga}!=\"1\"")), "display controller guarded");
+                    Harness.Assert(amd.Any(r => r.Contains("0x038000") && !r.Contains("boot_vga")), "other display has no boot_vga");
                 }
 
                 WriteEco();
@@ -211,7 +250,7 @@ public static class GpuSwitchTests
         Harness.Scenario("AfterReboot_Eco_RejectsInvalidOrIgpuSlot", sb =>
         {
             Wmi(sb, 1, true);
-            Device(sb, "0000:66:00.0", "0x1002", "0x030000", bootVga: "1");
+            Device(sb, "0000:66:00.0", "0x1002", "0x030000", bootVga: "0");
             foreach (string slot in new[] { "0000:66:00", "0000:*:00", "0000:03:ff" })
             {
                 File.WriteAllText(sb.ModprobePath, "# ghelper-amd-slot=" + slot + "\n");
@@ -822,7 +861,7 @@ public static class GpuSwitchTests
         Harness.Scenario("Runtime_AmdDgpu_Status", sb =>
         {
             Device(sb, "0000:06:00.0", "0x1002", "0x030000", bootVga: "1", runtime: "active");
-            Device(sb, "0000:03:00.0", "0x1002", "0x030000", bootVga: "0", runtime: "suspended");
+            AmdDgpu(sb, "suspended", drm: false);
             Harness.AssertEqual<string?>("suspended", GPUModeControl.DgpuRuntimeStatus(), "status of the non-boot GPU");
         });
 
@@ -872,7 +911,7 @@ public static class GpuSwitchTests
         Harness.Scenario("Driverless_AmdDgpu_ClickStandard_RunsEnable", sb =>
         {
             Wmi(sb, 1, false);
-            Device(sb, "0000:03:00.0", "0x1002", "0x030000", bootVga: "0");
+            AmdDgpu(sb, null, drm: false);
             Harness.AssertEqual(GpuSwitchResult.Applied, sb.Controller.RequestModeSwitch(GpuMode.Standard), "result");
         });
 

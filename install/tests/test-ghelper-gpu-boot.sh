@@ -84,7 +84,7 @@ add_pci_device() {
     local dev_dir="$SANDBOX/sys/bus/pci/devices/$bdf"
     mkdir -p "$dev_dir"
     echo "$vendor"   > "$dev_dir/vendor"
-    echo "$boot_vga" > "$dev_dir/boot_vga"
+    [[ "$class" != 0x030000 ]] || echo "$boot_vga" > "$dev_dir/boot_vga"
     echo "$class"    > "$dev_dir/class"
     if [[ -n "$driver" ]]; then
         local drv_dir="$SANDBOX/sys/bus/pci/drivers/$driver"
@@ -94,6 +94,18 @@ add_pci_device() {
         ln -sf "$drv_dir" "$dev_dir/driver"
     fi
 }
+
+# Link a PCI function into the bus list from its parent bridge.
+link_pci_device() {
+    local dev="$SANDBOX/sys/bus/pci/devices/$1"
+    local bridge="$SANDBOX/sys/devices/pci0000:00/$2"
+    mkdir -p "$bridge"
+    echo "$3" > "$bridge/vendor"
+    mv "$dev" "$bridge/"
+    ln -s "../../../devices/pci0000:00/$2/$1" "$dev"
+}
+
+behind_amd_switch() { link_pci_device "$1" 0000:02:00.0 0x1002; }
 
 # Make try_release_nvidia fail (simulates stuck driver that can't be released).
 force_release_fail() { : > "$SANDBOX/test-release-fails"; }
@@ -266,6 +278,7 @@ test_05_eco_pure_amd_amdgpu_drives_dgpu() {
     add_module amdgpu
     add_pci_device 0000:65:00.0 0x1002 1 amdgpu  # iGPU
     add_pci_device 0000:01:00.0 0x1002 0 amdgpu  # dGPU also amdgpu
+    behind_amd_switch 0000:01:00.0
     set_trigger eco
     run_boot_script || return 1
     expect_log_contains "amdgpu drives dGPU" || return 1
@@ -631,18 +644,17 @@ test_125_release_nvidia_on_any_bus() {
 }
 
 # 31: dGPU has driver bound but boot_vga file is missing (broken / old kernel).
-# `cat boot_vga 2>/dev/null || echo "0"` should default to "0" → treated as dGPU.
 test_31_dgpu_missing_boot_vga() {
     set_legacy_dgpu 0
     set_legacy_mux  1
     add_module amdgpu
     add_pci_device 0000:65:00.0 0x1002 1 amdgpu     # iGPU
     add_pci_device 0000:01:00.0 0x1002 0 amdgpu     # AMD dGPU
+    behind_amd_switch 0000:01:00.0
     # Remove boot_vga file to simulate broken kernel
     rm -f "$SANDBOX/sys/bus/pci/devices/0000:01:00.0/boot_vga"
     set_trigger eco
     run_boot_script || return 1
-    # Default to "0" → amdgpu_drives_dgpu returns true → defer
     expect_log_contains "amdgpu drives dGPU" || return 1
 }
 
@@ -650,7 +662,6 @@ test_31_dgpu_missing_boot_vga() {
 add_amd_0380() {
     add_pci_device "$1" 0x1002 0 amdgpu 0x038000
     local dev="$SANDBOX/sys/bus/pci/devices/$1"
-    rm -f "$dev/boot_vga"
     mkdir -p "$dev/drm/card1/card1-eDP-1"
     echo "$2" > "$dev/drm/card1/card1-eDP-1/status"
 }
@@ -674,6 +685,7 @@ test_124_amd_dgpu_0380_without_panel() {
     add_module amdgpu
     add_pci_device 0000:65:00.0 0x1002 1 amdgpu
     add_amd_0380 0000:03:00.0 disconnected
+    behind_amd_switch 0000:03:00.0
     set_trigger eco
     run_boot_script || return 1
     expect_log_contains "amdgpu drives dGPU" || return 1
@@ -687,6 +699,7 @@ test_32_dgpu_missing_vendor() {
     add_module amdgpu
     add_pci_device 0000:65:00.0 0x1002 1 amdgpu
     add_pci_device 0000:01:00.0 0x1002 0 amdgpu
+    behind_amd_switch 0000:01:00.0
     rm -f "$SANDBOX/sys/bus/pci/devices/0000:01:00.0/vendor"
     set_trigger eco
     run_boot_script || return 1
@@ -2123,28 +2136,42 @@ test_128_persistent_eco_amd_nvidia() {
     grep -q '^install nvidia /bin/false' "$block" || return 1
     ! grep -q amdgpu "$block" || return 1
     ! grep -q 0x1002 "$rules" || return 1
-    [[ $(grep -c '0x10de.*ATTR{boot_vga}!="1"' "$rules") == 2 ]]
+    grep -q '0x10de.*0x030000.*ATTR{boot_vga}!="1"' "$rules" || return 1
+    ! grep -q '0x030200.*boot_vga' "$rules"
 }
 
 check_persistent_amd_dgpu() {
     set_legacy_dgpu 1
     set_legacy_mux 1
     set_persistent eco
-    add_pci_device 0000:03:00.0 0x1002 0 "" 0x038000
+    if [[ "${2:-}" == ultimate ]]; then
+        add_pci_device 0000:03:00.0 0x1002 1 ""
+        local panel="$SANDBOX/sys/bus/pci/devices/0000:03:00.0/drm/card1/card1-eDP-1"
+        mkdir -p "$panel"
+        echo connected > "$panel/status"
+    else
+        add_pci_device 0000:03:00.0 0x1002 0 "" 0x038000
+    fi
+    behind_amd_switch 0000:03:00.0
     add_pci_device 0000:03:00.1 0x1002 0 "" 0x040300
     local rules="$SANDBOX/etc/udev/rules.d/50-ghelper-remove-dgpu.rules"
     local block="$SANDBOX/etc/modprobe.d/ghelper-gpu-block.conf"
     local state
-    for state in visible hidden; do
+    for state in visible hidden marker_only; do
         if [[ "$state" == hidden ]]; then
             rm -r "$SANDBOX/sys/bus/pci/devices/0000:03:00."*
             rm "$block"
+        elif [[ "$state" == marker_only ]]; then
+            rm "$rules"
         fi
         run_boot_script || return 1
+        grep -qx '# ghelper-amd-slot=0000:03:00' "$block" || return 1
         [[ $(grep -c '^install amdgpu /bin/false' "$block") == "$1" ]] || return 1
         [[ $(grep -c 0x1002 "$rules") == 4 ]] || return 1
         [[ $(grep -cF 'KERNEL=="0000:03:00.*"' "$rules") == 4 ]] || return 1
-        [[ $(grep -c '0x1002.*ATTR{boot_vga}!="1"' "$rules") == 3 ]] || return 1
+        [[ $(grep -c '0x030000.*ATTR{boot_vga}!="1"' "$rules") == 2 ]] || return 1
+        [[ $(grep -c 0x030200 "$rules") == 2 ]] || return 1
+        ! grep -Eq '0x(0302|0380)00.*boot_vga' "$rules" || return 1
         grep -q '0x1002.*0x038000' "$rules" || return 1
         grep -q '0x1002.*0x040300' "$rules" || return 1
     done
@@ -2160,6 +2187,64 @@ test_129_persistent_eco_dual_amd() {
 test_130_persistent_eco_intel_amd() {
     add_pci_device 0000:00:02.0 0x8086 1 i915
     check_persistent_amd_dgpu 1
+}
+
+test_133_ultimate_eco_dual_amd() {
+    add_module amdgpu
+    add_pci_device 0000:66:00.0 0x1002 0 amdgpu
+    link_pci_device 0000:66:00.0 0000:00:08.1 0x1022
+    check_persistent_amd_dgpu 0 ultimate
+}
+
+test_134_ultimate_eco_intel_amd() {
+    add_pci_device 0000:00:02.0 0x8086 0 i915
+    check_persistent_amd_dgpu 1 ultimate
+}
+
+test_135_ultimate_eco_amd_nvidia() {
+    set_legacy_dgpu 0
+    set_legacy_mux 1
+    set_persistent eco
+    add_module amdgpu
+    add_pci_device 0000:66:00.0 0x1002 0 amdgpu
+    add_pci_device 0000:01:00.0 0x10de 1 ""
+    local block="$SANDBOX/etc/modprobe.d/ghelper-gpu-block.conf"
+    local rules="$SANDBOX/etc/udev/rules.d/50-ghelper-remove-dgpu.rules"
+    local state
+    for state in visible hidden; do
+        if [[ "$state" == hidden ]]; then
+            rm -r "$SANDBOX/sys/bus/pci/devices/0000:01:00.0"
+        fi
+        echo '# ghelper-amd-slot=0000:66:00' > "$block"
+        run_boot_script || return 1
+        expect_file_content /sys/bus/platform/devices/asus-nb-wmi/dgpu_disable 1 || return 1
+        grep -qx '# ghelper-amd-slot=' "$block" || return 1
+        ! grep -q amdgpu "$block" || return 1
+        ! grep -q 0x1002 "$rules" || return 1
+    done
+}
+
+test_136_ultimate_eco_bound_amd_dgpu() {
+    set_legacy_dgpu 0
+    set_legacy_mux 1
+    set_trigger eco
+    add_module amdgpu
+    add_pci_device 0000:00:02.0 0x8086 0 i915
+    add_pci_device 0000:03:00.0 0x1002 1 amdgpu
+    behind_amd_switch 0000:03:00.0
+    run_boot_script || return 1
+    expect_log_contains "amdgpu drives dGPU" || return 1
+    expect_file_content /sys/bus/platform/devices/asus-nb-wmi/dgpu_disable 0
+}
+
+test_137_ebpf_ultimate_amd_nvidia() {
+    set_backend ebpf
+    set_legacy_mux 1
+    set_trigger eco
+    add_pci_device 0000:66:00.0 0x1002 0 amdgpu
+    add_pci_device 0000:01:00.0 0x10de 1 nvidia
+    run_boot_script || return 1
+    expect_log_contains "ebpf: no discrete GPU found, nothing to block"
 }
 
 test_131_persistent_eco_udev_unavailable() {
@@ -2338,6 +2423,11 @@ for name in \
     130_persistent_eco_intel_amd \
     131_persistent_eco_udev_unavailable \
     132_read_only_udev_cleanup \
+    133_ultimate_eco_dual_amd \
+    134_ultimate_eco_intel_amd \
+    135_ultimate_eco_amd_nvidia \
+    136_ultimate_eco_bound_amd_dgpu \
+    137_ebpf_ultimate_amd_nvidia \
 ; do
     scenario "$name"
 done

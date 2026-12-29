@@ -234,9 +234,18 @@ test_write_invalid_backend_rejected() {
     done
 }
 
+# Mirror the sysfs bus symlink into the Radeon card's downstream switch port.
+amd_dgpu() {
+    local bridge="$SB/sys/devices/pci0000:00/0000:02:00.0"
+    mkdir -p "$bridge/0000:03:00.0" "$SB/sys/bus/pci/devices"
+    echo 0x1002 > "$bridge/vendor"
+    ln -s ../../../devices/pci0000:00/0000:02:00.0/0000:03:00.0 "$SB/sys/bus/pci/devices/"
+    pci_dev 0000:03:00.0 0x1002 "$@"
+}
+
 intel_amd_hybrid() {
     pci_dev 0000:00:02.0 0x8086 0x030000 1
-    pci_dev 0000:03:00.0 0x1002 0x030000 0
+    amd_dgpu 0x030000 0
     pci_dev 0000:03:00.1 0x1002 0x040300
 }
 
@@ -270,7 +279,7 @@ test_write_eco_dual_amd() {
     local cls
     for cls in 0x030000 0x038000; do
         new_sandbox "dual_amd_$cls"
-        pci_dev 0000:03:00.0 0x1002 0x030200
+        amd_dgpu 0x030200
         pci_dev 0000:03:00.1 0x1002 0x040300
         pci_dev 0000:66:00.1 0x1002 0x040300
         if [[ "$cls" == 0x038000 ]]; then
@@ -286,7 +295,43 @@ test_write_eco_dual_amd() {
     done
 }
 
+test_write_eco_from_ultimate() {
+    local igpu expected
+    for igpu in 0x1002 0x8086; do
+        new_sandbox "ultimate_$igpu"
+        amd_dgpu 0x030000 1
+        put /sys/bus/pci/devices/0000:03:00.0/drm/card1/card1-eDP-1/status connected
+        pci_dev 0000:66:00.0 "$igpu" 0x030000 0
+        put "$MODPROBE" '# ghelper-amd-slot=0000:66:00'
+        helper write eco
+        expect_rc 0 || return 1
+        expect_amd_slot || return 1
+        expected=0
+        [[ "$igpu" == 0x8086 ]] && expected=1
+        [[ $(grep -c '^install amdgpu /bin/false' "$SB$MODPROBE") == "$expected" ]] || return 1
+    done
+}
+
+test_write_eco_from_ultimate_nvidia() {
+    pci_dev 0000:01:00.0 0x10de 0x030000 1
+    put /sys/bus/pci/devices/0000:01:00.0/drm/card1/card1-eDP-1/status connected
+    pci_dev 0000:66:00.0 0x1002 0x030000 0
+    local state
+    for state in visible hidden; do
+        if [[ "$state" == hidden ]]; then
+            rm -r "$SB/sys/bus/pci/devices/0000:01:00.0"
+        fi
+        put "$MODPROBE" '# ghelper-amd-slot=0000:66:00'
+        helper write eco
+        expect_rc 0 || return 1
+        grep -qx '# ghelper-amd-slot=' "$SB$MODPROBE" || return 1
+        ! grep -q amdgpu "$SB$MODPROBE" || return 1
+        ! grep -q 0x1002 "$SB$UDEV" || { fail "dark AMD iGPU targeted"; return 1; }
+    done
+}
+
 expect_amd_slot() {
+    grep -qx '# ghelper-amd-slot=0000:03:00' "$SB$MODPROBE" || { fail "wrong AMD slot marker"; return 1; }
     local rules
     rules=$(udev_rules | grep 0x1002)
     [[ $(grep -cF 'KERNEL=="0000:03:00.*"' <<<"$rules") == 4 && $(wc -l <<<"$rules") == 4 && "$rules" == *0x040300* && "$rules" == *0x038000* ]] \
@@ -300,7 +345,7 @@ test_write_eco_hidden_amd() {
         fake_asus 0 1
         helper persist eco
         pci_dev 0000:66:00.0 "$igpu" 0x030000 1
-        pci_dev 0000:03:00.0 0x1002 0x038000
+        amd_dgpu 0x038000
         helper write eco
         expect_rc 0 || return 1
         expect_amd_slot || return 1
@@ -458,13 +503,15 @@ test_write_eco_udev_rules_shape() {
     [[ "$n" == 9 ]] || fail "expected 9 rules, found $n"
 }
 
-test_write_eco_udev_display_rules_keep_boot_vga() {
+test_write_eco_udev_only_vga_checks_boot_vga() {
     intel_amd_hybrid
     helper write eco asus-wmi
     local line
     while IFS= read -r line; do
-        if [[ "$line" =~ ATTR\{class\}==\"0x03(00|02|80)00\" ]]; then
-            [[ "$line" == *'ATTR{boot_vga}!="1"'* ]] || { fail "display rule can remove the boot GPU: $line"; return 1; }
+        if [[ "$line" == *0x030000* ]]; then
+            [[ "$line" == *'ATTR{boot_vga}!="1"'* ]] || { fail "unguarded VGA rule: $line"; return 1; }
+        else
+            [[ "$line" != *boot_vga* ]] || { fail "non-VGA rule requires missing boot_vga: $line"; return 1; }
         fi
     done < <(udev_rules)
 }
@@ -905,6 +952,8 @@ for name in \
     write_eco_modprobe_blocks_all_dgpu_modules \
     write_eco_nvidia_dgpu_keeps_amdgpu \
     write_eco_dual_amd \
+    write_eco_from_ultimate \
+    write_eco_from_ultimate_nvidia \
     write_eco_unknown_panel \
     read_only_udev_eco_reboot \
     read_only_udev_cleanup \
@@ -915,7 +964,7 @@ for name in \
     write_eco_rejects_stale_amd_slot \
     write_eco_atomic_udev \
     write_eco_udev_rules_shape \
-    write_eco_udev_display_rules_keep_boot_vga \
+    write_eco_udev_only_vga_checks_boot_vga \
     write_eco_udev_class_set \
     write_eco_udev_never_matches_intel \
     write_eco_udev_syntax \

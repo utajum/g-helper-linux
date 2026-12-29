@@ -539,7 +539,7 @@ internal static class GpuBootFiles
         "# Remove NVIDIA VGA controller\n" +
         "ACTION==\"add\", SUBSYSTEM==\"pci\", ATTR{vendor}==\"0x10de\", ATTR{class}==\"0x030000\", ATTR{boot_vga}!=\"1\", ATTR{power/control}=\"auto\", ATTR{remove}=\"1\"\n" +
         "# Remove NVIDIA 3D controller\n" +
-        "ACTION==\"add\", SUBSYSTEM==\"pci\", ATTR{vendor}==\"0x10de\", ATTR{class}==\"0x030200\", ATTR{boot_vga}!=\"1\", ATTR{power/control}=\"auto\", ATTR{remove}=\"1\"\n" +
+        "ACTION==\"add\", SUBSYSTEM==\"pci\", ATTR{vendor}==\"0x10de\", ATTR{class}==\"0x030200\", ATTR{power/control}=\"auto\", ATTR{remove}=\"1\"\n" +
         "# Remove NVIDIA Audio devices (HDMI audio on dGPU)\n" +
         "ACTION==\"add\", SUBSYSTEM==\"pci\", ATTR{vendor}==\"0x10de\", ATTR{class}==\"0x040300\", ATTR{power/control}=\"auto\", ATTR{remove}=\"1\"\n" +
         "# Remove NVIDIA USB xHCI Host Controller\n" +
@@ -548,8 +548,8 @@ internal static class GpuBootFiles
         "ACTION==\"add\", SUBSYSTEM==\"pci\", ATTR{vendor}==\"0x10de\", ATTR{class}==\"0x0c8000\", ATTR{power/control}=\"auto\", ATTR{remove}=\"1\"\n" +
         (slot == null ? "" :
             "ACTION==\"add\", SUBSYSTEM==\"pci\", KERNEL==\"" + slot + ".*\", ATTR{vendor}==\"0x1002\", ATTR{class}==\"0x030000\", ATTR{boot_vga}!=\"1\", ATTR{power/control}=\"auto\", ATTR{remove}=\"1\"\n" +
-            "ACTION==\"add\", SUBSYSTEM==\"pci\", KERNEL==\"" + slot + ".*\", ATTR{vendor}==\"0x1002\", ATTR{class}==\"0x030200\", ATTR{boot_vga}!=\"1\", ATTR{power/control}=\"auto\", ATTR{remove}=\"1\"\n" +
-            "ACTION==\"add\", SUBSYSTEM==\"pci\", KERNEL==\"" + slot + ".*\", ATTR{vendor}==\"0x1002\", ATTR{class}==\"0x038000\", ATTR{boot_vga}!=\"1\", ATTR{power/control}=\"auto\", ATTR{remove}=\"1\"\n" +
+            "ACTION==\"add\", SUBSYSTEM==\"pci\", KERNEL==\"" + slot + ".*\", ATTR{vendor}==\"0x1002\", ATTR{class}==\"0x030200\", ATTR{power/control}=\"auto\", ATTR{remove}=\"1\"\n" +
+            "ACTION==\"add\", SUBSYSTEM==\"pci\", KERNEL==\"" + slot + ".*\", ATTR{vendor}==\"0x1002\", ATTR{class}==\"0x038000\", ATTR{power/control}=\"auto\", ATTR{remove}=\"1\"\n" +
             "ACTION==\"add\", SUBSYSTEM==\"pci\", KERNEL==\"" + slot + ".*\", ATTR{vendor}==\"0x1002\", ATTR{class}==\"0x040300\", ATTR{power/control}=\"auto\", ATTR{remove}=\"1\"\n");
 
     /// <summary>Known locations for the GPU block helper script.</summary>

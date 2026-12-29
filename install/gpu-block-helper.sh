@@ -32,12 +32,10 @@ TRIGGER_DEST="$TRIGGER_DIR/pending-gpu-mode"
 PERSISTENT_DEST="$TRIGGER_DIR/persistent-gpu-mode"
 BACKEND_DEST="$TRIGGER_DIR/backend"
 
-drives_panel() {
-    local status
-    for status in "$1"/drm/card*/card*-eDP-*/status; do
-        [[ -r "$status" && $(< "$status") == "connected" ]] && return 0
-    done
-    return 1
+# The bus entry is a symlink. The kernel follows it before resolving "..",
+# so this reads the PCIe switch port even while the MUX routes eDP to the dGPU.
+behind_amd_switch() {
+    [[ -r "$1/../vendor" && $(< "$1/../vendor") == 0x1002 ]]
 }
 
 previous_amd_slot() {
@@ -70,16 +68,17 @@ detect_amd_dgpu() {
         fi
         slot="${dev##*/}"
         slot="${slot%.*}"
-        if [[ -r "$dev/boot_vga" && $(cat "$dev/boot_vga" 2>/dev/null) == 1 ]] || drives_panel "$dev"; then
+        if [[ "$vendor" == 0x1002 ]] && behind_amd_switch "$dev"; then
+            case "$class" in
+                0x030000|0x030200|0x038000) AMD_SLOT="$slot" ;;
+            esac
+        else
             IGPU_VENDOR="$vendor"
             igpu_slot="$slot"
-        elif [[ "$vendor" == 0x1002 && ( "$class" == 0x030000 || "$class" == 0x030200 || "$class" == 0x038000 ) ]]; then
-            AMD_SLOT="$slot"
         fi
     done
-    if [[ "$displays" == 1 && -n "$slot" ]]; then
-        igpu_slot="$slot"
-        IGPU_VENDOR="$vendor"
+    # Reuse a saved slot only when the iGPU is the sole remaining display.
+    if [[ "$displays" == 1 && -n "$IGPU_VENDOR" ]]; then
         AMD_SLOT=$(previous_amd_slot)
     elif [[ "$displays" != 2 || -z "$IGPU_VENDOR" ]]; then
         AMD_SLOT=""
@@ -92,9 +91,9 @@ detect_amd_dgpu() {
 udev_rules() {
     cat << 'GHELPER_EOF' || return 1
 # ghelper: remove dGPU PCI devices so no driver can bind
-# boot_vga guard: skip removal when dGPU is the sole display (MUX=0/Ultimate)
+# Only VGA devices expose boot_vga. A missing attribute also fails a != match.
 ACTION=="add", SUBSYSTEM=="pci", ATTR{vendor}=="0x10de", ATTR{class}=="0x030000", ATTR{boot_vga}!="1", ATTR{power/control}="auto", ATTR{remove}="1"
-ACTION=="add", SUBSYSTEM=="pci", ATTR{vendor}=="0x10de", ATTR{class}=="0x030200", ATTR{boot_vga}!="1", ATTR{power/control}="auto", ATTR{remove}="1"
+ACTION=="add", SUBSYSTEM=="pci", ATTR{vendor}=="0x10de", ATTR{class}=="0x030200", ATTR{power/control}="auto", ATTR{remove}="1"
 ACTION=="add", SUBSYSTEM=="pci", ATTR{vendor}=="0x10de", ATTR{class}=="0x040300", ATTR{power/control}="auto", ATTR{remove}="1"
 ACTION=="add", SUBSYSTEM=="pci", ATTR{vendor}=="0x10de", ATTR{class}=="0x0c0330", ATTR{power/control}="auto", ATTR{remove}="1"
 ACTION=="add", SUBSYSTEM=="pci", ATTR{vendor}=="0x10de", ATTR{class}=="0x0c8000", ATTR{power/control}="auto", ATTR{remove}="1"
@@ -102,8 +101,8 @@ GHELPER_EOF
     if [[ -n "$AMD_SLOT" ]]; then
         cat << GHELPER_EOF
 ACTION=="add", SUBSYSTEM=="pci", KERNEL=="$AMD_SLOT.*", ATTR{vendor}=="0x1002", ATTR{class}=="0x030000", ATTR{boot_vga}!="1", ATTR{power/control}="auto", ATTR{remove}="1"
-ACTION=="add", SUBSYSTEM=="pci", KERNEL=="$AMD_SLOT.*", ATTR{vendor}=="0x1002", ATTR{class}=="0x030200", ATTR{boot_vga}!="1", ATTR{power/control}="auto", ATTR{remove}="1"
-ACTION=="add", SUBSYSTEM=="pci", KERNEL=="$AMD_SLOT.*", ATTR{vendor}=="0x1002", ATTR{class}=="0x038000", ATTR{boot_vga}!="1", ATTR{power/control}="auto", ATTR{remove}="1"
+ACTION=="add", SUBSYSTEM=="pci", KERNEL=="$AMD_SLOT.*", ATTR{vendor}=="0x1002", ATTR{class}=="0x030200", ATTR{power/control}="auto", ATTR{remove}="1"
+ACTION=="add", SUBSYSTEM=="pci", KERNEL=="$AMD_SLOT.*", ATTR{vendor}=="0x1002", ATTR{class}=="0x038000", ATTR{power/control}="auto", ATTR{remove}="1"
 ACTION=="add", SUBSYSTEM=="pci", KERNEL=="$AMD_SLOT.*", ATTR{vendor}=="0x1002", ATTR{class}=="0x040300", ATTR{power/control}="auto", ATTR{remove}="1"
 GHELPER_EOF
     fi
