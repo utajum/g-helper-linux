@@ -223,6 +223,10 @@ internal static class DgpuDriver
             // we yank the driver.
             TrySignalDrmRemove(dgpuBdf!);
 
+            // gpu-helper refuses the nvidia unbind while a process uses the GPU.
+            NvidiaProcessScanner.InvalidateScanCache();
+            NvidiaProcessScanner.KillAllHolders(force: true, out _, out _);
+
             var funcs = DgpuPci.BoundFunctions(dgpuBdf!);
             funcs.Reverse(); // highest function first (.1 audio before .0 graphics)
             foreach (var rec in funcs)
@@ -301,7 +305,24 @@ internal static class DgpuDriver
         return gone;
     }
 
-    private static bool TryUnbindFunction(UnbindRecord rec)
+    /// <summary>True while the pci-unbind command of this function runs. The driver link in sysfs goes away before the unbind ends.</summary>
+    private static bool UnbindRuns(UnbindRecord rec)
+    {
+        foreach (var dir in Directory.EnumerateDirectories(SysfsHelper.HostPath("/proc")))
+        {
+            if (!char.IsAsciiDigit(Path.GetFileName(dir)[0]))
+                continue;
+            try
+            {
+                if (File.ReadAllText(Path.Combine(dir, "cmdline")).Contains($"\0pci-unbind\0{rec.DriverName}\0{rec.Bdf}", StringComparison.Ordinal))
+                    return true;
+            }
+            catch { } // the process ended
+        }
+        return false;
+    }
+
+    internal static bool TryUnbindFunction(UnbindRecord rec, int maxMs = 30000)
     {
         if (DgpuPci.RunPciAction("pci-unbind", rec.DriverName, rec.Bdf, sudoTimeoutMs: 30000))
             return true;
@@ -312,22 +333,22 @@ internal static class DgpuDriver
         // Declaring failure here while the kernel finishes the unbind leaves
         // the device driverless with no rollback record - poll for the late
         // completion before giving up.
-        Logger.WriteLine($"GPUModeControl: unbind {rec.Bdf} timed out - polling for late completion");
+        Logger.WriteLine($"GPUModeControl: unbind {rec.Bdf} did not complete - polling for late completion");
         string driverLink = SysfsHelper.HostPath($"/sys/bus/pci/devices/{rec.Bdf}/driver");
         int waited = 0;
         const int stepMs = 500;
-        const int maxMs = 30000;
         while (waited < maxMs)
         {
             Thread.Sleep(stepMs);
             waited += stepMs;
-            if (!Directory.Exists(driverLink))
-            {
-                Logger.WriteLine($"GPUModeControl: unbind {rec.Bdf} completed late after extra {waited}ms");
-                return true;
-            }
+            if (UnbindRuns(rec))
+                continue;
+            if (Directory.Exists(driverLink))
+                break;
+            Logger.WriteLine($"GPUModeControl: unbind {rec.Bdf} completed late after extra {waited}ms");
+            return true;
         }
-        Logger.WriteLine($"GPUModeControl: unbind {rec.Bdf} never completed ({maxMs}ms extra wait)");
+        Logger.WriteLine($"GPUModeControl: unbind {rec.Bdf} never completed ({waited}ms extra wait)");
         return false;
     }
 
@@ -735,6 +756,25 @@ internal static class DgpuDriver
         Logger.WriteLine(r != null
             ? "GPUModeControl: nvidia-powerd re-read GPU TDP limits"
             : "GPUModeControl: nvidia-powerd try-restart skipped (not running or not permitted)");
+    }
+
+    /// <summary>Run <paramref name="work"/> while nvidia-powerd is stopped. A daemon that did not run stays off.</summary>
+    internal static void WithoutNvidiaPowerd(Action work)
+    {
+        bool active = HasNvidiaDaemonsInstalled()
+            && SysfsHelper.RunCommand("systemctl", "is-active nvidia-powerd") == "active";
+        if (active)
+            Powerd("stop");
+        work();
+        if (active)
+        {
+            Powerd("reset-failed");
+            Powerd("start");
+            Logger.WriteLine("GPUModeControl: nvidia-powerd stopped and started again");
+        }
+
+        static void Powerd(string verb) => SysfsHelper.RunSudoOrPkexec(SysfsHelper.GpuHelperPath,
+            new[] { "daemon", verb, "nvidia-powerd" }, sudoTimeoutMs: 5000, allowPkexec: false);
     }
 
     /// <summary>

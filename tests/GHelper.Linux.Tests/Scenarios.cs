@@ -301,6 +301,7 @@ public static class Scenarios
         LedTrigger_ListedInactive();
         LedTrigger_NotListed();
         BatteryHealth_ReadsEnergyOrCharge();
+        CpuBoostOn_LiftsBaseClockLimit();
         Pkexec_FallsBackToRun0();
         Pkexec_Run0RefusalIsExit127();
     }
@@ -2491,6 +2492,42 @@ public static class Scenarios
             File.WriteAllText(Path.Combine(bat, "energy_full"), "73000000\n");
             File.WriteAllText(Path.Combine(bat, "energy_full_design"), "90000000\n");
             AssertEqual(81, power.GetBatteryHealth(), "energy");
+        });
+
+    // Ryzen 9 7845HX: nvidia-powerd that started with boost off leaves scaling_max_freq at the base clock.
+
+    static void CpuBoostOn_LiftsBaseClockLimit()
+        => Scenario(nameof(CpuBoostOn_LiftsBaseClockLimit), sb =>
+        {
+            string cpus = Path.Combine(sb.TempRoot, "sys", "devices", "system", "cpu");
+            Directory.CreateDirectory(Path.Combine(cpus, "cpufreq"));
+            string boost = Path.Combine(cpus, "cpufreq", "boost");
+            File.WriteAllText(boost, "0\n");
+            string Limit(int cpu) => Path.Combine(cpus, $"cpu{cpu}", "cpufreq", "scaling_max_freq");
+            void Cpu(int cpu, string limit)
+            {
+                Directory.CreateDirectory(Path.Combine(cpus, $"cpu{cpu}", "acpi_cppc"));
+                Directory.CreateDirectory(Path.Combine(cpus, $"cpu{cpu}", "cpufreq"));
+                File.WriteAllText(Path.Combine(cpus, $"cpu{cpu}", "acpi_cppc", "nominal_freq"), "3001\n");
+                File.WriteAllText(Path.Combine(cpus, $"cpu{cpu}", "cpufreq", "cpuinfo_max_freq"), "5299639\n");
+                File.WriteAllText(Limit(cpu), limit);
+            }
+            Cpu(0, "3001000\n");
+            Cpu(1, "3001000\n");
+            Cpu(2, "4000000\n");
+            try
+            {
+                var power = new LinuxPowerManager();
+                power.SetCpuBoost(false);
+                AssertEqual("3001000\n", File.ReadAllText(Limit(0)), "boost off keeps the limit");
+                power.SetCpuBoost(true);
+                AssertEqual("1", File.ReadAllText(boost), "boost");
+                AssertEqual("5299639", File.ReadAllText(Limit(0)), "cpu0");
+                AssertEqual("5299639", File.ReadAllText(Limit(1)), "cpu1");
+                AssertEqual("4000000\n", File.ReadAllText(Limit(2)), "a limit of the user stays");
+            }
+            finally
+            { Directory.Delete(cpus, true); }
         });
 
     // openSUSE Tumbleweed: pkexec is an optional package, run0 is installed.

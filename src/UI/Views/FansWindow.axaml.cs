@@ -987,7 +987,8 @@ public partial class FansWindow : Window
             chartGrid.RowDefinitions[2].Height = new Avalonia.Controls.GridLength(1, Avalonia.Controls.GridUnitType.Star);
             // Keep in sync with the XAML Height so the GPU tab isn't truncated
             // when a third fan is present.
-            this.Height = 800;
+            if (chartGrid.IsVisible)
+                this.Height = 800;
 
             Helpers.AppConfig.Set("mid_fan", 1);
         }
@@ -1506,7 +1507,8 @@ public partial class FansWindow : Window
 
     private void ButtonBoostOn_Click(object? sender, RoutedEventArgs e)
     {
-        App.Power?.SetCpuBoost(true);
+        // Not on the UI thread: it can restart nvidia-powerd.
+        Task.Run(() => App.Power?.SetCpuBoost(true));
         Helpers.AppConfig.SetMode("auto_boost", 1);
         SetBoostButtonState(true);
     }
@@ -2230,6 +2232,12 @@ public partial class FansWindow : Window
                     WriteFwAttrDefault(wmi, Platform.Linux.AsusAttributes.PptFppt);
                     WriteFwAttrDefault(wmi, Platform.Linux.AsusAttributes.PptApuSppt);
                     WriteFwAttrDefault(wmi, Platform.Linux.AsusAttributes.PptPlatformSppt);
+                    // The writes above select the Lenovo "custom" profile: go back to the one of the mode.
+                    if (Platform.Linux.Lenovo.LenovoDetection.HasPptAttributes())
+                    {
+                        App.Mode?.SetPerformanceMode(persist: false);
+                        App.Mode?.WaitForApply();
+                    }
                 }
                 App.Power?.SetCpuBoost(true);
                 // AMD SMU panel: forget saved values, restore boot limits

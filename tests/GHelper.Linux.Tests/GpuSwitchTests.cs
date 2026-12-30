@@ -125,6 +125,23 @@ public static class GpuSwitchTests
             Harness.AssertEqual("eco", Saved(), "Eco kept for next boot");
         });
 
+        Harness.Scenario("SwitchNow_UnbindStillRuns_IsNotReleased", sb =>
+        {
+            // The driver link is gone, but the kernel waits for a process that uses the GPU.
+            var gpu = new UnbindRecord("0000:01:00.0", "nvidia");
+            string proc = Path.Combine(sb.TempRoot, "proc", "4242");
+            Directory.CreateDirectory(proc);
+            File.WriteAllText(Path.Combine(proc, "cmdline"), "/usr/local/lib/ghelper/gpu-helper\0pci-unbind\0nvidia\00000:01:00.0\0");
+            try
+            { Harness.Assert(!DgpuDriver.TryUnbindFunction(gpu, 1000), "unbind still runs"); }
+            finally
+            { Directory.Delete(proc, true); }
+            Harness.Assert(DgpuDriver.TryUnbindFunction(gpu, 1000), "unbind ended");
+
+            Directory.CreateDirectory(Path.Combine(sb.TempRoot, "sys", "bus", "pci", "devices", gpu.Bdf, "driver"));
+            Harness.Assert(!DgpuDriver.TryUnbindFunction(gpu, 1000), "unbind refused, the driver is still bound");
+        });
+
         Harness.Scenario("SwitchNow_Pci_DriverReleased_BlocksWritten", sb =>
         {
             Pci(sb);

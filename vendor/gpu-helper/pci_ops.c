@@ -1,5 +1,6 @@
 /* PCI bind/unbind/remove, amd_pmc bind/unbind, slot power, runtime PM, camera USB port off/on for gpu-helper. */
 #include "gpu-helper.h"
+#include <glob.h>
 #include <sys/stat.h>
 
 /* ---------- pci unbind / bind ---------- */
@@ -23,6 +24,26 @@ int valid_bdf(const char *s)
             return 0;
     }
     return 1;
+}
+
+/* The GPU stays: undo drm-notify-remove, so the compositor uses its ports again. */
+static void drm_notify_add(const char *bdf)
+{
+    char pattern[PATH_BUF_SIZE];
+    glob_t g;
+    snprintf(pattern, sizeof(pattern), "/sys/bus/pci/devices/%s/drm/card*/uevent", bdf);
+    if (glob(pattern, 0, NULL, &g) != 0)
+        return;
+    for (size_t i = 0; i < g.gl_pathc; i++)
+    {
+        int fd = open(g.gl_pathv[i], O_WRONLY);
+        if (fd < 0)
+            continue;
+        if (write(fd, "add", 3) < 0)
+            glog(LOG_WARNING, "%s: write: %s", g.gl_pathv[i], strerror(errno));
+        close(fd);
+    }
+    globfree(&g);
 }
 
 int do_pci(const char *action, int argc, char **argv)
@@ -52,6 +73,24 @@ int do_pci(const char *action, int argc, char **argv)
         glog(LOG_ERR, "pci-%s %s %s: open failed: %s", action, driver, bdf, strerror(errno));
         fprintf(stderr, "pci-%s: open %s: %s\n", action, path, strerror(errno));
         return 3;
+    }
+    /* The nvidia driver never returns from the unbind while a process has a /dev/nvidia* file open. */
+    if (strcmp(action, "unbind") == 0 && strcmp(driver, "nvidia") == 0)
+    {
+        char comm[COMM_BUF_SIZE];
+        int pid;
+        for (int tries = 0; (pid = nvidia_user(comm, sizeof(comm))) != 0; tries++)
+        {
+            if (tries == 20)
+            {
+                close(fd);
+                drm_notify_add(bdf);
+                glog(LOG_ERR, "pci-unbind nvidia %s: refused, %s (pid %d) uses the GPU", bdf, comm, pid);
+                fprintf(stderr, "pci-unbind: %s (pid %d) uses the GPU\n", comm, pid);
+                return 4;
+            }
+            usleep(250000);
+        }
     }
     ssize_t n = write(fd, bdf, strlen(bdf));
     int werr = errno;

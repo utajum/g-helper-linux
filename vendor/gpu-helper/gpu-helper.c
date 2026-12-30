@@ -32,6 +32,8 @@
  *   pci-unbind <driver> <bdf> | pci-bind <driver> <bdf>
  *       Write <bdf> to /sys/bus/pci/drivers/<driver>/{unbind,bind}.
  *       driver is restricted to nvidia | snd_hda_intel | amdgpu; bdf is validated.
+ *       pci-unbind nvidia waits 5 s for processes with a /dev/nvidia* file open,
+ *       then refuses with exit code 4: the driver would never return.
  *
  *   pci-remove <bdf>
  *       Write 1 to /sys/bus/pci/devices/<bdf>/remove to drop the device node
@@ -171,6 +173,10 @@
 
 #include "gpu-helper.h"
 
+#ifndef GH_HELPER_PATH
+#define GH_HELPER_PATH "/usr/sbin:/usr/bin:/sbin:/bin"
+#endif
+
 /* ---------- shared utilities ---------- */
 
 /* Log to both syslog (journal, tag "gpu-helper") and stderr (captured by the
@@ -218,7 +224,7 @@ void run_cmd(char *const argv[])
 int main(int argc, char **argv)
 {
     /* Stable PATH for execvp regardless of caller environment. */
-    setenv("PATH", "/usr/sbin:/usr/bin:/sbin:/bin", 1);
+    setenv("PATH", GH_HELPER_PATH, 1);
     openlog("gpu-helper", LOG_PID, LOG_DAEMON);
 
     if (argc >= 2)

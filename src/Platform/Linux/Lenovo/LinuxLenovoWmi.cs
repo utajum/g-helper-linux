@@ -6,11 +6,12 @@ namespace GHelper.Linux.Platform.Linux.Lenovo;
 ///
 ///   Performance modes:
 ///     /sys/firmware/acpi/platform_profile (lenovo-wmi-gamezone on Legion/LOQ,
-///       DYTC via ideapad-laptop on IdeaPads)
+///       DYTC via ideapad-laptop on IdeaPads); the class node of gamezone tells
+///       the current mode
 ///     Fallback for pre-SmartFan models (Legion Y530/Y540, Y7000 2018-2019):
 ///       ideapad fan_mode (0=Super Silent, 1=Standard, 4=Efficient Thermal)
 ///
-///   Fan RPM: hwmon lenovo_wmi_other / yogafan / acpi_fan (fan{N}_input).
+///   Fan RPM: hwmon in LenovoSysfs.FanHwmonNames (fan{N}_input).
 ///   Fan curves: no mainline interface - reported unsupported.
 ///
 ///   Battery: charge_control_end_threshold when present, else the battery
@@ -28,7 +29,7 @@ namespace GHelper.Linux.Platform.Linux.Lenovo;
 /// </summary>
 public class LinuxLenovoWmi : IHardwareControl
 {
-    private readonly string? _fanHwmonDir;
+    private readonly string[] _fanInputs = [];
     private readonly string? _cpuTempHwmonDir;
     private readonly string? _batteryDir;
     private readonly string? _kbdLedDir;
@@ -58,7 +59,6 @@ public class LinuxLenovoWmi : IHardwareControl
 
     public LinuxLenovoWmi()
     {
-        _fanHwmonDir = LenovoSysfs.FanHwmon();
         _cpuTempHwmonDir = SysfsHelper.FindHwmonByName("coretemp")
                         ?? SysfsHelper.FindHwmonByName("k10temp");
         _batteryDir = SysfsHelper.FindBattery();
@@ -71,13 +71,10 @@ public class LinuxLenovoWmi : IHardwareControl
             _kbdHasAuto = KbdAutoTrigger().Listed;
         }
 
-        if (_fanHwmonDir != null)
+        if (LenovoSysfs.FanHwmon() is { } fanHwmonDir)
         {
-            int fans = 0;
-            for (int i = 1; i <= 4; i++)
-                if (File.Exists(Path.Combine(_fanHwmonDir, $"fan{i}_input")))
-                    fans = i;
-            FanCount = Math.Clamp(fans, 1, 3);
+            _fanInputs = LenovoSysfs.FanInputs(fanHwmonDir);
+            FanCount = Math.Clamp(_fanInputs.Length, 1, 3);
         }
 
         SysfsHelper.LogAllHwmon();
@@ -128,7 +125,7 @@ public class LinuxLenovoWmi : IHardwareControl
     public int GetThrottleThermalPolicy()
     {
         // Primary: platform_profile (gamezone or DYTC)
-        var profile = SysfsHelper.ReadAttribute(SysfsHelper.PlatformProfile);
+        var profile = SysfsHelper.ReadAttribute(LenovoSysfs.ProfilePath());
         if (profile != null)
             return MapProfileToMode(profile);
 
@@ -177,7 +174,7 @@ public class LinuxLenovoWmi : IHardwareControl
         _lastFanMode = raw;
     }
 
-    private static int MapProfileToMode(string profile) => profile switch
+    internal static int MapProfileToMode(string profile) => profile switch
     {
         "performance" or "balanced-performance" or "max-power" => 1,
         "low-power" or "quiet" => 2,
@@ -198,10 +195,9 @@ public class LinuxLenovoWmi : IHardwareControl
 
     public int GetFanRpm(int fanIndex)
     {
-        if (_fanHwmonDir == null)
+        if (fanIndex >= _fanInputs.Length)
             return -1;
-        return SysfsHelper.ReadInt(
-            Path.Combine(_fanHwmonDir, $"fan{fanIndex + 1}_input"), -1);
+        return SysfsHelper.ReadInt(_fanInputs[fanIndex], -1);
     }
 
     public byte[]? GetFanCurve(int fanIndex) => null;
@@ -297,7 +293,12 @@ public class LinuxLenovoWmi : IHardwareControl
 
         var chargeTypes = LenovoSysfs.BatteryChargeTypes();
         if (chargeTypes != null)
+        {
+            // Rapid charge has no cap: "Standard" would only switch it off.
+            if (!conserve && SysfsHelper.ReadAttribute(chargeTypes)?.Contains("[Fast]") == true)
+                return true;
             return SysfsHelper.WriteAttribute(chargeTypes, conserve ? "Long_Life" : "Standard");
+        }
 
         var conservation = LenovoSysfs.IdeapadAttr("conservation_mode");
         if (conservation != null)
@@ -417,7 +418,7 @@ public class LinuxLenovoWmi : IHardwareControl
             return false;
 
         // Firmware rejects writes (-EBUSY) unless platform_profile is "custom"
-        var profile = SysfsHelper.ReadAttribute(SysfsHelper.PlatformProfile);
+        var profile = SysfsHelper.ReadAttribute(LenovoSysfs.ProfilePath());
         if (profile != null && profile != "custom")
         {
             if (!SwitchToCustomProfile(profile))
@@ -660,7 +661,7 @@ public class LinuxLenovoWmi : IHardwareControl
 
     private void ProfileWatchLoop()
     {
-        string? last = SysfsHelper.ReadAttribute(SysfsHelper.PlatformProfile);
+        string? last = SysfsHelper.ReadAttribute(LenovoSysfs.ProfilePath());
 
         while (_watching)
         {
@@ -669,7 +670,7 @@ public class LinuxLenovoWmi : IHardwareControl
             string? current;
             try
             {
-                current = SysfsHelper.ReadAttribute(SysfsHelper.PlatformProfile);
+                current = SysfsHelper.ReadAttribute(LenovoSysfs.ProfilePath());
             }
             catch
             {

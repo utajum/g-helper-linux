@@ -153,8 +153,17 @@ in {
       wantedBy = [ "multi-user.target" ];
       before = [ "display-manager.service" "multi-user.target" ];
       after = [ "systemd-modules-load.service" "systemd-udevd.service" ];
-      # Script calls gpu-helper, modprobe, udevadm, systemctl by bare name.
-      path = [ packages.gpu-helper pkgs.kmod pkgs.systemd ];
+      path = [
+        packages.gpu-helper
+        pkgs.bash
+        pkgs.coreutils
+        pkgs.util-linux
+        pkgs.gnugrep
+        pkgs.gawk
+        pkgs.gnused
+        pkgs.kmod
+        pkgs.systemd
+      ];
       serviceConfig = {
         Type = "oneshot";
         ExecStart = "${packages.ghelper-gpu-boot}/bin/ghelper-gpu-boot.sh";

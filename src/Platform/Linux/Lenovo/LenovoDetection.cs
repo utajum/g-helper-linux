@@ -69,6 +69,18 @@ public static class LenovoDetection
 
     public static bool HasCameraPower() => LenovoSysfs.IdeapadAttr("camera_power") != null;
 
+    /// <summary>Some Legion and Yoga models ignore camera_power: it reads 0 with the built-in camera on the
+    /// USB bus, or with the camera port off by G-Helper. Null while the camera is off in another way.</summary>
+    internal static bool? CameraPowerWorks(bool on, bool portOff, string usbDevices)
+    {
+        if (on)
+            return true;
+        bool ignored = portOff || Directory.GetDirectories(usbDevices, "*:*").Any(dir =>
+            SysfsHelper.ReadAttributeSilent(Path.Combine(dir, "bInterfaceClass")) == "0e"
+            && SysfsHelper.ReadAttributeSilent(Path.Combine(dir[..dir.LastIndexOf(':')], "removable")) == "fixed");
+        return ignored ? false : null;
+    }
+
     /// <summary>ideapad touchpad attr - only registered with touchpad_ctrl_via_ec=1.</summary>
     public static bool HasTouchpadCtl() => LenovoSysfs.IdeapadAttr("touchpad") != null;
 
@@ -94,11 +106,23 @@ public static class LenovoDetection
         return false;
     }
 
-    /// <summary>Extreme mode: gamezone max-power profile (SmartFan >= 6).</summary>
-    public static bool HasExtremeProfile() => HasProfileChoice("max-power");
+    /// <summary>Profile of the Performance mode. With Extreme, gamezone of Linux 6.17 and 6.18 calls it
+    /// "balanced-performance"; LenovoLegionLinux 0.0.20 (has no low-power) uses that name for custom.</summary>
+    public static string PerformanceProfile() =>
+        LenovoSysfs.GamezoneProfilePath() != null && HasProfileChoice("low-power") && HasProfileChoice("balanced-performance")
+            ? "balanced-performance" : "performance";
 
-    /// <summary>Custom (God-mode) profile - required for PPT writes.</summary>
-    public static bool HasCustomProfile() => HasProfileChoice("custom");
+    /// <summary>Profile of the Extreme mode (SmartFan >= 6): max-power, "performance" on Linux 6.17
+    /// and 6.18, or null.</summary>
+    public static string? ExtremeProfile() =>
+        HasProfileChoice("max-power") ? "max-power" : PerformanceProfile() != "performance" ? "performance" : null;
+
+    public static bool HasExtremeProfile() => ExtremeProfile() != null;
+
+    /// <summary>Custom (God-mode) profile - required for PPT writes. Gamezone always has it, but the
+    /// aggregated choices drop it when a second provider (amd-pmf) lacks it.</summary>
+    public static bool HasCustomProfile() =>
+        LenovoSysfs.GamezoneProfilePath() != null || HasProfileChoice("custom");
 
     /// <summary>Flip to Start UEFI variable present (writable via efivarfs as root).</summary>
     public static bool HasFlipToStart() => File.Exists(LenovoSysfs.FlipToStartEfivar);

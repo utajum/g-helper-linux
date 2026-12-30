@@ -249,6 +249,15 @@ intel_amd_hybrid() {
     pci_dev 0000:03:00.1 0x1002 0x040300
 }
 
+test_write_eco_read_only_udev_dir() {
+    # NixOS: without the trigger, the boot service does not apply Eco.
+    chmod 555 "$SB/etc/udev/rules.d"
+    helper write eco asus-wmi
+    expect_rc 0 || return 1
+    expect_exists $MODPROBE || return 1
+    expect_content $TRIGGER eco || return 1
+}
+
 test_write_eco_modprobe_blocks_all_dgpu_modules() {
     intel_amd_hybrid
     helper write eco asus-wmi
@@ -949,6 +958,7 @@ for name in \
     write_keeps_persistent_marker \
     write_invalid_mode_rejected \
     write_invalid_backend_rejected \
+    write_eco_read_only_udev_dir \
     write_eco_modprobe_blocks_all_dgpu_modules \
     write_eco_nvidia_dgpu_keeps_amdgpu \
     write_eco_dual_amd \

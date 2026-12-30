@@ -69,11 +69,11 @@ SUBSYSTEM=="cpu", KERNEL=="cpu0", ACTION=="add|change", \
 SUBSYSTEM=="cpu", ACTION=="add", \
   RUN+="/bin/sh -c 'for f in /sys/devices/system/cpu/cpu*/online; do [ ! -f \"$$f\" ] || chmod 0666 \"$$f\"; done'"
 
-# ── CPU energy_performance_preference (per-mode EPP) ──
+# ── CPU energy_performance_preference (per-mode EPP), scaling_max_freq (CPU boost on) ──
 # cpufreq policy dirs appear after the cpu add event on some kernels, so also
 # trigger on cpu0 change (fired by `udevadm trigger` during install).
 SUBSYSTEM=="cpu", KERNEL=="cpu0", ACTION=="add|change", \
-  RUN+="/bin/sh -c 'for f in /sys/devices/system/cpu/cpu*/cpufreq/energy_performance_preference; do [ ! -f \"$$f\" ] || chmod 0666 \"$$f\"; done'"
+  RUN+="/bin/sh -c 'for f in /sys/devices/system/cpu/cpu*/cpufreq/energy_performance_preference /sys/devices/system/cpu/cpu*/cpufreq/scaling_max_freq; do [ ! -f \"$$f\" ] || chmod 0666 \"$$f\"; done'"
 
 #@section uinput
 
@@ -294,9 +294,17 @@ SUBSYSTEM=="platform", DRIVER=="ideapad_acpi", \
 ACTION=="add|change", SUBSYSTEM=="module", KERNEL=="lenovo_wmi_gamezone", \
   RUN+="/bin/sh -c 'sleep 1; [ ! -f /sys/firmware/acpi/platform_profile ] || chmod 0666 /sys/firmware/acpi/platform_profile'"
 
+# Class node of the same provider: the only file that takes "custom", which PPT writes need
+ACTION=="add|change", SUBSYSTEM=="platform-profile", ATTR{name}=="lenovo-wmi-gamezone", \
+  RUN+="/bin/sh -c '[ ! -f $sys$devpath/profile ] || chmod 0666 $sys$devpath/profile'"
+
 # Lenovo keyboard backlight LED (platform::kbd_backlight)
 SUBSYSTEM=="leds", KERNEL=="platform::kbd_backlight*", \
   RUN+="/bin/sh -c 'chmod 0666 /sys/class/leds/%k/brightness /sys/class/leds/%k/trigger 2>/dev/null || true'"
+
+# ThinkPad keyboard backlight LED
+SUBSYSTEM=="leds", KERNEL=="tpacpi::kbd_backlight", \
+  RUN+="/bin/chmod 0666 /sys%p/brightness"
 
 # lenovo-wmi-other firmware-attributes (PPT power limit tunables)
 ACTION=="add|change", SUBSYSTEM=="firmware-attributes", KERNEL=="lenovo-wmi-other*", \

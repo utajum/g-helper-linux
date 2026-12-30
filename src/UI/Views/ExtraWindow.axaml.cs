@@ -1441,7 +1441,7 @@ public partial class ExtraWindow : Window
         if (hasExtreme)
         {
             checkLenovoExtremeTurbo.IsChecked =
-                Helpers.AppConfig.GetString("platform_profile_1") == "max-power";
+                Helpers.AppConfig.GetString("platform_profile_1") == Platform.Linux.Lenovo.LenovoDetection.ExtremeProfile();
         }
 
         bool hasMicFix = Platform.Linux.Lenovo.LenovoFeatures.IsMicBoostFixAvailable();
@@ -1479,8 +1479,9 @@ public partial class ExtraWindow : Window
         if (_suppressEvents)
             return;
         bool on = checkLenovoRapidCharge.IsChecked ?? false;
-        Platform.Linux.Lenovo.LenovoFeatures.SetRapidCharge(on);
-        // Firmware turns conservation off when rapid charge goes on.
+        // The kernel turns conservation off when rapid charge goes on, so the saved limit is 100% too.
+        if (Platform.Linux.Lenovo.LenovoFeatures.SetRapidCharge(on) && on)
+            Battery.BatteryControl.SetBatteryChargeLimit(100);
         _suppressEvents = true;
         RefreshLenovo();
         _suppressEvents = false;
@@ -1526,9 +1527,9 @@ public partial class ExtraWindow : Window
             return;
         bool on = checkLenovoExtremeTurbo.IsChecked ?? false;
         // Rides the existing per-mode platform_profile override: Turbo (base
-        // mode 1) maps to max-power instead of performance.
-        if (on)
-            Helpers.AppConfig.Set("platform_profile_1", "max-power");
+        // mode 1) maps to the Extreme profile instead of Performance.
+        if (on && Platform.Linux.Lenovo.LenovoDetection.ExtremeProfile() is { } extreme)
+            Helpers.AppConfig.Set("platform_profile_1", extreme);
         else
             Helpers.AppConfig.Remove("platform_profile_1");
         // Re-apply if currently in Turbo so the change takes effect now.
@@ -2223,7 +2224,7 @@ public partial class ExtraWindow : Window
     private static string CanonicalProfileForMode(int baseMode) => baseMode switch
     {
         0 => "balanced",
-        1 => "performance",
+        1 => Platform.Linux.Lenovo.LenovoDetection.PerformanceProfile(),
         2 => "low-power",
         _ => "balanced"
     };
