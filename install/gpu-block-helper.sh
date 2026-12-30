@@ -38,23 +38,59 @@ behind_amd_switch() {
     [[ -r "$1/../vendor" && $(< "$1/../vendor") == 0x1002 ]]
 }
 
+# True when the internal panel (eDP) is connected to PCI device $1.
+drives_panel() {
+    local status
+    for status in "$1"/drm/card*/card*-eDP-*/status; do
+        if [[ -r "$status" && $(< "$status") == connected ]]; then
+            return 0
+        fi
+    done
+    return 1
+}
+
+# Older Radeon dGPUs (e.g. RX 560X on TUF FX505DY) sit directly on a CPU root
+# port without an AMD PCIe switch. Fall back to the non-boot / non-panel check
+# only when at least two displays are present, none is NVIDIA, and no Radeon
+# is behind its own switch.
+amd_fallback_dgpu() {
+    local boot_vga
+    boot_vga=$(cat "$1/boot_vga" 2>/dev/null || echo "0")
+    [[ "$boot_vga" != "1" ]] && ! drives_panel "$1"
+}
+
+amd_dgpu_fallback_allowed() {
+    [[ -d "$PCI_DEVICES" ]] || return 1
+    local dev class vendor displays=0
+    for dev in "$PCI_DEVICES"/*; do
+        [[ -r "$dev/class" ]] || continue
+        read -r class 2>/dev/null < "$dev/class" || continue
+        [[ "$class" == 0x03* ]] || continue
+        displays=$((displays + 1))
+        [[ -r "$dev/vendor" ]] || continue
+        read -r vendor 2>/dev/null < "$dev/vendor" || continue
+        [[ "$vendor" != 0x10de ]] || return 1
+        if [[ "$vendor" == 0x1002 ]] && behind_amd_switch "$dev"; then
+            return 1
+        fi
+    done
+    (( displays >= 2 ))
+}
+
 previous_amd_slot() {
-    local line pattern='^ACTION=="add", SUBSYSTEM=="pci", KERNEL=="([^"]+)\.\*", ATTR\{vendor\}=="0x1002",'
+    local line
     if [[ -f "$MODPROBE_DEST" ]] && line=$(grep -m1 '^# ghelper-amd-slot=' "$MODPROBE_DEST" 2>/dev/null); then
         echo "${line#*=}"
-    elif [[ -f "$UDEV_DEST" && -r "$UDEV_DEST" ]]; then
-        while IFS= read -r line; do
-            if [[ "$line" =~ $pattern ]]; then
-                echo "${BASH_REMATCH[1]}"
-                break
-            fi
-        done < "$UDEV_DEST"
     fi
 }
 
 detect_amd_dgpu() {
     AMD_SLOT=""
     IGPU_VENDOR=""
+    local fallback=0
+    if amd_dgpu_fallback_allowed; then
+        fallback=1
+    fi
     local dev class vendor slot="" igpu_slot="" displays=0
     for dev in "$PCI_DEVICES"/*; do
         [[ -r "$dev/class" ]] || continue
@@ -68,7 +104,7 @@ detect_amd_dgpu() {
         fi
         slot="${dev##*/}"
         slot="${slot%.*}"
-        if [[ "$vendor" == 0x1002 ]] && behind_amd_switch "$dev"; then
+        if [[ "$vendor" == 0x1002 ]] && { behind_amd_switch "$dev" || { (( fallback )) && amd_fallback_dgpu "$dev"; }; }; then
             case "$class" in
                 0x030000|0x030200|0x038000) AMD_SLOT="$slot" ;;
             esac

@@ -141,23 +141,10 @@ internal static class GpuBootFiles
 
     internal static string? PreviousAmdSlot()
     {
-        if (File.Exists(ModprobeBlockPath))
-        {
-            string? marker = File.ReadLines(ModprobeBlockPath).FirstOrDefault(line => line.StartsWith(AmdSlotPrefix, StringComparison.Ordinal));
-            if (marker != null)
-                return marker[AmdSlotPrefix.Length..];
-        }
-        if (File.Exists(UdevRemovePath))
-        {
-            foreach (string line in File.ReadLines(UdevRemovePath))
-            {
-                var match = System.Text.RegularExpressions.Regex.Match(line,
-                    """^ACTION=="add", SUBSYSTEM=="pci", KERNEL=="([^"]+)\.\*", ATTR\{vendor\}=="0x1002",""");
-                if (match.Success)
-                    return match.Groups[1].Value;
-            }
-        }
-        return null;
+        if (!File.Exists(ModprobeBlockPath))
+            return null;
+        string? marker = File.ReadLines(ModprobeBlockPath).FirstOrDefault(line => line.StartsWith(AmdSlotPrefix, StringComparison.Ordinal));
+        return marker?[AmdSlotPrefix.Length..];
     }
 
     private static string? WriteFallback(string mode, string backend, bool writeBlocks)

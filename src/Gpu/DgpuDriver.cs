@@ -650,7 +650,7 @@ internal static class DgpuDriver
         return Directory.Exists(SysfsHelper.HostPath("/sys/module/nvidia"));
     }
 
-    /// <summary>True if a discrete Radeon with a DRM card is present.</summary>
+    /// <summary>True if an AMD discrete GPU is present (vendor=0x1002, boot_vga=0).</summary>
     private static bool IsAmdDgpu()
     {
         return DgpuPci.FindAmd() != null;

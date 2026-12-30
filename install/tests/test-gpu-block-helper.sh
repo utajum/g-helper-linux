@@ -365,8 +365,7 @@ test_write_eco_hidden_amd() {
         fake_asus 1 1
         rm -r "$SB/sys/bus/pci/devices/0000:03:00.0"
         rm "$SB/sys/bus/pci/devices/0000:66:00.0/boot_vga"
-        rm "$SB$MODPROBE"
-        echo 'ACTION=="add", SUBSYSTEM=="pci", ATTR{vendor}=="0x1002", ATTR{remove}="1"' >> "$SB$UDEV"
+        rm "$SB$UDEV"
         helper write eco
         expect_rc 0 || return 1
         expect_amd_slot || return 1
@@ -417,6 +416,43 @@ test_write_eco_unknown_panel() {
     expect_rc 0 || return 1
     ! grep -q amdgpu "$SB$MODPROBE" || { fail "shared driver blocked"; return 1; }
     ! grep -q 0x1002 "$SB$UDEV" || fail "ambiguous AMD devices must be left alone"
+}
+
+test_write_eco_amd_without_switch() {
+    # TUF FX505DY: RX 560X (0x038000) directly on CPU root port 00:01.1 (0x1022), no AMD switch.
+    local root_dgpu="$SB/sys/devices/pci0000:00/0000:00:01.1"
+    local root_igpu="$SB/sys/devices/pci0000:00/0000:00:08.1"
+    mkdir -p "$root_dgpu/0000:01:00.0" "$root_igpu/0000:05:00.0" "$SB/sys/bus/pci/devices"
+    echo 0x1022 > "$root_dgpu/vendor"
+    echo 0x1022 > "$root_igpu/vendor"
+    ln -s ../../../devices/pci0000:00/0000:00:01.1/0000:01:00.0 "$SB/sys/bus/pci/devices/"
+    ln -s ../../../devices/pci0000:00/0000:00:08.1/0000:05:00.0 "$SB/sys/bus/pci/devices/"
+    pci_dev 0000:01:00.0 0x1002 0x038000
+    pci_dev 0000:05:00.0 0x1002 0x030000 1
+    put /sys/bus/pci/devices/0000:05:00.0/drm/card0/card0-eDP-1/status connected
+    pci_dev 0000:05:00.1 0x1002 0x040300
+    helper write eco pci
+    expect_rc 0 || return 1
+    grep -qx '# ghelper-amd-slot=0000:01:00' "$SB$MODPROBE" || { fail "FX505DY slot missing"; return 1; }
+    ! grep -q '^install amdgpu /bin/false' "$SB$MODPROBE" || { fail "dual-AMD must not block amdgpu"; return 1; }
+    local rules
+    rules=$(udev_rules | grep 0x1002)
+    [[ $(grep -cF 'KERNEL=="0000:01:00.*"' <<<"$rules") == 4 && $(wc -l <<<"$rules") == 4 ]]         || { fail "FX505DY rules must target 0000:01:00.* only: $rules"; return 1; }
+
+    # Intel iGPU + older Radeon (0x030000) directly on CPU root port (no AMD switch).
+    new_sandbox "intel_amd_no_switch"
+    local intel_root="$SB/sys/devices/pci0000:00/0000:00:01.0"
+    mkdir -p "$intel_root/0000:01:00.0" "$SB/sys/bus/pci/devices"
+    echo 0x8086 > "$intel_root/vendor"
+    ln -s ../../../devices/pci0000:00/0000:00:01.0/0000:01:00.0 "$SB/sys/bus/pci/devices/"
+    pci_dev 0000:00:02.0 0x8086 0x030000 1
+    pci_dev 0000:01:00.0 0x1002 0x030000 0
+    helper write eco pci
+    expect_rc 0 || return 1
+    grep -qx '# ghelper-amd-slot=0000:01:00' "$SB$MODPROBE" || { fail "Intel+AMD slot missing"; return 1; }
+    grep -qx 'install amdgpu /bin/false' "$SB$MODPROBE" || { fail "Intel+AMD must block amdgpu"; return 1; }
+    rules=$(udev_rules | grep 0x1002)
+    [[ $(grep -cF 'KERNEL=="0000:01:00.*"' <<<"$rules") == 4 && $(wc -l <<<"$rules") == 4 ]]         || { fail "Intel+AMD rules must target 0000:01:00.* only: $rules"; return 1; }
 }
 
 test_read_only_udev_eco_reboot() {
@@ -965,6 +1001,7 @@ for name in \
     write_eco_from_ultimate \
     write_eco_from_ultimate_nvidia \
     write_eco_unknown_panel \
+    write_eco_amd_without_switch \
     read_only_udev_eco_reboot \
     read_only_udev_cleanup \
     write_eco_modprobe_failure \
