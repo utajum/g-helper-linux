@@ -40,6 +40,7 @@
 - Stopping the apps on the dGPU no longer ends the desktop session, for example on Omarchy (#436).
 - Laptops with only a dGPU, like the FA506NCR and FA617NSR: Eco can no longer turn the screen off (#377, #378).
 - Ultimate: a dGPU that drives the screen shows as active, not off (#377).
+- Ultimate: an idle AMD iGPU is not taken for the dGPU. The G513QY dGPU is found (#456, thanks @yeetologist).
 - NVIDIA: nvidia-powerd keeps running after more than 5 GPU power limit changes in one boot (#392).
 - NVIDIA: modes with CPU boost on set it before nvidia-powerd restarts, so the full CPU clock stays (#393).
 - CPU boost reaches full speed again when nvidia-powerd runs (#458).
