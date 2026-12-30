@@ -52,6 +52,62 @@ internal static class DgpuPci
         return null;
     }
 
+    internal static (string? Slot, bool BlockDriver) AmdEcoTarget()
+    {
+        try
+        {
+            string devices = SysfsHelper.HostPath("/sys/bus/pci/devices");
+            if (!Directory.Exists(devices))
+                return default;
+
+            var displays = Directory.EnumerateDirectories(devices)
+                .Select(dev => (
+                    Dev: dev,
+                    Class: SysfsHelper.ReadAttribute(Path.Combine(dev, "class")) ?? "",
+                    Vendor: SysfsHelper.ReadAttribute(Path.Combine(dev, "vendor")) ?? ""))
+                .Where(d => d.Class.StartsWith("0x03", StringComparison.Ordinal))
+                .ToArray();
+            if (displays.Length is not (1 or 2))
+                return default;
+
+            bool fallback = displays.Length >= 2
+                && !displays.Any(d => d.Vendor.Equals("0x10de", StringComparison.OrdinalIgnoreCase))
+                && !displays.Any(d => d.Vendor.Equals("0x1002", StringComparison.OrdinalIgnoreCase) && BehindAmdSwitch(d.Dev));
+
+            string? slot = null, igpuVendor = null, igpuSlot = null;
+            foreach (var (dev, cls, vendor) in displays)
+            {
+                if (vendor is not ("0x1002" or "0x8086"))
+                    continue;
+                // The MUX may already be latched to hybrid while the dGPU still owns eDP.
+                // Older Radeons without an AMD PCIe switch fall back to the non-boot / non-panel check.
+                if (vendor == "0x1002" && (BehindAmdSwitch(dev) || (fallback && !DrivesPanel(dev))))
+                {
+                    if (cls is "0x030000" or "0x030200" or "0x038000")
+                        slot = Path.GetFileNameWithoutExtension(dev);
+                }
+                else
+                {
+                    igpuVendor = vendor;
+                    igpuSlot = Path.GetFileNameWithoutExtension(dev);
+                }
+            }
+            if (igpuVendor == null)
+                return default;
+            if (displays.Length == 1)
+                slot = GpuBootFiles.PreviousAmdSlot();
+            if (slot == null || slot == igpuSlot
+                || !System.Text.RegularExpressions.Regex.IsMatch(slot, @"^0000:[0-9a-f]{2}:[01][0-9a-f]$"))
+                return default;
+            return (slot, igpuVendor == "0x8086");
+        }
+        catch (Exception ex)
+        {
+            Logger.WriteLine($"GPUModeControl: AMD Eco detection failed: {ex.Message}");
+            return default;
+        }
+    }
+
     // VGA (0x0300xx) or 3D (0x0302xx) class: the graphics function, not audio or USB.
     private static bool IsGraphics(string dev)
     {

@@ -205,15 +205,18 @@ try_release_nvidia() {
 # so we must never initiate teardown when this returns true.
 dgpu_driver_bound() {
     [[ -d "$PCI_DEVICES" ]] || return 1
-    local dev vendor boot_vga class drv
+    local fallback=0
+    if amd_dgpu_fallback_allowed; then
+        fallback=1
+    fi
+    local dev vendor class drv
     for dev in "$PCI_DEVICES"/*; do
         [[ -e "$dev" ]] || continue
         vendor=$(cat "$dev/vendor" 2>/dev/null || echo "")
         case "$vendor" in
             0x10de) ;;
             0x1002)
-                boot_vga=$(cat "$dev/boot_vga" 2>/dev/null || echo "0")
-                [[ "$boot_vga" != "1" ]] || continue
+                behind_amd_switch "$dev" || { (( fallback )) && amd_fallback_dgpu "$dev"; } || continue
                 ;;
             *) continue ;;
         esac
@@ -233,18 +236,134 @@ dgpu_driver_bound() {
     return 1
 }
 
+# The bus entry is a symlink. The kernel follows it before resolving "..",
+# so this reads the PCIe switch port even while the MUX routes eDP to the dGPU.
+behind_amd_switch() {
+    [[ -r "$1/../vendor" && $(< "$1/../vendor") == 0x1002 ]]
+}
+
+# True when the internal panel (eDP) is connected to PCI device $1.
+drives_panel() {
+    local status
+    for status in "$1"/drm/card*/card*-eDP-*/status; do
+        if [[ -r "$status" && $(< "$status") == connected ]]; then
+            return 0
+        fi
+    done
+    return 1
+}
+
+# Older Radeon dGPUs (e.g. RX 560X on TUF FX505DY) sit directly on a CPU root
+# port without an AMD PCIe switch. Fall back to the non-boot / non-panel check
+# only when at least two displays are present, none is NVIDIA, and no Radeon
+# is behind its own switch.
+amd_fallback_dgpu() {
+    local boot_vga
+    boot_vga=$(cat "$1/boot_vga" 2>/dev/null || echo "0")
+    [[ "$boot_vga" != "1" ]] && ! drives_panel "$1"
+}
+
+amd_dgpu_fallback_allowed() {
+    [[ -d "$PCI_DEVICES" ]] || return 1
+    local dev class vendor displays=0
+    for dev in "$PCI_DEVICES"/*; do
+        [[ -r "$dev/class" ]] || continue
+        read -r class 2>/dev/null < "$dev/class" || continue
+        [[ "$class" == 0x03* ]] || continue
+        displays=$((displays + 1))
+        [[ -r "$dev/vendor" ]] || continue
+        read -r vendor 2>/dev/null < "$dev/vendor" || continue
+        [[ "$vendor" != 0x10de ]] || return 1
+        if [[ "$vendor" == 0x1002 ]] && behind_amd_switch "$dev"; then
+            return 1
+        fi
+    done
+    (( displays >= 2 ))
+}
+
+previous_amd_slot() {
+    local line
+    if [[ -f "$MODPROBE_BLOCK" ]] && line=$(grep -m1 '^# ghelper-amd-slot=' "$MODPROBE_BLOCK" 2>/dev/null); then
+        echo "${line#*=}"
+    fi
+}
+
+detect_amd_dgpu() {
+    AMD_SLOT=""
+    IGPU_VENDOR=""
+    local fallback=0
+    if amd_dgpu_fallback_allowed; then
+        fallback=1
+    fi
+    local dev class vendor slot="" igpu_slot="" displays=0
+    for dev in "$PCI_DEVICES"/*; do
+        [[ -r "$dev/class" ]] || continue
+        read -r class 2>/dev/null < "$dev/class" || continue
+        [[ "$class" == 0x03* ]] || continue
+        displays=$((displays + 1))
+        [[ -r "$dev/vendor" ]] || continue
+        read -r vendor 2>/dev/null < "$dev/vendor" || continue
+        if [[ "$vendor" != 0x1002 && "$vendor" != 0x8086 ]]; then
+            continue
+        fi
+        slot="${dev##*/}"
+        slot="${slot%.*}"
+        if [[ "$vendor" == 0x1002 ]] && { behind_amd_switch "$dev" || { (( fallback )) && amd_fallback_dgpu "$dev"; }; }; then
+            case "$class" in
+                0x030000|0x030200|0x038000) AMD_SLOT="$slot" ;;
+            esac
+        else
+            IGPU_VENDOR="$vendor"
+            igpu_slot="$slot"
+        fi
+    done
+    # Reuse a saved slot only when the iGPU is the sole remaining display.
+    if [[ "$displays" == 1 && -n "$IGPU_VENDOR" ]]; then
+        AMD_SLOT=$(previous_amd_slot)
+    elif [[ "$displays" != 2 || -z "$IGPU_VENDOR" ]]; then
+        AMD_SLOT=""
+    fi
+    if [[ ! "$AMD_SLOT" =~ ^0000:[0-9a-f]{2}:[01][0-9a-f]$ || "$AMD_SLOT" == "$igpu_slot" ]]; then
+        AMD_SLOT=""
+    fi
+}
+
+udev_rules() {
+    cat << 'GHELPER_EOF' || return 1
+# ghelper: remove dGPU PCI devices so no driver can bind
+# Only VGA devices expose boot_vga. A missing attribute also fails a != match.
+ACTION=="add", SUBSYSTEM=="pci", ATTR{vendor}=="0x10de", ATTR{class}=="0x030000", ATTR{boot_vga}!="1", ATTR{power/control}="auto", ATTR{remove}="1"
+ACTION=="add", SUBSYSTEM=="pci", ATTR{vendor}=="0x10de", ATTR{class}=="0x030200", ATTR{power/control}="auto", ATTR{remove}="1"
+ACTION=="add", SUBSYSTEM=="pci", ATTR{vendor}=="0x10de", ATTR{class}=="0x040300", ATTR{power/control}="auto", ATTR{remove}="1"
+ACTION=="add", SUBSYSTEM=="pci", ATTR{vendor}=="0x10de", ATTR{class}=="0x0c0330", ATTR{power/control}="auto", ATTR{remove}="1"
+ACTION=="add", SUBSYSTEM=="pci", ATTR{vendor}=="0x10de", ATTR{class}=="0x0c8000", ATTR{power/control}="auto", ATTR{remove}="1"
+GHELPER_EOF
+    if [[ -n "$AMD_SLOT" ]]; then
+        cat << GHELPER_EOF
+ACTION=="add", SUBSYSTEM=="pci", KERNEL=="$AMD_SLOT.*", ATTR{vendor}=="0x1002", ATTR{class}=="0x030000", ATTR{boot_vga}!="1", ATTR{power/control}="auto", ATTR{remove}="1"
+ACTION=="add", SUBSYSTEM=="pci", KERNEL=="$AMD_SLOT.*", ATTR{vendor}=="0x1002", ATTR{class}=="0x030200", ATTR{power/control}="auto", ATTR{remove}="1"
+ACTION=="add", SUBSYSTEM=="pci", KERNEL=="$AMD_SLOT.*", ATTR{vendor}=="0x1002", ATTR{class}=="0x038000", ATTR{power/control}="auto", ATTR{remove}="1"
+ACTION=="add", SUBSYSTEM=="pci", KERNEL=="$AMD_SLOT.*", ATTR{vendor}=="0x1002", ATTR{class}=="0x040300", ATTR{power/control}="auto", ATTR{remove}="1"
+GHELPER_EOF
+    fi
+}
+
+install_udev() {
+    local rule
+    rule=$(mktemp "$UDEV_BLOCK.XXXXXX") || return 1
+    if udev_rules > "$rule" && chmod 644 "$rule" && mv -fT "$rule" "$UDEV_BLOCK"; then
+        return 0
+    fi
+    rm -f "$rule"
+    return 1
+}
+
 # Install modprobe block + udev hot-remove rule so nvidia can never load
 # on the next boot. The udev rule removes the dGPU PCI device on add
 # before any driver binds (a driverless remove is instant and safe).
 install_block_artifacts() {
-    if [[ -n "$ROOT" ]]; then
-        printf 'blocked\n' > "$MODPROBE_BLOCK" 2>/dev/null || true
-        printf 'rules\n'   > "$UDEV_BLOCK" 2>/dev/null || true
-        log "test: installed block artifacts (modprobe + udev)"
-        return 0
-    fi
     mkdir -p "$(dirname "$MODPROBE_BLOCK")" "$(dirname "$UDEV_BLOCK")" 2>/dev/null || true
-    cat > "$MODPROBE_BLOCK" 2>/dev/null << 'GHELPER_EOF' || true
+    if ! cat > "$MODPROBE_BLOCK" << 'GHELPER_EOF'
 # ghelper: block dGPU driver modules for Eco mode
 install nvidia /bin/false
 install nvidia_drm /bin/false
@@ -253,18 +372,25 @@ install nvidia_uvm /bin/false
 install nvidia_wmi_ec_backlight /bin/false
 install nouveau /bin/false
 GHELPER_EOF
+    then
+        log "eco: cannot install modprobe block $MODPROBE_BLOCK"
+        return 1
+    fi
+    echo "# ghelper-amd-slot=$AMD_SLOT" >> "$MODPROBE_BLOCK"
+    if [[ -n "$AMD_SLOT" && "$IGPU_VENDOR" == 0x8086 ]]; then
+        echo 'install amdgpu /bin/false' >> "$MODPROBE_BLOCK"
+    fi
     chmod 644 "$MODPROBE_BLOCK" 2>/dev/null || true
-    cat > "$UDEV_BLOCK" 2>/dev/null << 'GHELPER_EOF' || true
-# ghelper: remove dGPU PCI devices so no driver can bind
-# boot_vga guard: skip removal when dGPU is the sole display (MUX=0/Ultimate)
-ACTION=="add", SUBSYSTEM=="pci", ATTR{vendor}=="0x10de", ATTR{class}=="0x030000", ATTR{boot_vga}!="1", ATTR{power/control}="auto", ATTR{remove}="1"
-ACTION=="add", SUBSYSTEM=="pci", ATTR{vendor}=="0x10de", ATTR{class}=="0x030200", ATTR{boot_vga}!="1", ATTR{power/control}="auto", ATTR{remove}="1"
-ACTION=="add", SUBSYSTEM=="pci", ATTR{vendor}=="0x1002", ATTR{class}=="0x030000", ATTR{boot_vga}!="1", ATTR{power/control}="auto", ATTR{remove}="1"
-ACTION=="add", SUBSYSTEM=="pci", ATTR{vendor}=="0x1002", ATTR{class}=="0x030200", ATTR{boot_vga}!="1", ATTR{power/control}="auto", ATTR{remove}="1"
-GHELPER_EOF
-    chmod 644 "$UDEV_BLOCK" 2>/dev/null || true
+    if ! install_udev; then
+        log "eco: cannot install optional udev rule $UDEV_BLOCK"
+    fi
     udevadm_reload
-    log "eco: installed persistent block artifacts (modprobe + udev)"
+    log "eco: installed persistent modprobe block"
+}
+
+remove_block_artifacts() {
+    rm -f "$MODPROBE_BLOCK" || log "cannot remove modprobe block $MODPROBE_BLOCK"
+    rm -f "$UDEV_BLOCK" || log "cannot remove optional udev rule $UDEV_BLOCK"
 }
 
 # Read dgpu_disable. In test mode a counter file can simulate readback
@@ -304,21 +430,14 @@ resolve_sysfs_path() {
     echo ""
 }
 
-# True when the internal panel (eDP) is connected to PCI device $1.
-drives_panel() {
-    local status
-    for status in "$1"/drm/card*/card*-eDP-*/status; do
-        [[ "$(cat "$status" 2>/dev/null)" == "connected" ]] && return 0
-    done
-    return 1
-}
-
-# Check if amdgpu is bound to a dGPU (vendor 0x1002, boot_vga!=1, no panel).
-# Returns 1 if amdgpu only drives the iGPU (boot_vga=1 or panel) or is absent.
-# Radeon 880M/890M iGPUs have PCI class 0x0380 and so no boot_vga file.
+# A bound Radeon dGPU prevents teardown, whichever GPU currently owns eDP.
 amdgpu_drives_dgpu() {
     [[ -d "$PCI_DEVICES" ]] || return 1
-    local dev vendor boot_vga drv_link drv_name
+    local fallback=0
+    if amd_dgpu_fallback_allowed; then
+        fallback=1
+    fi
+    local dev vendor drv_link drv_name
     for dev in "$PCI_DEVICES"/*; do
         [[ -e "$dev" ]] || continue
         drv_link="$dev/driver"
@@ -327,8 +446,7 @@ amdgpu_drives_dgpu() {
         [[ "$drv_name" == "amdgpu" ]] || continue
         vendor=$(cat "$dev/vendor" 2>/dev/null || echo "")
         [[ "$vendor" == "0x1002" ]] || continue
-        boot_vga=$(cat "$dev/boot_vga" 2>/dev/null || echo "0")
-        if [[ "$boot_vga" != "1" ]] && ! drives_panel "$dev"; then
+        if behind_amd_switch "$dev" || { (( fallback )) && amd_fallback_dgpu "$dev"; }; then
             return 0
         fi
     done
@@ -339,21 +457,24 @@ amdgpu_drives_dgpu() {
 # Returns 0 and echoes the driver name if found.
 dgpu_foreign_driver() {
     [[ -d "$PCI_DEVICES" ]] || return 1
-    local dev vendor boot_vga class drv_link drv_name
+    local fallback=0
+    if amd_dgpu_fallback_allowed; then
+        fallback=1
+    fi
+    local dev vendor class drv_link drv_name
     for dev in "$PCI_DEVICES"/*; do
         [[ -e "$dev" ]] || continue
         vendor=$(cat "$dev/vendor" 2>/dev/null || echo "")
         case "$vendor" in
             0x10de) ;;
             0x1002)
-                boot_vga=$(cat "$dev/boot_vga" 2>/dev/null || echo "0")
-                [[ "$boot_vga" != "1" ]] || continue
+                behind_amd_switch "$dev" || { (( fallback )) && amd_fallback_dgpu "$dev"; } || continue
                 ;;
             *) continue ;;
         esac
         class=$(cat "$dev/class" 2>/dev/null || echo "")
         case "$class" in
-            0x0300*|0x0302*) ;;
+            0x0300*|0x0302*|0x0380*) ;;
             *) continue ;;
         esac
         drv_link="$dev/driver"
@@ -382,22 +503,31 @@ panel_is_elsewhere() {
 # Bus address of the discrete GPU, for the ebpf backend.
 dgpu_pci_address() {
     [[ -d "$PCI_DEVICES" ]] || return 1
+    local fallback=0
+    if amd_dgpu_fallback_allowed; then
+        fallback=1
+    fi
     local dev vendor boot_vga class
     for dev in "$PCI_DEVICES"/*; do
         [[ -e "$dev" ]] || continue
+        vendor=$(cat "$dev/vendor" 2>/dev/null || echo "")
         class=$(cat "$dev/class" 2>/dev/null || echo "")
         case "$class" in
             0x0300*|0x0302*) ;;
+            0x0380*) [[ "$vendor" == "0x1002" ]] || continue ;;
             *) continue ;;
         esac
-        vendor=$(cat "$dev/vendor" 2>/dev/null || echo "")
+        drives_panel "$dev" && continue
         boot_vga=$(cat "$dev/boot_vga" 2>/dev/null || echo "0")
         # Some hybrid laptops report boot_vga=1 on the NVIDIA dGPU.
         if [[ "$boot_vga" == "1" ]]; then
             [[ "$vendor" == "0x10de" ]] && panel_is_elsewhere "$dev" || continue
         fi
         case "$vendor" in
-            0x10de|0x1002|0x8086) ;;
+            0x1002)
+                behind_amd_switch "$dev" || { (( fallback )) && amd_fallback_dgpu "$dev"; } || continue
+                ;;
+            0x10de|0x8086) ;;
             *) continue ;;
         esac
         basename "$dev"
@@ -428,7 +558,7 @@ apply_ebpf_boot() {
     # Block files from another backend keep the dGPU away from the filter.
     if [[ -f "$MODPROBE_BLOCK" || -f "$UDEV_BLOCK" ]]; then
         log "$m: ebpf backend - removing stale block artifacts"
-        rm -f "$MODPROBE_BLOCK" "$UDEV_BLOCK" 2>/dev/null
+        remove_block_artifacts
         udevadm_reload
     fi
     if ! dgpu_pci_address >/dev/null; then
@@ -523,7 +653,7 @@ if [[ -n "$mux_path" ]]; then
         # Fix state 2: MUX=0 + block artifacts
         if [[ -f "$MODPROBE_BLOCK" || -f "$UDEV_BLOCK" ]]; then
             log "SAFETY: MUX=0 + GPU block artifacts present - removing (dGPU driver must load for display)"
-            rm -f "$MODPROBE_BLOCK" "$UDEV_BLOCK" 2>/dev/null
+            remove_block_artifacts
             udevadm_reload
             recovery_needed=1
         fi
@@ -634,6 +764,8 @@ case "$MODE" in
             exit 0
         fi
 
+        detect_amd_dgpu
+
         # Driver state check. nvidia may already be loaded by udev coldplug.
         # We never attempt rmmod/unbind/remove of a bound driver because
         # writing to the driver's sysfs or ACPI power path while bound
@@ -715,7 +847,8 @@ case "$MODE" in
                 mux_val=$(cat "$mux_path" 2>/dev/null || echo "1")
                 if [[ "$mux_val" == "0" ]]; then
                     log "eco: MUX=0 (Ultimate) - cannot apply Eco, cleaning up"
-                    rm -f "$MODPROBE_BLOCK" "$UDEV_BLOCK" "$TRIGGER" 2>/dev/null
+                    remove_block_artifacts
+                    rm -f "$TRIGGER" 2>/dev/null
                     reset_eco_retry_counter
                     exit 0
                 fi
@@ -792,7 +925,7 @@ case "$MODE" in
             log "$MODE: ebpf backend - filter does not survive reboot, dGPU already visible"
             if [[ -f "$MODPROBE_BLOCK" || -f "$UDEV_BLOCK" ]]; then
                 log "$MODE: ebpf backend - removing stale block artifacts"
-                rm -f "$MODPROBE_BLOCK" "$UDEV_BLOCK" 2>/dev/null
+                remove_block_artifacts
                 udevadm_reload
                 pci_rescan
             fi
@@ -804,7 +937,7 @@ case "$MODE" in
         # PCI backend: remove blocks, rescan PCI so the dGPU reappears.
         if [[ "$BACKEND" == "pci" ]]; then
             log "$MODE: PCI backend - removing block artifacts, reloading udev, rescanning PCI"
-            rm -f "$MODPROBE_BLOCK" "$UDEV_BLOCK" 2>/dev/null
+            remove_block_artifacts
             udevadm_reload
             sleep 0.05
             pci_rescan
@@ -897,7 +1030,7 @@ rm -f "$TRIGGER" 2>/dev/null
 if [[ "$MODE" == "eco" ]] && [[ -f "$PERSISTENT_TRIGGER" ]]; then
     log "Persistent Eco: preserving block artifacts (driver stays blocked across reboots)"
 else
-    rm -f "$MODPROBE_BLOCK" "$UDEV_BLOCK" 2>/dev/null
+    remove_block_artifacts
     udevadm_reload
 fi
 
