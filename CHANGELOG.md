@@ -36,6 +36,7 @@
 - eBPF Eco: works when a hybrid NVIDIA dGPU reports boot_vga=1, like some G14 (#411, thanks @Diegoestuvoaqui).
 - Eco at boot: an NVIDIA dGPU is released on any PCI bus, like on the Zephyrus G14 GA403WR (#419).
 - Eco at boot: an AMD iGPU keeps its driver. A Radeon 880M or 890M no longer counts as a dGPU (#418).
+- Eco: an AMD iGPU keeps its driver and HDMI audio when the dGPU is off (#452, thanks @yeetologist).
 - Stopping the apps on the dGPU no longer ends the desktop session, for example on Omarchy (#436).
 - Laptops with only a dGPU, like the FA506NCR and FA617NSR: Eco can no longer turn the screen off (#377, #378).
 - Ultimate: a dGPU that drives the screen shows as active, not off (#377).
