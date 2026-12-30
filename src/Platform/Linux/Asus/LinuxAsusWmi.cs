@@ -299,7 +299,9 @@ public class LinuxAsusWmi : IHardwareControl
 
         // For GPU fan (index 1), try nvidia-smi as fallback (only if NVIDIA driver is loaded)
         // nvidia-smi returns percentage, we return -2 to indicate "percentage mode"
-        if (fanIndex == 1 && Directory.Exists("/sys/module/nvidia"))
+        // A fan at 0 RPM comes here on every poll: do not wake a sleeping dGPU.
+        if (fanIndex == 1 && !Gpu.NVidia.GpuQueryGate.IsPaused
+            && !Gpu.NVidia.LinuxNvidiaGpuControl.IsDgpuSuspended() && Directory.Exists("/sys/module/nvidia"))
         {
             try
             {
