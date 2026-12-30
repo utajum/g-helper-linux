@@ -9,40 +9,138 @@ internal record UnbindRecord(string Bdf, string DriverName);
 /// <summary>The dGPU on the PCI bus: discovery, slot and bridge cache, and privileged bus operations.</summary>
 internal static class DgpuPci
 {
-    /// <summary>
-    /// Scan /sys/bus/pci/devices for the discrete GPU graphics function,
-    /// regardless of whether a driver is bound: NVIDIA (vendor 0x10de) or AMD
-    /// (vendor 0x1002 that drives no display, so the iGPU is excluded). Matches
-    /// only VGA (0x0300xx) / 3D (0x0302xx) classes so audio/USB sibling functions
-    /// are skipped. <paramref name="onlyVendor"/> limits the scan to one vendor.
-    /// Returns (bdf, vendor) or null. Detects presence right after a rescan,
-    /// before the driver binds.
-    /// </summary>
-    internal static (string bdf, string vendor)? Find(string? onlyVendor = null)
+    private sealed record Display(string Dev, string Vendor, string Class)
+    {
+        public string Bdf => Path.GetFileName(Dev);
+        public bool IsGraphics => Class.StartsWith("0x0300", StringComparison.Ordinal)
+            || Class.StartsWith("0x0302", StringComparison.Ordinal)
+            || (Vendor == "0x1002" && Class.StartsWith("0x0380", StringComparison.Ordinal));
+        public bool IsIntelIgpu => Vendor == "0x8086" && Bdf.EndsWith(":00:02.0", StringComparison.Ordinal);
+        public bool BehindAmdSwitch => ParentVendor(Dev) == "0x1002";
+        public bool HasPanel => SysfsHelper.HasInternalDisplay(Dev);
+        public bool BootVga => SysfsHelper.ReadInt(Path.Combine(Dev, "boot_vga"), 0) == 1;
+        public bool DrivesPanel => HasPanel || BootVga;
+    }
+
+    private static Display[] Displays()
+    {
+        string devices = SysfsHelper.HostPath("/sys/bus/pci/devices");
+        if (!Directory.Exists(devices))
+            return [];
+
+        try
+        {
+            return Directory.EnumerateDirectories(devices)
+                .Select(dev => (Dev: dev, Class: SysfsHelper.ReadAttribute(Path.Combine(dev, "class")) ?? ""))
+                .Where(d => d.Class.StartsWith("0x03", StringComparison.Ordinal))
+                .Select(d => new Display(d.Dev, SysfsHelper.ReadAttribute(Path.Combine(d.Dev, "vendor"))?.ToLowerInvariant() ?? "", d.Class))
+                .OrderByDescending(d => d.Vendor == "0x10de")
+                .ThenBy(d => d.Bdf, StringComparer.Ordinal)
+                .ToArray();
+        }
+        catch (Exception ex)
+        {
+            Logger.WriteLine($"GPUModeControl: PCI display scan failed: {ex.Message}");
+            return [];
+        }
+    }
+
+    // In Ultimate the dGPU owns both boot_vga and eDP. A dark Radeon beside
+    // NVIDIA is not evidence of a second dGPU. A Radeon switch or a separate
+    // integrated display controller identifies a discrete Radeon even then.
+    private static bool IsAmdDgpu(Display gpu, Display[] displays)
+    {
+        if (gpu.BehindAmdSwitch)
+            return displays.Length > 1 || !gpu.DrivesPanel;
+        if (displays.Length == 1)
+            return !gpu.DrivesPanel && ParentVendor(gpu.Dev) != "0x1022";
+        if (displays.Any(d => d.IsIntelIgpu))
+            return !gpu.BootVga || gpu.HasPanel
+                || displays.Any(d => d.IsIntelIgpu && d.HasPanel)
+                || SysfsHelper.ReadFromAnyBackend(AsusAttributes.GpuMuxMode) == 0;
+
+        // Without a Radeon switch, two AMD functions can trade the same panel
+        // across boots, while latching gpu_mux_mode changes sysfs before reboot.
+        // Lock identity per boot + panel owner so a post-latch MUX read cannot
+        // flip classification onto the dark iGPU.
+        if (displays.Length == 2 && displays.All(d => d.Vendor == "0x1002"))
+        {
+            var other = displays[0] == gpu ? displays[1] : displays[0];
+            if (other.BehindAmdSwitch)
+                return false;
+            return ResolveSwitchlessDualAmd(displays) == gpu.Bdf;
+        }
+        return !gpu.DrivesPanel && displays.Any(d => d != gpu && (d.Vendor is "0x1002" or "0x8086")
+            && !d.BehindAmdSwitch && d.DrivesPanel);
+    }
+
+    private const string DgpuBootDualAmdKey = "dgpu_boot_dual_amd";
+
+    private static readonly string CurrentBootId = ReadBootId();
+
+    private static string ReadBootId()
     {
         try
         {
-            string devDir = SysfsHelper.HostPath("/sys/bus/pci/devices");
-            if (!Directory.Exists(devDir))
-                return null;
-            foreach (var dev in Directory.GetDirectories(devDir))
+            string id = File.ReadAllText("/proc/sys/kernel/random/boot_id").Trim();
+            if (!string.IsNullOrEmpty(id))
+                return id;
+        }
+        catch { }
+        return $"pid-{Environment.ProcessId}";
+    }
+
+    private static string? ResolveSwitchlessDualAmd(Display[] displays, int? muxOverride = null)
+    {
+        var panel = displays.FirstOrDefault(d => d.DrivesPanel);
+        var dark = displays.FirstOrDefault(d => !d.DrivesPanel);
+        if (panel == null || dark == null)
+            return null;
+
+        string? stored = AppConfig.GetString(DgpuBootDualAmdKey);
+        if (!string.IsNullOrEmpty(stored))
+        {
+            string[] parts = stored.Split('|');
+            if (parts.Length == 3 && parts[0] == CurrentBootId && parts[1] == panel.Bdf
+                && (parts[2] == panel.Bdf || parts[2] == dark.Bdf))
+                return parts[2];
+        }
+
+        int mux = muxOverride is >= 0 ? muxOverride.Value : SysfsHelper.ReadFromAnyBackend(AsusAttributes.GpuMuxMode);
+        string dgpuBdf = mux == 0 ? panel.Bdf : dark.Bdf;
+        if (mux >= 0)
+            AppConfig.Set(DgpuBootDualAmdKey, $"{CurrentBootId}|{panel.Bdf}|{dgpuBdf}");
+        return dgpuBdf;
+    }
+
+    /// <summary>Snapshot pre-latch switchless dual-AMD identity before writing a new MUX mode.</summary>
+    internal static void RememberDualAmdIdentity(Func<int> readCurrentMux)
+    {
+        var displays = Displays();
+        if (displays.Length == 2 && displays.All(d => d.Vendor == "0x1002" && !d.BehindAmdSwitch))
+            ResolveSwitchlessDualAmd(displays, readCurrentMux());
+    }
+
+    /// <summary>Find a discrete VGA, 3D, or AMD other-display (0x0380) function, even before its driver binds.
+    /// Classify against the whole bus before applying a vendor filter.</summary>
+    internal static (string bdf, string vendor)? Find(string? onlyVendor = null)
+        => FindDisplay(Displays(), onlyVendor) is { } gpu ? (gpu.Bdf, gpu.Vendor) : null;
+
+    /// <summary>The eBPF filter must leave the iGPU and the current panel owner visible.</summary>
+    internal static string? FindHideable() => FindDisplay(Displays(), hideable: true)?.Bdf;
+
+    private static Display? FindDisplay(Display[] displays, string? onlyVendor = null, bool hideable = false)
+    {
+        try
+        {
+            foreach (var gpu in displays)
             {
-                string vendorPath = Path.Combine(dev, "vendor");
-                if (!File.Exists(vendorPath))
+                if (!gpu.IsGraphics || (onlyVendor != null && !gpu.Vendor.Equals(onlyVendor, StringComparison.OrdinalIgnoreCase)))
                     continue;
-                string vendor = File.ReadAllText(vendorPath).Trim();
-                bool isNvidia = vendor.Equals("0x10de", StringComparison.OrdinalIgnoreCase);
-                bool isAmd = vendor.Equals("0x1002", StringComparison.OrdinalIgnoreCase);
-                if (!isNvidia && !isAmd)
+                if (gpu.Vendor == "0x1002" && !IsAmdDgpu(gpu, displays))
                     continue;
-                if (onlyVendor != null && !vendor.Equals(onlyVendor, StringComparison.OrdinalIgnoreCase))
-                    continue;
-                if (!IsGraphics(dev))
-                    continue;
-                // An AMD function driving the panel is the iGPU; NVIDIA in Ultimate still counts.
-                if (isAmd && DrivesPanel(dev))
-                    continue;
-                return (Path.GetFileName(dev), vendor);
+                if (hideable ? CanHide(gpu, displays) : gpu.Vendor is "0x10de" or "0x1002")
+                    return gpu;
             }
         }
         catch (Exception ex)
@@ -56,40 +154,30 @@ internal static class DgpuPci
     {
         try
         {
-            string devices = SysfsHelper.HostPath("/sys/bus/pci/devices");
-            if (!Directory.Exists(devices))
-                return default;
-
-            var displays = Directory.EnumerateDirectories(devices)
-                .Select(dev => (
-                    Dev: dev,
-                    Class: SysfsHelper.ReadAttribute(Path.Combine(dev, "class")) ?? "",
-                    Vendor: SysfsHelper.ReadAttribute(Path.Combine(dev, "vendor")) ?? ""))
-                .Where(d => d.Class.StartsWith("0x03", StringComparison.Ordinal))
-                .ToArray();
+            var displays = Displays();
             if (displays.Length is not (1 or 2))
                 return default;
 
             bool fallback = displays.Length >= 2
-                && !displays.Any(d => d.Vendor.Equals("0x10de", StringComparison.OrdinalIgnoreCase))
-                && !displays.Any(d => d.Vendor.Equals("0x1002", StringComparison.OrdinalIgnoreCase) && BehindAmdSwitch(d.Dev));
+                && !displays.Any(d => d.Vendor == "0x10de")
+                && !displays.Any(d => d.Vendor == "0x1002" && d.BehindAmdSwitch);
 
             string? slot = null, igpuVendor = null, igpuSlot = null;
-            foreach (var (dev, cls, vendor) in displays)
+            foreach (var d in displays)
             {
-                if (vendor is not ("0x1002" or "0x8086"))
+                if (d.Vendor is not ("0x1002" or "0x8086"))
                     continue;
                 // The MUX may already be latched to hybrid while the dGPU still owns eDP.
                 // Older Radeons without an AMD PCIe switch fall back to the non-boot / non-panel check.
-                if (vendor == "0x1002" && (BehindAmdSwitch(dev) || (fallback && !DrivesPanel(dev))))
+                if (d.Vendor == "0x1002" && (d.BehindAmdSwitch || (fallback && !d.DrivesPanel)))
                 {
-                    if (cls is "0x030000" or "0x030200" or "0x038000")
-                        slot = Path.GetFileNameWithoutExtension(dev);
+                    if (d.Class is "0x030000" or "0x030200" or "0x038000")
+                        slot = Path.GetFileNameWithoutExtension(d.Bdf);
                 }
                 else
                 {
-                    igpuVendor = vendor;
-                    igpuSlot = Path.GetFileNameWithoutExtension(dev);
+                    igpuVendor = d.Vendor;
+                    igpuSlot = Path.GetFileNameWithoutExtension(d.Bdf);
                 }
             }
             if (igpuVendor == null)
@@ -108,65 +196,19 @@ internal static class DgpuPci
         }
     }
 
-    // VGA (0x0300xx) or 3D (0x0302xx) class: the graphics function, not audio or USB.
-    private static bool IsGraphics(string dev)
+    private static bool CanHide(Display gpu, Display[] displays)
     {
-        string cls = SysfsHelper.ReadAttribute(Path.Combine(dev, "class")) ?? "";
-        return cls.StartsWith("0x0300", StringComparison.Ordinal) || cls.StartsWith("0x0302", StringComparison.Ordinal);
+        if (gpu.IsIntelIgpu || gpu.HasPanel)
+            return false;
+        // Hybrid G14: NVIDIA reports boot_vga=1 but the iGPU (possibly class 0x0380) has the panel.
+        return !gpu.BootVga || (gpu.Vendor == "0x10de" && displays.Any(d => d != gpu && d.HasPanel));
     }
 
-    // Internal panel, or boot display. NVIDIA loses the boot display rule when another GPU has the panel.
-    // Some hybrid laptops report boot_vga=1 on the dGPU with the panel on the iGPU.
-    private static bool DrivesPanel(string dev)
-        => SysfsHelper.HasInternalDisplay(dev)
-           || (SysfsHelper.ReadInt(Path.Combine(dev, "boot_vga"), 0) == 1 && !(IsNvidia(dev) && PanelIsElsewhere(dev)));
-
-    // NVIDIA is never the iGPU here; AMD and Intel keep the boot_vga protection.
-    private static bool IsNvidia(string dev)
-        => "0x10de".Equals(SysfsHelper.ReadAttribute(Path.Combine(dev, "vendor")), StringComparison.OrdinalIgnoreCase);
-
-    // Every other PCI device counts: the iGPU may use class 0x0380, which IsGraphics skips.
-    private static bool PanelIsElsewhere(string dev)
-        => Directory.EnumerateDirectories(SysfsHelper.HostPath("/sys/bus/pci/devices"))
-            .Any(other => other != dev && SysfsHelper.HasInternalDisplay(other));
-
-    /// <summary>First graphics function that drives no display, any vendor: what the eBPF block may hide.</summary>
-    internal static string? FindHideable()
+    /// <summary>AMD dGPU with a DRM card. Eco and XG Mobile can change the bus between calls.</summary>
+    internal static string? FindAmd(bool hideable = false)
     {
-        try
-        {
-            foreach (var dev in Directory.EnumerateDirectories(SysfsHelper.HostPath("/sys/bus/pci/devices")))
-                if (IsGraphics(dev) && !DrivesPanel(dev))
-                    return Path.GetFileName(dev);
-        }
-        catch { }
-        return null;
-    }
-
-    /// <summary>Cached dGPU PCI address for AMD systems (e.g., "0000:01:00.0").</summary>
-    private static string? _cachedDgpuPciAddress;
-    private static bool _dgpuPciScanned;
-
-    /// <summary>Drop the cached AMD dGPU address; each new controller scans once.</summary>
-    internal static void ResetAmdCache()
-    {
-        _cachedDgpuPciAddress = null;
-        _dgpuPciScanned = false;
-    }
-
-    /// <summary>AMD dGPU with a DRM card (see <see cref="Find"/>); cached.</summary>
-    internal static string? FindAmd()
-    {
-        if (_dgpuPciScanned)
-            return _cachedDgpuPciAddress;
-        _dgpuPciScanned = true;
-
-        string? bdf = Find("0x1002")?.bdf;
-        if (bdf == null || !Directory.Exists(SysfsHelper.HostPath($"/sys/bus/pci/devices/{bdf}/drm")))
-            return null;
-        _cachedDgpuPciAddress = bdf;
-        Logger.WriteLine($"GPUModeControl: found AMD dGPU at {bdf}");
-        return bdf;
+        var gpu = FindDisplay(Displays(), "0x1002", hideable);
+        return gpu != null && Directory.Exists(Path.Combine(gpu.Dev, "drm")) ? gpu.Bdf : null;
     }
 
     /// <summary>
@@ -195,60 +237,26 @@ internal static class DgpuPci
         return null;
     }
 
-    /// <summary>
-    /// runtime PM status ("active"/"suspended") of the first discrete GPU
-    /// (NVIDIA, or AMD that drives no display), or null when none is
-    /// visible (no dGPU, or Eco removed it from the bus). Reading
-    /// runtime_status never wakes the device.
-    /// </summary>
+    /// <summary>Reading runtime_status never wakes the device. Null when absent or unreadable.</summary>
     internal static string? RuntimeStatus()
-    {
-        try
-        {
-            string pciDir = SysfsHelper.HostPath("/sys/bus/pci/devices");
-            if (!Directory.Exists(pciDir))
-                return null;
-            foreach (var dev in Directory.EnumerateDirectories(pciDir))
-            {
-                if (!IsGraphics(dev))
-                    continue;
-                string vendor = SysfsHelper.ReadAttribute(Path.Combine(dev, "vendor")) ?? "";
-                bool isAmd = vendor.StartsWith("0x1002", StringComparison.OrdinalIgnoreCase);
-                if ((!isAmd && !vendor.StartsWith("0x10de", StringComparison.OrdinalIgnoreCase)) || (isAmd && DrivesPanel(dev)))
-                    continue;
-                return SysfsHelper.ReadAttribute(Path.Combine(dev, "power/runtime_status"));
-            }
-        }
-        catch { }
-        return null;
-    }
+        => FindDisplay(Displays()) is { } gpu ? SysfsHelper.ReadAttribute(Path.Combine(gpu.Dev, "power/runtime_status")) : null;
 
-    /// <summary>The dGPU drives the panel and no other GPU is on the bus: a CPU without an iGPU.
-    /// NVIDIA counts; AMD counts behind its own PCIe switch (an AMD iGPU hangs off a CPU bridge).</summary>
+    /// <summary>The dGPU drives the panel and no other GPU is on the bus: a CPU without an iGPU.</summary>
     internal static bool IsOnlyGpu()
     {
-        if (CountDisplayFunctions() != 1)
-            return false;
         try
         {
-            foreach (var dev in Directory.EnumerateDirectories(SysfsHelper.HostPath("/sys/bus/pci/devices")))
-            {
-                if (!IsGraphics(dev) || !DrivesPanel(dev))
-                    continue;
-                string vendor = SysfsHelper.ReadAttribute(Path.Combine(dev, "vendor")) ?? "";
-                return vendor.Equals("0x10de", StringComparison.OrdinalIgnoreCase)
-                    || (vendor.Equals("0x1002", StringComparison.OrdinalIgnoreCase) && BehindAmdSwitch(dev));
-            }
+            return Displays() is [var gpu] && gpu.IsGraphics && gpu.DrivesPanel
+                && (gpu.Vendor == "0x10de" || (gpu.Vendor == "0x1002" && gpu.BehindAmdSwitch));
         }
-        catch { }
-        return false;
+        catch { return false; }
     }
 
-    // Radeon dGPUs sit behind their own switch ports (vendor 0x1002); the sysfs entry links into the device tree.
-    private static bool BehindAmdSwitch(string dev)
+    // Radeon switch ports use 0x1002, AMD CPU bridges use 0x1022.
+    private static string? ParentVendor(string dev)
     {
-        string? parent = Path.GetDirectoryName(new DirectoryInfo(dev).ResolveLinkTarget(true)?.FullName ?? dev);
-        return parent != null && "0x1002".Equals(SysfsHelper.ReadAttribute(Path.Combine(parent, "vendor")), StringComparison.OrdinalIgnoreCase);
+        string? parent = Path.GetDirectoryName(new DirectoryInfo(dev).ResolveLinkTarget(true)?.FullName);
+        return parent == null ? null : SysfsHelper.ReadAttribute(Path.Combine(parent, "vendor"))?.ToLowerInvariant();
     }
 
     /// <summary>Read power/runtime_status for a PCI device. Returns "active"/"suspended"/etc.</summary>
@@ -260,30 +268,7 @@ internal static class DgpuPci
 
     /// <summary>Number of PCI functions with a display class (0x03xxxx: VGA,
     /// 3D, other display controllers). Vendor-agnostic, driver not needed.</summary>
-    internal static int CountDisplayFunctions()
-    {
-        int count = 0;
-        try
-        {
-            string devDir = SysfsHelper.HostPath("/sys/bus/pci/devices");
-            if (!Directory.Exists(devDir))
-                return 0;
-            foreach (var dev in Directory.GetDirectories(devDir))
-            {
-                string clsPath = Path.Combine(dev, "class");
-                if (!File.Exists(clsPath))
-                    continue;
-                if (File.ReadAllText(clsPath).Trim()
-                    .StartsWith("0x03", StringComparison.Ordinal))
-                    count++;
-            }
-        }
-        catch (Exception ex)
-        {
-            Logger.WriteLine($"GPUModeControl: display-class count failed: {ex.Message}");
-        }
-        return count;
-    }
+    internal static int CountDisplayFunctions() => Displays().Length;
 
     /// <summary>
     /// dGPU graphics function is on the bus but no driver is bound to it.
@@ -315,7 +300,9 @@ internal static class DgpuPci
 
             string cls = SysfsHelper.ReadAttribute(Path.Combine(devDir, "class")) ?? "";
             string? driver = null;
-            if (cls.StartsWith("0x0300", StringComparison.Ordinal) || cls.StartsWith("0x0302", StringComparison.Ordinal))
+            if (cls.StartsWith("0x0300", StringComparison.Ordinal)
+                || cls.StartsWith("0x0302", StringComparison.Ordinal)
+                || (isAmd && cls.StartsWith("0x0380", StringComparison.Ordinal)))
                 driver = gfxDriver;
             else if (cls.StartsWith("0x0403", StringComparison.Ordinal))
                 driver = "snd_hda_intel";
@@ -443,6 +430,31 @@ internal static class DgpuPci
 
     private const string DgpuSlotMissKey = "dgpu_slot_miss";
 
+    private static void ClearCache()
+    {
+        AppConfig.Remove(DgpuSlotKey);
+        AppConfig.Remove(DgpuBridgeKey);
+        AppConfig.Remove(DgpuBdfKey);
+        AppConfig.Set(DgpuSlotMissKey, 0);
+    }
+
+    // Never carry a bridge or slot across a change of GPU. In Eco a real
+    // cached dGPU is absent; a cached address occupied by the iGPU is stale.
+    private static string? ResolveBdf()
+    {
+        string? cached = AppConfig.GetString(DgpuBdfKey);
+        var displays = Displays();
+        string? bdf = FindDisplay(displays)?.Bdf;
+        if (cached == bdf)
+            return bdf;
+
+        if (bdf != null || (!string.IsNullOrEmpty(cached) && displays.Any(d => d.Bdf == cached)))
+            ClearCache();
+        if (bdf != null)
+            AppConfig.Set(DgpuBdfKey, bdf);
+        return bdf;
+    }
+
     internal static void CacheSlot()
     {
         try
@@ -485,10 +497,7 @@ internal static class DgpuPci
             Logger.WriteLine($"GPUModeControl: cached dGPU slot unverified ({misses}/3)");
             return;
         }
-        AppConfig.Remove(DgpuSlotKey);
-        AppConfig.Remove(DgpuBridgeKey);
-        AppConfig.Remove(DgpuBdfKey);
-        AppConfig.Set(DgpuSlotMissKey, 0);
+        ClearCache();
         Logger.WriteLine("GPUModeControl: cleared stale dGPU cache (no dGPU evidence on 3 consecutive starts)");
     }
 
@@ -499,7 +508,7 @@ internal static class DgpuPci
     /// </summary>
     internal static string? ResolveBridge()
     {
-        string? bdf = Find()?.bdf;
+        string? bdf = ResolveBdf();
         if (!string.IsNullOrEmpty(bdf))
         {
             try
@@ -529,13 +538,9 @@ internal static class DgpuPci
 
     internal static string? ResolveSlot()
     {
-        string? bdf = Find()?.bdf;
+        string? bdf = ResolveBdf();
         if (!string.IsNullOrEmpty(bdf))
         {
-            // Remember the dGPU BDF so the slot cache can later be validated
-            // against this machine (see ValidatedSlotCached).
-            if (AppConfig.GetString(DgpuBdfKey) != bdf)
-                AppConfig.Set(DgpuBdfKey, bdf!);
             string? slot = FindSlot(bdf!);
             if (!string.IsNullOrEmpty(slot))
             {
@@ -759,17 +764,18 @@ internal static class DgpuPci
     /// </summary>
     internal static void RemoveFunctions()
     {
-        var dev = Find();
-        if (dev == null)
+        var displays = Displays();
+        var dev = FindDisplay(displays);
+        if (dev == null || !CanHide(dev, displays))
         {
-            Logger.WriteLine("GPUModeControl: PciRemoveDgpuFunctions - no dGPU on bus");
+            Logger.WriteLine("GPUModeControl: PciRemoveDgpuFunctions - no removable dGPU on bus");
             return;
         }
 
         ResolveSlot();
         ResolveBridge();
 
-        foreach (var node in Functions(dev.Value.bdf))
+        foreach (var node in Functions(dev.Bdf))
         {
             Logger.WriteLine($"GPUModeControl: PCI-removing {node}");
             RunPciRemove(node);

@@ -17,8 +17,8 @@ internal static class DgpuDriver
         if (IsNvidiaGpu())
             return IsNvidiaDriverActive();
 
-        if (IsAmdDgpu())
-            return IsAmdDriverActive();
+        if (DgpuPci.FindAmd() is { } pciAddr)
+            return IsAmdDriverActive(pciAddr);
 
         // No known dGPU driver loaded - safe
         Logger.WriteLine("GPUModeControl: no dGPU driver detected - safe");
@@ -78,15 +78,8 @@ internal static class DgpuDriver
         return false;
     }
 
-    private static bool IsAmdDriverActive()
+    private static bool IsAmdDriverActive(string pciAddr)
     {
-        string? pciAddr = DgpuPci.FindAmd();
-        if (pciAddr == null)
-        {
-            Logger.WriteLine("GPUModeControl: AMD dGPU PCI address not found - assuming safe");
-            return false;
-        }
-
         string status = DgpuPci.ReadRuntimeStatus(pciAddr);
         if (status == "suspended")
         {
@@ -109,8 +102,8 @@ internal static class DgpuDriver
         if (IsNvidiaGpu())
             return TryReleaseNvidiaDriver();
 
-        if (IsAmdDgpu())
-            return TryReleaseAmdDriver();
+        if (DgpuPci.FindAmd() is { } pciAddr)
+            return TryReleaseAmdDriver(pciAddr);
 
         return true; // No driver to release
     }
@@ -603,12 +596,11 @@ internal static class DgpuDriver
         }
     }
 
-    private static bool TryReleaseAmdDriver()
+    private static bool TryReleaseAmdDriver(string pciAddr)
     {
-        string? pciAddr = DgpuPci.FindAmd();
-        if (pciAddr == null)
+        if (DgpuPci.FindAmd(hideable: true) != pciAddr)
         {
-            Logger.WriteLine("GPUModeControl: AMD dGPU PCI address not found");
+            Logger.WriteLine($"GPUModeControl: refusing to release AMD display GPU {pciAddr}");
             return false;
         }
 
@@ -648,12 +640,6 @@ internal static class DgpuDriver
     private static bool IsNvidiaGpu()
     {
         return Directory.Exists(SysfsHelper.HostPath("/sys/module/nvidia"));
-    }
-
-    /// <summary>True if an AMD discrete GPU is present (vendor=0x1002, boot_vga=0).</summary>
-    private static bool IsAmdDgpu()
-    {
-        return DgpuPci.FindAmd() != null;
     }
 
     /// <summary>True once the nvidia driver actually owns the graphics function.</summary>

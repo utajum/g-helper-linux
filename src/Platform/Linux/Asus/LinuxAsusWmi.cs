@@ -772,7 +772,7 @@ public class LinuxAsusWmi : IHardwareControl
             return false;
 
         // Module is loaded - find the AMD dGPU PCI device
-        string? pciAddr = FindAmdDgpuPciAddress();
+        string? pciAddr = Gpu.DgpuPci.Find("0x1002")?.bdf;
         if (pciAddr == null)
             return false; // No AMD dGPU found
 
@@ -810,42 +810,6 @@ public class LinuxAsusWmi : IHardwareControl
         // "active" or any other value (including null/unreadable) → assume active for safety
         Helpers.Logger.WriteLine($"SetGpuEco guard: AMD dGPU {pciAddr} runtime_status={status ?? "unreadable"} - active");
         return true;
-    }
-
-    /// <summary>
-    /// Scan PCI bus for AMD discrete GPU.
-    /// Criteria: vendor=0x1002, class=0x0300xx or 0x0302xx, boot_vga=0 (not iGPU).
-    /// </summary>
-    private static string? FindAmdDgpuPciAddress()
-    {
-        try
-        {
-            string pciDir = "/sys/bus/pci/devices";
-            if (!Directory.Exists(pciDir))
-                return null;
-
-            foreach (var deviceDir in Directory.GetDirectories(pciDir))
-            {
-                string? vendor = SysfsHelper.ReadAttribute(Path.Combine(deviceDir, "vendor"));
-                if (vendor != "0x1002")
-                    continue;
-
-                string? cls = SysfsHelper.ReadAttribute(Path.Combine(deviceDir, "class"));
-                if (cls == null)
-                    continue;
-                if (!cls.StartsWith("0x0300") && !cls.StartsWith("0x0302"))
-                    continue;
-
-                string? bootVga = SysfsHelper.ReadAttribute(Path.Combine(deviceDir, "boot_vga"));
-                if (bootVga == "1")
-                    continue; // iGPU, not dGPU
-
-                return Path.GetFileName(deviceDir);
-            }
-        }
-        catch { }
-
-        return null;
     }
 
     public void SetGpuEco(bool enabled)

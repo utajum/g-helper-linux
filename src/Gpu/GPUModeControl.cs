@@ -94,7 +94,6 @@ public class GPUModeControl
         _firmware = new FirmwareGpuBackend(wmi, power, _mux, _switchLock);
         _pci = new PciGpuBackend(_mux);
         _bpf = new BpfGpuBackend(wmi, power, _mux, _switchLock, _firmware);
-        DgpuPci.ResetAmdCache();
     }
 
     /// <summary>True if a GPU mode switch is currently in progress (sysfs write blocking).</summary>
@@ -391,7 +390,7 @@ public class GPUModeControl
     /// without an iGPU) only tuning applies.
     ///
     ///   1. Live PCI scan: two or more display-class (0x03xxxx) functions on
-    ///      the bus, or <see cref="DgpuPci.Find"/> finds a non-boot dGPU.
+    ///      the bus, or <see cref="DgpuPci.Find"/> finds a dGPU.
     ///   2. Our own Eco block artifacts: the dGPU was hot-removed by us, the
     ///      switching UI must stay reachable to undo it.
     ///   3. Cached dGPU slot, VALIDATED against the live slot list (address

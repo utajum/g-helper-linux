@@ -42,6 +42,7 @@ internal sealed class MuxLatch
     /// <summary>Latch the MUX for the next boot and record it; throws like SetGpuMuxMode and records nothing then.</summary>
     public void Write(int mux)
     {
+        DgpuPci.RememberDualAmdIdentity(_wmi.GetGpuMuxMode);
         _wmi.SetGpuMuxMode(mux);
         _pending = mux;
         if (mux == 0)
