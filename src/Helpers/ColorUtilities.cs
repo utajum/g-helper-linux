@@ -1,3 +1,4 @@
+using System.Globalization;
 using System.Runtime.CompilerServices;
 using Avalonia.Media;
 
@@ -29,6 +30,120 @@ public class ColorUtils
             (byte)((color1.B + color2.B) / 2));
     }
 
+    /// <summary>
+    /// Parse a strict 6-digit hex color string ("#RRGGBB" or "RRGGBB", case-insensitive,
+    /// leading/trailing whitespace ignored).
+    /// </summary>
+    public static bool TryParseHex(string? text, out byte r, out byte g, out byte b)
+    {
+        r = g = b = 0;
+        if (string.IsNullOrWhiteSpace(text))
+            return false;
+
+        ReadOnlySpan<char> span = text.AsSpan().Trim();
+        if (span.Length == 7 && span[0] == '#')
+            span = span[1..];
+        else if (span.Length != 6)
+            return false;
+
+        if (!byte.TryParse(span[..2], NumberStyles.AllowHexSpecifier, CultureInfo.InvariantCulture, out byte pr) ||
+            !byte.TryParse(span[2..4], NumberStyles.AllowHexSpecifier, CultureInfo.InvariantCulture, out byte pg) ||
+            !byte.TryParse(span[4..6], NumberStyles.AllowHexSpecifier, CultureInfo.InvariantCulture, out byte pb))
+        {
+            return false;
+        }
+
+        r = pr;
+        g = pg;
+        b = pb;
+        return true;
+    }
+
+    /// <summary>
+    /// Parse an initial color string loaded from config. Accepts strict 6-digit hex
+    /// ("#RRGGBB" or "RRGGBB") as well as any Avalonia <see cref="Color.TryParse"/>
+    /// format (such as "#RGB" shorthand or "#AARRGGBB") for backward compatibility.
+    /// </summary>
+    public static bool TryParseInitialColor(string? text, out byte r, out byte g, out byte b)
+    {
+        if (TryParseHex(text, out r, out g, out b))
+            return true;
+
+        if (!string.IsNullOrWhiteSpace(text) && Color.TryParse(text.Trim(), out Color parsed))
+        {
+            r = parsed.R;
+            g = parsed.G;
+            b = parsed.B;
+            return true;
+        }
+
+        r = g = b = 0;
+        return false;
+    }
+
+    /// <summary>
+    /// Parse an RGB triple such as "50, 168, 82", "50 168 82", or "rgb(50, 168, 82)".
+    /// Comma-separated input must have exactly 3 non-empty components; space-separated
+    /// input must have exactly 3 integer components in 0..255.
+    /// </summary>
+    public static bool TryParseRgb(string? text, out byte r, out byte g, out byte b)
+    {
+        r = g = b = 0;
+        if (string.IsNullOrWhiteSpace(text))
+            return false;
+
+        string trimmed = text.Trim();
+        if (trimmed.StartsWith("rgb(", StringComparison.OrdinalIgnoreCase) && trimmed.EndsWith(')'))
+            trimmed = trimmed[4..^1].Trim();
+
+        string[] parts;
+        if (trimmed.Contains(','))
+        {
+            parts = trimmed.Split(',');
+            if (parts.Length != 3)
+                return false;
+            for (int i = 0; i < 3; i++)
+                parts[i] = parts[i].Trim();
+        }
+        else
+        {
+            parts = trimmed.Split([' ', '\t'], StringSplitOptions.RemoveEmptyEntries);
+            if (parts.Length != 3)
+                return false;
+        }
+
+        if (!byte.TryParse(parts[0], NumberStyles.None, CultureInfo.InvariantCulture, out byte pr) ||
+            !byte.TryParse(parts[1], NumberStyles.None, CultureInfo.InvariantCulture, out byte pg) ||
+            !byte.TryParse(parts[2], NumberStyles.None, CultureInfo.InvariantCulture, out byte pb))
+        {
+            return false;
+        }
+
+        r = pr;
+        g = pg;
+        b = pb;
+        return true;
+    }
+
+    /// <summary>Format RGB bytes as uppercase "#RRGGBB".</summary>
+    public static string FormatHex(byte r, byte g, byte b) => $"#{r:X2}{g:X2}{b:X2}";
+
+    /// <summary>Format RGB bytes as "R, G, B" (Google Color Picker style).</summary>
+    public static string FormatRgb(byte r, byte g, byte b) => $"{r}, {g}, {b}";
+
+    /// <summary>
+    /// Convert RGB to HSV while keeping <paramref name="hue"/> unchanged for
+    /// achromatic colors (white, black, grays where R == G == B).
+    /// </summary>
+    public static void RgbToHsvPreservingHue(byte r, byte g, byte b, ref double hue, out double saturation, out double value)
+    {
+        HSV hsv = HSV.ToHSV(Color.FromRgb(r, g, b));
+        if (r != g || g != b)
+            hue = hsv.Hue;
+        saturation = hsv.Saturation;
+        value = hsv.Value;
+    }
+
     /// <summary>HSV color model with RGB conversions. H, S, V are all in [0,1].</summary>
     public class HSV
     {
@@ -39,9 +154,13 @@ public class ColorUtils
         /// <summary>Convert to RGB.</summary>
         public Color ToRGB()
         {
-            var hue = Hue * 6;
-            var saturation = Saturation;
-            var value = Value;
+            double normalizedHue = Hue % 1.0;
+            if (normalizedHue < 0)
+                normalizedHue += 1.0;
+
+            double hue = normalizedHue * 6.0;
+            double saturation = Math.Clamp(Saturation, 0.0, 1.0);
+            double value = Math.Clamp(Value, 0.0, 1.0);
 
             double red, green, blue;
 
@@ -51,22 +170,28 @@ public class ColorUtils
             }
             else
             {
-                var i = Convert.ToInt32(Math.Floor(hue));
-                var f = hue - i;
-                var p = value * (1 - saturation);
-                var q = value * (1 - saturation * f);
-                var t = value * (1 - saturation * (1 - f));
-                int mod = i % 6;
+                int i = (int)Math.Floor(hue);
+                double f = hue - i;
+                double p = value * (1 - saturation);
+                double q = value * (1 - saturation * f);
+                double t = value * (1 - saturation * (1 - f));
+                int mod = ((i % 6) + 6) % 6;
 
-                red = new[] { value, q, p, p, t, value }[mod];
-                green = new[] { t, value, value, q, p, p }[mod];
-                blue = new[] { p, p, t, value, value, q }[mod];
+                (red, green, blue) = mod switch
+                {
+                    0 => (value, t, p),
+                    1 => (q, value, p),
+                    2 => (p, value, t),
+                    3 => (p, q, value),
+                    4 => (t, p, value),
+                    _ => (value, p, q),
+                };
             }
 
             return Color.FromRgb(
-                (byte)Convert.ToInt32(red * 255),
-                (byte)Convert.ToInt32(green * 255),
-                (byte)Convert.ToInt32(blue * 255));
+                (byte)Math.Clamp((int)Math.Round(red * 255.0), 0, 255),
+                (byte)Math.Clamp((int)Math.Round(green * 255.0), 0, 255),
+                (byte)Math.Clamp((int)Math.Round(blue * 255.0), 0, 255));
         }
 
         /// <summary>Convert RGB to HSV.</summary>

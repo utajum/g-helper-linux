@@ -597,10 +597,12 @@ internal static class Filipino
         ["checkDevPanel"] = "Tool ng developer: ipinapakita ang nakatagong panel na ito kahit wala nito ang hardware.",
 
         // Controls built in code: color picker
-        ["sliderColorRed"] = "Pulang bahagi ng kulay.",
-        ["sliderColorGreen"] = "Berdeng bahagi ng kulay.",
-        ["sliderColorBlue"] = "Asul na bahagi ng kulay.",
+        ["colorSvCanvas"] = "I-drag upang ayusin ang saturation at liwanag ng kulay.",
+        ["colorHueSlider"] = "I-drag upang piliin ang pangunahing kulay sa spectrum.",
         ["textColorHex"] = "Kulay bilang hex code, halimbawa #FF0000. Mag-type ng code para itakda ang kulay.",
+        ["buttonColorCopy"] = "Kinokopya ang hex code ng kulay sa clipboard.",
+        ["textColorRgb"] = "Kulay bilang pula, berde, at asul na halaga mula 0 hanggang 255, halimbawa 50, 168, 82.",
+        ["buttonColorCancel"] = "Isinasara ang picker nang hindi binabago ang kulay.",
         ["buttonColorApply"] = "Ginagamit ang kulay na ito at isinasara ang picker.",
         ["buttonColorPreset"] = "Pinipili ang preset na kulay na ito.",
         ["buttonColorRandom"] = "Gumagamit ng bagong random na kulay tuwing nagsisimula ang effect.",

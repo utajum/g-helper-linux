@@ -597,10 +597,12 @@ internal static class Romanian
         ["checkDevPanel"] = "Unealtă pentru dezvoltatori: arată acest panou ascuns chiar dacă hardware-ul nu îl are.",
 
         // Controls built in code: color picker
-        ["sliderColorRed"] = "Componenta roșie a culorii.",
-        ["sliderColorGreen"] = "Componenta verde a culorii.",
-        ["sliderColorBlue"] = "Componenta albastră a culorii.",
+        ["colorSvCanvas"] = "Trage pentru a ajusta saturația și luminozitatea culorii.",
+        ["colorHueSlider"] = "Trage pentru a alege nuanța de bază din spectru.",
         ["textColorHex"] = "Culoarea ca cod hexazecimal, de exemplu #FF0000. Scrie un cod pentru a seta culoarea.",
+        ["buttonColorCopy"] = "Copiază codul hexazecimal al culorii în clipboard.",
+        ["textColorRgb"] = "Culoare ca valori de roșu, verde și albastru de la 0 la 255, de exemplu 50, 168, 82.",
+        ["buttonColorCancel"] = "Închide selectorul fără a schimba culoarea.",
         ["buttonColorApply"] = "Folosește această culoare și închide selectorul.",
         ["buttonColorPreset"] = "Alege această culoare predefinită.",
         ["buttonColorRandom"] = "Folosește o culoare aleatoare nouă de fiecare dată când pornește efectul.",

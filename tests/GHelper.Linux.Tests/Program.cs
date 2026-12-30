@@ -41,6 +41,7 @@ public static class Program
             LenovoCatalogTests.RunAll();
             LenovoProviderTests.RunAll();
             HoverHelpTests.RunAll();
+            ColorPickerTests.RunAll();
             MouseModelTests.RunAll();
             LenovoDustCleanTests.RunAll();
             ComboItemsTests.RunAll();

@@ -597,10 +597,12 @@ internal static class Lithuanian
         ["checkDevPanel"] = "Kūrėjo įrankis: rodo šį paslėptą skydelį net jei aparatinė įranga jo neturi.",
 
         // Controls built in code: color picker
-        ["sliderColorRed"] = "Spalvos raudonoji dalis.",
-        ["sliderColorGreen"] = "Spalvos žalioji dalis.",
-        ["sliderColorBlue"] = "Spalvos mėlynoji dalis.",
+        ["colorSvCanvas"] = "Vilkite, kad sureguliuotumėte spalvos sodrumą ir ryškumą.",
+        ["colorHueSlider"] = "Vilkite, kad pasirinktumėte pagrindinį atspalvį spektre.",
         ["textColorHex"] = "Spalva kaip šešioliktainis kodas, pavyzdžiui, #FF0000. Įveskite kodą, kad nustatytumėte spalvą.",
+        ["buttonColorCopy"] = "Nukopijuoja šešioliktainį spalvos kodą į iškarpinę.",
+        ["textColorRgb"] = "Spalva kaip raudonos, žalios ir mėlynos reikšmės nuo 0 iki 255, pavyzdžiui, 50, 168, 82.",
+        ["buttonColorCancel"] = "Uždaro parinkiklį nekeičiant spalvos.",
         ["buttonColorApply"] = "Naudoja šią spalvą ir uždaro parinkiklį.",
         ["buttonColorPreset"] = "Pasirenka šią iš anksto nustatytą spalvą.",
         ["buttonColorRandom"] = "Naudoja naują atsitiktinę spalvą kiekvieną kartą, kai efektas prasideda.",

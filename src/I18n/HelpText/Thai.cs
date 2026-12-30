@@ -597,10 +597,12 @@ internal static class Thai
         ["checkDevPanel"] = "เครื่องมือนักพัฒนา: แสดงแผงที่ซ่อนอยู่นี้แม้ฮาร์ดแวร์จะไม่มี",
 
         // Controls built in code: color picker
-        ["sliderColorRed"] = "ส่วนสีแดงของสี",
-        ["sliderColorGreen"] = "ส่วนสีเขียวของสี",
-        ["sliderColorBlue"] = "ส่วนสีน้ำเงินของสี",
+        ["colorSvCanvas"] = "ลากเพื่อปรับความอิ่มตัวและความสว่างของสี",
+        ["colorHueSlider"] = "ลากเพื่อเลือกเฉดสีหลักในแถบสเปกตรัม",
         ["textColorHex"] = "สีในรูปแบบรหัสฐานสิบหก เช่น #FF0000 พิมพ์รหัสเพื่อตั้งสี",
+        ["buttonColorCopy"] = "คัดลอกรหัสสีฐานสิบหกไปยังคลิปบอร์ด",
+        ["textColorRgb"] = "สีในรูปค่าสีแดง เขียว และน้ำเงินตั้งแต่ 0 ถึง 255 เช่น 50, 168, 82",
+        ["buttonColorCancel"] = "ปิดหน้าต่างเลือกสีโดยไม่เปลี่ยนสี",
         ["buttonColorApply"] = "ใช้สีนี้และปิดตัวเลือกสี",
         ["buttonColorPreset"] = "เลือกสีสำเร็จรูปนี้",
         ["buttonColorRandom"] = "ใช้สีสุ่มใหม่ทุกครั้งที่เอฟเฟกต์เริ่ม",

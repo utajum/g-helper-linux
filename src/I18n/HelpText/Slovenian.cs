@@ -597,10 +597,12 @@ internal static class Slovenian
         ["checkDevPanel"] = "Orodje za razvijalce: prikaže to skrito ploščo, tudi če je strojna oprema nima.",
 
         // Controls built in code: color picker
-        ["sliderColorRed"] = "Rdeči del barve.",
-        ["sliderColorGreen"] = "Zeleni del barve.",
-        ["sliderColorBlue"] = "Modri del barve.",
+        ["colorSvCanvas"] = "Povlecite za prilagoditev nasičenosti in svetlosti barve.",
+        ["colorHueSlider"] = "Povlecite za izbiro osnovnega odtenka v spektru.",
         ["textColorHex"] = "Barva kot šestnajstiška koda, na primer #FF0000. Vpišite kodo, da nastavite barvo.",
+        ["buttonColorCopy"] = "Kopira šestnajstiško kodo barve v odložišče.",
+        ["textColorRgb"] = "Barva kot vrednosti rdeče, zelene in modre od 0 do 255, na primer 50, 168, 82.",
+        ["buttonColorCancel"] = "Zapre izbirnik brez spremembe barve.",
         ["buttonColorApply"] = "Uporabi to barvo in zapre izbirnik.",
         ["buttonColorPreset"] = "Izbere to prednastavljeno barvo.",
         ["buttonColorRandom"] = "Uporabi novo naključno barvo ob vsakem zagonu učinka.",

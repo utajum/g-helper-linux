@@ -597,10 +597,12 @@ internal static class Swedish
         ["checkDevPanel"] = "Utvecklarverktyg: visar denna dolda panel även när hårdvaran inte har den.",
 
         // Controls built in code: color picker
-        ["sliderColorRed"] = "Den röda delen av färgen.",
-        ["sliderColorGreen"] = "Den gröna delen av färgen.",
-        ["sliderColorBlue"] = "Den blå delen av färgen.",
+        ["colorSvCanvas"] = "Dra för att justera färgens mättnad och ljusstyrka.",
+        ["colorHueSlider"] = "Dra för att välja grundnyans i spektrumet.",
         ["textColorHex"] = "Färg som hexkod, till exempel #FF0000. Skriv en kod för att ställa in färgen.",
+        ["buttonColorCopy"] = "Kopierar färgens hexkod till urklipp.",
+        ["textColorRgb"] = "Färg som röd-, grön- och blåvärden från 0 till 255, till exempel 50, 168, 82.",
+        ["buttonColorCancel"] = "Stänger väljaren utan att ändra färgen.",
         ["buttonColorApply"] = "Använder denna färg och stänger väljaren.",
         ["buttonColorPreset"] = "Väljer denna förinställda färg.",
         ["buttonColorRandom"] = "Använder en ny slumpmässig färg varje gång effekten startar.",

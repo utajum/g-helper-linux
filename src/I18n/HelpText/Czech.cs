@@ -597,10 +597,12 @@ internal static class Czech
         ["checkDevPanel"] = "Nástroj pro vývojáře: zobrazí tento skrytý panel, i když ho hardware nemá.",
 
         // Controls built in code: color picker
-        ["sliderColorRed"] = "Červená složka barvy.",
-        ["sliderColorGreen"] = "Zelená složka barvy.",
-        ["sliderColorBlue"] = "Modrá složka barvy.",
+        ["colorSvCanvas"] = "Tažením upravíte sytost a jas barvy.",
+        ["colorHueSlider"] = "Tažením vyberete základní odstín ve spektru.",
         ["textColorHex"] = "Barva jako hexadecimální kód, například #FF0000. Napište kód a nastavte barvu.",
+        ["buttonColorCopy"] = "Zkopíruje hexadecimální kód barvy do schránky.",
+        ["textColorRgb"] = "Barva jako hodnoty červené, zelené a modré od 0 do 255, například 50, 168, 82.",
+        ["buttonColorCancel"] = "Zavře výběr bez změny barvy.",
         ["buttonColorApply"] = "Použije tuto barvu a zavře výběr.",
         ["buttonColorPreset"] = "Vybere tuto přednastavenou barvu.",
         ["buttonColorRandom"] = "Použije novou náhodnou barvu při každém spuštění efektu.",

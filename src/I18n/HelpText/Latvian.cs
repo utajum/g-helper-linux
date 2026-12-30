@@ -597,10 +597,12 @@ internal static class Latvian
         ["checkDevPanel"] = "Izstrādātāja rīks: rāda šo slēpto paneli pat tad, ja aparatūrai tā nav.",
 
         // Controls built in code: color picker
-        ["sliderColorRed"] = "Krāsas sarkanā daļa.",
-        ["sliderColorGreen"] = "Krāsas zaļā daļa.",
-        ["sliderColorBlue"] = "Krāsas zilā daļa.",
+        ["colorSvCanvas"] = "Velciet, lai pielāgotu krāsas piesātinājumu un spilgtumu.",
+        ["colorHueSlider"] = "Velciet, lai izvēlētos pamata nokrāsu spektrā.",
         ["textColorHex"] = "Krāsa kā heksadecimāls kods, piemēram, #FF0000. Ierakstiet kodu, lai iestatītu krāsu.",
+        ["buttonColorCopy"] = "Kopē krāsas heksadecimālo kodu starpliktuvē.",
+        ["textColorRgb"] = "Krāsa kā sarkanās, zaļās un zilās vērtības no 0 līdz 255, piemēram, 50, 168, 82.",
+        ["buttonColorCancel"] = "Aizver izvēlni, nemainot krāsu.",
         ["buttonColorApply"] = "Izmanto šo krāsu un aizver atlasītāju.",
         ["buttonColorPreset"] = "Izvēlas šo iepriekš iestatīto krāsu.",
         ["buttonColorRandom"] = "Izmanto jaunu nejaušu krāsu katru reizi, kad efekts sākas.",

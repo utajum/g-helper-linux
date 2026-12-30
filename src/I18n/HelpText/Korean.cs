@@ -597,10 +597,12 @@ internal static class Korean
         ["checkDevPanel"] = "개발자 도구: 하드웨어에 없어도 이 숨겨진 패널을 표시합니다.",
 
         // Controls built in code: color picker
-        ["sliderColorRed"] = "색상의 빨간색 성분.",
-        ["sliderColorGreen"] = "색상의 초록색 성분.",
-        ["sliderColorBlue"] = "색상의 파란색 성분.",
+        ["colorSvCanvas"] = "드래그하여 색상의 채도와 밝기를 조절합니다.",
+        ["colorHueSlider"] = "드래그하여 스펙트럼에서 기본 색상을 선택합니다.",
         ["textColorHex"] = "16진수 코드로 나타낸 색상(예: #FF0000). 코드를 입력해 색상을 설정합니다.",
+        ["buttonColorCopy"] = "색상의 16진수 코드를 클립보드에 복사합니다.",
+        ["textColorRgb"] = "0~255 범위의 빨강, 초록, 파랑 값으로 나타낸 색상입니다. 예: 50, 168, 82.",
+        ["buttonColorCancel"] = "색상을 변경하지 않고 선택기를 닫습니다.",
         ["buttonColorApply"] = "이 색상을 사용하고 선택기를 닫습니다.",
         ["buttonColorPreset"] = "이 미리 정의된 색상을 고릅니다.",
         ["buttonColorRandom"] = "효과가 시작될 때마다 새로운 무작위 색상을 사용합니다.",

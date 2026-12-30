@@ -597,10 +597,12 @@ internal static class Danish
         ["checkDevPanel"] = "Udviklerværktøj: viser dette skjulte panel, selv når hardwaren ikke har det.",
 
         // Controls built in code: color picker
-        ["sliderColorRed"] = "Den røde del af farven.",
-        ["sliderColorGreen"] = "Den grønne del af farven.",
-        ["sliderColorBlue"] = "Den blå del af farven.",
+        ["colorSvCanvas"] = "Træk for at justere farvens mætning og lysstyrke.",
+        ["colorHueSlider"] = "Træk for at vælge grundfarvetonen i spektret.",
         ["textColorHex"] = "Farve som hex-kode, for eksempel #FF0000. Skriv en kode for at sætte farven.",
+        ["buttonColorCopy"] = "Kopierer farvens hex-kode til udklipsholderen.",
+        ["textColorRgb"] = "Farve som rød-, grøn- og blå-værdier fra 0 til 255, for eksempel 50, 168, 82.",
+        ["buttonColorCancel"] = "Lukker farvevælgeren uden at ændre farven.",
         ["buttonColorApply"] = "Bruger denne farve og lukker vælgeren.",
         ["buttonColorPreset"] = "Vælger denne forudindstillede farve.",
         ["buttonColorRandom"] = "Bruger en ny tilfældig farve, hver gang effekten starter.",

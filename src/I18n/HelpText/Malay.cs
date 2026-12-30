@@ -597,10 +597,12 @@ internal static class Malay
         ["checkDevPanel"] = "Alat pembangun: menunjukkan panel tersembunyi ini walaupun perkakasan tidak mempunyainya.",
 
         // Controls built in code: color picker
-        ["sliderColorRed"] = "Komponen merah warna.",
-        ["sliderColorGreen"] = "Komponen hijau warna.",
-        ["sliderColorBlue"] = "Komponen biru warna.",
+        ["colorSvCanvas"] = "Seret untuk melaraskan ketepuan dan kecerahan warna.",
+        ["colorHueSlider"] = "Seret untuk memilih rona asas merentasi spektrum.",
         ["textColorHex"] = "Warna sebagai kod hex, contohnya #FF0000. Taip kod untuk menetapkan warna.",
+        ["buttonColorCopy"] = "Menyalin kod hex warna ke papan keratan.",
+        ["textColorRgb"] = "Warna sebagai nilai merah, hijau dan biru dari 0 hingga 255, contohnya 50, 168, 82.",
+        ["buttonColorCancel"] = "Menutup pemilih tanpa menukar warna.",
         ["buttonColorApply"] = "Menggunakan warna ini dan menutup pemilih.",
         ["buttonColorPreset"] = "Memilih warna pratetap ini.",
         ["buttonColorRandom"] = "Menggunakan warna rawak baharu setiap kali kesan bermula.",

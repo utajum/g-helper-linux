@@ -597,10 +597,12 @@ internal static class Turkish
         ["checkDevPanel"] = "Geliştirici aracı: donanımda olmasa bile bu gizli paneli gösterir.",
 
         // Controls built in code: color picker
-        ["sliderColorRed"] = "Rengin kırmızı kısmı.",
-        ["sliderColorGreen"] = "Rengin yeşil kısmı.",
-        ["sliderColorBlue"] = "Rengin mavi kısmı.",
+        ["colorSvCanvas"] = "Rengin doygunluğunu ve parlaklığını ayarlamak için sürükleyin.",
+        ["colorHueSlider"] = "Spektrumda temel renk tonunu seçmek için sürükleyin.",
         ["textColorHex"] = "Onaltılık kod olarak renk, örneğin #FF0000. Rengi ayarlamak için bir kod yaz.",
+        ["buttonColorCopy"] = "Rengin onaltılık kodunu panoya kopyalar.",
+        ["textColorRgb"] = "0 ile 255 arasında kırmızı, yeşil ve mavi değerleri olarak renk, örneğin 50, 168, 82.",
+        ["buttonColorCancel"] = "Rengi değiştirmeden seçiciyi kapatır.",
         ["buttonColorApply"] = "Bu rengi kullanır ve seçiciyi kapatır.",
         ["buttonColorPreset"] = "Bu hazır rengi seçer.",
         ["buttonColorRandom"] = "Efekt her başladığında yeni bir rastgele renk kullanır.",

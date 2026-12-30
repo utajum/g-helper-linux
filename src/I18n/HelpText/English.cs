@@ -598,10 +598,12 @@ internal static class English
         ["checkDevPanel"] = "Developer tool: shows this hidden panel even when the hardware does not have it.",
 
         // Controls built in code: color picker
-        ["sliderColorRed"] = "Red part of the color.",
-        ["sliderColorGreen"] = "Green part of the color.",
-        ["sliderColorBlue"] = "Blue part of the color.",
+        ["colorSvCanvas"] = "Drag to adjust the color's saturation and brightness.",
+        ["colorHueSlider"] = "Drag to choose the base hue across the spectrum.",
         ["textColorHex"] = "Color as a hex code, for example #FF0000. Type a code to set the color.",
+        ["buttonColorCopy"] = "Copies the hex color code to the clipboard.",
+        ["textColorRgb"] = "Color as red, green, and blue values from 0 to 255, for example 50, 168, 82.",
+        ["buttonColorCancel"] = "Closes the picker without changing the color.",
         ["buttonColorApply"] = "Uses this color and closes the picker.",
         ["buttonColorPreset"] = "Picks this preset color.",
         ["buttonColorRandom"] = "Uses a new random color each time the effect starts.",

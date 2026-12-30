@@ -597,10 +597,12 @@ internal static class Bengali
         ["checkDevPanel"] = "ডেভেলপার টুল: হার্ডওয়্যারে না থাকলেও এই লুকানো প্যানেল দেখায়।",
 
         // Controls built in code: color picker
-        ["sliderColorRed"] = "রঙের লাল অংশ।",
-        ["sliderColorGreen"] = "রঙের সবুজ অংশ।",
-        ["sliderColorBlue"] = "রঙের নীল অংশ।",
+        ["colorSvCanvas"] = "রঙের স্যাচুরেশন এবং উজ্জ্বলতা সামঞ্জস্য করতে টানুন।",
+        ["colorHueSlider"] = "স্পেকট্রাম জুড়ে মূল রঙ বেছে নিতে টানুন।",
         ["textColorHex"] = "হেক্স কোড হিসেবে রঙ, যেমন #FF0000। রঙ সেট করতে একটি কোড টাইপ করুন।",
+        ["buttonColorCopy"] = "হেক্স রঙের কোড ক্লিপবোর্ডে কপি করে।",
+        ["textColorRgb"] = "0 থেকে 255 পর্যন্ত লাল, সবুজ ও নীল মান হিসেবে রঙ, যেমন 50, 168, 82।",
+        ["buttonColorCancel"] = "রঙ পরিবর্তন না করেই পিকার বন্ধ করে।",
         ["buttonColorApply"] = "এই রঙ ব্যবহার করে এবং পিকার বন্ধ করে।",
         ["buttonColorPreset"] = "এই প্রিসেট রঙ বাছে।",
         ["buttonColorRandom"] = "প্রতিবার ইফেক্ট শুরু হলে নতুন এলোমেলো রঙ ব্যবহার করে।",

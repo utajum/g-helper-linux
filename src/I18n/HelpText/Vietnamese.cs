@@ -597,10 +597,12 @@ internal static class Vietnamese
         ["checkDevPanel"] = "Công cụ nhà phát triển: hiện bảng ẩn này kể cả khi phần cứng không có.",
 
         // Controls built in code: color picker
-        ["sliderColorRed"] = "Thành phần đỏ của màu.",
-        ["sliderColorGreen"] = "Thành phần xanh lá của màu.",
-        ["sliderColorBlue"] = "Thành phần xanh dương của màu.",
+        ["colorSvCanvas"] = "Kéo để điều chỉnh độ bão hòa và độ sáng của màu.",
+        ["colorHueSlider"] = "Kéo để chọn tông màu cơ bản trên dải phổ.",
         ["textColorHex"] = "Màu dưới dạng mã hex, ví dụ #FF0000. Gõ mã để đặt màu.",
+        ["buttonColorCopy"] = "Sao chép mã màu hex vào bảng nhớ tạm.",
+        ["textColorRgb"] = "Màu dưới dạng giá trị đỏ, xanh lá và xanh dương từ 0 đến 255, ví dụ 50, 168, 82.",
+        ["buttonColorCancel"] = "Đóng bộ chọn mà không thay đổi màu.",
         ["buttonColorApply"] = "Dùng màu này và đóng bộ chọn.",
         ["buttonColorPreset"] = "Chọn màu có sẵn này.",
         ["buttonColorRandom"] = "Dùng một màu ngẫu nhiên mới mỗi khi hiệu ứng bắt đầu.",
