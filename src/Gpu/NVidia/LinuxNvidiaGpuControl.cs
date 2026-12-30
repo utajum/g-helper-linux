@@ -118,8 +118,8 @@ public class LinuxNvidiaGpuControl : IGpuControl
 
         // Method 2: nvidia-smi
         var output = RunNvidiaSmi("--query-gpu=temperature.gpu", "--format=csv,noheader,nounits");
-        if (output != null && int.TryParse(output.Trim(), out int smiTemp))
-            return smiTemp;
+        if (double.TryParse(output, CultureInfo.InvariantCulture, out double smiTemp))
+            return (int)Math.Round(smiTemp);
 
         return null;
     }
@@ -665,12 +665,15 @@ public class LinuxNvidiaGpuControl : IGpuControl
         var output = RunNvidiaSmi(
             "--query-gpu=temperature.gpu,utilization.gpu,clocks.current.graphics,clocks.current.memory,"
             + "clocks.current.sm,power.draw,power.limit,memory.used,memory.total,pstate,"
-            + "clocks_event_reasons.active,pcie.link.gen.current,pcie.link.width.current",
+            + "clocks_event_reasons.active,pcie.link.gen.current,pcie.link.width.current,enforced.power.limit",
             "--format=csv,noheader,nounits");
-        if (output == null)
-            return null;
+        return output == null ? null : ParseLiveStatus(output);
+    }
+
+    internal static GpuLiveStatus? ParseLiveStatus(string output)
+    {
         var p = output.Split(',');
-        if (p.Length < 13)
+        if (p.Length < 14)
             return null;
 
         int? I(int i)
@@ -695,8 +698,9 @@ public class LinuxNvidiaGpuControl : IGpuControl
             return (s.Contains("N/A", StringComparison.Ordinal) || s == "") ? null : s;
         }
 
+        // A laptop can report [N/A] for power.limit, but has the enforced one (seen on driver 620).
         return new GpuLiveStatus(
-            I(0), I(1), I(2), I(3), I(4), D(5), D(6), I(7), I(8), S(9),
+            I(0), I(1), I(2), I(3), I(4), D(5), D(6) ?? D(13), I(7), I(8), S(9),
             DecodeThrottle(S(10)), I(11), I(12));
     }
 
