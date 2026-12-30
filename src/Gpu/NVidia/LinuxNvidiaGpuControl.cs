@@ -454,7 +454,16 @@ public class LinuxNvidiaGpuControl : IGpuControl
     public void InvalidateNvmlCache() => _nvmlCacheAt = DateTime.MinValue;
 
     /// <summary>Wakes a sleeping dGPU once to read what it supports. False when that is known already, or the dGPU is hidden.</summary>
-    public bool WakeForInfo() => _nvmlCache == null && !GpuQueryGate.IsPaused && QueryNvmlInfo(wake: true) != null;
+    public bool WakeForInfo() => _nvmlCache == null && Wake();
+
+    /// <summary>Wakes a sleeping dGPU, so that nvidia-smi can run too. False when the dGPU is hidden or does not answer.</summary>
+    public bool Wake()
+    {
+        if (GpuQueryGate.IsPaused)
+            return false;
+        InvalidateNvmlCache();
+        return QueryNvmlInfo(wake: true) != null;
+    }
 
     private NvmlInfo? QueryNvmlInfo(bool wake = false)
     {
