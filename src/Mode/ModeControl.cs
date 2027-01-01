@@ -212,6 +212,12 @@ public class ModeControl
         // EC interactions settle.
         _modeTask = Task.Run(async () =>
         {
+            // The kernel keeps the custom curve of the last mode, and the power limits below turn it on again.
+            if (!Helpers.AppConfig.IsMode("auto_apply_fans")
+                && (Helpers.AppConfig.IsMode("auto_apply_power") || Helpers.AppConfig.IsMode("auto_apply_gpu")))
+                for (int fan = 0; fan < (App.Wmi?.FanCount ?? 0); fan++)
+                    App.Wmi?.ResetFanCurveToDefaults(fan);
+
             // If reset was needed, wait for firmware to process the bounce
             if (needsReset)
                 await Task.Delay(1500);
