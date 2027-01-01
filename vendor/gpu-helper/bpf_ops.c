@@ -42,7 +42,7 @@ struct gh_file_key
 static const char *const ALLOWED_COMMS[] = {
     "ghelper", "ghelper-beta", "gpu-helper", "(udev-worker)", "systemd-udevd",
     "pacman", "dnf", "apt", "apt-get", "dpkg", "rpm",
-    "nix", "nix-daemon", "rpm-ostree", "zypper", "switcheroo-cont", NULL};
+    "nix", "nix-daemon", "rpm-ostree", "zypper", "switcheroo-cont", "gpu-manager", NULL};
 
 /* Environment entries that allow the dGPU; the forced ones also hide the iGPU. */
 static const char *const ALLOWED_ENVS[] = {
