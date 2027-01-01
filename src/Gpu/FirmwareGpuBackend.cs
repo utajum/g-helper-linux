@@ -187,7 +187,7 @@ internal sealed class FirmwareGpuBackend : IGpuBackend
                 {
                     Logger.WriteLine("GPUModeControl: eco=0 but dGPU is driverless - running recovery enable");
                     var recovery = ExecuteEnableDgpu();
-                    if (recovery == GpuSwitchResult.Applied)
+                    if (recovery is GpuSwitchResult.Applied or GpuSwitchResult.DgpuReenableFailed)
                         GPUModeControl.SaveModeToConfig(target);
                     return recovery;
                 }
@@ -200,7 +200,8 @@ internal sealed class FirmwareGpuBackend : IGpuBackend
         {
             // Enabling dGPU - always safe, always fast
             var result = ExecuteEnableDgpu();
-            if (result == GpuSwitchResult.Applied)
+            // A failed re-enable needs a reboot: a saved "eco" would turn the dGPU off again at shutdown.
+            if (result is GpuSwitchResult.Applied or GpuSwitchResult.DgpuReenableFailed)
                 GPUModeControl.SaveModeToConfig(target);
             return result;
         }
