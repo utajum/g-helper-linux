@@ -415,11 +415,9 @@ public static class Diagnostics
             "/sys/class/leds/asus::kbd_backlight/multi_intensity",
             "/sys/class/leds/asus::kbd_backlight/kbd_rgb_mode",
             "/sys/class/leds/asus::kbd_backlight/kbd_rgb_state",
-            // ROG Ally gamepad RGB LED node (asus-armoury exposes this for
-            // controller-side lighting in addition to the standard keyboard
-            // backlight). Reference: asusctl rog-platform/src/keyboard_led.rs:51.
-            "/sys/class/leds/ally:rgb:gamepad/brightness",
-            "/sys/class/leds/ally:rgb:gamepad/multi_intensity",
+            // ROG Ally stick lights (hid-asus-ally in handheld kernels)
+            "/sys/class/leds/ally:rgb:joystick_rings/brightness",
+            "/sys/class/leds/ally:rgb:joystick_rings/multi_intensity",
             // Platform profile
             "/sys/firmware/acpi/platform_profile",
             "/sys/firmware/acpi/platform_profile_choices",
