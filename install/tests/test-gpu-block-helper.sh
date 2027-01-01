@@ -930,12 +930,13 @@ test_contract_helper_syntax() {
 }
 
 # -- install.sh dGPU detection ----------------------------------------------------
-# Runs install.sh's has_discrete_gpu with /sys moved into the sandbox. Exit code in RC.
+# Runs install.sh's has_discrete_gpu with /sys and /etc moved into the sandbox. Exit code in RC.
 has_dgpu() {
     local fn
     fn=$(sed -n '/^has_discrete_gpu() {$/,/^}$/p' "$INSTALL_DIR/install.sh")
     [[ -n "$fn" ]] || { echo "has_discrete_gpu not found in install.sh" > "$SB/out"; RC=2; return; }
-    (eval "${fn//\/sys\//$SB/sys/}" && has_discrete_gpu) > "$SB/out" 2>&1
+    fn="${fn//\/sys\//$SB/sys/}"
+    (eval "${fn//\/etc\//$SB/etc/}" && has_discrete_gpu) > "$SB/out" 2>&1
     RC=$?
 }
 
@@ -972,6 +973,14 @@ test_install_dgpu_asus_eco_armoury() {
 test_install_dgpu_asus_eco_legacy() {
     pci_dev 0000:00:02.0 0x8086 0x030000 1
     put /sys/bus/platform/devices/asus-nb-wmi/gpu_mux_mode 1
+    has_dgpu
+    expect_rc 0
+}
+
+test_install_dgpu_hidden_with_backend_file() {
+    # A stale initramfs or PCI Eco hides the dGPU; the backend file shows that it exists.
+    pci_dev 0000:00:02.0 0x8086 0x030000 1
+    put /etc/ghelper/backend pci
     has_dgpu
     expect_rc 0
 }
@@ -1058,6 +1067,7 @@ for name in \
     install_dgpu_igpu_only \
     install_dgpu_asus_eco_armoury \
     install_dgpu_asus_eco_legacy \
+    install_dgpu_hidden_with_backend_file \
 ; do
     scenario "$name"
 done

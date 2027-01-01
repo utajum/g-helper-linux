@@ -607,7 +607,8 @@ fi
 # ── Discrete-GPU detection ──
 # Scan PCI for a discrete VGA/3D function: NVIDIA (0x10de), or AMD (0x1002) that
 # is NOT boot_vga (so the APU/iGPU is excluded). In Eco the dGPU is off the
-# bus, so the ASUS dgpu_disable / gpu_mux_mode switch also counts, as in the app.
+# bus, so the ASUS dgpu_disable / gpu_mux_mode switch and the backend file also
+# count, as in the app.
 # The GPU boot service is only useful on machines that actually have a dGPU
 has_discrete_gpu() {
     local d vendor cls bootvga a
@@ -627,6 +628,7 @@ has_discrete_gpu() {
             || -e /sys/devices/platform/asus-nb-wmi/$a \
             || -e /sys/class/firmware-attributes/asus-armoury/attributes/$a/current_value ]] && return 0
     done
+    [[ -e /etc/ghelper/backend ]] && return 0
     return 1
 }
 
