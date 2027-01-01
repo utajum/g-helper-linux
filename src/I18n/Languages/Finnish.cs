@@ -47,11 +47,15 @@ public static class Finnish
         ["gpu_optimized"] = "Optimoitu",
         ["gpu_unknown"] = "Tuntematon",
         ["gpu_mode_prefix"] = "GPU-tila: {0}",
+        ["gpu_mode_eco"] = "Vain iGPU",
+        ["gpu_mode_standard"] = "iGPU + dGPU",
+        ["gpu_mode_ultimate"] = "Vain dGPU",
+        ["gpu_mode_changing"] = "Vaihdetaan ...",
 
         // SENSOR INFO
         ["cpu_fan_info"] = "CPU: {0} Tuuletin: {1}",
-        ["gpu_fan_full_info"] = "GPU: {0}{1}  Tuuletin: {2}",
-        ["gpu_fan_only"] = "GPU-tuuletin: {0}",
+        ["gpu_fan_full_info"] = "GPU: {0}  Tuuletin: {1}",
+        ["gpu_fan_only"] = "GPU  Tuuletin: {0}",
         ["mid_fan_info"] = "Keskituuletin: {0}",
 
         // SCREEN

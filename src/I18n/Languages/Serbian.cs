@@ -47,11 +47,15 @@ public static class Serbian
         ["gpu_optimized"] = "Оптимизован",
         ["gpu_unknown"] = "Непознат",
         ["gpu_mode_prefix"] = "GPU режим: {0}",
+        ["gpu_mode_eco"] = "Само iGPU",
+        ["gpu_mode_standard"] = "iGPU + dGPU",
+        ["gpu_mode_ultimate"] = "Само dGPU",
+        ["gpu_mode_changing"] = "Промена ...",
 
         // SENSOR INFO
         ["cpu_fan_info"] = "CPU: {0} Вентилатор: {1}",
-        ["gpu_fan_full_info"] = "GPU: {0}{1}  Вентилатор: {2}",
-        ["gpu_fan_only"] = "GPU вентилатор: {0}",
+        ["gpu_fan_full_info"] = "GPU: {0}  Вентилатор: {1}",
+        ["gpu_fan_only"] = "GPU  Вентилатор: {0}",
         ["mid_fan_info"] = "Средњи вентилатор: {0}",
 
         // SCREEN

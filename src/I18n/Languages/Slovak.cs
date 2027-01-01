@@ -47,11 +47,15 @@ public static class Slovak
         ["gpu_optimized"] = "Optimalizovaný",
         ["gpu_unknown"] = "Neznámy",
         ["gpu_mode_prefix"] = "Režim GPU: {0}",
+        ["gpu_mode_eco"] = "Iba iGPU",
+        ["gpu_mode_standard"] = "iGPU + dGPU",
+        ["gpu_mode_ultimate"] = "Výhradne dGPU",
+        ["gpu_mode_changing"] = "Prepínanie ...",
 
         // SENSOR INFO
         ["cpu_fan_info"] = "CPU: {0} Ventilátor: {1}",
-        ["gpu_fan_full_info"] = "GPU: {0}{1}  Ventilátor: {2}",
-        ["gpu_fan_only"] = "Ventilátor GPU: {0}",
+        ["gpu_fan_full_info"] = "GPU: {0}  Ventilátor: {1}",
+        ["gpu_fan_only"] = "GPU  Ventilátor: {0}",
         ["mid_fan_info"] = "Stredný ventilátor: {0}",
 
         // SCREEN

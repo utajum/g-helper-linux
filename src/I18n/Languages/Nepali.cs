@@ -47,11 +47,15 @@ public static class Nepali
         ["gpu_optimized"] = "अनुकूलित",
         ["gpu_unknown"] = "अज्ञात",
         ["gpu_mode_prefix"] = "GPU मोड: {0}",
+        ["gpu_mode_eco"] = "iGPU मात्र",
+        ["gpu_mode_standard"] = "iGPU + dGPU",
+        ["gpu_mode_ultimate"] = "dGPU मात्र",
+        ["gpu_mode_changing"] = "परिवर्तन हुँदै ...",
 
         // SENSOR INFO
         ["cpu_fan_info"] = "CPU: {0} पङ्खा: {1}",
-        ["gpu_fan_full_info"] = "GPU: {0}{1}  पङ्खा: {2}",
-        ["gpu_fan_only"] = "GPU पङ्खा: {0}",
+        ["gpu_fan_full_info"] = "GPU: {0}  पङ्खा: {1}",
+        ["gpu_fan_only"] = "GPU  पङ्खा: {0}",
         ["mid_fan_info"] = "बीचको पङ्खा: {0}",
 
         // SCREEN

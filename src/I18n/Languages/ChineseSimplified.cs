@@ -47,11 +47,15 @@ public static class ChineseSimplified
         ["gpu_optimized"] = "优化",
         ["gpu_unknown"] = "未知",
         ["gpu_mode_prefix"] = "GPU 模式：{0}",
+        ["gpu_mode_eco"] = "仅限核显",
+        ["gpu_mode_standard"] = "核显 + 独显",
+        ["gpu_mode_ultimate"] = "独显直连",
+        ["gpu_mode_changing"] = "切换中...",
 
         // SENSOR INFO
         ["cpu_fan_info"] = "CPU：{0} 风扇：{1}",
-        ["gpu_fan_full_info"] = "GPU：{0}{1}  风扇：{2}",
-        ["gpu_fan_only"] = "GPU 风扇：{0}",
+        ["gpu_fan_full_info"] = "GPU：{0}  风扇：{1}",
+        ["gpu_fan_only"] = "GPU  风扇：{0}",
         ["mid_fan_info"] = "中间风扇：{0}",
 
         // SCREEN

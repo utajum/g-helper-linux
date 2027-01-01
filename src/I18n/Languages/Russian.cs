@@ -44,11 +44,15 @@ public static class Russian
         ["gpu_optimized"] = "Оптимизированный",
         ["gpu_unknown"] = "Неизвестно",
         ["gpu_mode_prefix"] = "Режим GPU: {0}",
+        ["gpu_mode_eco"] = "Только iGPU",
+        ["gpu_mode_standard"] = "iGPU + dGPU",
+        ["gpu_mode_ultimate"] = "Только dGPU",
+        ["gpu_mode_changing"] = "Переключение ...",
 
         // SENSOR INFO
         ["cpu_fan_info"] = "CPU: {0} Вент.: {1}",
-        ["gpu_fan_full_info"] = "GPU: {0}{1}  Вент.: {2}",
-        ["gpu_fan_only"] = "Вент. GPU: {0}",
+        ["gpu_fan_full_info"] = "GPU: {0}  Вент.: {1}",
+        ["gpu_fan_only"] = "GPU  Вент.: {0}",
         ["mid_fan_info"] = "Средний вент.: {0}",
 
         // SCREEN

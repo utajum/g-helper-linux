@@ -47,11 +47,15 @@ public static class Indonesian
         ["gpu_optimized"] = "Dioptimalkan",
         ["gpu_unknown"] = "Tidak diketahui",
         ["gpu_mode_prefix"] = "Mode GPU: {0}",
+        ["gpu_mode_eco"] = "Hanya iGPU",
+        ["gpu_mode_standard"] = "iGPU + dGPU",
+        ["gpu_mode_ultimate"] = "dGPU eksklusif",
+        ["gpu_mode_changing"] = "Mengubah ...",
 
         // SENSOR INFO
         ["cpu_fan_info"] = "CPU: {0} Kipas: {1}",
-        ["gpu_fan_full_info"] = "GPU: {0}{1}  Kipas: {2}",
-        ["gpu_fan_only"] = "Kipas GPU: {0}",
+        ["gpu_fan_full_info"] = "GPU: {0}  Kipas: {1}",
+        ["gpu_fan_only"] = "GPU  Kipas: {0}",
         ["mid_fan_info"] = "Kipas Tengah: {0}",
 
         // SCREEN

@@ -44,11 +44,15 @@ public static class Ukrainian
         ["gpu_optimized"] = "Оптимізований",
         ["gpu_unknown"] = "Невідомий",
         ["gpu_mode_prefix"] = "Режим GPU: {0}",
+        ["gpu_mode_eco"] = "Тільки iGPU",
+        ["gpu_mode_standard"] = "iGPU + dGPU",
+        ["gpu_mode_ultimate"] = "Ексклюзивний dGPU",
+        ["gpu_mode_changing"] = "Зміна ...",
 
         // SENSOR INFO
         ["cpu_fan_info"] = "CPU: {0} Вент.: {1}",
-        ["gpu_fan_full_info"] = "GPU: {0}{1}  Вент.: {2}",
-        ["gpu_fan_only"] = "Вент. GPU: {0}",
+        ["gpu_fan_full_info"] = "GPU: {0}  Вент.: {1}",
+        ["gpu_fan_only"] = "GPU  Вент.: {0}",
         ["mid_fan_info"] = "Серед. вент.: {0}",
 
         // SCREEN

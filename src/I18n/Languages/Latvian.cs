@@ -47,11 +47,15 @@ public static class Latvian
         ["gpu_optimized"] = "Optimizēts",
         ["gpu_unknown"] = "Nezināms",
         ["gpu_mode_prefix"] = "GPU režīms: {0}",
+        ["gpu_mode_eco"] = "Tikai iGPU",
+        ["gpu_mode_standard"] = "iGPU + dGPU",
+        ["gpu_mode_ultimate"] = "Tikai dGPU",
+        ["gpu_mode_changing"] = "Maina ...",
 
         // SENSOR INFO
         ["cpu_fan_info"] = "CPU: {0} Ventilators: {1}",
-        ["gpu_fan_full_info"] = "GPU: {0}{1}  Ventilators: {2}",
-        ["gpu_fan_only"] = "GPU ventilators: {0}",
+        ["gpu_fan_full_info"] = "GPU: {0}  Ventilators: {1}",
+        ["gpu_fan_only"] = "GPU  Ventilators: {0}",
         ["mid_fan_info"] = "Vidējais ventilators: {0}",
 
         // SCREEN

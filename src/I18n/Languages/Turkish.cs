@@ -44,11 +44,15 @@ public static class Turkish
         ["gpu_optimized"] = "Optimize",
         ["gpu_unknown"] = "Bilinmiyor",
         ["gpu_mode_prefix"] = "GPU Modu: {0}",
+        ["gpu_mode_eco"] = "Sadece iGPU",
+        ["gpu_mode_standard"] = "iGPU + dGPU",
+        ["gpu_mode_ultimate"] = "Ayrıcalıklı dGPU",
+        ["gpu_mode_changing"] = "Değiştiriliyor ...",
 
         // SENSOR INFO
         ["cpu_fan_info"] = "CPU: {0} Fan: {1}",
-        ["gpu_fan_full_info"] = "GPU: {0}{1}  Fan: {2}",
-        ["gpu_fan_only"] = "GPU Fan: {0}",
+        ["gpu_fan_full_info"] = "GPU: {0}  Fan: {1}",
+        ["gpu_fan_only"] = "GPU  Fan: {0}",
         ["mid_fan_info"] = "Orta Fan: {0}",
 
         // SCREEN

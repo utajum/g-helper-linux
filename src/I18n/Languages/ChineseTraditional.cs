@@ -47,11 +47,15 @@ public static class ChineseTraditional
         ["gpu_optimized"] = "最佳化",
         ["gpu_unknown"] = "未知",
         ["gpu_mode_prefix"] = "GPU 模式：{0}",
+        ["gpu_mode_eco"] = "僅限內顯",
+        ["gpu_mode_standard"] = "內顯 + 獨顯",
+        ["gpu_mode_ultimate"] = "獨立顯卡",
+        ["gpu_mode_changing"] = "切換中...",
 
         // SENSOR INFO
         ["cpu_fan_info"] = "CPU：{0} 風扇：{1}",
-        ["gpu_fan_full_info"] = "GPU：{0}{1}  風扇：{2}",
-        ["gpu_fan_only"] = "GPU 風扇：{0}",
+        ["gpu_fan_full_info"] = "GPU：{0}  風扇：{1}",
+        ["gpu_fan_only"] = "GPU  風扇：{0}",
         ["mid_fan_info"] = "中間風扇：{0}",
 
         // SCREEN

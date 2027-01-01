@@ -44,11 +44,15 @@ public static class Vietnamese
         ["gpu_optimized"] = "Tối ưu",
         ["gpu_unknown"] = "Không xác định",
         ["gpu_mode_prefix"] = "Chế độ GPU: {0}",
+        ["gpu_mode_eco"] = "Chỉ dùng GPU tích hợp",
+        ["gpu_mode_standard"] = "GPU tích hợp + GPU rời",
+        ["gpu_mode_ultimate"] = "Chỉ dùng GPU rời",
+        ["gpu_mode_changing"] = "Đang đổi GPU ...",
 
         // SENSOR INFO
         ["cpu_fan_info"] = "CPU: {0} Quạt: {1}",
-        ["gpu_fan_full_info"] = "GPU: {0}{1}  Quạt: {2}",
-        ["gpu_fan_only"] = "Quạt GPU: {0}",
+        ["gpu_fan_full_info"] = "GPU: {0}  Quạt: {1}",
+        ["gpu_fan_only"] = "GPU  Quạt: {0}",
         ["mid_fan_info"] = "Quạt giữa: {0}",
 
         // SCREEN

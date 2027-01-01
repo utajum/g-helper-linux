@@ -47,11 +47,15 @@ public static class Filipino
         ["gpu_optimized"] = "Optimized",
         ["gpu_unknown"] = "Hindi alam",
         ["gpu_mode_prefix"] = "GPU Mode: {0}",
+        ["gpu_mode_eco"] = "iGPU lang",
+        ["gpu_mode_standard"] = "iGPU + dGPU",
+        ["gpu_mode_ultimate"] = "dGPU lang",
+        ["gpu_mode_changing"] = "Nagpapalit ...",
 
         // SENSOR INFO
         ["cpu_fan_info"] = "CPU: {0} Fan: {1}",
-        ["gpu_fan_full_info"] = "GPU: {0}{1}  Fan: {2}",
-        ["gpu_fan_only"] = "GPU Fan: {0}",
+        ["gpu_fan_full_info"] = "GPU: {0}  Fan: {1}",
+        ["gpu_fan_only"] = "GPU  Fan: {0}",
         ["mid_fan_info"] = "Gitnang fan: {0}",
 
         // SCREEN

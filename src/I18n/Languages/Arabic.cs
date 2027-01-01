@@ -47,11 +47,15 @@ public static class Arabic
         ["gpu_optimized"] = "مُحسَّن",
         ["gpu_unknown"] = "غير معروف",
         ["gpu_mode_prefix"] = "وضع GPU: {0}",
+        ["gpu_mode_eco"] = "وحدة معالجة الرسومات المدمجة فقط",
+        ["gpu_mode_standard"] = "وحدة معالجة الرسومات المدمجة + المنفصلة",
+        ["gpu_mode_ultimate"] = "وحدة معالجة الرسومات المنفصلة حصرًا",
+        ["gpu_mode_changing"] = "جاري التغيير ...",
 
         // SENSOR INFO
         ["cpu_fan_info"] = "CPU: {0} المروحة: {1}",
-        ["gpu_fan_full_info"] = "GPU: {0}{1}  المروحة: {2}",
-        ["gpu_fan_only"] = "مروحة GPU: {0}",
+        ["gpu_fan_full_info"] = "GPU: {0}  المروحة: {1}",
+        ["gpu_fan_only"] = "GPU  المروحة: {0}",
         ["mid_fan_info"] = "المروحة الوسطى: {0}",
 
         // SCREEN

@@ -44,11 +44,15 @@ public static class Spanish
         ["gpu_optimized"] = "Optimizado",
         ["gpu_unknown"] = "Desconocido",
         ["gpu_mode_prefix"] = "Modo GPU: {0}",
+        ["gpu_mode_eco"] = "Sólo iGPU",
+        ["gpu_mode_standard"] = "iGPU + dGPU",
+        ["gpu_mode_ultimate"] = "Exclusivo dGPU",
+        ["gpu_mode_changing"] = "Cargando ...",
 
         // SENSOR INFO
         ["cpu_fan_info"] = "CPU: {0} Ventilador: {1}",
-        ["gpu_fan_full_info"] = "GPU: {0}{1}  Ventilador: {2}",
-        ["gpu_fan_only"] = "Ventilador GPU: {0}",
+        ["gpu_fan_full_info"] = "GPU: {0}  Ventilador: {1}",
+        ["gpu_fan_only"] = "GPU  Ventilador: {0}",
         ["mid_fan_info"] = "Ventilador central: {0}",
 
         // SCREEN

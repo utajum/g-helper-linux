@@ -44,11 +44,15 @@ public static class PortugueseBR
         ["gpu_optimized"] = "Otimizado",
         ["gpu_unknown"] = "Desconhecido",
         ["gpu_mode_prefix"] = "Modo GPU: {0}",
+        ["gpu_mode_eco"] = "Só iGPU",
+        ["gpu_mode_standard"] = "iGPU + dGPU",
+        ["gpu_mode_ultimate"] = "Exclusivamente dGPU",
+        ["gpu_mode_changing"] = "Carregando ...",
 
         // SENSOR INFO
         ["cpu_fan_info"] = "CPU: {0} Ventoinha: {1}",
-        ["gpu_fan_full_info"] = "GPU: {0}{1}  Ventoinha: {2}",
-        ["gpu_fan_only"] = "Ventoinha GPU: {0}",
+        ["gpu_fan_full_info"] = "GPU: {0}  Ventoinha: {1}",
+        ["gpu_fan_only"] = "GPU  Ventoinha: {0}",
         ["mid_fan_info"] = "Ventoinha central: {0}",
 
         // SCREEN

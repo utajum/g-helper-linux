@@ -47,11 +47,15 @@ public static class Norwegian
         ["gpu_optimized"] = "Optimalisert",
         ["gpu_unknown"] = "Ukjent",
         ["gpu_mode_prefix"] = "GPU-modus: {0}",
+        ["gpu_mode_eco"] = "Kun iGPU",
+        ["gpu_mode_standard"] = "iGPU + dGPU",
+        ["gpu_mode_ultimate"] = "Kun dGPU",
+        ["gpu_mode_changing"] = "Endrer ...",
 
         // SENSOR INFO
         ["cpu_fan_info"] = "CPU: {0} Vifte: {1}",
-        ["gpu_fan_full_info"] = "GPU: {0}{1}  Vifte: {2}",
-        ["gpu_fan_only"] = "GPU-vifte: {0}",
+        ["gpu_fan_full_info"] = "GPU: {0}  Vifte: {1}",
+        ["gpu_fan_only"] = "GPU  Vifte: {0}",
         ["mid_fan_info"] = "Midtvifte: {0}",
 
         // SCREEN

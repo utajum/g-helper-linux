@@ -417,28 +417,11 @@ public partial class MainWindow : Window
             // Right-aligned compact format: "CPU: 32°C Fan: 0RPM"
             labelCPUFan.Text = Labels.Format("cpu_fan_info", cpuTempStr, cpuFanStr);
 
-            // GPU fan info - compact for right-aligned display
+            // GPU fan info - matches Windows G-Helper ("GPU: 45°C  Fan: 0RPM" or "GPU  Fan: 0RPM")
             string gpuTempStr = gpuTemp > 0 ? Helpers.TempHelper.FormatTemp(gpuTemp) : "";
 
-            // GPU load: only show when dGPU is active (not in Eco mode)
-            string gpuLoadStr = "";
-            bool isEcoMode = wmi.GetGpuEco();
-            if (!isEcoMode && App.GpuControl?.IsAvailable() == true)
-            {
-                try
-                {
-                    int? gpuLoad = App.GpuControl.GetGpuUse();
-                    if (gpuLoad.HasValue && gpuLoad.Value >= 0)
-                        gpuLoadStr = $" {gpuLoad.Value}%";
-                }
-                catch (Exception)
-                {
-                    Helpers.Logger.WriteLine("GPU load query failed (GPU may be transitioning)");
-                }
-            }
-
             labelGPUFan.Text = gpuTempStr.Length > 0
-                ? Labels.Format("gpu_fan_full_info", gpuTempStr, gpuLoadStr, gpuFanStr)
+                ? Labels.Format("gpu_fan_full_info", gpuTempStr, gpuFanStr)
                 : Labels.Format("gpu_fan_only", gpuFanStr);
 
             // Mid fan if available
@@ -579,20 +562,12 @@ public partial class MainWindow : Window
             _ => Labels.Get("gpu_unknown")
         };
 
-        labelGPU.Text = Labels.Format("gpu_mode_prefix", modeName);
+        bool optimizedEcoActive = Helpers.AppConfig.IsBpfGpuBackend()
+            ? Gpu.Block.GpuBlockControl.IsActiveFast()
+            : wmi.GetGpuEco();
+        labelGPU.Text = FormatGpuModeHeader(_currentGpuMode, optimizedEcoActive);
         labelGPUMode.Text = modeName;
 
-        // Lenovo: append the dGPU's runtime PM status (active/suspended) -
-        // there is no firmware Eco state to show, but runtime_status tells
-        // the user whether the dGPU is actually powered right now.
-        if (Helpers.AppConfig.IsLenovoDevice())
-        {
-            string? runtime = ReadDgpuRuntimeStatus();
-            if (runtime != null)
-                labelGPU.Text += $" (dGPU {runtime})";
-        }
-
-        _gpuHeaderBase = labelGPU.Text;
         ApplyGpuBlockIndicator();
 
         UpdateGpuButtons();
@@ -628,10 +603,22 @@ public partial class MainWindow : Window
         panelGpuModes.Columns = visibleGpuButtons;
     }
 
-    /// <summary>runtime PM status ("active"/"suspended") of the discrete GPU
-    /// on the PCI bus, or null when no dGPU is present.</summary>
-    private static string? ReadDgpuRuntimeStatus()
-        => Gpu.GPUModeControl.DgpuRuntimeStatus();
+    private static string FormatGpuModeHeader(int gpuMode, bool optimizedEcoActive, bool? isOnlyGpu = null)
+    {
+        string StandardOrUltimate() => (isOnlyGpu ?? Gpu.DgpuPci.IsOnlyGpu())
+            ? Labels.Get("gpu_mode_ultimate")
+            : Labels.Get("gpu_mode_standard");
+
+        string status = gpuMode switch
+        {
+            0 => Labels.Get("gpu_mode_eco"),
+            1 => StandardOrUltimate(),
+            2 => optimizedEcoActive ? Labels.Get("gpu_mode_eco") : StandardOrUltimate(),
+            3 => Labels.Get("gpu_mode_ultimate"),
+            _ => Labels.Get("gpu_unknown")
+        };
+        return Labels.Format("gpu_mode_prefix", status);
+    }
 
     private void UpdateGpuButtons()
     {
@@ -653,6 +640,7 @@ public partial class MainWindow : Window
         buttonStandard.IsEnabled = false;
         buttonOptimized.IsEnabled = false;
         buttonUltimate.IsEnabled = false;
+        labelGPU.Text = Labels.Format("gpu_mode_prefix", Labels.Get("gpu_mode_changing"));
         labelTipGPU.Text = statusText;
     }
 
@@ -2527,12 +2515,10 @@ public partial class MainWindow : Window
             "dialog-warning");
     }
 
-    private string _gpuHeaderBase = "";
-
-    /// <summary>eBPF: power state next to the GPU mode name; Optimized shows its live leg.</summary>
+    /// <summary>eBPF Optimized: reflect the live Eco/Standard leg in the header and tip.</summary>
     private void ApplyGpuBlockIndicator()
     {
-        if (!Helpers.AppConfig.IsBpfGpuBackend() || _gpuHeaderBase.Length == 0)
+        if (!Helpers.AppConfig.IsBpfGpuBackend() || _currentGpuMode != 2)
             return;
 
         Task.Run(() =>
@@ -2540,16 +2526,15 @@ public partial class MainWindow : Window
             // 2 s tick: no privileged helper here.
             bool blocked = Gpu.Block.GpuBlockControl.IsActiveFast();
             bool onAc = App.Power?.IsOnAcPower() ?? true;
-            string dstate = Gpu.Block.DgpuPowerMonitor.CurrentText();
+            bool onlyGpu = !blocked && Gpu.DgpuPci.IsOnlyGpu();
             Dispatcher.UIThread.Post(() =>
             {
-                labelGPU.Text = blocked
-                    ? $"{_gpuHeaderBase} ({Labels.Format("gpu_block_state_power", dstate)})"
-                    : _gpuHeaderBase;
+                if (_currentGpuMode != 2)
+                    return;
+                labelGPU.Text = FormatGpuModeHeader(2, blocked, onlyGpu);
                 // Optimized leg: Eco, Standard on AC, or Standard on battery while apps hold the dGPU.
-                if (_currentGpuMode == 2)
-                    labelTipGPU.Text = Labels.Get(blocked ? "gpu_optimized_battery"
-                        : onAc ? "gpu_optimized_ac" : "gpu_driver_staying");
+                labelTipGPU.Text = Labels.Get(blocked ? "gpu_optimized_battery"
+                    : onAc ? "gpu_optimized_ac" : "gpu_driver_staying");
             });
         });
     }
