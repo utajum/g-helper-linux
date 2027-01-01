@@ -1,7 +1,7 @@
 [Unit]
 Description=G-Helper GPU Mode Boot Application
 After=local-fs.target systemd-modules-load.service systemd-udevd.service
-Before=graphical.target multi-user.target display-manager.service nvidia-powerd.service
+Before=graphical.target multi-user.target display-manager.service nvidia-powerd.service gpu-manager.service
 ConditionPathExists=|/sys/bus/platform/devices/asus-nb-wmi
 ConditionPathExists=|/sys/class/firmware-attributes/asus-armoury
 ConditionPathExists=|/etc/ghelper/backend

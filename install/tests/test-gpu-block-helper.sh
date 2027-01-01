@@ -890,7 +890,8 @@ test_contract_boot_service_can_write_artifacts() {
         grep -qx "ReadWritePaths=$p" "$svc" || { fail "service cannot write $p"; return 1; }
     done
     grep -qx 'Type=oneshot' "$svc" || { fail "service is not oneshot"; return 1; }
-    grep -qE '^Before=.*display-manager\.service' "$svc" || fail "service no longer runs before the display manager"
+    grep -qE '^Before=.*display-manager\.service' "$svc" || { fail "service no longer runs before the display manager"; return 1; }
+    grep -qE '^Before=.*gpu-manager\.service' "$svc" || fail "gpu-manager (Ubuntu) would miss a dGPU that the boot rescan brings back"
 }
 
 test_contract_sudoers_grant_both_helpers() {
