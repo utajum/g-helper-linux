@@ -367,7 +367,7 @@ public class GPUModeControl
     /// </summary>
     public bool IsPendingReboot() => Backend.IsPendingReboot();
 
-    /// <summary>ebpf Optimized and Eco: re-decide the filter after a display or power change. See <see cref="BpfGpuBackend.Reconcile"/>.</summary>
+    /// <summary>ebpf Optimized: re-decide the filter after a display or power change. See <see cref="BpfGpuBackend.Reconcile"/>.</summary>
     public void ReconcileBpfAuto() => _bpf.Reconcile();
 
     /// <summary>Cleanup when the user changes the GPU backend. See <see cref="BpfGpuBackend.OnBackendChanged"/>.</summary>

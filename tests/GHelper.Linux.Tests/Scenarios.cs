@@ -114,15 +114,14 @@ public static class Scenarios
         Ebpf_Reconcile_DisplayAppears_ReleasesCard();
         Ebpf_Reconcile_DisplayGoneOnBattery_BlocksAgain();
         Ebpf_Reconcile_NotOptimized_NoOp();
-        Ebpf_ClickEco_ExternalDisplay_StaysVisible();
-        Ebpf_Reconcile_Eco_DisplayGone_Blocks();
-        Ebpf_Reconcile_Eco_DisplayAppears_Releases();
+        Ebpf_ClickEco_ExternalDisplay_StillBlocks();
+        Ebpf_ClickEco_ExternalDisplay_AppsHold_AsksFirst();
+        Ebpf_Reconcile_Eco_DisplayAppears_StaysBlocked();
         Ebpf_Reconcile_EcoAfterReboot_NotAppliedLive();
         Ebpf_Optimized_GetCurrentMode_ReportsOptimized();
         Ebpf_Auto_Unplug_BlocksNonInteractive();
         Ebpf_Auto_Unplug_AppsHold_Asks();
         Ebpf_Reconcile_Optimized_AppsHold_WaitsForThem();
-        Ebpf_Reconcile_Eco_AppsHold_StillBlocks();
         Ebpf_Auto_Plug_UnblocksNonInteractive();
         Ebpf_Auto_AlreadyOnCorrectLeg_NoOp();
         Ebpf_Auto_MuxZero_DoesNotBlock();
@@ -135,7 +134,7 @@ public static class Scenarios
         Ebpf_Startup_Optimized_NotClobbered();
         Ebpf_Startup_SyncsConfigFromFilterState();
         Ebpf_Startup_Active_RefreshesNodes();
-        Ebpf_Startup_Eco_ExternalDisplay_StaysVisible();
+        Ebpf_Startup_Eco_ExternalDisplay_StillReattaches();
         Ebpf_Startup_StaleBackendMarker_UnticksEbpf();
         Ebpf_Startup_ReattachFails_ReportsStandard();
         Ebpf_Startup_MissingBackendMarker_UnticksEbpf();
@@ -3374,38 +3373,43 @@ public static class Scenarios
             Assert(sb.BlockOps.ActiveState, "manual Eco left alone on AC");
         });
 
-    static void Ebpf_ClickEco_ExternalDisplay_StaysVisible()
-        => Scenario(nameof(Ebpf_ClickEco_ExternalDisplay_StaysVisible), sb =>
+    static void Ebpf_ClickEco_ExternalDisplay_StillBlocks()
+        => Scenario(nameof(Ebpf_ClickEco_ExternalDisplay_StillBlocks), sb =>
         {
-            // Like Cardwire's integrated mode: a monitor on a dGPU port keeps the card visible.
+            // Manual Eco always disables the dGPU, even when an external monitor is plugged into it.
             AppConfig.Set("gpu_backend", "ebpf");
             sb.Wmi.MuxMode = 1;
             sb.ExternalDisplay = true;
 
-            sb.Controller.RequestModeSwitch(GpuMode.Eco);
+            var result = sb.Controller.RequestModeSwitch(GpuMode.Eco);
 
-            Assert(!sb.BlockOps.ActiveState, "dGPU stays visible for the monitor");
-            AssertEqual("eco", AppConfig.GetString("gpu_mode") ?? "", "Eco still saved");
+            AssertEqual(GpuSwitchResult.Applied, result, "Eco applied live");
+            Assert(sb.BlockOps.ActiveState, "dGPU blocked despite external monitor");
+            AssertEqual("eco", AppConfig.GetString("gpu_mode") ?? "", "Eco saved");
+            AssertEqual(GpuMode.Eco, sb.Controller.GetCurrentMode(), "current mode is Eco");
         });
 
-    static void Ebpf_Reconcile_Eco_DisplayGone_Blocks()
-        => Scenario(nameof(Ebpf_Reconcile_Eco_DisplayGone_Blocks), sb =>
+    static void Ebpf_ClickEco_ExternalDisplay_AppsHold_AsksFirst()
+        => Scenario(nameof(Ebpf_ClickEco_ExternalDisplay_AppsHold_AsksFirst), sb =>
         {
             AppConfig.Set("gpu_backend", "ebpf");
-            AppConfig.Set("gpu_mode", "eco");
-            AppConfig.Set("gpu_auto", 0);
-            sb.Power.OnAc = true;
             sb.Wmi.MuxMode = 1;
-            sb.BlockOps.ActiveState = false;
+            sb.ExternalDisplay = true;
+            sb.BlockOps.HolderList.Add(new Gpu.NVidia.NvidiaHolder(4242, "blender", "user", 2, 0, true));
 
-            sb.Controller.ReconcileBpfAuto();
+            var result = sb.Controller.RequestModeSwitch(GpuMode.Eco);
 
-            Assert(sb.BlockOps.ActiveState, "Eco hides the card once the monitor is gone, even on AC");
-            Assert(sb.BlockOps.Calls.Contains("enable-quiet"), "no prompt");
+            AssertEqual(GpuSwitchResult.DriverBlocking, result, "asks about apps first");
+            Assert(!sb.BlockOps.ActiveState, "filter not attached before confirmation");
+
+            var forced = sb.Controller.TryReleaseAndSwitch(GpuMode.Eco);
+
+            AssertEqual(GpuSwitchResult.Applied, forced, "Switch Now applies live");
+            Assert(sb.BlockOps.ActiveState, "dGPU blocked after Switch Now");
         });
 
-    static void Ebpf_Reconcile_Eco_DisplayAppears_Releases()
-        => Scenario(nameof(Ebpf_Reconcile_Eco_DisplayAppears_Releases), sb =>
+    static void Ebpf_Reconcile_Eco_DisplayAppears_StaysBlocked()
+        => Scenario(nameof(Ebpf_Reconcile_Eco_DisplayAppears_StaysBlocked), sb =>
         {
             AppConfig.Set("gpu_backend", "ebpf");
             AppConfig.Set("gpu_mode", "eco");
@@ -3416,7 +3420,7 @@ public static class Scenarios
 
             sb.Controller.ReconcileBpfAuto();
 
-            Assert(!sb.BlockOps.ActiveState, "card released for the monitor");
+            Assert(sb.BlockOps.ActiveState, "manual Eco stays blocked when a monitor is connected");
             AssertEqual("eco", AppConfig.GetString("gpu_mode") ?? "", "mode stays Eco");
         });
 
@@ -3508,21 +3512,6 @@ public static class Scenarios
             sb.Controller.ReconcileBpfAuto();
             Assert(sb.BlockOps.ActiveState, "Eco once the apps closed");
             Assert(sb.BlockOps.Calls.Contains("enable-quiet"), "no prompt");
-        });
-
-    static void Ebpf_Reconcile_Eco_AppsHold_StillBlocks()
-        => Scenario(nameof(Ebpf_Reconcile_Eco_AppsHold_StillBlocks), sb =>
-        {
-            // Manual Eco was already confirmed, so a monitor unplug hides the card at once.
-            AppConfig.Set("gpu_backend", "ebpf");
-            AppConfig.Set("gpu_mode", "eco");
-            AppConfig.Set("gpu_auto", 0);
-            sb.Wmi.MuxMode = 1;
-            sb.BlockOps.HolderList.Add(new Gpu.NVidia.NvidiaHolder(4242, "blender", "user", 2, 0, true));
-
-            sb.Controller.ReconcileBpfAuto();
-
-            Assert(sb.BlockOps.ActiveState, "Eco does not wait for the apps");
         });
 
     static void Ebpf_OptimizedCheckbox_GatesAutoSwitch()
@@ -3697,8 +3686,8 @@ public static class Scenarios
             Assert(Gate.IsPaused, "telemetry held, it would wake the dGPU");
         });
 
-    static void Ebpf_Startup_Eco_ExternalDisplay_StaysVisible()
-        => Scenario(nameof(Ebpf_Startup_Eco_ExternalDisplay_StaysVisible), sb =>
+    static void Ebpf_Startup_Eco_ExternalDisplay_StillReattaches()
+        => Scenario(nameof(Ebpf_Startup_Eco_ExternalDisplay_StillReattaches), sb =>
         {
             AppConfig.Set("gpu_backend", "ebpf");
             sb.WriteBackend("ebpf");
@@ -3706,10 +3695,11 @@ public static class Scenarios
             sb.BlockOps.ActiveState = false;
             sb.ExternalDisplay = true;
 
-            sb.Controller.ApplyPendingOnStartup();
+            var result = sb.Controller.ApplyPendingOnStartup();
 
-            Assert(!sb.BlockOps.ActiveState, "not re-attached over a monitor");
-            AssertEqual("eco", AppConfig.GetString("gpu_mode") ?? "", "Eco kept, not synced to Standard");
+            AssertEqual(GpuSwitchResult.Applied, result, "Eco re-applied at startup");
+            Assert(sb.BlockOps.ActiveState, "filter re-attached even with external monitor");
+            AssertEqual("eco", AppConfig.GetString("gpu_mode") ?? "", "Eco kept");
         });
 
     static void Ebpf_Startup_StaleBackendMarker_UnticksEbpf()
