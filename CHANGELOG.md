@@ -8,6 +8,21 @@
 
 ### Changed
 
+## v1.0.105 (2027-01-01)
+
+### Fixed
+
+- ASUS fan curves: a mode without its own curve uses the firmware one, not the one of the mode before (#437).
+- Eco on kernel 7.3.6 and newer: works when asus-armoury refuses it, like on the GA402R and GU603 (#424).
+- Standard at boot: the dGPU comes back after a kernel update in Eco (#465, #467, #468).
+- Eco to Standard: Standard stays after a restart when the dGPU does not turn on right away (#426).
+- Eco with the PCI backend: the saved GPU tuning comes back after a switch to Standard (#407).
+- Eco with the PCI backend: nvidia-powerd and nvidia-persistenced run again after a switch to Standard (#409).
+- NVIDIA: a disabled nvidia-powerd stays off when you plug in the charger (#433).
+- NVIDIA: a mode with stock GPU clocks resets the core offset when the GPU refused the memory offset (#441).
+- TUF A16 and A18: the keyboard light comes back after sleep (#421).
+- ROG Ally: diagnostics show the stick lights (#422).
+
 ## v1.0.104 (2027-01-01)
 
 ### Added
