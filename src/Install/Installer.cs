@@ -482,8 +482,9 @@ public static partial class Installer
     /// applies to machines that have a discrete GPU. On iGPU/APU-only hardware the
     /// boot service is a pure no-op, so it is treated as "not applicable": never
     /// flagged as missing, never auto-installed/enabled - but still shown (and
-    /// removable) in the integrity panel. Uses a universal, Eco-resilient check.</summary>
-    private static bool BootGpuApplies() => Gpu.GPUModeControl.HasSecondGpu();
+    /// removable) in the integrity panel. Uses a universal, Eco-resilient check,
+    /// or the backend marker when a stale initramfs hides the dGPU.</summary>
+    private static bool BootGpuApplies() => Gpu.GPUModeControl.HasSecondGpu() || File.Exists(Gpu.GpuBootFiles.BackendPath);
 
     private const string EbpfLsmId = "ebpf_lsm";
     private const string EbpfLibbpfId = "ebpf_libbpf";
