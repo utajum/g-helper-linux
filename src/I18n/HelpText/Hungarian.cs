@@ -597,10 +597,12 @@ internal static class Hungarian
         ["checkDevPanel"] = "Fejlesztői eszköz: megjeleníti ezt a rejtett panelt akkor is, ha a hardver nem rendelkezik vele.",
 
         // Controls built in code: color picker
-        ["sliderColorRed"] = "A szín vörös összetevője.",
-        ["sliderColorGreen"] = "A szín zöld összetevője.",
-        ["sliderColorBlue"] = "A szín kék összetevője.",
+        ["colorSvCanvas"] = "Húzza a szín telítettségének és fényerejének beállításához.",
+        ["colorHueSlider"] = "Húzza az alapszín kiválasztásához a spektrumból.",
         ["textColorHex"] = "A szín hexadecimális kódként, például #FF0000. Írj be egy kódot a szín beállításához.",
+        ["buttonColorCopy"] = "A szín hexadecimális kódját a vágólapra másolja.",
+        ["textColorRgb"] = "Szín vörös, zöld és kék értékekkel 0 és 255 között, például 50, 168, 82.",
+        ["buttonColorCancel"] = "Bezárja a választót a szín módosítása nélkül.",
         ["buttonColorApply"] = "Ezt a színt használja, és bezárja a választót.",
         ["buttonColorPreset"] = "Ezt az előre beállított színt választja.",
         ["buttonColorRandom"] = "Új véletlenszerű színt használ minden alkalommal, amikor az effektus elindul.",

@@ -597,10 +597,12 @@ internal static class Norwegian
         ["checkDevPanel"] = "Utviklerverktøy: viser dette skjulte panelet selv når maskinvaren ikke har det.",
 
         // Controls built in code: color picker
-        ["sliderColorRed"] = "Den røde delen av fargen.",
-        ["sliderColorGreen"] = "Den grønne delen av fargen.",
-        ["sliderColorBlue"] = "Den blå delen av fargen.",
+        ["colorSvCanvas"] = "Dra for å justere fargens metning og lysstyrke.",
+        ["colorHueSlider"] = "Dra for å velge grunntone i spekteret.",
         ["textColorHex"] = "Farge som heksadesimal kode, for eksempel #FF0000. Skriv en kode for å sette fargen.",
+        ["buttonColorCopy"] = "Kopierer heksadesimalkoden for fargen til utklippstavlen.",
+        ["textColorRgb"] = "Farge som rød-, grønn- og blåverdier fra 0 til 255, for eksempel 50, 168, 82.",
+        ["buttonColorCancel"] = "Lukker fargevelgeren uten å endre fargen.",
         ["buttonColorApply"] = "Bruker denne fargen og lukker velgeren.",
         ["buttonColorPreset"] = "Velger denne forhåndsinnstilte fargen.",
         ["buttonColorRandom"] = "Bruker en ny tilfeldig farge hver gang effekten starter.",

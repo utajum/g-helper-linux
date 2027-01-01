@@ -597,10 +597,12 @@ internal static class ChineseSimplified
         ["checkDevPanel"] = "开发者工具：即使硬件没有此面板，也显示这个隐藏面板。",
 
         // Controls built in code: color picker
-        ["sliderColorRed"] = "颜色的红色分量。",
-        ["sliderColorGreen"] = "颜色的绿色分量。",
-        ["sliderColorBlue"] = "颜色的蓝色分量。",
+        ["colorSvCanvas"] = "拖动以调整颜色的饱和度和亮度。",
+        ["colorHueSlider"] = "拖动以在光谱中选择基础色相。",
         ["textColorHex"] = "十六进制代码形式的颜色，例如 #FF0000。输入代码以设置颜色。",
+        ["buttonColorCopy"] = "将十六进制颜色代码复制到剪贴板。",
+        ["textColorRgb"] = "0 到 255 的红、绿、蓝数值形式的颜色，例如 50, 168, 82。",
+        ["buttonColorCancel"] = "关闭取色器且不更改颜色。",
         ["buttonColorApply"] = "使用此颜色并关闭选择器。",
         ["buttonColorPreset"] = "选择此预设颜色。",
         ["buttonColorRandom"] = "每次效果开始时使用新的随机颜色。",

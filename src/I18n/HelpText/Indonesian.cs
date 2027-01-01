@@ -597,10 +597,12 @@ internal static class Indonesian
         ["checkDevPanel"] = "Alat pengembang: menampilkan panel tersembunyi ini meskipun perangkat keras tidak memilikinya.",
 
         // Controls built in code: color picker
-        ["sliderColorRed"] = "Komponen merah warna.",
-        ["sliderColorGreen"] = "Komponen hijau warna.",
-        ["sliderColorBlue"] = "Komponen biru warna.",
+        ["colorSvCanvas"] = "Seret untuk mengatur saturasi dan kecerahan warna.",
+        ["colorHueSlider"] = "Seret untuk memilih rona warna dasar pada spektrum.",
         ["textColorHex"] = "Warna sebagai kode hex, misalnya #FF0000. Ketik kode untuk mengatur warna.",
+        ["buttonColorCopy"] = "Menyalin kode hex warna ke papan klip.",
+        ["textColorRgb"] = "Warna sebagai nilai merah, hijau, dan biru dari 0 hingga 255, misalnya 50, 168, 82.",
+        ["buttonColorCancel"] = "Menutup pemilih warna tanpa mengubah warna.",
         ["buttonColorApply"] = "Memakai warna ini dan menutup pemilih.",
         ["buttonColorPreset"] = "Memilih warna preset ini.",
         ["buttonColorRandom"] = "Memakai warna acak baru setiap kali efek dimulai.",

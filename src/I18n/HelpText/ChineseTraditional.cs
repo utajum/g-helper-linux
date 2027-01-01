@@ -597,10 +597,12 @@ internal static class ChineseTraditional
         ["checkDevPanel"] = "開發者工具：即使硬體沒有此面板，也顯示這個隱藏面板。",
 
         // Controls built in code: color picker
-        ["sliderColorRed"] = "顏色的紅色成分。",
-        ["sliderColorGreen"] = "顏色的綠色成分。",
-        ["sliderColorBlue"] = "顏色的藍色成分。",
+        ["colorSvCanvas"] = "拖曳以調整顏色的飽和度與亮度。",
+        ["colorHueSlider"] = "拖曳以在光譜中選擇基礎色相。",
         ["textColorHex"] = "十六進位代碼形式的顏色，例如 #FF0000。輸入代碼以設定顏色。",
+        ["buttonColorCopy"] = "將十六進位顏色代碼複製到剪貼簿。",
+        ["textColorRgb"] = "0 到 255 的紅、綠、藍數值形式的顏色，例如 50, 168, 82。",
+        ["buttonColorCancel"] = "關閉選色器且不變更顏色。",
         ["buttonColorApply"] = "使用此顏色並關閉選擇器。",
         ["buttonColorPreset"] = "選擇此預設顏色。",
         ["buttonColorRandom"] = "每次效果開始時使用新的隨機顏色。",

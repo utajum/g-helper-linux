@@ -597,10 +597,12 @@ internal static class Hindi
         ["checkDevPanel"] = "डेवलपर टूल: हार्डवेयर में न होने पर भी यह छिपा पैनल दिखाता है।",
 
         // Controls built in code: color picker
-        ["sliderColorRed"] = "रंग का लाल भाग।",
-        ["sliderColorGreen"] = "रंग का हरा भाग।",
-        ["sliderColorBlue"] = "रंग का नीला भाग।",
+        ["colorSvCanvas"] = "रंग की संतृप्ति और चमक बदलने के लिए खींचें।",
+        ["colorHueSlider"] = "स्पेक्ट्रम में मुख्य रंग चुनने के लिए खींचें।",
         ["textColorHex"] = "हेक्स कोड के रूप में रंग, जैसे #FF0000। रंग सेट करने के लिए कोड टाइप करें।",
+        ["buttonColorCopy"] = "हेक्स रंग कोड को क्लिपबोर्ड पर कॉपी करता है।",
+        ["textColorRgb"] = "0 से 255 तक लाल, हरे और नीले मान के रूप में रंग, जैसे 50, 168, 82।",
+        ["buttonColorCancel"] = "रंग बदले बिना पिकर बंद करता है।",
         ["buttonColorApply"] = "यह रंग उपयोग करता है और पिकर बंद करता है।",
         ["buttonColorPreset"] = "यह प्रीसेट रंग चुनता है।",
         ["buttonColorRandom"] = "हर बार इफ़ेक्ट शुरू होने पर नया यादृच्छिक रंग उपयोग करता है।",

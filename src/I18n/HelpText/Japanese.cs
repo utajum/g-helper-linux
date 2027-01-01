@@ -597,10 +597,12 @@ internal static class Japanese
         ["checkDevPanel"] = "開発者ツール: ハードウェアになくても、この隠しパネルを表示します。",
 
         // Controls built in code: color picker
-        ["sliderColorRed"] = "色の赤の成分。",
-        ["sliderColorGreen"] = "色の緑の成分。",
-        ["sliderColorBlue"] = "色の青の成分。",
+        ["colorSvCanvas"] = "ドラッグして色の彩度と明度を調整します。",
+        ["colorHueSlider"] = "ドラッグしてスペクトルから基本色相を選びます。",
         ["textColorHex"] = "16 進コードでの色 (例: #FF0000)。コードを入力して色を設定します。",
+        ["buttonColorCopy"] = "色の16進コードをクリップボードにコピーします。",
+        ["textColorRgb"] = "0〜255の赤・緑・青の値で表した色です（例: 50, 168, 82）。",
+        ["buttonColorCancel"] = "色を変更せずにピッカーを閉じます。",
         ["buttonColorApply"] = "この色を使い、ピッカーを閉じます。",
         ["buttonColorPreset"] = "このプリセット色を選びます。",
         ["buttonColorRandom"] = "効果が始まるたびに新しいランダムな色を使います。",

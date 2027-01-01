@@ -10,7 +10,7 @@ public static class HoverHelpTests
 {
     // RepeatButton is left out: the on-screen keyboard keys have no help on purpose,
     // a tooltip would cover the next row while you type.
-    private const string Types = "Button|CheckBox|ToggleButton|ToggleSwitch|RadioButton|Slider|ComboBox|TextBox|NumericUpDown|MenuItem";
+    private const string Types = "Button|CheckBox|ToggleButton|ToggleSwitch|RadioButton|Slider|ComboBox|TextBox|NumericUpDown|MenuItem|ColorSvCanvas|ColorHueSlider";
     private const string Clicks = "PointerPressed|PointerReleased|Tapped|DoubleTapped";
 
     // Clickable on purpose without help: a hidden easter egg, and a label inside

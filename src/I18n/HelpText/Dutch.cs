@@ -597,10 +597,12 @@ internal static class Dutch
         ["checkDevPanel"] = "Ontwikkelaarstool: toont dit verborgen paneel, ook als de hardware het niet heeft.",
 
         // Controls built in code: color picker
-        ["sliderColorRed"] = "Roodaandeel van de kleur.",
-        ["sliderColorGreen"] = "Groenaandeel van de kleur.",
-        ["sliderColorBlue"] = "Blauwaandeel van de kleur.",
+        ["colorSvCanvas"] = "Sleep om de verzadiging en helderheid van de kleur aan te passen.",
+        ["colorHueSlider"] = "Sleep om de basistint in het spectrum te kiezen.",
         ["textColorHex"] = "Kleur als hexcode, bijvoorbeeld #FF0000. Typ een code om de kleur te zetten.",
+        ["buttonColorCopy"] = "Kopieert de hexcode van de kleur naar het klembord.",
+        ["textColorRgb"] = "Kleur als rood-, groen- en blauwwaarden van 0 tot 255, bijvoorbeeld 50, 168, 82.",
+        ["buttonColorCancel"] = "Sluit de kleurkiezer zonder de kleur te wijzigen.",
         ["buttonColorApply"] = "Gebruikt deze kleur en sluit de kiezer.",
         ["buttonColorPreset"] = "Kiest deze vooraf ingestelde kleur.",
         ["buttonColorRandom"] = "Gebruikt elke keer dat het effect start een nieuwe willekeurige kleur.",

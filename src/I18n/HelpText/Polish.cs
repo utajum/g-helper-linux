@@ -597,10 +597,12 @@ internal static class Polish
         ["checkDevPanel"] = "Narzędzie deweloperskie: pokazuje ten ukryty panel, nawet jeśli sprzęt go nie ma.",
 
         // Controls built in code: color picker
-        ["sliderColorRed"] = "Składowa czerwona koloru.",
-        ["sliderColorGreen"] = "Składowa zielona koloru.",
-        ["sliderColorBlue"] = "Składowa niebieska koloru.",
+        ["colorSvCanvas"] = "Przeciągnij, aby dostosować nasycenie i jasność koloru.",
+        ["colorHueSlider"] = "Przeciągnij, aby wybrać podstawowy odcień ze spektrum.",
         ["textColorHex"] = "Kolor jako kod szesnastkowy, na przykład #FF0000. Wpisz kod, aby ustawić kolor.",
+        ["buttonColorCopy"] = "Kopiuje kod szesnastkowy koloru do schowka.",
+        ["textColorRgb"] = "Kolor jako wartości czerwonego, zielonego i niebieskiego od 0 do 255, na przykład 50, 168, 82.",
+        ["buttonColorCancel"] = "Zamyka wybór bez zmiany koloru.",
         ["buttonColorApply"] = "Używa tego koloru i zamyka wybór.",
         ["buttonColorPreset"] = "Wybiera ten gotowy kolor.",
         ["buttonColorRandom"] = "Używa nowego losowego koloru przy każdym starcie efektu.",

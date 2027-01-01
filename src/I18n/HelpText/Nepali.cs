@@ -597,10 +597,12 @@ internal static class Nepali
         ["checkDevPanel"] = "विकासकर्ता उपकरण: हार्डवेयरमा नभए पनि यो लुकेको प्यानल देखाउँछ।",
 
         // Controls built in code: color picker
-        ["sliderColorRed"] = "रङको रातो भाग।",
-        ["sliderColorGreen"] = "रङको हरियो भाग।",
-        ["sliderColorBlue"] = "रङको नीलो भाग।",
+        ["colorSvCanvas"] = "रङको गाढापन र उज्यालोपन मिलाउन तान्नुहोस्।",
+        ["colorHueSlider"] = "स्पेक्ट्रमबाट मूल रङ छान्न तान्नुहोस्।",
         ["textColorHex"] = "हेक्स कोडका रूपमा रङ, जस्तै #FF0000। रङ सेट गर्न कोड टाइप गर्नुहोस्।",
+        ["buttonColorCopy"] = "हेक्स रङ कोड क्लिपबोर्डमा प्रतिलिपि गर्छ।",
+        ["textColorRgb"] = "0 देखि 255 सम्म रातो, हरियो र निलो मानका रूपमा रङ, जस्तै 50, 168, 82।",
+        ["buttonColorCancel"] = "रङ नबदली छनोटकर्ता बन्द गर्छ।",
         ["buttonColorApply"] = "यो रङ प्रयोग गर्छ र पिकर बन्द गर्छ।",
         ["buttonColorPreset"] = "यो प्रिसेट रङ छान्छ।",
         ["buttonColorRandom"] = "हरेक पटक प्रभाव सुरु हुँदा नयाँ अनियमित रङ प्रयोग गर्छ।",

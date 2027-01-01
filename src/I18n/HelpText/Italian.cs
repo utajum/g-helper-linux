@@ -597,10 +597,12 @@ internal static class Italian
         ["checkDevPanel"] = "Strumento per sviluppatori: mostra questo pannello nascosto anche se l'hardware non lo ha.",
 
         // Controls built in code: color picker
-        ["sliderColorRed"] = "Componente rossa del colore.",
-        ["sliderColorGreen"] = "Componente verde del colore.",
-        ["sliderColorBlue"] = "Componente blu del colore.",
+        ["colorSvCanvas"] = "Trascina per regolare saturazione e luminosità del colore.",
+        ["colorHueSlider"] = "Trascina per scegliere la tonalità di base nello spettro.",
         ["textColorHex"] = "Colore come codice esadecimale, per esempio #FF0000. Scrivi un codice per impostare il colore.",
+        ["buttonColorCopy"] = "Copia il codice esadecimale del colore negli appunti.",
+        ["textColorRgb"] = "Colore come valori rosso, verde e blu da 0 a 255, ad esempio 50, 168, 82.",
+        ["buttonColorCancel"] = "Chiude il selettore senza cambiare il colore.",
         ["buttonColorApply"] = "Usa questo colore e chiude il selettore.",
         ["buttonColorPreset"] = "Sceglie questo colore predefinito.",
         ["buttonColorRandom"] = "Usa un nuovo colore casuale ogni volta che l'effetto parte.",

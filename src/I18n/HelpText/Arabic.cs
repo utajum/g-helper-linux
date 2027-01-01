@@ -597,10 +597,12 @@ internal static class Arabic
         ["checkDevPanel"] = "أداة المطوّر: تُظهر هذه اللوحة المخفية حتى لو لم تكن في العتاد.",
 
         // Controls built in code: color picker
-        ["sliderColorRed"] = "الجزء الأحمر من اللون.",
-        ["sliderColorGreen"] = "الجزء الأخضر من اللون.",
-        ["sliderColorBlue"] = "الجزء الأزرق من اللون.",
+        ["colorSvCanvas"] = "اسحب لضبط تشبع اللون وسطوعه.",
+        ["colorHueSlider"] = "اسحب لاختيار درجة اللون الأساسية عبر الطيف.",
         ["textColorHex"] = "اللون كرمز ست عشري، مثل #FF0000. اكتب رمزًا لضبط اللون.",
+        ["buttonColorCopy"] = "ينسخ رمز اللون الست عشري إلى الحافظة.",
+        ["textColorRgb"] = "اللون كقيم أحمر وأخضر وأزرق من 0 إلى 255، مثل 50, 168, 82.",
+        ["buttonColorCancel"] = "يغلق منتقي الألوان دون تغيير اللون.",
         ["buttonColorApply"] = "يستخدم هذا اللون ويغلق أداة الاختيار.",
         ["buttonColorPreset"] = "يختار هذا اللون المعدّ مسبقًا.",
         ["buttonColorRandom"] = "يستخدم لونًا عشوائيًا جديدًا في كل مرة يبدأ فيها التأثير.",

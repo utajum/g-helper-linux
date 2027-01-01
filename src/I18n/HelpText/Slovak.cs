@@ -597,10 +597,12 @@ internal static class Slovak
         ["checkDevPanel"] = "Nástroj pre vývojárov: zobrazí tento skrytý panel, aj keď ho hardvér nemá.",
 
         // Controls built in code: color picker
-        ["sliderColorRed"] = "Červená zložka farby.",
-        ["sliderColorGreen"] = "Zelená zložka farby.",
-        ["sliderColorBlue"] = "Modrá zložka farby.",
+        ["colorSvCanvas"] = "Potiahnutím upravíte sýtosť a jas farby.",
+        ["colorHueSlider"] = "Potiahnutím vyberiete základný odtieň v spektre.",
         ["textColorHex"] = "Farba ako hexadecimálny kód, napríklad #FF0000. Napíšte kód a nastavte farbu.",
+        ["buttonColorCopy"] = "Skopíruje hexadecimálny kód farby do schránky.",
+        ["textColorRgb"] = "Farba ako hodnoty červenej, zelenej a modrej od 0 do 255, napríklad 50, 168, 82.",
+        ["buttonColorCancel"] = "Zavrie výber bez zmeny farby.",
         ["buttonColorApply"] = "Použije túto farbu a zatvorí výber.",
         ["buttonColorPreset"] = "Vyberie túto prednastavenú farbu.",
         ["buttonColorRandom"] = "Použije novú náhodnú farbu pri každom spustení efektu.",

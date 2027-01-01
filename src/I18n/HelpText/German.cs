@@ -597,10 +597,12 @@ internal static class German
         ["checkDevPanel"] = "Entwicklerwerkzeug: zeigt diesen verborgenen Bereich, auch wenn die Hardware ihn nicht hat.",
 
         // Controls built in code: color picker
-        ["sliderColorRed"] = "Rotanteil der Farbe.",
-        ["sliderColorGreen"] = "Grünanteil der Farbe.",
-        ["sliderColorBlue"] = "Blauanteil der Farbe.",
+        ["colorSvCanvas"] = "Ziehen, um Sättigung und Helligkeit der Farbe anzupassen.",
+        ["colorHueSlider"] = "Ziehen, um den Grundfarbton im Spektrum zu wählen.",
         ["textColorHex"] = "Farbe als Hex-Code, zum Beispiel #FF0000. Tippe einen Code, um die Farbe zu setzen.",
+        ["buttonColorCopy"] = "Kopiert den Hex-Farbcode in die Zwischenablage.",
+        ["textColorRgb"] = "Farbe als Rot-, Grün- und Blauwerte von 0 bis 255, zum Beispiel 50, 168, 82.",
+        ["buttonColorCancel"] = "Schließt die Farbauswahl ohne Änderung.",
         ["buttonColorApply"] = "Nutzt diese Farbe und schließt die Auswahl.",
         ["buttonColorPreset"] = "Wählt diese voreingestellte Farbe.",
         ["buttonColorRandom"] = "Nutzt bei jedem Start des Effekts eine neue Zufallsfarbe.",

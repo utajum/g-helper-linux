@@ -597,10 +597,12 @@ internal static class Finnish
         ["checkDevPanel"] = "Kehittäjätyökalu: näyttää tämän piilotetun paneelin, vaikka laitteistossa sitä ei ole.",
 
         // Controls built in code: color picker
-        ["sliderColorRed"] = "Värin punainen osa.",
-        ["sliderColorGreen"] = "Värin vihreä osa.",
-        ["sliderColorBlue"] = "Värin sininen osa.",
+        ["colorSvCanvas"] = "Säädä värin kylläisyyttä ja kirkkautta vetämällä.",
+        ["colorHueSlider"] = "Valitse perussävy spektristä vetämällä.",
         ["textColorHex"] = "Väri heksadesimaalikoodina, esimerkiksi #FF0000. Kirjoita koodi asettaaksesi värin.",
+        ["buttonColorCopy"] = "Kopioi värin heksakoodin leikepöydälle.",
+        ["textColorRgb"] = "Väri punaisen, vihreän ja sinisen arvoina välillä 0–255, esimerkiksi 50, 168, 82.",
+        ["buttonColorCancel"] = "Sulkee valitsimen muuttamatta väriä.",
         ["buttonColorApply"] = "Käyttää tätä väriä ja sulkee valitsimen.",
         ["buttonColorPreset"] = "Valitsee tämän esiasetetun värin.",
         ["buttonColorRandom"] = "Käyttää uutta satunnaista väriä aina, kun efekti alkaa.",

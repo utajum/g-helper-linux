@@ -597,10 +597,12 @@ internal static class French
         ["checkDevPanel"] = "Outil de développement : affiche ce panneau caché même si le matériel ne l'a pas.",
 
         // Controls built in code: color picker
-        ["sliderColorRed"] = "Part de rouge de la couleur.",
-        ["sliderColorGreen"] = "Part de vert de la couleur.",
-        ["sliderColorBlue"] = "Part de bleu de la couleur.",
+        ["colorSvCanvas"] = "Faites glisser pour ajuster la saturation et la luminosité de la couleur.",
+        ["colorHueSlider"] = "Faites glisser pour choisir la teinte de base dans le spectre.",
         ["textColorHex"] = "Couleur en code hexadécimal, par exemple #FF0000. Tapez un code pour définir la couleur.",
+        ["buttonColorCopy"] = "Copie le code hexadécimal de la couleur dans le presse-papiers.",
+        ["textColorRgb"] = "Couleur en valeurs rouge, vert et bleu de 0 à 255, par exemple 50, 168, 82.",
+        ["buttonColorCancel"] = "Ferme le sélecteur sans modifier la couleur.",
         ["buttonColorApply"] = "Utilise cette couleur et ferme le sélecteur.",
         ["buttonColorPreset"] = "Choisit cette couleur prédéfinie.",
         ["buttonColorRandom"] = "Utilise une nouvelle couleur aléatoire à chaque démarrage de l'effet.",

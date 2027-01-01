@@ -157,6 +157,7 @@
     <Compile Include="../../src/Peripherals/Headset/Models/*.cs" />
     <Compile Include="../../src/Helpers/AudioVisualizer.cs" />
     <Compile Include="../../src/Helpers/ColorUtilities.cs" />
+    <Compile Include="../../src/UI/Controls/ColorPickerControls.cs" />
     <Compile Include="../../src/Peripherals/IPeripheral.cs" />
     <Compile Include="../../src/Peripherals/PeripheralEventListener.cs" />
     <Compile Include="../../src/Peripherals/WindowsCompat.cs" />
