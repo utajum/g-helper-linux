@@ -8,6 +8,69 @@
 
 ### Changed
 
+## v1.0.104 (2027-01-01)
+
+### Added
+
+- ASUS headsets, like Delta II, Pelta and Cetra: lighting, equalizer, sidetone, ANC, battery (#371, #383, #400).
+- ASUS ROG and TUF keyboards: lighting, per-key colors, key bindings and the Azoth screen (#381, #396).
+- Laptop keyboard: Custom lighting mode. Paint each key, or each zone on 4-zone keyboards (#382).
+- AniMe Matrix: two lines of text, still or scrolling. Drag them into place or turn them 180 degrees (#380).
+- Command line: set modes, GPU, battery, screen and lighting in the running app. See `ghelper --help` (#372).
+- Fan curves: drag a point, or click to pick it up and click to place it. It pushes its neighbours (#442).
+- ASUS laptops with Cirrus CS35L56 amps: "Volume controls all speakers" checkbox in Extra > Devices (#370).
+- 2018 ROG laptops (GM501, GX501): Silent, Balanced and Turbo set the fan boost mode (#399).
+- ROG Flow Z13 GZ302EA: the log shows when the firmware asks for hibernate, event 109 (#395).
+- TX Gaming Mini Miku Edition mouse (#398).
+
+### Fixed
+
+- AMD SMU: each limit has a checkbox. Only checked limits are written, now and at the next start (#387).
+- AMD SMU: commands run one at a time and stop after a ryzenadj timeout. The start re-apply waits 4 s (#387).
+- AMD: CPU power limits go to the ASUS firmware first. ryzenadj is the fallback (#387).
+- Fans window: CPU power limits the device cannot set are hidden (#368, #374, thanks @ImagineNotChetng).
+- Fans window on battery: the CPU and GPU power limits saved for AC stay as they are (#404).
+- ASUS fan curves reach the firmware with the exact percent, not 1% less (#429).
+- The CPU undervolt is set again after sleep (#428).
+- eBPF Eco on kernel 7.4: Flatpak apps start and the dGPU stays hidden (#454).
+- eBPF Eco: works when a hybrid NVIDIA dGPU reports boot_vga=1, like some G14 (#411, thanks @Diegoestuvoaqui).
+- Eco at boot: an NVIDIA dGPU is released on any PCI bus, like on the Zephyrus G14 GA403WR (#419).
+- Eco at boot: an AMD iGPU keeps its driver. A Radeon 880M or 890M no longer counts as a dGPU (#418).
+- Eco: an AMD iGPU keeps its driver and HDMI audio when the dGPU is off (#452, thanks @yeetologist).
+- Eco with the PCI backend: a 3D controller dGPU, like in the Flow X13, stays off after a restart (#452).
+- Stopping the apps on the dGPU no longer ends the desktop session, for example on Omarchy (#436).
+- Laptops with only a dGPU, like the FA506NCR and FA617NSR: Eco can no longer turn the screen off (#377, #378).
+- Ultimate: a dGPU that drives the screen shows as active, not off (#377).
+- Ultimate: an idle AMD iGPU is not taken for the dGPU. The G513QY dGPU is found (#456, thanks @yeetologist).
+- NVIDIA: nvidia-powerd keeps running after more than 5 GPU power limit changes in one boot (#392).
+- NVIDIA: modes with CPU boost on set it before nvidia-powerd restarts, so the full CPU clock stays (#393).
+- CPU boost reaches full speed again when nvidia-powerd runs (#458).
+- NVIDIA: a mode change no longer wakes a sleeping dGPU when no memory clock lock is set (#394).
+- NVIDIA: a switch to Eco no longer hangs while a program uses the dGPU. Eco applies at the next restart (#457).
+- NVIDIA: the dGPU can sleep in Standard on Arch, CachyOS and Fedora kernels (#438).
+- NVIDIA: GPU tuning works when the dGPU sleeps at app start (#403, #440).
+- NVIDIA: a mode with stock GPU clocks resets the clock lock and offsets of the mode before it (#408).
+- XG Mobile: the dock takes a changed fan curve (#397).
+- Zephyrus G15 2021 (GA503Q): all keyboard lighting modes and colors are back (#389).
+- Per-key Strix keyboards: the logo and light bars show their own color in custom lighting modes (#402).
+- FN-Lock: Q, D and left Alt work on laptops with a PS/2 keyboard (#431).
+- GNOME Wayland: a refresh rate change keeps the other monitors on. GNOME before 48 works too (#405).
+- Battery health shows for batteries that report mAh. System Info skips the battery of a mouse (#412).
+- Battery Details show the maker and model as text when the firmware gives bytes (#430).
+- Lenovo from 2022: the 80% battery limit works. Conservation mode stops at 80% there, not at 60% (#423).
+- Lenovo: dust cleaning ends on IdeaPads that report fan mode 133 (#427).
+- ThinkPad: the battery limit works when a start threshold is set (#432).
+- Lenovo optimizations: power, fans, charging, camera, lights (#413, #414, #415, #417, #420, #425, #434, #435).
+- NixOS: builds show the real app version and include the eBPF GPU block (#401, #406, thanks @yeetologist).
+- NixOS: GPU mode switches work and Eco after a restart is applied at boot (#450, #460, thanks @yeetologist).
+
+### Changed
+
+- AMD SMU power limits go up to 250 W, not 100 W. RyzenAdj is v0.19.0-2-g44438e1 (#387).
+- Avalonia 12.2.2 and Svg.Controls.Skia.Avalonia 12.2.0.2. NixOS builds with .NET SDK 10.0.404 (#391).
+- CI: runs on the owner's PRs, on other PRs only by hand. The eBPF VM job stops after 10 minutes (#373, #375).
+- GPU topology tests are one table with a row per laptop type (#379).
+
 ## v1.0.103 (2026-12-13)
 
 <img width="520" height="433" alt="Speech to text" src="https://g-helper-linux.elevatech.xyz/ui-screenshots/AsrWindow.png" />
