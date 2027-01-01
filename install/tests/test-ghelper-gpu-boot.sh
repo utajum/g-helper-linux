@@ -2344,6 +2344,35 @@ test_132_read_only_udev_cleanup() {
     done
 }
 
+# 140: an initramfs built in Eco removed the dGPU, but no block files are left -> rescan
+test_140_stale_initramfs_rescans() {
+    set_backend pci
+    add_pci_device 0000:00:02.0 0x8086 1 i915
+    run_boot_script || return 1
+    expect_log_contains "dGPU not on the bus, rescanning" || return 1
+    expect_file_content /sys/bus/pci/rescan 1
+}
+
+# 141: no rescan in Eco (block files or dgpu_disable=1) or with the dGPU on the bus
+test_141_no_rescan_without_stale_initramfs() {
+    add_pci_device 0000:00:02.0 0x8086 1 i915
+    set_backend pci
+    set_modprobe_block
+    run_boot_script || return 1
+    expect_file_content /sys/bus/pci/rescan "" || return 1
+
+    rm "$SANDBOX/etc/modprobe.d/ghelper-gpu-block.conf"
+    set_backend asus-wmi
+    set_legacy_dgpu 1
+    run_boot_script || return 1
+    expect_file_content /sys/bus/pci/rescan "" || return 1
+
+    set_legacy_dgpu 0
+    add_pci_device 0000:01:00.0 0x10de 0 nvidia
+    run_boot_script || return 1
+    expect_file_content /sys/bus/pci/rescan ""
+}
+
 # -- Run ------------------------------------------------------------------------
 echo "═"
 echo " ghelper-gpu-boot.sh scenario tests"
@@ -2487,6 +2516,8 @@ for name in \
     137_ebpf_ultimate_amd_nvidia \
     138_fx505dy_amd_without_switch \
     139_ebpf_skips_switch_amd_driving_panel \
+    140_stale_initramfs_rescans \
+    141_no_rescan_without_stale_initramfs \
 ; do
     scenario "$name"
 done
