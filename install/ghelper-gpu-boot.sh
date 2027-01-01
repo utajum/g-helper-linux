@@ -709,6 +709,14 @@ elif [[ -f "$PERSISTENT_TRIGGER" ]]; then
     IS_PERSISTENT=true
     log "Persistent GPU mode: '$MODE'"
 else
+    # An initramfs built in Eco keeps the udev rule and removes the dGPU in Standard too.
+    if [[ ( -f "$BACKEND_FILE" || -n "$dgpu_path" ) && ! -f "$MODPROBE_BLOCK" && ! -f "$UDEV_BLOCK" ]] \
+        && [[ "$(cat "$dgpu_path" 2>/dev/null)" != "1" ]] && ! dgpu_pci_address >/dev/null; then
+        log "No pending mode - dGPU not on the bus, rescanning"
+        pci_rescan
+        udevadm_settle
+        exit 0
+    fi
     log "No pending mode - nothing to do"
     exit 0
 fi
@@ -928,6 +936,10 @@ case "$MODE" in
                 remove_block_artifacts
                 udevadm_reload
                 pci_rescan
+            elif ! dgpu_pci_address >/dev/null; then
+                log "$MODE: ebpf backend - dGPU not on the bus, rescanning"
+                pci_rescan
+                udevadm_settle
             fi
             rm -f "$TRIGGER" 2>/dev/null
             reset_eco_retry_counter
