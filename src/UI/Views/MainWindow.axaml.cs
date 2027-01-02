@@ -1896,7 +1896,7 @@ public partial class MainWindow : Window
     {
         bool devMode = Helpers.AppConfig.Is("show_anime_matrix_dev");
         bool hasDevice = App.AnimeMatrix?.deviceMatrix is not null;
-        bool show = devMode || hasDevice || Helpers.AppConfig.IsAnimeMatrix();
+        bool show = devMode || hasDevice;
 
         panelAnimeMatrix.IsVisible = show;
 
