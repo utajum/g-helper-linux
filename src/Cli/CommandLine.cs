@@ -205,6 +205,13 @@ public static class CommandLine
         sb.AppendLine("At a terminal, a yellow warning follows when system files need a fix");
         sb.AppendLine("(the Updates window lists them). NO_COLOR=1 prints it without color.");
         Section(sb, "Commands", o => o.Scope is CliScope.App or CliScope.Modifier);
+        sb.AppendLine("  --fan-status                CPU and GPU fan RPM");
+        sb.AppendLine("  --fan-rpm 2000..8700|auto   Hold both fans or release EC control (foreground without GUI)");
+        sb.AppendLine("  --daemon                     Run the Z13 hardware service without a display");
+        sb.AppendLine("  --cpu-policy [sync]          Inspect all Z13 CPU policies or repair mismatches");
+        sb.AppendLine("  --control-status             Show Z13 service PID and live policy");
+        sb.AppendLine("  --cpu-boost on|off           Change CPU boost through the service");
+        sb.AppendLine(IgpuRequest.Help);
         Section(sb, "Start", o => o.Scope is CliScope.Startup or CliScope.Local);
         Section(sb, "Internal (G-Helper starts these itself)", o => o.Scope == CliScope.Internal);
         sb.AppendLine();

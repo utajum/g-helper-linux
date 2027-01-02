@@ -20,7 +20,11 @@ public static class CommandIpc
     private static extern uint geteuid();
 
     private static Socket? _server;
-    private static string SocketPath =>
+    internal static bool ControlServer { get; set; }
+    internal static Func<int,string,string>? ForwardCurve { get; set; }
+    internal static Action<int>? ForwardThermal { get; set; }
+    internal static string ControlPath => Path.Combine($"/run/user/{geteuid()}", "ghelper-control.sock");
+    private static string SocketPath => ControlServer ? ControlPath :
         Path.Combine(Environment.GetEnvironmentVariable("XDG_RUNTIME_DIR") ?? "/tmp",
             "ghelper.sock");
 
@@ -61,13 +65,13 @@ public static class CommandIpc
     /// it closed the connection without an answer (an older version that does
     /// not know the call). Check the arguments with <see cref="EncodeCall"/>.
     /// </summary>
-    public static (int Exit, string Text)? Call(IReadOnlyList<string> args, TimeSpan timeout)
+    public static (int Exit, string Text)? Call(IReadOnlyList<string> args, TimeSpan timeout, string? path = null)
     {
         string payload = EncodeCall(args) ?? throw new ArgumentException("argument cannot be sent", nameof(args));
         try
         {
             using var client = new Socket(AddressFamily.Unix, SocketType.Stream, ProtocolType.Unspecified);
-            client.Connect(new UnixDomainSocketEndPoint(SocketPath));
+            client.Connect(new UnixDomainSocketEndPoint(path ?? SocketPath));
             // With no XDG_RUNTIME_DIR the socket is in /tmp: talk only to our own app.
             if (!SameUser(client))
                 return null;

@@ -41,6 +41,10 @@ public static class FanCurves
     /// <summary>BIOS fan control until the next mode apply.</summary>
     public static void Disable(int fans)
     {
+        if (Cli.ControlHost.Client)
+        {
+            Cli.ControlHost.Require("fan-stop");
+        }
         if (ManualFanService.Running)
         {
             ManualFanService.Stop();

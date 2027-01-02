@@ -12,7 +12,7 @@ namespace GHelper.Linux.Fan;
 /// "fan_manual" is on and the active mode has auto_apply_fans. Fans go back
 /// to the BIOS on stop, app exit, helper death or when CPU temp is lost.
 /// </summary>
-public static class ManualFanService
+public static partial class ManualFanService
 {
     public const string ConfigKey = "fan_manual";
 
@@ -42,8 +42,15 @@ public static class ManualFanService
     /// try sudo -n so no dialog pops at boot.</summary>
     public static void Sync(bool interactive = false)
     {
+        if (Cli.ControlHost.Client)
+        {
+            AppConfig.Flush();
+            Running=Cli.ControlHost.Call("fan-sync").Text=="1";
+            return;
+        }
         lock (_lock)
         {
+            if (Target>0) Stop();
             if (interactive)
                 _unsupported = false;
             if (!Enabled || !AppConfig.IsMode("auto_apply_fans"))
@@ -96,6 +103,7 @@ public static class ManualFanService
         {
             if (!Running)
                 return;
+            _target = 0;
             Running = false;
             _timer?.Stop();
             _timer?.Dispose();
@@ -119,8 +127,12 @@ public static class ManualFanService
             // hold the lock so Stop cannot release the EC mid-write
             lock (_lock)
             {
-                if (Running)
-                    TickCore();
+                if (Running && Target>0)
+                {
+                    try { HoldTick(); }
+                    catch (Exception ex) { FailHold(ex); }
+                }
+                else if (Running) TickCore();
             }
         }
         catch (Exception e)

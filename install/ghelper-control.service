@@ -1,0 +1,15 @@
+[Unit]
+Description=G-Helper Z13 hardware control
+StartLimitIntervalSec=180
+StartLimitBurst=5
+
+[Service]
+Type=exec
+ExecStart=/opt/ghelper/ghelper --daemon
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=15
+UMask=0077
+
+[Install]
+WantedBy=default.target

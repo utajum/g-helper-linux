@@ -21,6 +21,13 @@ namespace GHelper.Linux;
 
 public class App : Application
 {
+    internal static void InitControl()
+    {
+        Power = new LinuxPowerManager();
+        Wmi = new LinuxAsusWmi();
+        Smu = new RyzenSmu();
+    }
+
     // Global service instances (mirrors G-Helper's Program.acpi pattern)
     public static IHardwareControl? Wmi { get; private set; }
     public static IPowerManager? Power { get; private set; }
@@ -202,7 +209,8 @@ public class App : Application
             // was osk-initiated.
             CommandIpc.StartServer(cmd =>
             {
-                if (cmd == "toggle-osk")
+                if (cmd == "refresh-co") Cli.IgpuCli.RefreshCo();
+                else if (cmd == "toggle-osk")
                     Avalonia.Threading.Dispatcher.UIThread.Post(ToggleOskWindow);
                 else if (cmd == "show")
                     Avalonia.Threading.Dispatcher.UIThread.Post(ShowMainWindow);
@@ -210,7 +218,15 @@ public class App : Application
             {
                 // A command that came with the start waits for the saved settings,
                 // or their apply would overwrite it.
-                StartupApplied.Wait(TimeSpan.FromSeconds(30));
+                bool ready = StartupApplied.Wait(TimeSpan.FromSeconds(30));
+                if (Cli.FanCli.Matches(args))
+                    return ready ? Cli.FanCli.Execute(args) : (69,"Startup not complete");
+                if (Cli.IgpuCli.Matches(args))
+                {
+                    if (!ready) return (Cli.CliExit.Unavailable, "Startup not complete.");
+                    var gpuReply = Cli.IgpuCli.Execute(args, Smu);
+                    return (gpuReply.Exit, gpuReply.Text);
+                }
                 var reply = Cli.CliDispatcher.Handle(args, new Cli.AppCliTarget());
                 return (reply.Exit, reply.Text);
             });
@@ -235,7 +251,7 @@ public class App : Application
             var modeApply = Task.Run(() =>
             {
                 try
-                { Mode?.SetPerformanceMode(); }
+                { if (!Cli.ControlHost.Client) Mode?.SetPerformanceMode(); }
                 catch (Exception ex) { Logger.WriteLine("Startup SetPerformanceMode failed", ex); }
                 UpdateTrayIcon();
                 Avalonia.Threading.Dispatcher.UIThread.Post(() => MainWindowInstance?.RefreshPerformanceMode());

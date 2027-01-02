@@ -107,6 +107,7 @@ public class LinuxPowerManager : IPowerManager
 
     public void SetCpuBoost(bool enabled)
     {
+        if (Cli.ControlHost.Client) { Cli.ControlHost.Require("--cpu-boost",enabled?"on":"off"); return; }
         // Try Intel pstate first
         var intelPath = Path.Combine(SysfsHelper.IntelPstate, "no_turbo");
         if (SysfsHelper.Exists(intelPath))
@@ -169,6 +170,7 @@ public class LinuxPowerManager : IPowerManager
 
     public void SetPlatformProfile(string profile)
     {
+        if (Cli.ControlHost.Client) { Cli.ControlHost.Require("profile",profile); return; }
         // Mode switch: reset the PPT custom-profile circuit-breaker so the
         // next SetPptLimit call retries switching to "custom".
         if (Helpers.AppConfig.IsLenovoDevice())

@@ -37,7 +37,7 @@ namespace GHelper.Linux.Platform.Linux;
 ///   - All SMU interactions logged
 ///   - Application-level lock, shared with ryzenadj (RyzenPower.SmuLock)
 /// </summary>
-public sealed class RyzenSmu
+public sealed partial class RyzenSmu : IGpuCurveOptimizer
 {
     private const string DriverPath = "/sys/kernel/ryzen_smu_drv";
     private const string RsmuCmdPath = DriverPath + "/rsmu_cmd";
@@ -108,6 +108,8 @@ public sealed class RyzenSmu
     private SmuCommandSet? _commands;
     private string CmdPath => _commands?.Mp1 == true ? Mp1CmdPath : RsmuCmdPath;
     private int _codename = -1;
+    private static readonly object _smuLock = new();  // Defense-in-depth over kernel mutex
+    private RyzenIGpuCurveOptimizer? _igpuCurveOptimizer;
 
     /// <summary>Whether the driver is present, the CPU is supported, and validation passed.</summary>
     public bool IsAvailable { get; private set; }
@@ -185,6 +187,8 @@ public sealed class RyzenSmu
 
             Helpers.Logger.WriteLine("RyzenSmu: validation passed, Curve Optimizer available");
             IsAvailable = true;
+            _igpuCurveOptimizer = new RyzenIGpuCurveOptimizer(
+                () => IsIGpuSupported, (cmd, arg) => SendCommandRaw(RsmuCmdPath, cmd, arg));
         }
         catch (Exception ex)
         {
@@ -243,6 +247,7 @@ public sealed class RyzenSmu
     /// does NOT flip the return to false (the write itself still succeeded).</returns>
     public bool SetCoAll(int offset)
     {
+        if (Cli.ControlHost.Client) return Cli.ControlHost.Call("cpu-co",offset.ToString()).Exit==0;
         if (!IsAvailable || _commands == null)
             return false;
 
@@ -354,13 +359,32 @@ public sealed class RyzenSmu
         return SetCoAll(0);
     }
 
-    public bool IsIGpuSupported => false;
+    // Capability only determines UI visibility; firmware still decides whether the request is accepted.
+    public bool IsIGpuSupported => IsAvailable && _codename == CODENAME_STRIX_HALO && IsWritable(RsmuCmdPath);
 
-    public bool SetIGpuCoAll(int offset)
+    internal int? ReadIgpuMargin() => Cli.ControlHost.Client
+        ? (int.TryParse(Cli.ControlHost.Call("co-read").Text,out var value) ? value : null)
+        : RyzenPower.WithSmuLock(() =>
     {
-        if (!IsIGpuSupported)
-            return false;
-        return false;
+        lock (_smuLock)
+            return _igpuCurveOptimizer?.ReadMargin();
+    });
+    public bool IsSupported => _igpuCurveOptimizer?.IsSupported == true;
+    public int MinimumOffset => _igpuCurveOptimizer?.MinimumOffset ?? -30;
+    public int MaximumOffset => _igpuCurveOptimizer?.MaximumOffset ?? 0;
+
+    public CurveOptimizerApplyResult Apply(int offset)
+    {
+        if (Cli.ControlHost.Client)
+            return System.Text.Json.JsonSerializer.Deserialize(Cli.ControlHost.Require("co-write",offset.ToString()),
+                Cli.WireJson.Default.CurveOptimizerApplyResult)!;
+        if (_igpuCurveOptimizer == null)
+            return new(CurveOptimizerApplyStatus.Unsupported, offset, Detail: "Backend unavailable");
+        return RyzenPower.WithSmuLock(() =>
+        {
+            lock (_smuLock)
+                return _igpuCurveOptimizer.Apply(offset);
+        });
     }
 
     /// <summary>
@@ -396,6 +420,9 @@ public sealed class RyzenSmu
     ///   4. Read 24 bytes from smu_args (response data)
     /// </summary>
     private (uint status, uint[]? results) SendRsmuCommandRaw(uint command, uint arg0)
+        => SendCommandRaw(CmdPath, command, arg0);
+
+    private (uint status, uint[]? results) SendCommandRaw(string mailbox, uint command, uint arg0)
     {
         lock (RyzenPower.Shared.SmuLock)
         {
@@ -403,6 +430,8 @@ public sealed class RyzenSmu
                 return (0, null);
             try
             {
+                if (_mailboxFault)
+                    return (0, null);
                 // Step 1: Write arguments (6x uint32 = 24 bytes, little-endian)
                 var argsBytes = new byte[24];
                 BitConverter.TryWriteBytes(argsBytes.AsSpan(0, 4), arg0);
@@ -413,17 +442,17 @@ public sealed class RyzenSmu
                 // Step 2: Write command (triggers SMU execution, blocks)
                 var cmdBytes = new byte[4];
                 BitConverter.TryWriteBytes(cmdBytes.AsSpan(0, 4), command);
-                File.WriteAllBytes(CmdPath, cmdBytes);
+                File.WriteAllBytes(mailbox, cmdBytes);
 
                 // Step 3: Read response status.
                 // sysfs files report st_size=4096 but only yield 4 actual bytes,
                 // so File.ReadAllBytes (which trusts stream length) throws
                 // "Unable to read beyond the end of the stream". Use fixed-size
                 // buffer reads instead.
-                var respBytes = ReadSysfsBytes(CmdPath, 4);
+                var respBytes = ReadSysfsBytes(mailbox, 4);
                 if (respBytes.Length < 4)
                 {
-                    Helpers.Logger.WriteLine($"RyzenSmu: short response from {CmdPath} ({respBytes.Length} bytes)");
+                    Helpers.Logger.WriteLine($"RyzenSmu: short response from {mailbox} ({respBytes.Length} bytes)");
                     return (0, null);
                 }
 
