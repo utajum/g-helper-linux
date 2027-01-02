@@ -2,6 +2,7 @@
 // frames of running text on a preview device that sends nothing.
 
 using GHelper.Linux.AnimeMatrix;
+using GHelper.Linux.Helpers;
 using GHelper.Linux.UI;
 
 namespace GHelper.Linux.Tests;
@@ -41,6 +42,27 @@ public static class MatrixTextTests
             var empty = new List<(int x, int y, byte v)>();
             MatrixText.Flip(empty, new List<(int x, int y, byte v)>());
             Harness.AssertEqual(0, empty.Count, "empty line");
+        });
+
+        Harness.Scenario("AnimeMatrix_NeedsTheDevice", sb =>
+        {
+            var model = typeof(AppConfig).GetField("_model", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static)!;
+            string hid = Path.Combine(sb.TempRoot, "sys", "bus", "hid", "devices");
+            try
+            {
+                model.SetValue(null, "ROG Zephyrus G14 GA401QM_GA401QM");
+                Harness.Assert(!AnimeMatrixDevice.IsAnimeMatrix(), "no HID devices");
+                Directory.CreateDirectory(Path.Combine(hid, "0003:0B05:19B6.0001"));
+                Harness.Assert(!AnimeMatrixDevice.IsAnimeMatrix(), "GA401 with a keyboard only");
+                Directory.CreateDirectory(Path.Combine(hid, "0003:0B05:193B.0002"));
+                Harness.Assert(AnimeMatrixDevice.IsAnimeMatrix(), "GA401 with a matrix");
+            }
+            finally
+            {
+                model.SetValue(null, null);
+                if (Directory.Exists(hid))
+                    Directory.Delete(hid, true);
+            }
         });
 
         Harness.Scenario("AnimeMatrix_LedAtIsZeroOutsideTheGrid", _ =>

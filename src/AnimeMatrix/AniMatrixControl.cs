@@ -330,7 +330,7 @@ public class AniMatrixControl : IDisposable
 
     public static bool IsAnimeMatrix()
     {
-        return AppConfig.IsAnimeMatrix();
+        return AnimeMatrixDevice.IsAnimeMatrix();
     }
 
     // Timers

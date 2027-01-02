@@ -1,6 +1,7 @@
 using System.Text;
 using GHelper.Linux.AnimeMatrix.Communication;
 using GHelper.Linux.Helpers;
+using GHelper.Linux.Platform.Linux;
 
 namespace GHelper.Linux.AnimeMatrix;
 
@@ -594,7 +595,15 @@ public class AnimeMatrixDevice : Device
         return AnimeType.GA402;
     }
 
-    public static bool IsAnimeMatrix() => AppConfig.IsAnimeMatrix();
+    /// <summary>Whether this laptop has the matrix: some units of a matrix model do not. Reads sysfs,
+    /// so a matrix that the app cannot open yet (no udev rules) also counts.</summary>
+    public static bool IsAnimeMatrix()
+    {
+        string hid = SysfsHelper.HostPath("/sys/bus/hid/devices");
+        return AppConfig.IsAnimeMatrix()
+            && Directory.Exists(hid)
+            && Directory.EnumerateFileSystemEntries(hid, "*:0B05:193B.*").Any();
+    }
 
     private bool IsRowInRange(int row)
     {
