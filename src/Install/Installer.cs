@@ -272,11 +272,12 @@ public static partial class Installer
             {
                 // "zz-" prefix: must sort after distro group rules (e.g.
                 // SteamOS "wheel") or their PASSWD grant overrides ours.
+                // The sudo of run0-wrappers has no sudoers.
                 Id = "sudoers", NameKey = "sysfiles_name_sudoers",
                 Generate = SudoersContent,
                 Dest = "/etc/sudoers.d/zz-ghelper-gpu",
                 Mode = M440, RootRequired = true, RootOwned = true,
-                Post = [PostVisudo],
+                Post = [PostVisudo], AppliesWhen = () => !SysfsHelper.IsRun0(SysfsHelper.SudoPath),
             },
             new ManagedFile
             {
@@ -1000,7 +1001,8 @@ public static partial class Installer
                 RedirectStandardError = true,
                 CreateNoWindow = true,
             };
-            psi.ArgumentList.Add(self.Path);
+            foreach (var arg in SysfsHelper.LauncherArgs(psi.FileName, self.Path))
+                psi.ArgumentList.Add(arg);
             psi.ArgumentList.Add("--apply-system-files");
             psi.ArgumentList.Add(string.Join(",", ids));
             if (!string.IsNullOrEmpty(desktopExec))
@@ -1034,6 +1036,7 @@ public static partial class Installer
                             || errp.Contains("interactive authentication", StringComparison.OrdinalIgnoreCase))))
             {
                 _lastAuthHint = "no polkit agent; run: sudo "
+                    + (SysfsHelper.IsRun0(SysfsHelper.SudoPath) ? "env " : "")
                     + (Environment.ProcessPath ?? "ghelper")
                     + " --apply-system-files " + string.Join(",", ids);
                 Logger.WriteLine($"Installer: {_lastAuthHint}");
@@ -1122,7 +1125,8 @@ public static partial class Installer
                 RedirectStandardError = true,
                 CreateNoWindow = true,
             };
-            psi.ArgumentList.Add(self.Path);
+            foreach (var arg in SysfsHelper.LauncherArgs(psi.FileName, self.Path))
+                psi.ArgumentList.Add(arg);
             psi.ArgumentList.Add("--remove-system-files");
             psi.ArgumentList.Add(string.Join(",", ids));
 

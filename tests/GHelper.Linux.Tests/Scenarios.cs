@@ -306,6 +306,8 @@ public static class Scenarios
         CpuBoostOn_LiftsBaseClockLimit();
         Pkexec_FallsBackToRun0();
         Pkexec_Run0RefusalIsExit127();
+        Run0_StartsTheHelperThroughBash();
+        Run0_RefusalAsksForThePassword();
     }
 
     // 
@@ -2578,6 +2580,42 @@ public static class Scenarios
             AssertEqual(127, SysfsHelper.PkexecExitCode(1, "Failed to start transient service unit: Access denied"), "run0 refused");
             AssertEqual(1, SysfsHelper.PkexecExitCode(1, "udev_rules: write failed"), "command failed");
             AssertEqual(126, SysfsHelper.PkexecExitCode(126, ""), "pkexec dismissed");
+        });
+
+    // run0 lets systemd start the command, and SELinux keeps systemd from files outside
+    // the bin directories: exit 203.
+
+    static void Run0_StartsTheHelperThroughBash()
+        => Scenario(nameof(Run0_StartsTheHelperThroughBash), sb =>
+        {
+            string dir = Path.Combine(sb.TempRoot, "launchers"), helper = Path.Combine(dir, "gpu-helper");
+            Directory.CreateDirectory(dir);
+            void Script(string path, string body)
+            {
+                File.WriteAllText(path, "#!/bin/bash\n" + body + "\n");
+                File.SetUnixFileMode(path, UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute);
+            }
+            string Run(string launcher, params string[] args)
+                => SysfsHelper.RunCommandWithTimeout(Path.Combine(dir, launcher), args, 5000) ?? "failed";
+
+            Script(helper, "printf '%s|' \"$@\"");
+            Script(Path.Combine(dir, "run0"), "[ \"$1\" = -n ] && shift; case $1 in /*) exit 203 ;; esac; exec \"$@\"");
+            File.CreateSymbolicLink(Path.Combine(dir, "run0-sudo"), "run0");
+            File.CreateSymbolicLink(Path.Combine(dir, "sudo"), "run0-sudo");
+            Script(Path.Combine(dir, "pkexec"), "printf 'direct:'; exec \"$@\"");
+
+            AssertEqual("a b|$HOME|", Run("run0", helper, "a b", "$HOME"), "run0");
+            AssertEqual("a b|$HOME|", Run("sudo", "-n", helper, "a b", "$HOME"), "sudo of run0-wrappers");
+            AssertEqual("direct:a b|", Run("pkexec", helper, "a b"), "pkexec starts the helper itself");
+        });
+
+    static void Run0_RefusalAsksForThePassword()
+        => Scenario(nameof(Run0_RefusalAsksForThePassword), _ =>
+        {
+            Assert(SysfsHelper.SudoRefused("Failed to start transient service unit: Access denied as the requested operation "
+                + "requires interactive authentication."), "run0");
+            Assert(SysfsHelper.SudoRefused("sudo: a password is required"), "sudo");
+            Assert(!SysfsHelper.SudoRefused("rmmod: ERROR: Module nvidia is in use"), "failed command");
         });
 
     // ── Power limit bounds ───────────────────────────────────────────────
