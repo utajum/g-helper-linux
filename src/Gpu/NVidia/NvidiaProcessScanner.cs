@@ -74,7 +74,7 @@ public static class NvidiaProcessScanner
         "nvidia-persiste", "nvidia-powerd", "nvidia-bug-repor",
 
         // Display servers + compositors
-        "Xwayland", "Xorg", "kwin", "Hyprland", "sway", "river", "weston",
+        "Xwayland", "Xorg", "kwin", "Hyprland", "sway", "river", "weston", "niri",
 
         // Display managers
         "sddm", "gdm", "lightdm",
@@ -276,6 +276,11 @@ public static class NvidiaProcessScanner
         if (output == null)
             return null; // sudoers rejected or helper failed - fall through to unprivileged scan
 
+        return CachePrivilegedScan(output);
+    }
+
+    internal static List<NvidiaHolder> CachePrivilegedScan(string output)
+    {
         var holders = new Dictionary<int, NvidiaHolder>();
         var sysFiltered = new List<string>();
         int rawCount = 0;
@@ -715,7 +720,7 @@ public static class NvidiaProcessScanner
         {
             int p = queue.Dequeue();
             foreach (var child in ReadChildren(p))
-                if (visited.Add(child))
+                if (!IsSystemProcess(ReadComm(child)) && visited.Add(child))
                     queue.Enqueue(child);
         }
         visited.Remove(rootPid);
@@ -748,6 +753,8 @@ public static class NvidiaProcessScanner
     public static int FindSameCommAncestor(int pid)
     {
         string rootComm = ReadComm(pid);
+        if (IsSystemProcess(rootComm))
+            return 0;
         if (rootComm == "?")
             return pid;
 
@@ -785,7 +792,7 @@ public static class NvidiaProcessScanner
         int root = FindSameCommAncestor(pid);
         if (root <= 1)
         {
-            error = "refusing to kill PID 1";
+            error = "refusing to kill system process";
             return false;
         }
         if (root != pid)

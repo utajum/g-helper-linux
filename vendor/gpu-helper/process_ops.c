@@ -369,7 +369,7 @@ static void stop_service(int pid)
     char unit[UNIT_BUF_SIZE];
     unsigned int uid = (unsigned int)-1;
     int kind = classify_service(cgroup, unit, sizeof(unit), &uid);
-    if (kind == 0)
+    if (kind == 0 || strcmp(unit, "niri.service") == 0)
         return;
     if (already_stopped(unit))
         return;
@@ -443,6 +443,10 @@ int do_kill(int argc, char **argv)
         if (pid == (int)getpid())
             continue;
         if (in_protected_unit(pid))
+            continue;
+        char comm[COMM_BUF_SIZE];
+        read_comm(pid, comm, sizeof(comm));
+        if (strcmp(comm, "niri") == 0)
             continue;
         stop_service(pid);
         if (kill(pid, sig) == 0)
