@@ -387,18 +387,24 @@ public partial class MainWindow : Window
         }
     }
 
-    private void RefreshSensorData()
+    private bool _sensorsBusy;
+
+    private async void RefreshSensorData()
     {
+        var wmi = App.Wmi;
+        if (wmi == null || _sensorsBusy)
+            return;
+        _sensorsBusy = true;
         try
         {
-            var wmi = App.Wmi;
-            if (wmi == null)
-                return;
-
-            int cpuTemp = wmi.DeviceGet(0x00120094); // Temp_CPU
-            int gpuTemp = wmi.DeviceGet(0x00120097); // Temp_GPU
-            int cpuFan = wmi.GetFanRpm(0);
-            int gpuFan = wmi.GetFanRpm(1);
+            // The GPU values can come from nvidia-smi, which can take seconds: never on the UI thread.
+            var (cpuTemp, gpuTemp, cpuFan, gpuFan, midFan, gpuLoad) = await Task.Run(() => (
+                wmi.DeviceGet(0x00120094), // Temp_CPU
+                wmi.DeviceGet(0x00120097), // Temp_GPU
+                wmi.GetFanRpm(0),
+                wmi.GetFanRpm(1),
+                wmi.GetFanRpm(2),
+                ReadGpuLoad(wmi)));
 
             string cpuTempStr = cpuTemp > 0 ? Helpers.TempHelper.FormatTemp(cpuTemp) : "--";
             string cpuFanStr = Fan.FanSensorControl.FormatFan(0, cpuFan);
@@ -421,28 +427,13 @@ public partial class MainWindow : Window
             string gpuTempStr = gpuTemp > 0 ? Helpers.TempHelper.FormatTemp(gpuTemp) : "";
 
             // GPU load: only show when dGPU is active (not in Eco mode)
-            string gpuLoadStr = "";
-            bool isEcoMode = wmi.GetGpuEco();
-            if (!isEcoMode && App.GpuControl?.IsAvailable() == true)
-            {
-                try
-                {
-                    int? gpuLoad = App.GpuControl.GetGpuUse();
-                    if (gpuLoad.HasValue && gpuLoad.Value >= 0)
-                        gpuLoadStr = $" {gpuLoad.Value}%";
-                }
-                catch (Exception)
-                {
-                    Helpers.Logger.WriteLine("GPU load query failed (GPU may be transitioning)");
-                }
-            }
+            string gpuLoadStr = gpuLoad is >= 0 ? $" {gpuLoad}%" : "";
 
             labelGPUFan.Text = gpuTempStr.Length > 0
                 ? Labels.Format("gpu_fan_full_info", gpuTempStr, gpuLoadStr, gpuFanStr)
                 : Labels.Format("gpu_fan_only", gpuFanStr);
 
             // Mid fan if available
-            int midFan = wmi.GetFanRpm(2);
             if (midFan > 0)
                 labelMidFan.Text = Labels.Format("mid_fan_info", Fan.FanSensorControl.FormatFan(2, midFan));
 
@@ -457,6 +448,25 @@ public partial class MainWindow : Window
         catch (Exception ex)
         {
             Helpers.Logger.WriteLine("RefreshSensorData error", ex);
+        }
+        finally
+        {
+            _sensorsBusy = false;
+        }
+    }
+
+    private static int? ReadGpuLoad(Platform.IHardwareControl wmi)
+    {
+        if (wmi.GetGpuEco() || App.GpuControl?.IsAvailable() != true)
+            return null;
+        try
+        {
+            return App.GpuControl.GetGpuUse();
+        }
+        catch (Exception)
+        {
+            Helpers.Logger.WriteLine("GPU load query failed (GPU may be transitioning)");
+            return null;
         }
     }
 

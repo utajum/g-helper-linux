@@ -7,6 +7,7 @@ namespace GHelper.Linux.Install
 {
     internal static class Installer
     {
+        public static Task StartupDecision => Task.CompletedTask;
         public static bool StartupWillPrompt => false;
         public static void WaitForStartupDecision() { }
     }

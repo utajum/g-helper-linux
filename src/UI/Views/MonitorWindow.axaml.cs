@@ -324,43 +324,35 @@ public partial class MonitorWindow : Window
         };
     }
 
-    private void PollSensors()
+    private bool _pollBusy;
+
+    private async void PollSensors()
     {
+        var wmi = App.Wmi;
+        if (wmi == null || _pollBusy)
+            return;
+        _pollBusy = true;
         try
         {
-            var wmi = App.Wmi;
-            if (wmi == null)
-                return;
+            // The GPU values can come from nvidia-smi, which can take seconds: never on the UI thread.
+            var (cpuTemp, gpuTemp, cpuFan, gpuFan, midFan, (gpuLoad, gpuPower, vramUsage)) = await Task.Run(() => (
+                wmi.DeviceGet(0x00120094),
+                wmi.DeviceGet(0x00120097),
+                wmi.GetFanRpm(0),
+                wmi.GetFanRpm(1),
+                wmi.GetFanRpm(2),
+                ReadGpuStats(wmi)));
 
             // Temperatures
-            int cpuTemp = wmi.DeviceGet(0x00120094);
-            int gpuTemp = wmi.DeviceGet(0x00120097);
             AddValue(_cpuTempValues, cpuTemp > 0 ? cpuTemp : null);
             AddValue(_gpuTempValues, gpuTemp > 0 ? gpuTemp : null);
 
             // Fan RPMs
-            int cpuFan = wmi.GetFanRpm(0);
-            int gpuFan = wmi.GetFanRpm(1);
-            int midFan = wmi.GetFanRpm(2);
             AddValue(_cpuFanValues, cpuFan > 0 ? cpuFan : 0);
             AddValue(_gpuFanValues, gpuFan > 0 ? gpuFan : (gpuFan <= -2 ? -(gpuFan + 2) : 0));
             AddValue(_midFanValues, midFan > 0 ? midFan : null);
 
             // GPU load, power & VRAM (only when dGPU is active)
-            int? gpuLoad = null;
-            int? gpuPower = null;
-            int? vramUsage = null;
-            bool isEcoMode = wmi.GetGpuEco();
-            if (!isEcoMode && App.GpuControl?.IsAvailable() == true)
-            {
-                try
-                {
-                    gpuLoad = App.GpuControl.GetGpuUse();
-                    gpuPower = App.GpuControl.GetCurrentPower();
-                    vramUsage = App.GpuControl.GetVramUse();
-                }
-                catch { }
-            }
             AddValue(_gpuLoadValues, gpuLoad.HasValue && gpuLoad.Value >= 0 ? gpuLoad.Value : 0);
             AddValue(_gpuPowerValues, gpuPower.HasValue && gpuPower.Value >= 0 ? gpuPower.Value : 0);
             AddValue(_vramValues, vramUsage ?? 0);
@@ -402,6 +394,24 @@ public partial class MonitorWindow : Window
         catch (Exception ex)
         {
             Logger.WriteLine("MonitorWindow poll error", ex);
+        }
+        finally
+        {
+            _pollBusy = false;
+        }
+    }
+
+    private static (int? load, int? power, int? vram) ReadGpuStats(Platform.IHardwareControl wmi)
+    {
+        if (wmi.GetGpuEco() || App.GpuControl is not { } gpu || !gpu.IsAvailable())
+            return default;
+        try
+        {
+            return (gpu.GetGpuUse(), gpu.GetCurrentPower(), gpu.GetVramUse());
+        }
+        catch
+        {
+            return default;
         }
     }
 

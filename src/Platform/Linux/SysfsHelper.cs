@@ -50,7 +50,7 @@ public static class SysfsHelper
     // This cache maps attribute names to resolved full paths (including /current_value
     // suffix for firmware-attributes, or legacy path if that exists).
     // null value = attribute doesn't exist in either location.
-    private static readonly Dictionary<string, string?> _resolvedPaths = new();
+    private static readonly System.Collections.Concurrent.ConcurrentDictionary<string, string?> _resolvedPaths = new();
 
     /// <summary>
     /// Resolve the actual sysfs path for an ASUS WMI attribute using an AttrDef.
@@ -460,7 +460,7 @@ public static class SysfsHelper
     /// Tries exact match first, then normalized match (underscores ↔ dashes).
     /// Results are cached to avoid repeated filesystem scans during sensor polling.
     /// </summary>
-    private static readonly Dictionary<string, string?> _hwmonCache = new();
+    private static readonly System.Collections.Concurrent.ConcurrentDictionary<string, string?> _hwmonCache = new();
 
     public static string? FindHwmonByName(string driverName)
     {
