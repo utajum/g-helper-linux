@@ -426,7 +426,8 @@ public static class NvidiaProcessScanner
                 RedirectStandardOutput = true,
                 RedirectStandardError = true,
             };
-            psi.ArgumentList.Add(self.Path);
+            foreach (var arg in SysfsHelper.LauncherArgs(psi.FileName, self.Path))
+                psi.ArgumentList.Add(arg);
             psi.ArgumentList.Add("--install-gpu-helper");
             psi.ArgumentList.Add(Path.GetDirectoryName(HelperPath)!);
 

@@ -811,6 +811,34 @@ public static class SysfsHelper
             ? 127
             : exitCode;
 
+    /// <summary>Arguments of a root launcher (<see cref="SudoPath"/>, <see cref="PkexecPath"/>).
+    /// With run0, systemd starts the command, and SELinux keeps systemd from files in /tmp, /home,
+    /// /etc and /usr/local/lib (exit 203), so bash starts it there.</summary>
+    internal static string[] LauncherArgs(string launcher, params string[] args)
+    {
+        if (!IsRun0(launcher))
+            return args;
+        int command = args is ["-n", ..] ? 1 : 0;
+        return [.. args[..command], "bash", "-c", "exec \"$0\" \"$@\"", .. args[command..]];
+    }
+
+    // openSUSE run0-wrappers: sudo and pkexec are links to run0-sudo and run0-pkexec.
+    internal static bool IsRun0(string launcher)
+    {
+        string? target = System.IO.File.Exists(launcher)
+            ? System.IO.File.ResolveLinkTarget(launcher, returnFinalTarget: true)?.FullName
+            : null;
+        return System.IO.Path.GetFileName(target ?? launcher).StartsWith("run0", StringComparison.Ordinal);
+    }
+
+    /// <summary>Whether sudo refused to run a command, from its stderr. sudo and sudo-rs start
+    /// their own messages with "sudo:"; the sudo of run0-wrappers passes on the run0 message.</summary>
+    internal static bool SudoRefused(string stderr) =>
+        stderr.StartsWith("sudo:", StringComparison.Ordinal)
+        || stderr.Contains("not allowed to execute", StringComparison.Ordinal)
+        || stderr.Contains("may not run sudo", StringComparison.Ordinal)
+        || stderr.Contains("Failed to start transient service unit", StringComparison.Ordinal);
+
     private static string ResolveSudoPath()
     {
         foreach (var p in new[]
@@ -860,15 +888,10 @@ public static class SysfsHelper
             return stdout;
 
         // Distinguish sudo auth/permission failure from command-side failure.
-        // sudo (classic and sudo-rs) prefixes its own error messages with "sudo:".
-        // If stderr starts with "sudo:" the issue is permission / auth - pkexec
+        // If sudo refused, the issue is permission / auth - pkexec
         // can help. Any other stderr came from the command itself; re-running via
         // pkexec would produce the same failure and just add an unnecessary prompt.
-        bool sudoRefused = stderr.StartsWith("sudo:", StringComparison.Ordinal)
-                        || stderr.Contains("not allowed to execute", StringComparison.Ordinal)
-                        || stderr.Contains("may not run sudo", StringComparison.Ordinal);
-
-        if (!sudoRefused)
+        if (!SudoRefused(stderr))
         {
             if (!string.IsNullOrEmpty(stderr))
                 Helpers.Logger.WriteLine($"RunCommand({SudoPath} -n {command}) failed (command error, not auth): {stderr.Trim()}");
@@ -903,7 +926,8 @@ public static class SysfsHelper
                 return;
         }
         Helpers.Logger.WriteLine(
-            $"sudo -n {key} refused; non-interactive path, skipping pkexec (fix sudoers via Updates > Install/Repair)");
+            $"sudo -n {key} refused; non-interactive path, skipping pkexec"
+            + (IsRun0(SudoPath) ? "" : " (fix sudoers via Updates > Install/Repair)"));
     }
 
     /// <summary>
@@ -923,10 +947,7 @@ public static class SysfsHelper
         if (exitCode == 0)
             return (stdout, stderr, 0);
 
-        bool sudoRefused = stderr.StartsWith("sudo:", StringComparison.Ordinal)
-                        || stderr.Contains("not allowed to execute", StringComparison.Ordinal)
-                        || stderr.Contains("may not run sudo", StringComparison.Ordinal);
-        if (!sudoRefused)
+        if (!SudoRefused(stderr))
             return (null, stderr, exitCode);
 
         if (!allowPkexec)
@@ -957,11 +978,7 @@ public static class SysfsHelper
 
         var (exitCode, stdout, stderr) = RunProcessWithStderr(SudoPath, sudoArgs, sudoTimeoutMs);
 
-        bool sudoRefused = exitCode != 0
-                        && (stderr.StartsWith("sudo:", StringComparison.Ordinal)
-                         || stderr.Contains("not allowed to execute", StringComparison.Ordinal)
-                         || stderr.Contains("may not run sudo", StringComparison.Ordinal));
-        if (!sudoRefused)
+        if (exitCode == 0 || !SudoRefused(stderr))
             return (stdout, stderr, exitCode);
 
         if (!allowPkexec)
@@ -998,7 +1015,7 @@ public static class SysfsHelper
                 UseShellExecute = false,
                 CreateNoWindow = true
             };
-            foreach (var arg in args)
+            foreach (var arg in LauncherArgs(command, args))
                 psi.ArgumentList.Add(arg);
 
             using var proc = System.Diagnostics.Process.Start(psi);
@@ -1037,7 +1054,7 @@ public static class SysfsHelper
             UseShellExecute = false,
             CreateNoWindow = true
         };
-        foreach (var arg in args)
+        foreach (var arg in LauncherArgs(command, args))
             psi.ArgumentList.Add(arg);
         return RunProcess(psi, $"{command} {string.Join(" ", args)}", timeoutMs);
     }

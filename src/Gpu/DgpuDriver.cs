@@ -469,10 +469,9 @@ internal static class DgpuDriver
         {
             // Route through the root helper (helper execv's rmmod, so its
             // stderr/exit propagate verbatim and the parsing below still works).
-            var psi = new System.Diagnostics.ProcessStartInfo
+            var psi = new System.Diagnostics.ProcessStartInfo(SysfsHelper.SudoPath,
+                SysfsHelper.LauncherArgs(SysfsHelper.SudoPath, "-n", SysfsHelper.GpuHelperPath, "rmmod", module))
             {
-                FileName = SysfsHelper.SudoPath,
-                Arguments = $"-n {SysfsHelper.GpuHelperPath} rmmod {module}",
                 RedirectStandardOutput = true,
                 RedirectStandardError = true,
                 UseShellExecute = false,

@@ -65,12 +65,12 @@ internal sealed class EcFanChannel : IDisposable
             return null;
         string bin = SysfsHelper.GpuHelperPath;
 
-        var attempts = new List<(string file, string args, int timeoutMs)>
+        var attempts = new List<(string file, string[] args, int timeoutMs)>
         {
-            ("sudo", $"-n {bin} ec-fanctl", 5000),
+            (SysfsHelper.SudoPath, ["-n", bin, "ec-fanctl"], 5000),
         };
         if (interactive)
-            attempts.Add((SysfsHelper.PkexecPath, $"{bin} ec-fanctl", 90000));
+            attempts.Add((SysfsHelper.PkexecPath, [bin, "ec-fanctl"], 90000));
 
         bool spawned = false;
         foreach (var (file, args, timeoutMs) in attempts)
@@ -78,10 +78,8 @@ internal sealed class EcFanChannel : IDisposable
             Process? p = null;
             try
             {
-                p = Process.Start(new ProcessStartInfo
+                p = Process.Start(new ProcessStartInfo(file, SysfsHelper.LauncherArgs(file, args))
                 {
-                    FileName = file,
-                    Arguments = args,
                     RedirectStandardInput = true,
                     RedirectStandardOutput = true,
                     RedirectStandardError = true,
