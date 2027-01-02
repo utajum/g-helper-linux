@@ -44,11 +44,15 @@ public static class Dutch
         ["gpu_optimized"] = "Geoptimaliseerd",
         ["gpu_unknown"] = "Onbekend",
         ["gpu_mode_prefix"] = "GPU-modus: {0}",
+        ["gpu_mode_eco"] = "Alleen iGPU",
+        ["gpu_mode_standard"] = "iGPU + dGPU",
+        ["gpu_mode_ultimate"] = "Exclusief dGPU",
+        ["gpu_mode_changing"] = "Wijzigen ...",
 
         // SENSOR INFO
         ["cpu_fan_info"] = "CPU: {0} Ventilator: {1}",
-        ["gpu_fan_full_info"] = "GPU: {0}{1}  Ventilator: {2}",
-        ["gpu_fan_only"] = "GPU-ventilator: {0}",
+        ["gpu_fan_full_info"] = "GPU: {0}  Ventilator: {1}",
+        ["gpu_fan_only"] = "GPU  Ventilator: {0}",
         ["mid_fan_info"] = "Middelste ventilator: {0}",
 
         // SCREEN

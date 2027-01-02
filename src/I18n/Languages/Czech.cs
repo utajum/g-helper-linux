@@ -44,11 +44,15 @@ public static class Czech
         ["gpu_optimized"] = "Optimalizovaný",
         ["gpu_unknown"] = "Neznámý",
         ["gpu_mode_prefix"] = "Režim GPU: {0}",
+        ["gpu_mode_eco"] = "jen iGPU",
+        ["gpu_mode_standard"] = "iGPU + dGPU",
+        ["gpu_mode_ultimate"] = "Výhradně dGPU",
+        ["gpu_mode_changing"] = "Přepínaní ...",
 
         // SENSOR INFO
         ["cpu_fan_info"] = "CPU: {0} Vent.: {1}",
-        ["gpu_fan_full_info"] = "GPU: {0}{1}  Vent.: {2}",
-        ["gpu_fan_only"] = "Vent. GPU: {0}",
+        ["gpu_fan_full_info"] = "GPU: {0}  Vent.: {1}",
+        ["gpu_fan_only"] = "GPU  Vent.: {0}",
         ["mid_fan_info"] = "Střed. vent.: {0}",
 
         // SCREEN

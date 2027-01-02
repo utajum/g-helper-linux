@@ -47,11 +47,15 @@ public static class Greek
         ["gpu_optimized"] = "Βελτιστοποιημένο",
         ["gpu_unknown"] = "Άγνωστο",
         ["gpu_mode_prefix"] = "Λειτουργία GPU: {0}",
+        ["gpu_mode_eco"] = "Μόνο iGPU",
+        ["gpu_mode_standard"] = "iGPU + dGPU",
+        ["gpu_mode_ultimate"] = "Μόνο dGPU",
+        ["gpu_mode_changing"] = "Αλλαγή ...",
 
         // SENSOR INFO
         ["cpu_fan_info"] = "CPU: {0} Ανεμιστήρας: {1}",
-        ["gpu_fan_full_info"] = "GPU: {0}{1}  Ανεμιστήρας: {2}",
-        ["gpu_fan_only"] = "Ανεμιστήρας GPU: {0}",
+        ["gpu_fan_full_info"] = "GPU: {0}  Ανεμιστήρας: {1}",
+        ["gpu_fan_only"] = "GPU  Ανεμιστήρας: {0}",
         ["mid_fan_info"] = "Μεσαίος ανεμιστήρας: {0}",
 
         // SCREEN

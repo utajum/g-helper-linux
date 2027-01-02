@@ -47,11 +47,15 @@ public static class Swedish
         ["gpu_optimized"] = "Optimerad",
         ["gpu_unknown"] = "Okänt",
         ["gpu_mode_prefix"] = "GPU-läge: {0}",
+        ["gpu_mode_eco"] = "Endast iGPU",
+        ["gpu_mode_standard"] = "iGPU + dGPU",
+        ["gpu_mode_ultimate"] = "Endast dGPU",
+        ["gpu_mode_changing"] = "Ändrar ...",
 
         // SENSOR INFO
         ["cpu_fan_info"] = "CPU: {0} Fläkt: {1}",
-        ["gpu_fan_full_info"] = "GPU: {0}{1}  Fläkt: {2}",
-        ["gpu_fan_only"] = "GPU-fläkt: {0}",
+        ["gpu_fan_full_info"] = "GPU: {0}  Fläkt: {1}",
+        ["gpu_fan_only"] = "GPU  Fläkt: {0}",
         ["mid_fan_info"] = "Mittfläkt: {0}",
 
         // SCREEN

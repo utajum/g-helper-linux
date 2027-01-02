@@ -47,11 +47,15 @@ public static class Thai
         ["gpu_optimized"] = "ปรับแต่งอัตโนมัติ",
         ["gpu_unknown"] = "ไม่ทราบ",
         ["gpu_mode_prefix"] = "โหมด GPU: {0}",
+        ["gpu_mode_eco"] = "เฉพาะ iGPU",
+        ["gpu_mode_standard"] = "iGPU + dGPU",
+        ["gpu_mode_ultimate"] = "เฉพาะ dGPU",
+        ["gpu_mode_changing"] = "กำลังเปลี่ยน ...",
 
         // SENSOR INFO
         ["cpu_fan_info"] = "CPU: {0} พัดลม: {1}",
-        ["gpu_fan_full_info"] = "GPU: {0}{1}  พัดลม: {2}",
-        ["gpu_fan_only"] = "พัดลม GPU: {0}",
+        ["gpu_fan_full_info"] = "GPU: {0}  พัดลม: {1}",
+        ["gpu_fan_only"] = "GPU  พัดลม: {0}",
         ["mid_fan_info"] = "พัดลมกลาง: {0}",
 
         // SCREEN

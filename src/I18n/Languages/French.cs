@@ -44,11 +44,15 @@ public static class French
         ["gpu_optimized"] = "Optimisé",
         ["gpu_unknown"] = "Inconnu",
         ["gpu_mode_prefix"] = "Mode GPU : {0}",
+        ["gpu_mode_eco"] = "iGPU uniquement",
+        ["gpu_mode_standard"] = "iGPU + dGPU",
+        ["gpu_mode_ultimate"] = "dGPU exclusif",
+        ["gpu_mode_changing"] = "Changement ...",
 
         // SENSOR INFO
         ["cpu_fan_info"] = "CPU : {0} Ventilateur : {1}",
-        ["gpu_fan_full_info"] = "GPU : {0}{1}  Ventilateur : {2}",
-        ["gpu_fan_only"] = "Ventilateur GPU : {0}",
+        ["gpu_fan_full_info"] = "GPU : {0}  Ventilateur : {1}",
+        ["gpu_fan_only"] = "GPU  Ventilateur : {0}",
         ["mid_fan_info"] = "Ventilateur central : {0}",
 
         // SCREEN

@@ -47,11 +47,15 @@ public static class Danish
         ["gpu_optimized"] = "Optimeret",
         ["gpu_unknown"] = "Ukendt",
         ["gpu_mode_prefix"] = "GPU-tilstand: {0}",
+        ["gpu_mode_eco"] = "Kun iGPU",
+        ["gpu_mode_standard"] = "iGPU + dGPU",
+        ["gpu_mode_ultimate"] = "dGPU eksklusivt",
+        ["gpu_mode_changing"] = "Skifter ...",
 
         // SENSOR INFO
         ["cpu_fan_info"] = "CPU: {0} Blæser: {1}",
-        ["gpu_fan_full_info"] = "GPU: {0}{1}  Blæser: {2}",
-        ["gpu_fan_only"] = "GPU-blæser: {0}",
+        ["gpu_fan_full_info"] = "GPU: {0}  Blæser: {1}",
+        ["gpu_fan_only"] = "GPU  Blæser: {0}",
         ["mid_fan_info"] = "Midterblæser: {0}",
 
         // SCREEN

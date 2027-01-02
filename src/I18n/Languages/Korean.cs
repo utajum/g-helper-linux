@@ -47,11 +47,15 @@ public static class Korean
         ["gpu_optimized"] = "최적화",
         ["gpu_unknown"] = "알 수 없음",
         ["gpu_mode_prefix"] = "GPU 모드: {0}",
+        ["gpu_mode_eco"] = "iGPU만 사용",
+        ["gpu_mode_standard"] = "iGPU + dGPU",
+        ["gpu_mode_ultimate"] = "dGPU만 사용",
+        ["gpu_mode_changing"] = "바꾸는 중 ...",
 
         // SENSOR INFO
         ["cpu_fan_info"] = "CPU: {0} 팬: {1}",
-        ["gpu_fan_full_info"] = "GPU: {0}{1}  팬: {2}",
-        ["gpu_fan_only"] = "GPU 팬: {0}",
+        ["gpu_fan_full_info"] = "GPU: {0}  팬: {1}",
+        ["gpu_fan_only"] = "GPU  팬: {0}",
         ["mid_fan_info"] = "중간 팬: {0}",
 
         // SCREEN

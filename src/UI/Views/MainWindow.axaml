@@ -95,9 +95,9 @@
                                    Width="18" Height="18"
                                    VerticalAlignment="Center" Margin="0,0,8,0" />
                         <TextBlock Grid.Column="1" x:Name="labelGPU" Classes="header"
-                                   Text="GPU Mode: Standard" VerticalAlignment="Center" />
+                                   Text="GPU Mode: iGPU + dGPU" VerticalAlignment="Center" />
                         <TextBlock Grid.Column="2" x:Name="labelGPUFan" Classes="label-dim"
-                                   Text="GPU Fan: 0RPM" VerticalAlignment="Center" />
+                                   Text="GPU  Fan: 0RPM" VerticalAlignment="Center" />
                     </Grid>
 
                     <!-- GPU mode buttons, 4 modes matching Windows G-Helper.

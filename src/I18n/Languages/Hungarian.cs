@@ -44,11 +44,15 @@ public static class Hungarian
         ["gpu_optimized"] = "Optimalizált",
         ["gpu_unknown"] = "Ismeretlen",
         ["gpu_mode_prefix"] = "GPU mód: {0}",
+        ["gpu_mode_eco"] = "Csak iGPU",
+        ["gpu_mode_standard"] = "iGPU + dGPU",
+        ["gpu_mode_ultimate"] = "kizárólag dGPU",
+        ["gpu_mode_changing"] = "Váltás...",
 
         // SENSOR INFO
         ["cpu_fan_info"] = "CPU: {0} Vent.: {1}",
-        ["gpu_fan_full_info"] = "GPU: {0}{1}  Vent.: {2}",
-        ["gpu_fan_only"] = "GPU vent.: {0}",
+        ["gpu_fan_full_info"] = "GPU: {0}  Vent.: {1}",
+        ["gpu_fan_only"] = "GPU  Vent.: {0}",
         ["mid_fan_info"] = "Közép vent.: {0}",
 
         // SCREEN

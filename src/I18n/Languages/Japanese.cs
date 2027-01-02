@@ -47,11 +47,15 @@ public static class Japanese
         ["gpu_optimized"] = "最適化",
         ["gpu_unknown"] = "不明",
         ["gpu_mode_prefix"] = "GPU モード: {0}",
+        ["gpu_mode_eco"] = "iGPU のみ",
+        ["gpu_mode_standard"] = "iGPU + dGPU",
+        ["gpu_mode_ultimate"] = "dGPU 専用",
+        ["gpu_mode_changing"] = "Changing ...",
 
         // SENSOR INFO
         ["cpu_fan_info"] = "CPU: {0} ファン: {1}",
-        ["gpu_fan_full_info"] = "GPU: {0}{1}  ファン: {2}",
-        ["gpu_fan_only"] = "GPU ファン: {0}",
+        ["gpu_fan_full_info"] = "GPU: {0}  ファン: {1}",
+        ["gpu_fan_only"] = "GPU  ファン: {0}",
         ["mid_fan_info"] = "中間ファン: {0}",
 
         // SCREEN

@@ -47,11 +47,15 @@ public static class Bengali
         ["gpu_optimized"] = "অপ্টিমাইজড",
         ["gpu_unknown"] = "অজানা",
         ["gpu_mode_prefix"] = "GPU মোড: {0}",
+        ["gpu_mode_eco"] = "শুধুমাত্র iGPU",
+        ["gpu_mode_standard"] = "iGPU + dGPU",
+        ["gpu_mode_ultimate"] = "শুধুমাত্র dGPU",
+        ["gpu_mode_changing"] = "পরিবর্তন হচ্ছে ...",
 
         // SENSOR INFO
         ["cpu_fan_info"] = "CPU: {0} ফ্যান: {1}",
-        ["gpu_fan_full_info"] = "GPU: {0}{1}  ফ্যান: {2}",
-        ["gpu_fan_only"] = "GPU ফ্যান: {0}",
+        ["gpu_fan_full_info"] = "GPU: {0}  ফ্যান: {1}",
+        ["gpu_fan_only"] = "GPU  ফ্যান: {0}",
         ["mid_fan_info"] = "মধ্য ফ্যান: {0}",
 
         // SCREEN

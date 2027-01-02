@@ -44,11 +44,15 @@ public static class Italian
         ["gpu_optimized"] = "Ottimizzato",
         ["gpu_unknown"] = "Sconosciuto",
         ["gpu_mode_prefix"] = "Modalità GPU: {0}",
+        ["gpu_mode_eco"] = "Solo iGPU",
+        ["gpu_mode_standard"] = "iGPU + dGPU",
+        ["gpu_mode_ultimate"] = "Solo dGPU",
+        ["gpu_mode_changing"] = "Impostando ...",
 
         // SENSOR INFO
         ["cpu_fan_info"] = "CPU: {0} Ventola: {1}",
-        ["gpu_fan_full_info"] = "GPU: {0}{1}  Ventola: {2}",
-        ["gpu_fan_only"] = "Ventola GPU: {0}",
+        ["gpu_fan_full_info"] = "GPU: {0}  Ventola: {1}",
+        ["gpu_fan_only"] = "GPU  Ventola: {0}",
         ["mid_fan_info"] = "Ventola centrale: {0}",
 
         // SCREEN

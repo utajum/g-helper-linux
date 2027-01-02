@@ -44,11 +44,15 @@ public static class German
         ["gpu_optimized"] = "Optimiert",
         ["gpu_unknown"] = "Unbekannt",
         ["gpu_mode_prefix"] = "GPU-Modus: {0}",
+        ["gpu_mode_eco"] = "Nur iGPU",
+        ["gpu_mode_standard"] = "iGPU + dGPU",
+        ["gpu_mode_ultimate"] = "Nur dGPU",
+        ["gpu_mode_changing"] = "Wechseln ...",
 
         // SENSOR INFO
         ["cpu_fan_info"] = "CPU: {0} Lüfter: {1}",
-        ["gpu_fan_full_info"] = "GPU: {0}{1}  Lüfter: {2}",
-        ["gpu_fan_only"] = "GPU-Lüfter: {0}",
+        ["gpu_fan_full_info"] = "GPU: {0}  Lüfter: {1}",
+        ["gpu_fan_only"] = "GPU  Lüfter: {0}",
         ["mid_fan_info"] = "Mittlerer Lüfter: {0}",
 
         // SCREEN

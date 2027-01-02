@@ -44,11 +44,15 @@ public static class Polish
         ["gpu_optimized"] = "Zoptymalizowany",
         ["gpu_unknown"] = "Nieznany",
         ["gpu_mode_prefix"] = "Tryb GPU: {0}",
+        ["gpu_mode_eco"] = "tylko iGPU",
+        ["gpu_mode_standard"] = "iGPU + dGPU",
+        ["gpu_mode_ultimate"] = "tylko dGPU",
+        ["gpu_mode_changing"] = "Przełączanie ...",
 
         // SENSOR INFO
         ["cpu_fan_info"] = "CPU: {0} Went.: {1}",
-        ["gpu_fan_full_info"] = "GPU: {0}{1}  Went.: {2}",
-        ["gpu_fan_only"] = "Went. GPU: {0}",
+        ["gpu_fan_full_info"] = "GPU: {0}  Went.: {1}",
+        ["gpu_fan_only"] = "GPU  Went.: {0}",
         ["mid_fan_info"] = "Went. środ.: {0}",
 
         // SCREEN

@@ -30,7 +30,6 @@ internal sealed class BpfGpuBackend : IGpuBackend
     /// <summary>Eco attaches the filter, Standard detaches it, both live. Apps that hold the dGPU return DriverBlocking.</summary>
     private GpuSwitchResult Apply(GpuMode target, bool askAboutHolders = true)
     {
-        _ecoForNextBoot = false;
         // Ultimate is a MUX concept and the filter never touches the MUX.
         if (target == GpuMode.Ultimate)
         {
@@ -42,10 +41,14 @@ internal sealed class BpfGpuBackend : IGpuBackend
         bool wantEco = target == GpuMode.Eco
             || (target == GpuMode.Optimized && !_power.IsOnAcPower());
 
+        // Optimized is automatic, so a monitor on a dGPU port keeps the card visible.
+        // Manual Eco always hides the dGPU, even when an external monitor is connected.
+        bool keepForDisplay = target == GpuMode.Optimized && Block.DgpuDisplay.HasExternalDisplay();
+
         // Eco asks before anything is saved, so Cancel leaves the mode as it was.
         // Optimized is saved first, so Cancel keeps it selected with the dGPU visible.
         if (askAboutHolders && wantEco && !Block.GpuBlockControl.IsActive()
-            && !Block.DgpuDisplay.HasExternalDisplay() && !_mux.WouldCreateImpossibleState(GpuMode.Eco)
+            && !keepForDisplay && !_mux.WouldCreateImpossibleState(GpuMode.Eco)
             && Block.GpuBlockControl.HoldersToClose().Count > 0)
         {
             DgpuDriver.LogHoldersSnapshot("ebpf: apps hold the dGPU");
@@ -61,7 +64,7 @@ internal sealed class BpfGpuBackend : IGpuBackend
         AppConfig.Set("gpu_auto", target == GpuMode.Optimized ? 1 : 0);
 
         // A monitor on a dGPU port keeps the card visible until the reconcile.
-        if (wantEco && Block.DgpuDisplay.HasExternalDisplay())
+        if (wantEco && keepForDisplay)
         {
             Logger.WriteLine($"GPUModeControl: eBPF {target} - external display on the dGPU, staying visible");
             wantEco = false;
@@ -116,7 +119,6 @@ internal sealed class BpfGpuBackend : IGpuBackend
     /// <summary>Only the trigger: the boot service attaches the filter. No MUX latch, no block files.</summary>
     public GpuSwitchResult? ScheduleForReboot(GpuMode target)
     {
-        _ecoForNextBoot = target == GpuMode.Eco;
         GPUModeControl.SaveModeToConfig(target);
         AppConfig.Set("gpu_auto", target == GpuMode.Optimized ? 1 : 0);
         if (target == GpuMode.Eco || target == GpuMode.Optimized)
@@ -163,11 +165,6 @@ internal sealed class BpfGpuBackend : IGpuBackend
 
         if (want == "eco" && !active)
         {
-            if (Block.DgpuDisplay.HasExternalDisplay())
-            {
-                Logger.WriteLine("GPUModeControl: eBPF backend startup - Eco kept visible for an external display");
-                return GpuSwitchResult.AlreadySet;
-            }
             // No auth prompt at startup.
             if (Block.GpuBlockControl.Enable(interactive: false))
             {
@@ -212,18 +209,14 @@ internal sealed class BpfGpuBackend : IGpuBackend
     /// <summary>Both directions apply live.</summary>
     public bool IsPendingReboot() => false;
 
-    /// <summary>Eco "After Reboot" this session: the reconcile must not apply it live.</summary>
-    private bool _ecoForNextBoot;
-
-    /// <summary>Optimized or Eco leg: blocked (Optimized: on battery, no apps to close) without external display; no prompt, never on MUX=0.</summary>
+    /// <summary>Optimized leg: blocked on battery (when no apps hold the dGPU and no external display is on it); no prompt, never on MUX=0.</summary>
     private GpuSwitchResult ApplyLeg(string source)
     {
         if (_switchLock.CurrentCount == 0)
             return GpuSwitchResult.AlreadySet; // a switch is running, it owns the state
 
         bool display = Block.DgpuDisplay.HasExternalDisplay();
-        bool eco = !AppConfig.Is("gpu_auto");
-        bool wantBlocked = (eco || !_power.IsOnAcPower()) && !display;
+        bool wantBlocked = !_power.IsOnAcPower() && !display;
         if (wantBlocked == Block.GpuBlockControl.IsActive())
             return GpuSwitchResult.AlreadySet;
         if (wantBlocked && _mux.WouldCreateImpossibleState(GpuMode.Eco))
@@ -232,7 +225,7 @@ internal sealed class BpfGpuBackend : IGpuBackend
             return GpuSwitchResult.AlreadySet;
         }
         // Optimized waits for apps on the dGPU; the power event asks to close them.
-        if (wantBlocked && !eco && Block.GpuBlockControl.HoldersToClose().Count > 0)
+        if (wantBlocked && Block.GpuBlockControl.HoldersToClose().Count > 0)
             return GpuSwitchResult.DriverBlocking;
         if (!_switchLock.Wait(0))
             return GpuSwitchResult.AlreadySet;
@@ -247,7 +240,7 @@ internal sealed class BpfGpuBackend : IGpuBackend
             if (!wantBlocked)
                 FirmwareGpuBackend.ScheduleGpuTuningReapply();
             Logger.WriteLine($"GPUModeControl: {source} (ebpf) - " + (wantBlocked
-                ? $"blocked ({(eco ? "Eco" : "battery")}, no external display)"
+                ? "blocked (battery, no external display)"
                 : $"released ({(display ? "external display" : "AC")})"));
             return GpuSwitchResult.Applied;
         }
@@ -257,11 +250,10 @@ internal sealed class BpfGpuBackend : IGpuBackend
         }
     }
 
-    /// <summary>ebpf Optimized or Eco: release for a monitor on a dGPU port, block again when it goes.</summary>
+    /// <summary>ebpf Optimized: release for a monitor on a dGPU port, block again when it goes.</summary>
     public void Reconcile()
     {
-        if (!AppConfig.IsBpfGpuBackend()
-            || (!AppConfig.Is("gpu_auto") && (AppConfig.GetString("gpu_mode") != "eco" || _ecoForNextBoot)))
+        if (!AppConfig.IsBpfGpuBackend() || !AppConfig.Is("gpu_auto"))
             return;
         try
         {

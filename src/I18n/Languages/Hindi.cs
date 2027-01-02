@@ -47,11 +47,15 @@ public static class Hindi
         ["gpu_optimized"] = "अनुकूलित",
         ["gpu_unknown"] = "अज्ञात",
         ["gpu_mode_prefix"] = "GPU मोड: {0}",
+        ["gpu_mode_eco"] = "केवल iGPU",
+        ["gpu_mode_standard"] = "iGPU + dGPU",
+        ["gpu_mode_ultimate"] = "केवल dGPU",
+        ["gpu_mode_changing"] = "बदल रहा है ...",
 
         // SENSOR INFO
         ["cpu_fan_info"] = "CPU: {0} पंखा: {1}",
-        ["gpu_fan_full_info"] = "GPU: {0}{1}  पंखा: {2}",
-        ["gpu_fan_only"] = "GPU पंखा: {0}",
+        ["gpu_fan_full_info"] = "GPU: {0}  पंखा: {1}",
+        ["gpu_fan_only"] = "GPU  पंखा: {0}",
         ["mid_fan_info"] = "मध्य पंखा: {0}",
 
         // SCREEN

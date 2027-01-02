@@ -47,11 +47,15 @@ public static class Lithuanian
         ["gpu_optimized"] = "Optimizuotas",
         ["gpu_unknown"] = "Nežinomas",
         ["gpu_mode_prefix"] = "GPU režimas: {0}",
+        ["gpu_mode_eco"] = "Tik iGPU",
+        ["gpu_mode_standard"] = "iGPU + dGPU",
+        ["gpu_mode_ultimate"] = "Tik dGPU",
+        ["gpu_mode_changing"] = "Keičiamas ...",
 
         // SENSOR INFO
         ["cpu_fan_info"] = "CPU: {0} Ventiliatorius: {1}",
-        ["gpu_fan_full_info"] = "GPU: {0}{1}  Ventiliatorius: {2}",
-        ["gpu_fan_only"] = "GPU ventiliatorius: {0}",
+        ["gpu_fan_full_info"] = "GPU: {0}  Ventiliatorius: {1}",
+        ["gpu_fan_only"] = "GPU  Ventiliatorius: {0}",
         ["mid_fan_info"] = "Vidurinis ventiliatorius: {0}",
 
         // SCREEN
