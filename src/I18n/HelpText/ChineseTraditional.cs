@@ -249,6 +249,8 @@ internal static class ChineseTraditional
         ["FansWindow.sliderRyzenMinGfx"] = "內建 GPU 的最低時脈。",
         ["FansWindow.buttonRyzenApply"] = "立即透過 ryzenadj 將選取的 AMD 限制寫入 CPU。",
         ["FansWindow.sliderCpuUV"] = "CPU 降壓。負值越大電壓越低：較涼、較安靜。降得太多可能導致系統當機或凍結。從小幅開始；重新開機後會重設。",
+        ["FansWindow.checkPerCoreUV"] = "每個核心單獨設定偏移，而不是所有核心共用一個。有些核心能比其他核心降得更低：每次只改一個並進行測試。",
+        ["coreUV"] = "此核心的降壓。風險與 CPU 降壓相同。",
         ["FansWindow.sliderIgpuUV"] = "內建 GPU 的降壓。風險與 CPU 降壓相同。",
         ["FansWindow.sliderCpuTemp"] = "CPU 目標溫度。CPU 會降速以保持在此溫度以下。點擊套用後生效。",
         ["FansWindow.buttonApplyUV"] = "立即將降壓和目標溫度寫入 CPU。",

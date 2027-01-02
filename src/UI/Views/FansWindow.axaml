@@ -274,6 +274,18 @@
                                                    VerticalAlignment="Center" />
                                     </Grid>
 
+                                    <!-- One tile per core, built in code (CoreMap) -->
+                                    <CheckBox x:Name="checkPerCoreUV" IsVisible="False"
+                                              Content="{i18n:Label undervolt_per_core}"
+                                              IsCheckedChanged="CheckPerCoreUV_Changed" />
+                                    <TextBlock x:Name="labelPerCoreUVUnavailable" Classes="label-dim"
+                                               TextWrapping="Wrap" Margin="0,0,0,8" IsVisible="False"
+                                               Text="{i18n:Label undervolt_per_core_unavailable}" />
+                                    <StackPanel x:Name="panelCoreUV" Margin="0,0,0,8" IsVisible="False" />
+                                    <TextBlock x:Name="labelUVWarning" FontSize="10"
+                                               TextWrapping="Wrap" Margin="0,0,0,4"
+                                               Foreground="#E0884B" IsVisible="False" />
+
                                     <Grid x:Name="rowIgpuUV" ColumnDefinitions="100,*,45" Margin="0,4" IsVisible="False">
                                         <TextBlock Grid.Column="0" x:Name="labelUndervoltIgpu" Text="{i18n:Label undervolt_igpu}"
                                                    Classes="label-dim" VerticalAlignment="Center" />

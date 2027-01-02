@@ -676,6 +676,11 @@ public static class Slovenian
         ["undervolt_locked"] = "Znižanje napetosti je na tem prenosniku zaklenjeno v BIOS-u.",
         ["undervolt_cpu"] = "CPU",
         ["undervolt_auto_apply"] = "Samodejno uporabi ob spremembi načina",
+        ["undervolt_per_core"] = "Po jedrih (napredno)",
+        ["undervolt_per_core_unavailable"] = "Nastavitev po jedrih ni na voljo: jeder CPU ni bilo mogoče prepoznati.",
+        ["undervolt_per_core_refused"] = "CPU {0} ni sprejel vrednosti {1}, zato so bila vsa jedra nastavljena na 0.",
+        ["undervolt_per_core_reset_failed"] = "CPU {0} ni sprejel vrednosti {1}, ponastavitev na 0 pa ni uspela. Znova zaženite računalnik.",
+        ["undervolt_fastest_core"] = "CPU uvršča to jedro med svoja najhitrejša.",
 
         // BATTERY INFO WINDOW
         ["battery_info_title"] = "Informacije o bateriji",

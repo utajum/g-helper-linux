@@ -249,6 +249,8 @@ internal static class Malay
         ["FansWindow.sliderRyzenMinGfx"] = "Jam minimum GPU bersepadu.",
         ["FansWindow.buttonRyzenApply"] = "Menulis had AMD yang dipilih ke CPU sekarang melalui ryzenadj.",
         ["FansWindow.sliderCpuUV"] = "Penurunan voltan CPU. Lebih negatif bermaksud voltan lebih rendah: lebih sejuk dan senyap. Terlalu banyak boleh menyebabkan sistem ranap atau beku. Mulakan sedikit; ditetap semula semasa but semula.",
+        ["FansWindow.checkPerCoreUV"] = "Satu ofset untuk setiap teras, bukan satu untuk semua. Sesetengah teras boleh lebih rendah daripada yang lain: ubah satu demi satu dan uji.",
+        ["coreUV"] = "Penurunan voltan teras ini. Risiko yang sama seperti penurunan voltan CPU.",
         ["FansWindow.sliderIgpuUV"] = "Penurunan voltan GPU bersepadu. Risiko yang sama seperti penurunan voltan CPU.",
         ["FansWindow.sliderCpuTemp"] = "Suhu sasaran CPU. CPU menjadi perlahan untuk kekal di bawahnya. Digunakan dengan Guna.",
         ["FansWindow.buttonApplyUV"] = "Menulis penurunan voltan dan suhu sasaran ke CPU sekarang.",

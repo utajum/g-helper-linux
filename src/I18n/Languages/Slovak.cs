@@ -676,6 +676,11 @@ public static class Slovak
         ["undervolt_locked"] = "Podpätie je na tomto notebooku zamknuté v BIOSe.",
         ["undervolt_cpu"] = "CPU",
         ["undervolt_auto_apply"] = "Automaticky použiť pri zmene režimu",
+        ["undervolt_per_core"] = "Po jadrách (pokročilé)",
+        ["undervolt_per_core_unavailable"] = "Nastavenie po jadrách nie je dostupné: jadrá CPU sa nepodarilo rozpoznať.",
+        ["undervolt_per_core_refused"] = "CPU {0} neprijalo hodnotu {1}, preto boli všetky jadrá nastavené na 0.",
+        ["undervolt_per_core_reset_failed"] = "CPU {0} neprijalo hodnotu {1} a reset na 0 zlyhal. Reštartujte počítač.",
+        ["undervolt_fastest_core"] = "CPU radí toto jadro medzi svoje najrýchlejšie.",
 
         // BATTERY INFO WINDOW
         ["battery_info_title"] = "Informácie o batérii",

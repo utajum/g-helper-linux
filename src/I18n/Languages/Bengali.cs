@@ -676,6 +676,11 @@ public static class Bengali
         ["undervolt_locked"] = "এই ল্যাপটপে BIOS আন্ডারভোল্টিং লক করে রেখেছে।",
         ["undervolt_cpu"] = "CPU",
         ["undervolt_auto_apply"] = "মোড পরিবর্তনে স্বয়ংক্রিয়ভাবে প্রয়োগ করুন",
+        ["undervolt_per_core"] = "প্রতি কোর (উন্নত)",
+        ["undervolt_per_core_unavailable"] = "প্রতি কোরের সেটিং পাওয়া যাচ্ছে না: CPU কোরগুলো শনাক্ত করা যায়নি।",
+        ["undervolt_per_core_refused"] = "CPU {0} মান {1} নেয়নি, তাই সব কোর 0-তে সেট করা হয়েছে।",
+        ["undervolt_per_core_reset_failed"] = "CPU {0} মান {1} নেয়নি, আর 0-তে রিসেট ব্যর্থ হয়েছে। কম্পিউটার রিবুট করুন।",
+        ["undervolt_fastest_core"] = "CPU এই কোরকে তার দ্রুততম কোরগুলোর একটি হিসেবে রেট করে।",
 
         // BATTERY INFO WINDOW
         ["battery_info_title"] = "ব্যাটারি তথ্য",

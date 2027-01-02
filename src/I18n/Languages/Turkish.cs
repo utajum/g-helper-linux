@@ -505,6 +505,11 @@ public static class Turkish
         ["undervolt_locked"] = "Bu dizüstü bilgisayarda undervolting BIOS tarafından kilitlenmiş.",
         ["undervolt_cpu"] = "CPU",
         ["undervolt_auto_apply"] = "Mod değişiminde otomatik uygula",
+        ["undervolt_per_core"] = "Çekirdek başına (gelişmiş)",
+        ["undervolt_per_core_unavailable"] = "Çekirdek başına ayar kullanılamıyor: CPU çekirdekleri tanımlanamadı.",
+        ["undervolt_per_core_refused"] = "CPU {0}, {1} değerini kabul etmedi, bu yüzden tüm çekirdekler 0'a ayarlandı.",
+        ["undervolt_per_core_reset_failed"] = "CPU {0}, {1} değerini kabul etmedi ve 0'a sıfırlama başarısız oldu. Bilgisayarı yeniden başlatın.",
+        ["undervolt_fastest_core"] = "CPU bu çekirdeği en hızlılarından biri olarak değerlendiriyor.",
 
         // BATTERY INFO WINDOW
         ["battery_info_title"] = "Batarya Bilgisi",

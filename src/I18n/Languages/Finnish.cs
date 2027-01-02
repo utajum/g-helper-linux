@@ -508,6 +508,11 @@ public static class Finnish
         ["undervolt_locked"] = "BIOS on lukinnut alijännitteen tässä kannettavassa.",
         ["undervolt_cpu"] = "CPU",
         ["undervolt_auto_apply"] = "Käytä automaattisesti tilan vaihtuessa",
+        ["undervolt_per_core"] = "Ydinkohtainen (edistynyt)",
+        ["undervolt_per_core_unavailable"] = "Ydinkohtainen säätö ei ole käytettävissä: CPU:n ytimiä ei voitu tunnistaa.",
+        ["undervolt_per_core_refused"] = "CPU {0} ei hyväksynyt arvoa {1}, joten kaikki ytimet asetettiin arvoon 0.",
+        ["undervolt_per_core_reset_failed"] = "CPU {0} ei hyväksynyt arvoa {1}, ja palautus arvoon 0 epäonnistui. Käynnistä tietokone uudelleen.",
+        ["undervolt_fastest_core"] = "CPU luokittelee tämän ytimen yhdeksi nopeimmistaan.",
 
         // BATTERY INFO WINDOW
         ["battery_info_title"] = "Akkutiedot",

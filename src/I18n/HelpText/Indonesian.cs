@@ -249,6 +249,8 @@ internal static class Indonesian
         ["FansWindow.sliderRyzenMinGfx"] = "Clock minimum GPU terintegrasi.",
         ["FansWindow.buttonRyzenApply"] = "Menulis batas AMD yang dipilih ke CPU sekarang lewat ryzenadj.",
         ["FansWindow.sliderCpuUV"] = "Undervolt CPU. Makin negatif berarti tegangan makin rendah: lebih dingin dan senyap. Terlalu jauh bisa membuat sistem crash atau macet. Mulai dari kecil; direset saat reboot.",
+        ["FansWindow.checkPerCoreUV"] = "Satu offset untuk setiap core, bukan satu untuk semua. Beberapa core bisa lebih rendah daripada yang lain: ubah satu per satu dan uji.",
+        ["coreUV"] = "Undervolt core ini. Risikonya sama dengan undervolt CPU.",
         ["FansWindow.sliderIgpuUV"] = "Undervolt GPU terintegrasi. Risikonya sama dengan undervolt CPU.",
         ["FansWindow.sliderCpuTemp"] = "Suhu target CPU. CPU melambat agar tetap di bawahnya. Diterapkan dengan Terapkan.",
         ["FansWindow.buttonApplyUV"] = "Menulis undervolt dan suhu target ke CPU sekarang.",

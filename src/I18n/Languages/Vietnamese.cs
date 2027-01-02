@@ -505,6 +505,11 @@ public static class Vietnamese
         ["undervolt_locked"] = "Undervolting bị BIOS khóa trên laptop này.",
         ["undervolt_cpu"] = "CPU",
         ["undervolt_auto_apply"] = "Tự động áp dụng khi đổi chế độ",
+        ["undervolt_per_core"] = "Theo từng nhân (nâng cao)",
+        ["undervolt_per_core_unavailable"] = "Không thể đặt theo từng nhân: không xác định được các nhân CPU.",
+        ["undervolt_per_core_refused"] = "CPU {0} không nhận {1}, nên tất cả các nhân đã được đặt về 0.",
+        ["undervolt_per_core_reset_failed"] = "CPU {0} không nhận {1} và không đặt lại về 0 được. Hãy khởi động lại máy tính.",
+        ["undervolt_fastest_core"] = "CPU xếp nhân này vào nhóm nhanh nhất.",
 
         // BATTERY INFO WINDOW
         ["battery_info_title"] = "Thông tin pin",

@@ -679,6 +679,11 @@ public static class English
         ["undervolt_locked"] = "Undervolting is locked by the BIOS on this laptop.",
         ["undervolt_cpu"] = "CPU",
         ["undervolt_auto_apply"] = "Auto-apply on mode change",
+        ["undervolt_per_core"] = "Per core (advanced)",
+        ["undervolt_per_core_unavailable"] = "Per core is not available: the CPU cores could not be identified.",
+        ["undervolt_per_core_refused"] = "CPU {0} did not take {1}, so all cores were set to 0.",
+        ["undervolt_per_core_reset_failed"] = "CPU {0} did not take {1}, and the reset to 0 failed. Restart the computer.",
+        ["undervolt_fastest_core"] = "The CPU rates this core as one of its fastest.",
 
         // BATTERY INFO WINDOW
         ["battery_info_title"] = "Battery Information",

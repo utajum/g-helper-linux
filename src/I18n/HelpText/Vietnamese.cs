@@ -249,6 +249,8 @@ internal static class Vietnamese
         ["FansWindow.sliderRyzenMinGfx"] = "Xung nhịp tối thiểu của GPU tích hợp.",
         ["FansWindow.buttonRyzenApply"] = "Ghi ngay các giới hạn AMD đã chọn vào CPU qua ryzenadj.",
         ["FansWindow.sliderCpuUV"] = "Giảm điện áp CPU. Càng âm thì điện áp càng thấp: mát và êm hơn. Giảm quá nhiều có thể làm hệ thống bị lỗi hoặc treo. Bắt đầu từ mức nhỏ; đặt lại khi khởi động lại.",
+        ["FansWindow.checkPerCoreUV"] = "Một mức bù cho mỗi nhân thay vì một mức cho tất cả. Một số nhân có thể xuống thấp hơn nhân khác: thay đổi từng nhân một và kiểm tra.",
+        ["coreUV"] = "Giảm điện áp nhân này. Rủi ro giống như giảm điện áp CPU.",
         ["FansWindow.sliderIgpuUV"] = "Giảm điện áp GPU tích hợp. Rủi ro giống như giảm điện áp CPU.",
         ["FansWindow.sliderCpuTemp"] = "Nhiệt độ mục tiêu của CPU. CPU chạy chậm lại để giữ dưới mức này. Áp dụng bằng Áp dụng.",
         ["FansWindow.buttonApplyUV"] = "Ghi ngay mức giảm điện áp và nhiệt độ mục tiêu vào CPU.",

@@ -508,6 +508,11 @@ public static class Korean
         ["undervolt_locked"] = "이 노트북은 BIOS가 언더볼팅을 잠갔습니다.",
         ["undervolt_cpu"] = "CPU",
         ["undervolt_auto_apply"] = "모드 변경 시 자동 적용",
+        ["undervolt_per_core"] = "코어별 (고급)",
+        ["undervolt_per_core_unavailable"] = "코어별 설정을 사용할 수 없습니다: CPU 코어를 식별하지 못했습니다.",
+        ["undervolt_per_core_refused"] = "CPU {0}에 {1} 값이 적용되지 않아 모든 코어를 0으로 설정했습니다.",
+        ["undervolt_per_core_reset_failed"] = "CPU {0}에 {1} 값이 적용되지 않았고 0으로 초기화하지도 못했습니다. 컴퓨터를 재부팅하세요.",
+        ["undervolt_fastest_core"] = "CPU가 이 코어를 가장 빠른 코어 중 하나로 평가합니다.",
 
         // BATTERY INFO WINDOW
         ["battery_info_title"] = "배터리 정보",

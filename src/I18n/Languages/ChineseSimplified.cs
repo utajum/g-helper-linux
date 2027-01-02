@@ -508,6 +508,11 @@ public static class ChineseSimplified
         ["undervolt_locked"] = "此笔记本的 BIOS 已锁定降压。",
         ["undervolt_cpu"] = "CPU",
         ["undervolt_auto_apply"] = "模式切换时自动应用",
+        ["undervolt_per_core"] = "按核心设置（高级）",
+        ["undervolt_per_core_unavailable"] = "无法按核心设置：未能识别 CPU 核心。",
+        ["undervolt_per_core_refused"] = "CPU {0} 未接受 {1}，因此所有核心已设为 0。",
+        ["undervolt_per_core_reset_failed"] = "CPU {0} 未接受 {1}，且重置为 0 失败。请重启电脑。",
+        ["undervolt_fastest_core"] = "CPU 将此核心评为最快的核心之一。",
 
         // BATTERY INFO WINDOW
         ["battery_info_title"] = "电池信息",

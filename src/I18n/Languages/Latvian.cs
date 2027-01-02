@@ -676,6 +676,11 @@ public static class Latvian
         ["undervolt_locked"] = "Šajā klēpjdatorā BIOS ir bloķējis sprieguma pazemināšanu.",
         ["undervolt_cpu"] = "CPU",
         ["undervolt_auto_apply"] = "Automātiski lietot pēc režīma maiņas",
+        ["undervolt_per_core"] = "Katram kodolam (papildu)",
+        ["undervolt_per_core_unavailable"] = "Iestatīšana katram kodolam nav pieejama: CPU kodolus neizdevās noteikt.",
+        ["undervolt_per_core_refused"] = "CPU {0} nepieņēma vērtību {1}, tāpēc visi kodoli tika iestatīti uz 0.",
+        ["undervolt_per_core_reset_failed"] = "CPU {0} nepieņēma vērtību {1}, un atiestatīšana uz 0 neizdevās. Restartējiet datoru.",
+        ["undervolt_fastest_core"] = "CPU vērtē šo kodolu kā vienu no ātrākajiem.",
 
         // BATTERY INFO WINDOW
         ["battery_info_title"] = "Akumulatora informācija",

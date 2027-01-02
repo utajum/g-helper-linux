@@ -67,6 +67,7 @@ public static class Program
             LaptopKeysTests.RunAll();
             RyzenPowerTests.RunAll();
             LenovoTurboTests.RunAll();
+            RyzenSmuTests.RunAll();
         }
         finally
         {

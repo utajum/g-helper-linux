@@ -692,7 +692,7 @@ public static class SystemInfoCollector
         return string.Join(", ", parts);
     }
 
-    private static long ParseCacheSize(string s)
+    internal static long ParseCacheSize(string s)
     {
         // Format: "512K", "32M", "36864K"
         var match = Regex.Match(s, @"(\d+)\s*([KMG])?", RegexOptions.IgnoreCase);
@@ -829,7 +829,8 @@ public static class SystemInfoCollector
     private static string? ReadFileOneLine(string path)
         => SysfsHelper.ReadAttributeSilent(path) is { Length: > 0 } content ? content : null;
 
-    private static int ReadIntFromFile(string path)
+    /// <summary>-1 if there is no value. Not logged.</summary>
+    internal static int ReadIntFromFile(string path)
     {
         string? val = ReadFileOneLine(path);
         return val != null && int.TryParse(val, out int result) ? result : -1;
@@ -865,7 +866,7 @@ public static class SystemInfoCollector
         return $"{mib:F0} MiB";
     }
 
-    private static string FormatBytes(long bytes)
+    internal static string FormatBytes(long bytes)
     {
         if (bytes >= 1024L * 1024 * 1024)
             return $"{bytes / (1024.0 * 1024 * 1024):F0} GiB";

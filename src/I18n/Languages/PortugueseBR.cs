@@ -505,6 +505,11 @@ public static class PortugueseBR
         ["undervolt_locked"] = "O undervolting está bloqueado pela BIOS neste notebook.",
         ["undervolt_cpu"] = "CPU",
         ["undervolt_auto_apply"] = "Aplicar automaticamente ao mudar modo",
+        ["undervolt_per_core"] = "Por núcleo (avançado)",
+        ["undervolt_per_core_unavailable"] = "O ajuste por núcleo não está disponível: não foi possível identificar os núcleos da CPU.",
+        ["undervolt_per_core_refused"] = "A CPU {0} não aceitou {1}, por isso todos os núcleos foram definidos como 0.",
+        ["undervolt_per_core_reset_failed"] = "A CPU {0} não aceitou {1}, e a redefinição para 0 falhou. Reinicie o computador.",
+        ["undervolt_fastest_core"] = "A CPU classifica este núcleo como um dos mais rápidos.",
 
         // BATTERY INFO WINDOW
         ["battery_info_title"] = "Informações da bateria",

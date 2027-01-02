@@ -249,6 +249,8 @@ internal static class Norwegian
         ["FansWindow.sliderRyzenMinGfx"] = "Minimal klokkefrekvens for den innebygde GPU-en.",
         ["FansWindow.buttonRyzenApply"] = "Skriver nå de valgte AMD-grensene til CPU-en via ryzenadj.",
         ["FansWindow.sliderCpuUV"] = "CPU-undervolt. Mer negativ betyr lavere spenning: kjøligere og stillere. For langt kan få systemet til å krasje eller fryse. Start smått; tilbakestilles ved omstart.",
+        ["FansWindow.checkPerCoreUV"] = "Et offset for hver kjerne i stedet for ett for alle. Noen kjerner kan gå lavere enn andre: endre én om gangen og test den.",
+        ["coreUV"] = "Undervolt av denne kjernen. Samme risiko som CPU-undervolt.",
         ["FansWindow.sliderIgpuUV"] = "Undervolt av den innebygde GPU-en. Samme risiko som CPU-undervolt.",
         ["FansWindow.sliderCpuTemp"] = "CPU-ens måltemperatur. CPU-en senker farten for å holde seg under den. Brukes med Bruk.",
         ["FansWindow.buttonApplyUV"] = "Skriver nå undervolt og måltemperatur til CPU-en.",

@@ -508,6 +508,11 @@ public static class Norwegian
         ["undervolt_locked"] = "Undervolting er låst av BIOS på denne bærbare.",
         ["undervolt_cpu"] = "CPU",
         ["undervolt_auto_apply"] = "Bruk automatisk ved modusendring",
+        ["undervolt_per_core"] = "Per kjerne (avansert)",
+        ["undervolt_per_core_unavailable"] = "Per kjerne er ikke tilgjengelig: CPU-kjernene kunne ikke identifiseres.",
+        ["undervolt_per_core_refused"] = "CPU {0} tok ikke imot {1}, så alle kjernene ble satt til 0.",
+        ["undervolt_per_core_reset_failed"] = "CPU {0} tok ikke imot {1}, og tilbakestillingen til 0 mislyktes. Start datamaskinen på nytt.",
+        ["undervolt_fastest_core"] = "CPU-en vurderer denne kjernen som en av sine raskeste.",
 
         // BATTERY INFO WINDOW
         ["battery_info_title"] = "Batteriinformasjon",
